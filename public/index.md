@@ -28,7 +28,7 @@ SpaceCorps Technology AB builds a space MMO, the Space3d engine it runs on, an o
 
 ## Developers
 
-The spaceemit electron emission REST API needs no key: spec at [openapi.json](https://spacecorps.tech/openapi.json), quickstart on the [developers page](https://spacecorps.tech/developers.md). Everything SpaceCorps publishes is free; see [pricing.md](https://spacecorps.tech/pricing.md).
+The spaceemit electron emission REST API needs no key: spec at [openapi.json](https://spacecorps.tech/openapi.json), quickstart on the [developers page](https://spacecorps.tech/developers.md). Everything is free except optional Premium in the game; see [pricing.md](https://spacecorps.tech/pricing.md).
 
 ## More
 
