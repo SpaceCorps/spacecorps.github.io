@@ -303,11 +303,11 @@ footer.site{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);pad
 .stat-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px}
 .stat-val{font:650 1.7rem/1.1 var(--font-sans);letter-spacing:-.03em;color:var(--foreground);font-variant-numeric:tabular-nums}
 .stat-lbl{font:500 .72rem var(--font-mono);color:var(--muted-foreground);letter-spacing:.06em;text-transform:uppercase;margin-top:8px}
-.post table{width:100%;border-collapse:collapse;margin:2em 0;font-size:.92rem;display:block;overflow-x:auto}
-.post th,.post td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);color:var(--muted-foreground);white-space:nowrap}
-.post th{color:var(--foreground);font-weight:600;font-size:.8rem;font-family:var(--font-mono);letter-spacing:.04em;text-transform:uppercase}
+.post table,.prose table{width:100%;border-collapse:collapse;margin:2em 0;font-size:.92rem;display:block;overflow-x:auto}
+.post th,.post td,.prose th,.prose td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);color:var(--muted-foreground);white-space:nowrap}
+.post th,.prose th{color:var(--foreground);font-weight:600;font-size:.8rem;font-family:var(--font-mono);letter-spacing:.04em;text-transform:uppercase}
 .post td.num,.post th.num{text-align:right;font-family:var(--font-mono);color:var(--foreground)}
-.post pre{background:#07090b;color:#d4d4d8;border-radius:12px;padding:16px;overflow:auto;font:.85rem/1.65 var(--font-mono);border:1px solid var(--line)}
+.post pre,.prose pre{background:#07090b;color:#d4d4d8;border-radius:12px;padding:16px;overflow:auto;font:.85rem/1.65 var(--font-mono);border:1px solid var(--line)}
 .post-list{list-style:none;margin:0;padding:0;display:grid;gap:16px}
 .post-list .card-body{gap:10px}
 .post-list h2{margin:0;font-size:clamp(1.3rem,2.4vw,1.8rem);letter-spacing:-.03em;line-height:1.15}

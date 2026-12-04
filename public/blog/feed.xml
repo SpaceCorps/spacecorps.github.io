@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>SpaceCorps Blog</title>
+    <link>https://spacecorps.tech/blog/</link>
+    <description>Notes from the build: the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software.</description>
+    <language>en</language>
+    <atom:link href="https://spacecorps.tech/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 16 Oct 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>SpaceCorps 2027 is out: a free space MMO built on our own engine</title>
+      <link>https://spacecorps.tech/blog/spacecorps-2027.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/spacecorps-2027.html</guid>
+      <pubDate>Fri, 16 Oct 2026 08:00:00 GMT</pubDate>
+      <category>Game</category>
+      <description>Three companies, 16 sectors, clans, crafting and 30-day seasons. Free on macOS, Windows and Linux.</description>
+    </item>
+    <item>
+      <title>Space3d: a Rust 3D engine built for AI agents</title>
+      <link>https://spacecorps.tech/blog/space3d-engine.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/space3d-engine.html</guid>
+      <pubDate>Fri, 16 Oct 2026 08:00:00 GMT</pubDate>
+      <category>Engine</category>
+      <description>A million instances at ~1,780 fps, async that never blocks a frame, and a headless harness agents can drive.</description>
+    </item>
+    <item>
+      <title>obop: one business, one platform</title>
+      <link>https://spacecorps.tech/blog/obop.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/obop.html</guid>
+      <pubDate>Fri, 16 Oct 2026 08:00:00 GMT</pubDate>
+      <category>Product</category>
+      <description>An open-source business platform built for people and AI agents.</description>
+    </item>
+    <item>
+      <title>47,000× faster electron emission: spaceemit vs GETELEC</title>
+      <link>https://spacecorps.tech/blog/getelec-spaceemit.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/getelec-spaceemit.html</guid>
+      <pubDate>Fri, 16 Oct 2026 08:00:00 GMT</pubDate>
+      <category>Case study</category>
+      <description>Custom Rust physics software for a client: 17 µs per point instead of 650 ms, with matching results.</description>
+    </item>
+  </channel>
+</rss>

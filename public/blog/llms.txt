@@ -1,0 +1,15 @@
+# SpaceCorps Blog
+
+> Posts from SpaceCorps Technology AB about the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software. Each post has a Markdown version at the same address ending in .md.
+
+## Posts
+
+- [SpaceCorps 2027 is out: a free space MMO built on our own engine](https://spacecorps.tech/blog/spacecorps-2027.md): Three companies, 16 sectors, clans, crafting and 30-day seasons. Free on macOS, Windows and Linux. (2026-10-16)
+- [Space3d: a Rust 3D engine built for AI agents](https://spacecorps.tech/blog/space3d-engine.md): A million instances at ~1,780 fps, async that never blocks a frame, and a headless harness agents can drive. (2026-10-16)
+- [obop: one business, one platform](https://spacecorps.tech/blog/obop.md): An open-source business platform built for people and AI agents. (2026-10-16)
+- [47,000× faster electron emission: spaceemit vs GETELEC](https://spacecorps.tech/blog/getelec-spaceemit.md): Custom Rust physics software for a client: 17 µs per point instead of 650 ms, with matching results. (2026-10-16)
+
+## More
+
+- [Company llms.txt](https://spacecorps.tech/llms.txt)
+- [RSS feed](https://spacecorps.tech/blog/feed.xml)

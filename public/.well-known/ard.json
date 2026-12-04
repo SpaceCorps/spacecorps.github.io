@@ -1,0 +1,32 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:spacecorps.tech:api:spaceemit",
+      "displayName": "spaceemit electron emission API",
+      "type": "application/vnd.oai.openapi+json;version=3.1",
+      "url": "https://spacecorps.tech/openapi.json",
+      "capabilities": ["computeEmission", "computeEnergySpectra", "computeBarrier", "computeTransmission", "fitCurrentVoltage", "createAsyncJob"],
+      "description": "REST API for thermal-field electron emission from metal and semiconductor surfaces: current density, Nottingham heat, energy spectra, barrier, transmission and I-V fitting. Free hosted instance, no API key, rate-limited.",
+      "representativeQueries": [
+        "compute field emission current density for a tungsten tip",
+        "Nottingham heating from thermal-field electron emission",
+        "Fowler-Nordheim fit of measured I-V data",
+        "electron emission energy spectrum at a given field and temperature"
+      ]
+    },
+    {
+      "identifier": "urn:air:spacecorps.tech:skill:spacecorps",
+      "displayName": "SpaceCorps skill",
+      "type": "application/agent-skills+md",
+      "url": "https://spacecorps.tech/.well-known/agent-skills/spacecorps/SKILL.md",
+      "capabilities": ["spaceemit API", "Rust CLI catalog", "SpaceCorps product facts"],
+      "description": "Agent Skill that explains when and how to use SpaceCorps resources: the spaceemit API, the 24 SpaceCorps Rust CLIs, the SpaceCorps 2027 game, the Space3d engine and obop.",
+      "representativeQueries": [
+        "command line tool for the Sliplane API",
+        "Rust CLI to manage Cloudflare DNS",
+        "what is SpaceCorps 2027",
+        "Rust game engine for native, web and mobile"
+      ]
+    }
+  ]
+}

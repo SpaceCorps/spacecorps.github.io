@@ -26,6 +26,10 @@ SpaceCorps Technology AB builds a space MMO, the Space3d engine it runs on, an o
 
 [Storybook](https://storybook.spacecorps.tech) hosts `@spacecorps/components`, the design system shared by all SpaceCorps sites. Source: [SpaceCorps/storybook](https://github.com/SpaceCorps/storybook).
 
+## Developers
+
+The spaceemit electron emission REST API needs no key: spec at [openapi.json](https://spacecorps.tech/openapi.json), quickstart on the [developers page](https://spacecorps.tech/developers.md). Everything is free except optional Premium in the game; see [pricing.md](https://spacecorps.tech/pricing.md).
+
 ## More
 
 [Blog](https://spacecorps.tech/blog/) · [About](https://spacecorps.tech/about.html) · [Contact](https://spacecorps.tech/contact.html) · [Privacy](https://spacecorps.tech/privacy.html)

@@ -23,6 +23,18 @@ jobs:
           curl -fsS http://127.0.0.1:8080/ | grep -q "SpaceCorps"
           curl -fsS http://127.0.0.1:8080/llms.txt | grep -q "SpaceCorps"
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/nope)" = "404"
+          # Markdown for agents: content negotiation, ?mode=agent, .md twins, a Markdown 404; HTML stays the default
+          curl -fsS -D - -o /dev/null -H 'Accept: text/markdown' http://127.0.0.1:8080/ | grep -qi '^content-type: text/markdown'
+          curl -fsS -D - -o /dev/null -H 'Accept: text/markdown' http://127.0.0.1:8080/ | tr -d '\r' | grep -qix 'vary: accept'
+          curl -fsS -D - -o /dev/null -H 'Accept: text/html' http://127.0.0.1:8080/ | grep -qi '^content-type: text/html'
+          curl -fsS 'http://127.0.0.1:8080/?mode=agent' | grep -q '^# SpaceCorps'
+          curl -fsS http://127.0.0.1:8080/about.html.md | grep -q '^# '
+          curl -fsS -H 'Accept: text/markdown' http://127.0.0.1:8080/blog/obop.html | grep -q '^# obop'
+          test "$(curl -s -o /dev/null -w '%{http_code} %{content_type}' -H 'Accept: text/markdown' http://127.0.0.1:8080/nope)" = "404 text/markdown; charset=utf-8"
+          # discovery: Link header, API catalog, agent skills
+          curl -fsS -D - -o /dev/null http://127.0.0.1:8080/ | grep -qi '^link: .*rel="sitemap"'
+          curl -fsS -D - -o /dev/null http://127.0.0.1:8080/.well-known/api-catalog | grep -qi '^content-type: application/linkset+json'
+          curl -fsS http://127.0.0.1:8080/.well-known/agent-skills/index.json | grep -q '"skills"'
           # the players-online page moved to the game site: 301 there, the API stays here
           test "$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' http://127.0.0.1:8080/status.html)" = "301 https://play.spacecorps.tech/status/"
           # no STATUS_UPSTREAM here: the status path answers 502 and the rest of the site is fine

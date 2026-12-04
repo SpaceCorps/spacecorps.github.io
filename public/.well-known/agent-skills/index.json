@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "spacecorps",
+      "type": "skill-md",
+      "description": "Find and use SpaceCorps resources: call the spaceemit electron emission REST API, pick and install a SpaceCorps Rust CLI, and look up the SpaceCorps 2027 game, the Space3d engine and obop.",
+      "url": "https://spacecorps.tech/.well-known/agent-skills/spacecorps/SKILL.md",
+      "digest": "sha256:141e311efdd1e7ae744796b873ffc62d781ce0e2cada09fe3cde1b78ded26467"
+    }
+  ]
+}

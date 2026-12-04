@@ -1,0 +1,17 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://spaceemit-api.sliplane.app/v1",
+      "service-desc": [
+        { "href": "https://spacecorps.tech/openapi.json", "type": "application/vnd.oai.openapi+json;version=3.1" }
+      ],
+      "service-doc": [
+        { "href": "https://spacecorps.tech/developers.html#spaceemit-api", "type": "text/html" },
+        { "href": "https://spacecorps.tech/developers.md", "type": "text/markdown" }
+      ],
+      "status": [
+        { "href": "https://spaceemit-api.sliplane.app/health", "type": "application/json" }
+      ]
+    }
+  ]
+}
