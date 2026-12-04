@@ -2,6 +2,9 @@
 // Run: pnpm run gen   (the build runs it first). The generated .html files are committed so Vite+ can use
 // them as entry points and reviewers can read them. Edit this file, never the generated pages.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { createHash } from "node:crypto";
+import TurndownService from "turndown";
+import { gfm } from "turndown-plugin-gfm";
 
 const stats = JSON.parse(readFileSync("data/stats.json", "utf8"));
 const clis = JSON.parse(readFileSync("data/clis.json", "utf8"));
@@ -23,7 +26,9 @@ const NAV = [
   ["Contact", "/contact.html"],
 ];
 
-function shell({ title, desc, path, body, cur, og = "/og-image.png", jsonld = "", robots = "", bodyClass = "" }) {
+// md: the page's Markdown twin (served at that path, and to Accept: text/markdown, see deploy/Caddyfile).
+// ogType "article" adds the article:* tags (published must be YYYY-MM-DD). og: a 1200x630 image unless ogSize says otherwise.
+function shell({ title, desc, path, body, cur, og = "/og-image.png", ogSize = [1200, 630], ogType = "website", published = "", md = "/index.md", jsonld = "", robots = "", bodyClass = "" }) {
   const links = (cls) => NAV.map(([t, h]) => `<a href="${h}"${cur === h ? ' aria-current="page"' : ""}>${t}</a>`).join("");
   return `<!doctype html>
 <html lang="en">
@@ -37,17 +42,23 @@ function shell({ title, desc, path, body, cur, og = "/og-image.png", jsonld = ""
     <meta property="og:site_name" content="SpaceCorps" />
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(desc)}" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="${ogType}" />
     <meta property="og:url" content="${SITE}${path}" />
     <meta property="og:image" content="${SITE}${og}" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content="${ogSize[0]}" />
+    <meta property="og:image:height" content="${ogSize[1]}" />
+    <meta property="og:locale" content="en_GB" />${ogType === "article" && published ? `
+    <meta property="article:published_time" content="${published}" />
+    <meta property="article:author" content="SpaceCorps" />` : ""}
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${esc(title)}" />
+    <meta name="twitter:description" content="${esc(desc)}" />
     <meta name="twitter:image" content="${SITE}${og}" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="alternate" type="text/markdown" href="/index.md" />
+    <link rel="alternate" type="text/markdown" href="${md}" />
+    <link rel="alternate" type="application/rss+xml" title="SpaceCorps Blog" href="/blog/feed.xml" />
     <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
     <script>try{var t=localStorage.getItem("sc-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}</script>
     <script type="module" src="/src/main.js"></script>${jsonld}
@@ -68,7 +79,7 @@ ${body}
       <div class="foot">
         <div class="about"><a class="brand" href="/" aria-label="SpaceCorps home">${MARK}<span>Space<b>Corps</b></span></a><p>SpaceCorps Technology AB. A small Swedish studio building games, a game engine, business software and developer tools in Rust.</p></div>
         <div><p class="fh">Products</p><ul><li><a href="https://play.spacecorps.tech/">SpaceCorps 2027</a></li><li><a href="https://space3d.dev/">Space3d</a></li><li><a href="https://obop.dev/">obop</a></li><li><a href="${GH}/swindle-releases/releases">Swindle</a></li></ul></div>
-        <div><p class="fh">Build</p><ul><li><a href="/#open-source">Rust CLI tools</a></li><li><a href="https://storybook.spacecorps.tech">Design system</a></li><li><a href="${GH}">GitHub</a></li><li><a href="/blog/">Blog</a></li></ul></div>
+        <div><p class="fh">Build</p><ul><li><a href="/#open-source">Rust CLI tools</a></li><li><a href="https://storybook.spacecorps.tech">Design system</a></li><li><a href="/developers.html">Developers and API</a></li><li><a href="${GH}">GitHub</a></li><li><a href="/blog/">Blog</a></li></ul></div>
         <div><p class="fh">Company</p><ul><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul></div>
         <div><p class="fh">Reach us</p><ul><li><a href="mailto:hello@spacecorpstechnology.com">hello@spacecorpstechnology.com</a></li><li><a href="mailto:security@spacecorpstechnology.com">security@spacecorpstechnology.com</a></li><li><a href="https://discord.gg/VjW67tkrTb">Discord</a></li></ul></div>
       </div>
@@ -96,12 +107,25 @@ const filterBtns = [["all", "All 24"], ...catOrder.map((c) => [c, `${c} ${clis.f
 
 const SECTION = (n, id, label, h, sub) => `<div class="sec-head"><p class="eyebrow"><span class="dot"></span>${n} / ${label}</p><h2 id="${id}-h">${h}</h2>${sub ? `<p class="sub">${sub}</p>` : ""}</div>`;
 
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const postSrc = (slug) => readFileSync(`content/blog/${slug}.html`, "utf8");
+const field = (src, k) => src.match(new RegExp(`<!--${k}:(.*?)-->`, "s"))?.[1];
+// The date is the one in the post's <!--meta:...--> line ("16 October 2026"); <!--updated:YYYY-MM-DD--> marks a later edit.
+const isoDate = (meta) => {
+  const m = meta.match(new RegExp(`(\\d{1,2}) (${MONTHS.join("|")}) (\\d{4})`));
+  if (!m) throw new Error(`no date in post meta: ${meta}`);
+  return `${m[3]}-${String(MONTHS.indexOf(m[2]) + 1).padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+};
 const posts = [
   { slug: "spacecorps-2027", tag: "Game", d: "Three companies, 16 sectors, clans, crafting and 30-day seasons. Free on macOS, Windows and Linux.", t: "SpaceCorps 2027 is out: a free space MMO built on our own engine" },
   { slug: "space3d-engine", tag: "Engine", d: "A million instances at ~1,780 fps, async that never blocks a frame, and a headless harness agents can drive.", t: "Space3d: a Rust 3D engine built for AI agents" },
   { slug: "obop", tag: "Product", d: "An open-source business platform built for people and AI agents.", t: "obop: one business, one platform" },
   { slug: "getelec-spaceemit", tag: "Case study", d: "Custom Rust physics software for a client: 17 µs per point instead of 650 ms, with matching results.", t: "47,000× faster electron emission: spaceemit vs GETELEC" },
-];
+].map((p) => {
+  const src = postSrc(p.slug);
+  const date = isoDate(field(src, "meta"));
+  return { ...p, src, date, updated: field(src, "updated") ?? date };
+});
 
 const home = `
       <section class="hero space" aria-labelledby="hero-h">
@@ -165,7 +189,7 @@ const home = `
               <h3><a href="/blog/getelec-spaceemit.html">Space3d-Molecular</a></h3>
               <p>Molecular dynamics (<code>spacemd</code>) and thermal-field electron emission (<code>spaceemit</code>) on Space3d.</p>
               <div class="bigstat">47,000&times;<small>faster than GETELEC, 2,456 points, all cores</small></div>
-              <div class="links"><a href="/blog/getelec-spaceemit.html">Case study</a><a href="${GH}/Space3d-Molecular">API docs</a></div>
+              <div class="links"><a href="/blog/getelec-spaceemit.html">Case study</a><a href="/developers.html#spaceemit-api">API docs</a></div>
             </div>
           </article>
           <article class="card hud span-4">
@@ -246,7 +270,7 @@ const home = `
 
       <section class="sec defer" aria-labelledby="blog-h"><div class="wrap">
         ${SECTION("06", "blog", "Blog", "Notes from the build.")}
-        <div class="posts">${posts.map((p) => `<article class="card hud post-card"><div class="card-body"><div class="card-top"><span class="tag">${p.tag}</span><span class="meta">16 Oct 2026</span></div><h3><a href="/blog/${p.slug}.html">${esc(p.t)}</a></h3><p>${esc(p.d)}</p></div></article>`).join("")}</div>
+        <div class="posts">${posts.map((p) => `<article class="card hud post-card"><div class="card-body"><div class="card-top"><span class="tag">${p.tag}</span><span class="meta"><time datetime="${p.date}">${fmtDate(p.date)}</time></span></div><h3><a href="/blog/${p.slug}.html">${esc(p.t)}</a></h3><p>${esc(p.d)}</p></div></article>`).join("")}</div>
       </div></section>
 
       <section class="band space wrap" aria-labelledby="contact-h">
@@ -257,20 +281,87 @@ const home = `
         </div>
       </section>`;
 
-const jsonld = `
-    <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: "SpaceCorps Technology AB", url: SITE, logo: `${SITE}/apple-touch-icon.png`, sameAs: [GH], description: "Swedish software company building the SpaceCorps 2027 space MMO, the Space3d engine, obop and open-source Rust tools." })}</script>`;
+/* ---------------- Structured data (schema.org JSON-LD) ---------------- */
+// One Organization, referenced by @id from every other node. The address and numbers are the registered ones
+// (Bolagsverket); keep them in step with the footer of SpaceCorps/web.
+const ORG_ID = `${SITE}/#org`;
+const ORG = {
+  "@type": "Organization", "@id": ORG_ID,
+  name: "SpaceCorps Technology AB", alternateName: "SpaceCorps", legalName: "SpaceCorps Technology AB",
+  url: `${SITE}/`, logo: { "@type": "ImageObject", url: `${SITE}/apple-touch-icon.png`, width: 180, height: 180 },
+  image: `${SITE}/og-image.png`,
+  description: "Swedish software company building the SpaceCorps 2027 space MMO, the Space3d game engine in Rust, the obop open-source business platform and open-source Rust command-line tools.",
+  email: "hello@spacecorpstechnology.com",
+  address: { "@type": "PostalAddress", streetAddress: "Mandelgatan 6", postalCode: "194 37", addressLocality: "Upplands Väsby", addressCountry: "SE" },
+  vatID: "SE559608617201",
+  identifier: { "@type": "PropertyValue", propertyID: "Swedish organisation number", value: "559608-6172" },
+  contactPoint: [
+    { "@type": "ContactPoint", contactType: "customer support", email: "hello@spacecorpstechnology.com", url: `${SITE}/contact.html`, availableLanguage: ["English", "Swedish"] },
+    { "@type": "ContactPoint", contactType: "security", email: "security@spacecorpstechnology.com", url: `${SITE}/.well-known/security.txt` },
+  ],
+  knowsAbout: ["Space MMO games", "Game engines", "Rust programming", "Command-line tools", "Business software", "Electron emission simulation"],
+  sameAs: [GH, "https://discord.gg/VjW67tkrTb", "https://play.spacecorps.tech/", "https://space3d.dev/", "https://obop.dev/"],
+};
+const WEBSITE = { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: "SpaceCorps", inLanguage: "en", publisher: { "@id": ORG_ID } };
+const ld = (...nodes) => `
+    <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": nodes }).replace(/</g, "\\u003c")}</script>`;
+const crumbs = (...items) => ({
+  "@type": "BreadcrumbList",
+  itemListElement: [["Home", "/"], ...items].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${SITE}${path}` })),
+});
+const postUrl = (p) => `${SITE}/blog/${p.slug}.html`;
+const postImage = (p) => `/blog/media/${p.slug}-poster.jpg`;
+const postImageSize = { "spacecorps-2027": [1920, 1080], "space3d-engine": [1920, 1080], obop: [1080, 1080], "getelec-spaceemit": [1080, 1080] };
+const blogPosting = (p, full = false) => ({
+  "@type": "BlogPosting", "@id": `${postUrl(p)}#post`, url: postUrl(p), headline: p.t, description: p.d,
+  datePublished: p.date, dateModified: p.updated, inLanguage: "en",
+  image: `${SITE}${postImage(p)}`, author: { "@id": ORG_ID }, publisher: { "@id": ORG_ID },
+  ...(full ? { mainEntityOfPage: postUrl(p), isPartOf: { "@id": `${SITE}/blog/#blog` }, articleSection: p.tag } : {}),
+});
+
+const jsonld = ld(
+  ORG, WEBSITE,
+  { "@type": "WebPage", "@id": `${SITE}/#webpage`, url: `${SITE}/`, name: "SpaceCorps | Games, engines and software in Rust", isPartOf: { "@id": `${SITE}/#website` }, about: { "@id": ORG_ID } },
+  {
+    "@type": "VideoGame", "@id": "https://play.spacecorps.tech/#game", name: "SpaceCorps 2027", url: "https://play.spacecorps.tech/",
+    description: "Free-to-play space MMO: three companies, 16 sectors, clans, crafting and 30-day seasons.",
+    genre: ["MMO", "Space"], gamePlatform: ["macOS", "Windows", "Linux", "Android", "Web browser"], playMode: "MultiPlayer",
+    applicationCategory: "GameApplication", operatingSystem: "macOS, Windows, Linux, Android",
+    softwareVersion: stats.game.latest, publisher: { "@id": ORG_ID }, author: { "@id": ORG_ID },
+    offers: { "@type": "Offer", price: "0", priceCurrency: "EUR", availability: "https://schema.org/InStock", url: "https://play.spacecorps.tech/" },
+  },
+  {
+    "@type": "SoftwareSourceCode", name: "Space3d", url: "https://space3d.dev/", codeRepository: `${GH}/Space3d`,
+    programmingLanguage: "Rust", license: "https://www.apache.org/licenses/LICENSE-2.0", description: "Cross-platform game engine in Rust (native, web, mobile).", author: { "@id": ORG_ID },
+  },
+  {
+    "@type": "SoftwareSourceCode", name: "obop", url: "https://obop.dev/", codeRepository: `${GH}/obop`,
+    programmingLanguage: "Rust", license: "https://www.apache.org/licenses/LICENSE-2.0", description: "Open-source business OS: accounting, invoicing, sales, CRM and stock on one data model.", author: { "@id": ORG_ID },
+  },
+  {
+    "@type": "ItemList", name: "Notes from the build.", url: `${SITE}/blog/`, numberOfItems: posts.length,
+    itemListElement: posts.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: postUrl(p), name: p.t })),
+  },
+);
 
 out("index.html", shell({
   title: "SpaceCorps | Games, engines and software in Rust",
   desc: "SpaceCorps Technology AB builds the SpaceCorps 2027 space MMO, the Space3d engine, the obop open-source business platform and 24 open-source Rust command-line tools.",
   path: "/", body: home, jsonld,
 }));
+// The home page's Markdown twin is public/index.md, written by hand.
 
 /* ---------------- Inner pages ---------------- */
+// Every generated page is written here and remembered for its Markdown twin and the sitemap (see the end of this file).
+// updated: the date of the last real content change (sitemap lastmod); bump it when you edit the page.
+const pages = [];
+const page = (file, o) => { pages.push({ file, ...o }); out(file, shell(o)); };
 const head = (h, lead) => `      <div class="wrap"><header class="page-head"><p class="eyebrow"><span class="dot"></span>SpaceCorps</p><h1>${h}</h1>${lead ? `<p class="lead">${lead}</p>` : ""}</header>`;
 const miniCard = (tag, name, text, href) => `<article class="card hud"><div class="card-body"><span class="tag">${tag}</span><h3><a href="${href}">${name}</a></h3><p>${text}</p></div></article>`;
 
-out("about.html", shell({
+page("about.html", {
+  md: "/about.md", updated: "2026-11-21",
+  jsonld: ld(ORG, { "@type": "AboutPage", url: `${SITE}/about.html`, name: "About SpaceCorps", about: { "@id": ORG_ID }, isPartOf: { "@id": `${SITE}/#website` } }, crumbs(["About", "/about.html"])),
   title: "About | SpaceCorps", cur: "/about.html", path: "/about.html",
   desc: "SpaceCorps Technology AB: a small Swedish company building games, the Space3d engine, business software and open-source Rust tools.",
   body: `${head("A small studio with its own engine.", "SpaceCorps Technology AB is a small Swedish software company. We build games, a game engine, business software and developer tools, mostly in Rust.")}
@@ -288,9 +379,11 @@ out("about.html", shell({
         <h2>Elsewhere</h2>
         <p><a href="https://play.spacecorps.tech/">play.spacecorps.tech</a> game downloads &middot; <a href="https://web.spacecorps.xyz/">web.spacecorps.xyz</a> browser game &middot; <a href="https://space3d.dev/">space3d.dev</a> &middot; <a href="https://obop.dev/">obop.dev</a> &middot; <a href="https://storybook.spacecorps.tech">storybook.spacecorps.tech</a> &middot; <a href="${GH}">GitHub</a></p>
       </div></div>`,
-}));
+});
 
-out("contact.html", shell({
+page("contact.html", {
+  md: "/contact.md", updated: "2026-11-21",
+  jsonld: ld(ORG, { "@type": "ContactPage", url: `${SITE}/contact.html`, name: "Contact SpaceCorps", about: { "@id": ORG_ID }, isPartOf: { "@id": `${SITE}/#website` } }, crumbs(["Contact", "/contact.html"])),
   title: "Contact | SpaceCorps", cur: "/contact.html", path: "/contact.html",
   desc: "How to reach SpaceCorps: email, issue trackers, Discord and private vulnerability reporting.",
   body: `${head("Get in touch.", "The fastest way to reach us is where the work happens. For anything else, email.")}
@@ -311,9 +404,11 @@ out("contact.html", shell({
         <h2>Company</h2>
         <p>SpaceCorps Technology AB, Sweden.</p>
       </div></div>`,
-}));
+});
 
-out("privacy.html", shell({
+page("privacy.html", {
+  md: "/privacy.md", updated: "2026-11-21",
+  jsonld: ld({ "@type": "WebPage", url: `${SITE}/privacy.html`, name: "Privacy", publisher: { "@id": ORG_ID }, isPartOf: { "@id": `${SITE}/#website` } }, crumbs(["Privacy", "/privacy.html"])),
   title: "Privacy | SpaceCorps", path: "/privacy.html",
   desc: "spacecorps.tech sets no cookies, runs no analytics and loads nothing from third parties.",
   body: `${head("This site collects nothing about you.")}
@@ -327,32 +422,178 @@ out("privacy.html", shell({
         <h2>Contact</h2>
         <p>Questions about privacy: <a href="mailto:hello@spacecorpstechnology.com">hello@spacecorpstechnology.com</a> or see <a href="/contact.html">Contact</a>.</p>
       </div></div>`,
-}));
+});
 
-out("404.html", shell({
+page("404.html", {
+  md: "/404.md", noindex: true,
+  mdText: `# Page not found (404)\n\nThis address does not exist on spacecorps.tech. Start from one of these instead:\n\n- [Home](${SITE}/index.md)\n- [llms.txt](${SITE}/llms.txt): what SpaceCorps is, for agents\n- [Sitemap](${SITE}/sitemap.xml)\n- [Blog](${SITE}/blog/index.md)\n- [Developers and API](${SITE}/developers.md)\n`,
   title: "Page not found | SpaceCorps", path: "/404.html", robots: '\n    <meta name="robots" content="noindex" />',
   desc: "This page does not exist. Head back to the SpaceCorps home page.",
   body: `      <div class="wrap notfound"><div class="code" aria-hidden="true">4<span>0</span>4</div><h1 style="font-size:clamp(1.6rem,3vw,2.4rem);letter-spacing:-.03em;margin:8px 0 12px">Lost in space.</h1><p class="lead" style="color:var(--muted-foreground);max-width:32em">That page is not here. It may have moved, or the link may be wrong.</p><div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px"><a class="btn" href="/">Back to home</a><a class="btn o" href="/blog/">Read the blog</a><a class="btn o" href="/#open-source">Browse the tools</a></div></div>`,
-}));
+});
+
+/* ---------------- Developers ---------------- */
+// The developer portal: the one public HTTP API (spaceemit, described by public/openapi.json), the CLIs, the engine docs
+// and the machine-readable files. The endpoint table is read from openapi.json, so it cannot drift from the spec.
+const api = JSON.parse(readFileSync("public/openapi.json", "utf8"));
+const apiBase = api.servers[0].url;
+const ops = Object.entries(api.paths).flatMap(([path, v]) => Object.entries(v).map(([m, o]) => ({ m: m.toUpperCase(), path, s: o.summary ?? "" })));
+const exampleReq = `curl -sS ${apiBase}/v1/emission \\
+  -H 'Content-Type: application/json' \\
+  -d '{"field": 5, "workFunction": 4.5, "radius": 50, "temperature": 300}'`;
+page("developers.html", {
+  title: "Developers: spaceemit API, Rust CLIs and docs | SpaceCorps", cur: "/developers.html", path: "/developers.html", md: "/developers.md", updated: "2026-12-04",
+  desc: "Developer resources from SpaceCorps: the spaceemit electron emission REST API (OpenAPI 3.1, no key needed), 24 open-source Rust CLIs, the Space3d engine docs and machine-readable files for agents.",
+  jsonld: ld(
+    { "@type": "WebAPI", "@id": `${SITE}/developers.html#spaceemit-api`, name: api.info.title, description: "Thermal-field electron emission from metal and semiconductor surfaces: current density, Nottingham heat, energy spectra, barrier, transmission and I–V fitting.", url: `${SITE}/developers.html#spaceemit-api`, documentation: `${SITE}/openapi.json`, provider: { "@id": ORG_ID }, offers: { "@type": "Offer", price: "0", priceCurrency: "EUR", description: "Hosted instance: free, rate-limited, no API key." } },
+    crumbs(["Developers", "/developers.html"]),
+  ),
+  body: `${head("Developers: APIs, CLIs and docs.", "Everything SpaceCorps publishes for developers and AI agents, on one page.")}
+      <div class="prose">
+        <h2 id="spaceemit-api">spaceemit API</h2>
+        <p>A REST API for thermal-field electron emission from metal and semiconductor surfaces: current density, Nottingham heat, energy spectra, barrier, transmission and I&ndash;V fitting. It is the engine behind the <a href="/blog/getelec-spaceemit.html">spaceemit case study</a>.</p>
+        <ul>
+          <li><strong>Base URL:</strong> <code>${apiBase}</code></li>
+          <li><strong>Specification:</strong> <a href="/openapi.json">openapi.json</a> (OpenAPI ${api.openapi}, API version ${api.info.version})</li>
+          <li><strong>Authentication:</strong> none. The hosted instance is free and rate-limited; it needs no API key and there is no sign-up.</li>
+          <li><strong>Errors:</strong> <code>application/problem+json</code> (RFC 9457). <strong>Versioning:</strong> in the path (<code>/v1</code>), with Deprecation and Sunset headers 90 days before a version is retired.</li>
+          <li><strong>Long runs:</strong> <code>POST /v1/jobs</code> answers 202 with a job to poll; <code>POST /v1/batch</code> runs several operations in one call; <code>POST /v1/emission</code> accepts an <code>Idempotency-Key</code> header.</li>
+        </ul>
+        <h3>Quickstart</h3>
+        <pre><code>${esc(exampleReq)}</code></pre>
+        <p>Fields: <code>field</code> in V/nm, <code>workFunction</code> in eV, <code>radius</code> in nm (omit for a planar surface), <code>temperature</code> in K. Any field can be an array to compute many points in one request. <code>GET /v1/info</code> lists the defaults, units and models.</p>
+        <h3>Endpoints</h3>
+        <table><thead><tr><th>Method</th><th>Path</th><th>What it does</th></tr></thead><tbody>
+${ops.map((o) => `          <tr><td>${o.m}</td><td><code>${esc(o.path)}</code></td><td>${esc(o.s)}</td></tr>`).join("\n")}
+        </tbody></table>
+        <h2 id="cli">Rust command-line tools</h2>
+        <p>${clis.length} MIT-licensed CLIs for services such as Sliplane, Cloudflare, Gmail and LinkedIn. Each prints YAML by default and JSON with <code>--json</code>, so agents can call them directly. Browse them on the <a href="/#open-source">home page</a> or at <a href="${GH}">github.com/SpaceCorps</a>; each repository's README has install steps.</p>
+        <h2 id="engine">Space3d engine</h2>
+        <p>The Rust game engine behind SpaceCorps 2027, Apache-2.0. Docs at <a href="https://space3d.dev/">space3d.dev</a> (agent docs: <a href="https://space3d.dev/llms.txt">llms.txt</a>), source at <a href="${GH}/Space3d">github.com/SpaceCorps/Space3d</a>.</p>
+        <h2 id="game-data">Game data</h2>
+        <p>SpaceCorps 2027 publishes a machine-readable release feed at <a href="https://play.spacecorps.tech/release.json">play.spacecorps.tech/release.json</a> and agent docs at <a href="https://play.spacecorps.tech/llms.txt">play.spacecorps.tech/llms.txt</a>.</p>
+        <h2 id="machine-readable">Machine-readable files on this site</h2>
+        <ul>
+          <li><a href="/llms.txt">llms.txt</a>: what SpaceCorps is and when to use it, for AI agents. <a href="/blog/llms.txt">blog/llms.txt</a> lists the posts.</li>
+          <li>Markdown: every page has a twin at the same address ending in <code>.md</code> (for example <a href="/developers.md">/developers.md</a>), also served to requests with <code>Accept: text/markdown</code>.</li>
+          <li><a href="/openapi.json">openapi.json</a> and the API catalog at <a href="/.well-known/api-catalog">/.well-known/api-catalog</a> (RFC 9727).</li>
+          <li><a href="/.well-known/agent-skills/index.json">Agent Skills index</a> and the <a href="/.well-known/ard.json">ARD catalog</a>.</li>
+          <li><a href="/sitemap.xml">sitemap.xml</a>, <a href="/blog/feed.xml">blog RSS feed</a>, <a href="/pricing.md">pricing.md</a>.</li>
+        </ul>
+        <p>Questions: <a href="mailto:hello@spacecorpstechnology.com">hello@spacecorpstechnology.com</a>.</p>
+      </div></div>`,
+});
 
 /* ---------------- Blog ---------------- */
-out("blog/index.html", shell({
+page("blog/index.html", {
+  md: "/blog/index.md", updated: posts.map((p) => p.updated).sort().at(-1),
+  jsonld: ld({ "@type": "Blog", "@id": `${SITE}/blog/#blog`, url: `${SITE}/blog/`, name: "SpaceCorps Blog", description: "Notes from the build: the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software.", inLanguage: "en", publisher: { "@id": ORG_ID }, blogPost: posts.map((p) => blogPosting(p)) }, crumbs(["Blog", "/blog/"])),
   title: "Blog | SpaceCorps", cur: "/blog/", path: "/blog/",
   desc: "Notes from the build: the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software.",
   body: `${head("Notes from the build.", "Games, engines and the Rust that holds them together.")}
-      <ul class="post-list" style="margin-top:36px">${posts.map((p) => `<li><article class="card hud"><div class="card-body"><div class="card-top"><span class="tag">${p.tag}</span><span class="meta">16 Oct 2026</span></div><h2><a href="/blog/${p.slug}.html">${esc(p.t)}</a></h2><p>${esc(p.d)}</p></div></article></li>`).join("")}</ul></div>`,
-}));
+      <ul class="post-list" style="margin-top:36px">${posts.map((p) => `<li><article class="card hud"><div class="card-body"><div class="card-top"><span class="tag">${p.tag}</span><span class="meta"><time datetime="${p.date}">${fmtDate(p.date)}</time></span></div><h2><a href="/blog/${p.slug}.html">${esc(p.t)}</a></h2><p>${esc(p.d)}</p></div></article></li>`).join("")}</ul></div>`,
+});
 
 for (const p of posts) {
-  const src = readFileSync(`content/blog/${p.slug}.html`, "utf8");
-  const g = (k) => src.match(new RegExp(`<!--${k}:(.*?)-->`, "s"))[1];
-  const body = src.replace(/<!--[a-z]+:.*?-->\n?/gs, "");
-  const title = g("title"), meta = g("meta"), desc = g("desc");
-  out(`blog/${p.slug}.html`, shell({
-    title: `${title.replace(/&amp;/g, "&")} | SpaceCorps`, desc, path: `/blog/${p.slug}.html`, cur: "/blog/",
-    body: `      <article class="post"><a href="/blog/" class="back">&larr; SpaceCorps Blog</a><h1>${title}</h1><p class="meta">${meta}</p>
+  const body = p.src.replace(/<!--[a-z]+:.*?-->\n?/gs, "");
+  const title = field(p.src, "title"), meta = field(p.src, "meta"), desc = field(p.src, "desc");
+  const seo = (field(p.src, "seo") ?? `${title} | SpaceCorps`).replace(/&amp;/g, "&");
+  page(`blog/${p.slug}.html`, {
+    title: seo, desc, path: `/blog/${p.slug}.html`, cur: "/blog/", md: `/blog/${p.slug}.md`,
+    og: postImage(p), ogSize: postImageSize[p.slug], ogType: "article", published: p.date, updated: p.updated,
+    heading: title.replace(/&amp;/g, "&"), date: p.date,
+    jsonld: ld(blogPosting(p, true), crumbs(["Blog", "/blog/"], [title.replace(/&amp;/g, "&"), `/blog/${p.slug}.html`])),
+    body: `      <article class="post"><a href="/blog/" class="back">&larr; SpaceCorps Blog</a><h1>${title}</h1><p class="meta">${meta.replace(/(\d{1,2} \w+ \d{4})/, `<time datetime="${p.date}">$1</time>`)}</p>
 ${body}
       </article>`,
-  }));
+  });
 }
+
+/* ---------------- Markdown twins ---------------- */
+// Each generated page gets a Markdown copy at its .md address (public/, served as is): the same text without the
+// site chrome, for agents (llms.txt, Accept: text/markdown, ?mode=agent, see deploy/Caddyfile). Hand-written twins
+// win: public/index.md (home) and any post listed in HANDWRITTEN_MD.
+const HANDWRITTEN_MD = new Set(["/blog/getelec-spaceemit.md"]);
+const td = new TurndownService({ headingStyle: "atx", codeBlockStyle: "fenced", bulletListMarker: "-", emDelimiter: "*" });
+td.use(gfm);
+td.remove(["script", "style", "svg", "button", "canvas"]);
+td.addRule("eyebrow", { filter: (n) => n.nodeName === "P" && /\beyebrow\b/.test(n.getAttribute("class") ?? ""), replacement: () => "" });
+td.addRule("back", { filter: (n) => n.nodeName === "A" && /\bback\b/.test(n.getAttribute("class") ?? ""), replacement: () => "" });
+td.addRule("video", {
+  filter: "video",
+  replacement: (_, n) => { const src = n.querySelector("source")?.getAttribute("src") ?? n.getAttribute("src"); return src ? `\n\n[Video](${src})\n\n` : ""; },
+});
+td.addRule("figcaption", { filter: "figcaption", replacement: (c) => `\n\n*${c.trim()}*\n\n` });
+const absolutize = (html, path) => html.replace(/\b(href|src|poster)="([^"#][^"]*)"/g, (m, a, u) => /^[a-z]+:/i.test(u) ? m : `${a}="${new URL(u, SITE + path).href}"`);
+const yaml = (o) => `---\n${Object.entries(o).filter(([, v]) => v).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join("\n")}\n---\n\n`;
+const mdOf = (pg) => {
+  let md = pg.mdText ?? td.turndown(absolutize(pg.body, pg.path)).replace(/\n{3,}/g, "\n\n").trim();
+  if (!md.startsWith("# ")) md = `# ${pg.heading ?? pg.title.replace(/ \| SpaceCorps.*$/, "")}\n\n${md}`;
+  const front = { title: pg.title, description: pg.desc, canonical: `${SITE}${pg.path}`, date: pg.date, updated: pg.updated };
+  return `${yaml(front)}${md}\n`;
+};
+for (const pg of pages) {
+  if (HANDWRITTEN_MD.has(pg.md)) continue;
+  out(`public${pg.md}`, mdOf(pg));
+}
+
+/* ---------------- Sitemap, feed, blog llms.txt ---------------- */
+const indexed = [{ path: "/", updated: "2026-12-04" }, ...pages.filter((pg) => !pg.noindex)];
+out("public/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${indexed.map((pg) => `  <url><loc>${SITE}${pg.path}</loc><lastmod>${pg.updated}</lastmod></url>`).join("\n")}
+</urlset>
+`);
+
+const rfc822 = (iso) => new Date(`${iso}T08:00:00Z`).toUTCString();
+const xml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+out("public/blog/feed.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>SpaceCorps Blog</title>
+    <link>${SITE}/blog/</link>
+    <description>Notes from the build: the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software.</description>
+    <language>en</language>
+    <atom:link href="${SITE}/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>${rfc822(posts.map((p) => p.updated).sort().at(-1))}</lastBuildDate>
+${[...posts].sort((a, b) => b.date.localeCompare(a.date)).map((p) => `    <item>
+      <title>${xml(p.t)}</title>
+      <link>${postUrl(p)}</link>
+      <guid isPermaLink="true">${postUrl(p)}</guid>
+      <pubDate>${rfc822(p.date)}</pubDate>
+      <category>${xml(p.tag)}</category>
+      <description>${xml(p.d)}</description>
+    </item>`).join("\n")}
+  </channel>
+</rss>
+`);
+
+out("public/blog/llms.txt", `# SpaceCorps Blog
+
+> Posts from SpaceCorps Technology AB about the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software. Each post has a Markdown version at the same address ending in .md.
+
+## Posts
+
+${posts.map((p) => `- [${p.t}](${SITE}/blog/${p.slug}.md): ${p.d} (${p.date})`).join("\n")}
+
+## More
+
+- [Company llms.txt](${SITE}/llms.txt)
+- [RSS feed](${SITE}/blog/feed.xml)
+`);
+
+/* ---------------- Agent Skills index ---------------- */
+// /.well-known/agent-skills/index.json lists the skill files with their sha256, so it is regenerated whenever a SKILL.md changes.
+const skillsDir = "public/.well-known/agent-skills";
+const skills = [
+  { name: "spacecorps", description: "Find and use SpaceCorps resources: call the spaceemit electron emission REST API, pick and install a SpaceCorps Rust CLI, and look up the SpaceCorps 2027 game, the Space3d engine and obop.", file: "spacecorps/SKILL.md" },
+];
+out(`${skillsDir}/index.json`, `${JSON.stringify({
+  $schema: "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  skills: skills.map((k) => ({
+    name: k.name, type: "skill-md", description: k.description,
+    url: `${SITE}/.well-known/agent-skills/${k.file}`,
+    digest: `sha256:${createHash("sha256").update(readFileSync(`${skillsDir}/${k.file}`)).digest("hex")}`,
+  })),
+}, null, 2)}\n`);
 console.log("pages generated");

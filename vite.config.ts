@@ -13,6 +13,7 @@ export default defineConfig({
         about: resolve(__dirname, "about.html"),
         contact: resolve(__dirname, "contact.html"),
         privacy: resolve(__dirname, "privacy.html"),
+        developers: resolve(__dirname, "developers.html"),
         notfound: resolve(__dirname, "404.html"),
         blog: resolve(__dirname, "blog/index.html"),
         blogSpacecorps: resolve(__dirname, "blog/spacecorps-2027.html"),

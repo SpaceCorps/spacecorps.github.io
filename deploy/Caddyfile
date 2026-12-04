@@ -5,6 +5,27 @@
 	admin off
 }
 
+# Headers for every static response. Link (RFC 8288) points agents and crawlers at the sitemap, llms.txt, the API
+# description and the API catalog. Vary: Accept because the same URL can answer in HTML or Markdown (below).
+(static_headers) {
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options SAMEORIGIN
+		Link "</sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </openapi.json>; rel=\"service-desc\"; type=\"application/vnd.oai.openapi+json\", </.well-known/api-catalog>; rel=\"api-catalog\", </developers.html>; rel=\"service-doc\""
+		+Vary Accept
+	}
+}
+
+# A Markdown answer: the file the request was rewritten to, as text/markdown.
+(markdown_response) {
+	root * /srv
+	encode zstd gzip
+	import static_headers
+	header Content-Type "text/markdown; charset=utf-8"
+	file_server
+}
+
 :80 {
 	handle /healthz {
 		respond "ok" 200
@@ -41,21 +62,70 @@
 		}
 	}
 
+	# Markdown for agents. Every page has a Markdown twin next to it (/about.html -> /about.md, /blog/ ->
+	# /blog/index.md, / -> /index.md; scripts/gen.mjs writes them). It is served:
+	#  - to a request that asks for it with Accept: text/markdown (content negotiation, Vary: Accept);
+	#  - for / ?mode=agent;
+	#  - at the page's address plus .md (/about.html.md, /blog.md), the convention some agents try.
+	@negotiate_md {
+		header Accept *text/markdown*
+		file {
+			root /srv
+			try_files {http.request.uri.path.dir}{http.request.uri.path.file.base}.md {path}index.md
+		}
+	}
+	handle @negotiate_md {
+		rewrite * {file_match.relative}
+		import markdown_response
+	}
+
+	@agent_mode {
+		path /
+		query mode=agent
+	}
+	handle @agent_mode {
+		rewrite * /index.md
+		import markdown_response
+	}
+
+	@html_md path_regexp html_md ^(.+)\.html\.md$
+	handle @html_md {
+		rewrite * {re.html_md.1}.md
+		import markdown_response
+	}
+	handle /blog.md {
+		rewrite * /blog/index.md
+		import markdown_response
+	}
+
+	# The API catalog (RFC 9727) and the discovery files under /.well-known are read cross-origin by crawlers.
+	handle /.well-known/* {
+		root * /srv
+		import static_headers
+		header Access-Control-Allow-Origin *
+		@catalog path /.well-known/api-catalog
+		header @catalog Content-Type "application/linkset+json; profile=\"https://www.rfc-editor.org/info/rfc9727\""
+		@json path *.json
+		header @json Content-Type "application/json; charset=utf-8"
+		@md path *.md
+		header @md Content-Type "text/markdown; charset=utf-8"
+		file_server
+	}
+
 	handle {
 		root * /srv
 		encode zstd gzip
-
-		header {
-			X-Content-Type-Options nosniff
-			Referrer-Policy strict-origin-when-cross-origin
-			X-Frame-Options SAMEORIGIN
-		}
+		import static_headers
 
 		# Markdown and text are served as UTF-8 text for people and agents.
 		@text path *.md *.txt
 		header @text Content-Type "text/plain; charset=utf-8"
 		@md path *.md
 		header @md Content-Type "text/markdown; charset=utf-8"
+		@feed path /blog/feed.xml
+		header @feed Content-Type "application/rss+xml; charset=utf-8"
+		@openapi path /openapi.json
+		header @openapi Access-Control-Allow-Origin *
 
 		@fonts path /fonts/*
 		header @fonts Cache-Control "public, max-age=31536000, immutable"
@@ -71,10 +141,20 @@
 		}
 	}
 
+	# Not found: the HTML 404 page, or its Markdown version for an agent that asked for Markdown. The status stays 404.
 	handle_errors {
-		rewrite * /404.html
-		file_server {
-			root /srv
+		@md_404 header Accept *text/markdown*
+		handle @md_404 {
+			rewrite * /404.md
+			root * /srv
+			header Content-Type "text/markdown; charset=utf-8"
+			file_server
+		}
+		handle {
+			rewrite * /404.html
+			file_server {
+				root /srv
+			}
 		}
 	}
 }
