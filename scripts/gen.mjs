@@ -1,7 +1,8 @@
 // Generates the static HTML pages (index, about, contact, privacy, 404, blog/*) from data/ and content/.
 // Run: pnpm run gen   (the build runs it first). The generated .html files are committed so Vite+ can use
 // them as entry points and reviewers can read them. Edit this file, never the generated pages.
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
+import { marked } from "marked";
 import { createHash } from "node:crypto";
 import TurndownService from "turndown";
 import { gfm } from "turndown-plugin-gfm";
@@ -107,6 +108,16 @@ const filterBtns = [["all", "All 24"], ...catOrder.map((c) => [c, `${c} ${clis.f
 
 const SECTION = (n, id, label, h, sub) => `<div class="sec-head"><p class="eyebrow"><span class="dot"></span>${n} / ${label}</p><h2 id="${id}-h">${h}</h2>${sub ? `<p class="sub">${sub}</p>` : ""}</div>`;
 
+// "Latest from our products": data/daily.json is written by scripts/fetch-daily.mjs; without entries two fixed cards link the two sections.
+const dailyItems = existsSync("data/daily.json") ? (JSON.parse(readFileSync("data/daily.json", "utf8")).items ?? []) : [];
+const LATEST_FALLBACK = [
+  { site: "Game", title: "SpaceCorps 2027: daily screenshots", link: "https://play.spacecorps.tech/blog/", description: "A real in-game frame every day, with how the feature works.", image: null },
+  { site: "Engine", title: "Space3d: daily renders", link: "https://space3d.dev/blog/tag/daily/", description: "A frame from a runnable example every day, with the code behind it.", image: null },
+];
+const latestCards = ["Game", "Engine"].flatMap((site) => { const mine = dailyItems.filter((p) => p.site === site); return mine.length ? mine : LATEST_FALLBACK.filter((p) => p.site === site); })
+  .map((p) => `<article class="card hud post-card">${p.image ? `<img class="shot" src="${esc(p.image)}" width="1200" height="630" loading="lazy" alt="">` : ""}<div class="card-body"><div class="card-top"><span class="tag">${esc(p.site)}</span>${p.date ? `<span class="meta"><time datetime="${p.date}">${fmtDate(p.date)}</time></span>` : ""}</div><h3><a href="${esc(p.link)}">${esc(p.title)}</a></h3><p>${esc(p.description)}</p></div></article>`)
+  .join("");
+
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const postSrc = (slug) => readFileSync(`content/blog/${slug}.html`, "utf8");
 const field = (src, k) => src.match(new RegExp(`<!--${k}:(.*?)-->`, "s"))?.[1];
@@ -116,16 +127,40 @@ const isoDate = (meta) => {
   if (!m) throw new Error(`no date in post meta: ${meta}`);
   return `${m[3]}-${String(MONTHS.indexOf(m[2]) + 1).padStart(2, "0")}-${m[1].padStart(2, "0")}`;
 };
+// Daily posts: content/daily/*.md (front matter: title, description, date YYYY-MM-DD, slug, tag, keywords, image, alt, image_width,
+// image_height; the image is a file in public/blog/media). They are rendered into the same post pages as the hand-written ones.
+const frontMatter = (text) => {
+  const m = text.replace(/\r\n/g, "\n").match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  if (!m) throw new Error("daily post without front matter");
+  const data = {};
+  for (const line of m[1].split("\n")) { const kv = line.match(/^([A-Za-z_][\w-]*):\s*(.*)$/); if (kv) data[kv[1]] = kv[2].trim().replace(/^["']|["']$/g, ""); }
+  return { data, body: m[2] };
+};
+const dailyPosts = !existsSync("content/daily") ? [] : readdirSync("content/daily").filter((f) => f.endsWith(".md")).sort().reverse().map((f) => {
+  const { data: d, body } = frontMatter(readFileSync(`content/daily/${f}`, "utf8"));
+  for (const k of ["title", "description", "date", "slug", "tag"]) if (!d[k]) throw new Error(`${f}: front matter needs ${k}`);
+  if (d.status && d.status !== "published") return null;
+  if (d.description.length > 170) throw new Error(`${f}: description over 170 characters`);
+  if (d.image) for (const k of ["alt", "image_width", "image_height"]) if (!d[k]) throw new Error(`${f}: an image needs ${k}`);
+  const [y, mo, da] = d.date.split("-").map(Number);
+  const hero = d.image ? `<figure class="figure"><img src="media/${esc(d.image)}" width="${d.image_width}" height="${d.image_height}" alt="${esc(d.alt)}" fetchpriority="high" /><figcaption>${esc(d.alt)}</figcaption></figure>\n` : "";
+  const src = `<!--title:${esc(d.title)}-->\n<!--meta:SpaceCorps · ${da} ${MONTHS[mo - 1]} ${y} · ${esc(d.tag)}-->\n<!--seo:${esc(d.title)} | SpaceCorps Blog-->\n<!--desc:${esc(d.description)}-->\n${hero}${marked.parse(body)}`;
+  return { slug: d.slug, tag: d.tag, d: d.description, t: d.title, src, date: d.date, updated: d.updated ?? d.date, image: d.image, imageSize: d.image ? [Number(d.image_width), Number(d.image_height)] : null, keywords: d.keywords, daily: true };
+}).filter(Boolean);
 const posts = [
+  ...dailyPosts,
   { slug: "spacecorps-2027", tag: "Game", d: "Three companies, 16 sectors, clans, crafting and 30-day seasons. Free on macOS, Windows and Linux.", t: "SpaceCorps 2027 is out: a free space MMO built on our own engine" },
   { slug: "space3d-engine", tag: "Engine", d: "A million instances at ~1,780 fps, async that never blocks a frame, and a headless harness agents can drive.", t: "Space3d: a Rust 3D engine built for AI agents" },
   { slug: "obop", tag: "Product", d: "An open-source business platform built for people and AI agents.", t: "obop: one business, one platform" },
   { slug: "getelec-spaceemit", tag: "Case study", d: "Custom Rust physics software for a client: 17 µs per point instead of 650 ms, with matching results.", t: "47,000× faster electron emission: spaceemit vs GETELEC" },
 ].map((p) => {
+  if (p.daily) return p;
   const src = postSrc(p.slug);
   const date = isoDate(field(src, "meta"));
   return { ...p, src, date, updated: field(src, "updated") ?? date };
 });
+
+if (new Set(posts.map((p) => p.slug)).size !== posts.length) throw new Error("duplicate blog slug");
 
 const home = `
       <section class="hero space" aria-labelledby="hero-h">
@@ -268,9 +303,14 @@ const home = `
         </div>
       </div></section>
 
+      <section class="sec" id="latest" aria-labelledby="latest-h"><div class="wrap">
+        ${SECTION("•", "latest", "Daily", "Latest from our products.", "One real screenshot or render a day, with the story behind it: from the game and from the engine.")}
+        <div class="posts latest" id="latest-grid">${latestCards}</div>
+      </div></section>
+
       <section class="sec defer" aria-labelledby="blog-h"><div class="wrap">
         ${SECTION("06", "blog", "Blog", "Notes from the build.")}
-        <div class="posts">${posts.map((p) => `<article class="card hud post-card"><div class="card-body"><div class="card-top"><span class="tag">${p.tag}</span><span class="meta"><time datetime="${p.date}">${fmtDate(p.date)}</time></span></div><h3><a href="/blog/${p.slug}.html">${esc(p.t)}</a></h3><p>${esc(p.d)}</p></div></article>`).join("")}</div>
+        <div class="posts">${posts.slice(0, 4).map((p) => `<article class="card hud post-card"><div class="card-body"><div class="card-top"><span class="tag">${p.tag}</span><span class="meta"><time datetime="${p.date}">${fmtDate(p.date)}</time></span></div><h3><a href="/blog/${p.slug}.html">${esc(p.t)}</a></h3><p>${esc(p.d)}</p></div></article>`).join("")}</div>
       </div></section>
 
       <section class="band space wrap" aria-labelledby="contact-h">
@@ -310,11 +350,11 @@ const crumbs = (...items) => ({
   itemListElement: [["Home", "/"], ...items].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${SITE}${path}` })),
 });
 const postUrl = (p) => `${SITE}/blog/${p.slug}.html`;
-const postImage = (p) => `/blog/media/${p.slug}-poster.jpg`;
+const postImage = (p) => (p.image ? `/blog/media/${p.image}` : `/blog/media/${p.slug}-poster.jpg`);
 const postImageSize = { "spacecorps-2027": [1920, 1080], "space3d-engine": [1920, 1080], obop: [1080, 1080], "getelec-spaceemit": [1080, 1080] };
 const blogPosting = (p, full = false) => ({
   "@type": "BlogPosting", "@id": `${postUrl(p)}#post`, url: postUrl(p), headline: p.t, description: p.d,
-  datePublished: p.date, dateModified: p.updated, inLanguage: "en",
+  datePublished: p.date, dateModified: p.updated, inLanguage: "en", ...(p.keywords ? { keywords: p.keywords } : {}),
   image: `${SITE}${postImage(p)}`, author: { "@id": ORG_ID }, publisher: { "@id": ORG_ID },
   ...(full ? { mainEntityOfPage: postUrl(p), isPartOf: { "@id": `${SITE}/blog/#blog` }, articleSection: p.tag } : {}),
 });
@@ -500,7 +540,7 @@ for (const p of posts) {
   const seo = (field(p.src, "seo") ?? `${title} | SpaceCorps`).replace(/&amp;/g, "&");
   page(`blog/${p.slug}.html`, {
     title: seo, desc, path: `/blog/${p.slug}.html`, cur: "/blog/", md: `/blog/${p.slug}.md`,
-    og: postImage(p), ogSize: postImageSize[p.slug], ogType: "article", published: p.date, updated: p.updated,
+    og: postImage(p), ogSize: p.imageSize ?? postImageSize[p.slug], ogType: "article", published: p.date, updated: p.updated,
     heading: title.replace(/&amp;/g, "&"), date: p.date,
     jsonld: ld(blogPosting(p, true), crumbs(["Blog", "/blog/"], [title.replace(/&amp;/g, "&"), `/blog/${p.slug}.html`])),
     body: `      <article class="post"><a href="/blog/" class="back">&larr; SpaceCorps Blog</a><h1>${title}</h1><p class="meta">${meta.replace(/(\d{1,2} \w+ \d{4})/, `<time datetime="${p.date}">$1</time>`)}</p>

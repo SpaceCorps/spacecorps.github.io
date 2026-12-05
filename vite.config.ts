@@ -1,3 +1,4 @@
+import { readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig } from "vite-plus";
 
@@ -16,10 +17,12 @@ export default defineConfig({
         developers: resolve(__dirname, "developers.html"),
         notfound: resolve(__dirname, "404.html"),
         blog: resolve(__dirname, "blog/index.html"),
-        blogSpacecorps: resolve(__dirname, "blog/spacecorps-2027.html"),
-        blogSpace3d: resolve(__dirname, "blog/space3d-engine.html"),
-        blogObop: resolve(__dirname, "blog/obop.html"),
-        blogSpaceemit: resolve(__dirname, "blog/getelec-spaceemit.html"),
+        // every generated post page (the daily posts add one a day)
+        ...Object.fromEntries(
+          readdirSync(resolve(__dirname, "blog"))
+            .filter((f) => f.endsWith(".html") && f !== "index.html")
+            .map((f) => ["blog_" + f.slice(0, -5), resolve(__dirname, "blog", f)]),
+        ),
       },
     },
   },

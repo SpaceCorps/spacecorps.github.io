@@ -1,0 +1,33 @@
+name: Daily strip
+
+# Refreshes the home page's "Latest from our products" strip once a day: reads the game's and the engine's daily feeds into
+# data/daily.json (scripts/fetch-daily.mjs), regenerates the pages and commits the change to main when there is one.
+on:
+  schedule:
+    - cron: "40 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/fetch-daily.mjs
+      - run: node scripts/gen.mjs
+      - name: Commit when the strip changed
+        run: |
+          git diff --quiet -- data/daily.json index.html && { echo "strip unchanged"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/daily.json index.html
+          git commit -m "Daily strip: latest posts of the game and the engine"
+          git push origin HEAD:main

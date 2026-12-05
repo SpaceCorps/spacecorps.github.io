@@ -1,0 +1,108 @@
+{
+ "_about": "Rotation for scripts/daily.py: one product or open-source project of SpaceCorps per day. 'repo' is a repository in the SpaceCorps GitHub organisation; the post is written from its README and docs (gh api repos/SpaceCorps/<repo>/readme), never from memory. 'angle' is the question the post answers.",
+ "topics": [
+  {
+   "id": "obop",
+   "repo": "obop",
+   "tag": "Product",
+   "angle": "What obop is, who it is for, what exists today and what does not yet",
+   "card": "An open-source business OS in Rust: accounting, invoicing, sales, CRM and stock on one shared data model. Early code."
+  },
+  {
+   "id": "open-glass",
+   "repo": "open-glass",
+   "tag": "Open source",
+   "angle": "Apple-style glass UI on the web with Rust and WebGPU: how it works and how to use it"
+  },
+  {
+   "id": "storybook",
+   "repo": "storybook",
+   "tag": "Design system",
+   "angle": "The SpaceCorps design system: components, renderers and widgets, and how the product sites share it"
+  },
+  {
+   "id": "open-accounting-sweden",
+   "repo": "open-accounting-sweden",
+   "tag": "Open source",
+   "angle": "Self-hosted bookkeeping and Swedish statutory reporting: what it covers"
+  },
+  {
+   "id": "claude-sessions-cli",
+   "repo": "Claude-Sessions-Cli",
+   "tag": "CLI",
+   "angle": "Moving Claude desktop Code-tab sessions between accounts: the problem and the commands"
+  },
+  {
+   "id": "open-apply",
+   "repo": "open-apply",
+   "tag": "CLI",
+   "angle": "A job search run by an AI agent from the command line"
+  },
+  {
+   "id": "bugsink-cli",
+   "repo": "Bugsink-Cli",
+   "tag": "CLI",
+   "angle": "A Rust CLI and agent interface for self-hosted Bugsink error tracking"
+  },
+  {
+   "id": "gmail-cli",
+   "repo": "Gmail-Cli",
+   "tag": "CLI",
+   "angle": "Gmail search, threads and drafts from a Rust command line and for agents"
+  },
+  {
+   "id": "loopia-cli",
+   "repo": "Loopia-Cli",
+   "tag": "CLI",
+   "angle": "Managing domains and DNS at Loopia from a Rust CLI"
+  },
+  {
+   "id": "spaceship-cli",
+   "repo": "Spaceship-Cli",
+   "tag": "CLI",
+   "angle": "Domains, DNS and hosting at Spaceship from a Rust CLI"
+  },
+  {
+   "id": "cloudflare-cli",
+   "repo": "Cloudflare-Cli",
+   "tag": "CLI",
+   "angle": "Cloudflare DNS, zones and cache purge from a Rust CLI"
+  },
+  {
+   "id": "sliplane-cli",
+   "repo": "Sliplane-Cli",
+   "tag": "CLI",
+   "angle": "Deploying and managing Sliplane services from a Rust CLI"
+  },
+  {
+   "id": "reddit-cli",
+   "repo": "Reddit-Cli",
+   "tag": "CLI",
+   "angle": "Searching Reddit communities and posts from a Rust CLI via Apify"
+  },
+  {
+   "id": "stackoverflow-cli",
+   "repo": "Stackoverflow-Cli",
+   "tag": "CLI",
+   "angle": "Searching Stack Overflow from a Rust CLI via Apify"
+  },
+  {
+   "id": "tiktok-cli",
+   "repo": "TikTok-Cli",
+   "tag": "CLI",
+   "angle": "Scraping TikTok profiles and hashtags from a Rust CLI via Apify"
+  },
+  {
+   "id": "space3d",
+   "repo": "Space3d",
+   "tag": "Engine",
+   "angle": "Why we built our own Rust game engine and what it runs today"
+  },
+  {
+   "id": "swindle",
+   "repo": "swindle-releases",
+   "tag": "Game",
+   "angle": "Swindle: an on-device-AI trading game for Mac"
+  }
+ ]
+}

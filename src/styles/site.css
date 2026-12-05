@@ -236,6 +236,8 @@ code,kbd,.mono{font-family:var(--font-mono)}
 .post-card .card-body{gap:10px}
 .post-card h3{font-size:1.15rem;line-height:1.25}
 @media(max-width:1100px){.posts{grid-template-columns:1fr 1fr}}
+.latest .shot{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:contain;background:var(--card)}
+.latest .post-card{min-height:0}
 @media(max-width:620px){.posts{grid-template-columns:1fr}}
 
 /* ---------- CTA band ---------- */
