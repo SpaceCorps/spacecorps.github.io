@@ -2,11 +2,35 @@
   "items": [
     {
       "site": "Game",
-      "title": "The SpaceCorps Black Hole: A Ray-Traced Gravity Well",
-      "link": "https://play.spacecorps.tech/daily/2026-12-04-black-hole/",
-      "description": "How the ray-traced black hole in SpaceCorps 2027 works: radiation, pull, the point of no return, Dark Matter from N.I.K.E. rockets, and how it is drawn.",
-      "date": "2026-12-04",
-      "image": "https://play.spacecorps.tech/img/daily/2026-12-04-black-hole-og.jpg"
+      "title": "The Storm: Fastest Ship in SpaceCorps, 15 Lasers",
+      "link": "https://play.spacecorps.tech/blog/2026-12-05-storm/",
+      "description": "The Storm in SpaceCorps 2027: base speed 350, 15 laser slots, 180,000 hull, how to craft it, its three designs and why it is a glass cannon for fast strikes.",
+      "date": "2026-12-05",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-05-storm-og.jpg"
+    },
+    {
+      "site": "Game",
+      "title": "Skylab: Your Real 3D Space Station in SpaceCorps 2027",
+      "link": "https://play.spacecorps.tech/blog/2026-12-05-skylab/",
+      "description": "The SpaceCorps 2027 Skylab is a 3D space station you build module by module: Solar power, farms, ore, Research Centre, bridges, Core 2 and 3 and expeditions.",
+      "date": "2026-12-05",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-05-skylab-og.jpg"
+    },
+    {
+      "site": "Engine",
+      "title": "Async Asset Loading in Rust Without Frame Stalls",
+      "link": "https://space3d.dev/blog/async-asset-loading-rust-game-engine/",
+      "description": "Stream textures and a model over HTTP in a Rust game without blocking a frame: the Space3d async_loading example, AssetSource, AssetServer and compute_then.",
+      "date": "2026-12-05",
+      "image": "https://space3d.dev/img/blog/2026-12-05-async-loading.webp"
+    },
+    {
+      "site": "Engine",
+      "title": "GPU Particles in Rust: 200,000 to 1,000,000 Glows",
+      "link": "https://space3d.dev/blog/gpu-particles-rust-stress-test/",
+      "description": "A GPU particle system in Rust: the Space3d particles_stress example streams 200,000 additive glows from four spiral emitters, with PARTICLES for up to a million.",
+      "date": "2026-12-05",
+      "image": "https://space3d.dev/img/blog/2026-12-05-particles-stress.webp"
     }
   ]
 }
