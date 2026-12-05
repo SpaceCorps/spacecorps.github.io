@@ -534,6 +534,11 @@ page("blog/index.html", {
       <ul class="post-list" style="margin-top:36px">${posts.map((p) => `<li><article class="card hud"><div class="card-body"><div class="card-top"><span class="tag">${p.tag}</span><span class="meta"><time datetime="${p.date}">${fmtDate(p.date)}</time></span></div><h2><a href="/blog/${p.slug}.html">${esc(p.t)}</a></h2><p>${esc(p.d)}</p></div></article></li>`).join("")}</ul></div>`,
 });
 
+// "More from the blog" under a daily post: the posts that share its tag first, then the newest
+const related = (p) => {
+  const others = posts.filter((q) => q !== p).sort((a, b) => (Number(b.tag === p.tag) - Number(a.tag === p.tag)) || b.date.localeCompare(a.date)).slice(0, 5);
+  return others.length ? `\n      <aside class="related"><h2>More from the blog</h2><ul>${others.map((q) => `<li><a href="/blog/${q.slug}.html">${esc(q.t)}</a></li>`).join("")}</ul></aside>` : "";
+};
 for (const p of posts) {
   const body = p.src.replace(/<!--[a-z]+:.*?-->\n?/gs, "");
   const title = field(p.src, "title"), meta = field(p.src, "meta"), desc = field(p.src, "desc");
@@ -544,7 +549,7 @@ for (const p of posts) {
     heading: title.replace(/&amp;/g, "&"), date: p.date,
     jsonld: ld(blogPosting(p, true), crumbs(["Blog", "/blog/"], [title.replace(/&amp;/g, "&"), `/blog/${p.slug}.html`])),
     body: `      <article class="post"><a href="/blog/" class="back">&larr; SpaceCorps Blog</a><h1>${title}</h1><p class="meta">${meta.replace(/(\d{1,2} \w+ \d{4})/, `<time datetime="${p.date}">$1</time>`)}</p>
-${body}
+${body}${p.daily ? related(p) : ""}
       </article>`,
   });
 }
@@ -563,6 +568,7 @@ td.addRule("video", {
   filter: "video",
   replacement: (_, n) => { const src = n.querySelector("source")?.getAttribute("src") ?? n.getAttribute("src"); return src ? `\n\n[Video](${src})\n\n` : ""; },
 });
+td.addRule("iframe", { filter: "iframe", replacement: (_, n) => { const src = n.getAttribute("src"); return src ? `\n\n[${n.getAttribute("title") || "Video"}](${src})\n\n` : ""; } });
 td.addRule("figcaption", { filter: "figcaption", replacement: (c) => `\n\n*${c.trim()}*\n\n` });
 const absolutize = (html, path) => html.replace(/\b(href|src|poster)="([^"#][^"]*)"/g, (m, a, u) => /^[a-z]+:/i.test(u) ? m : `${a}="${new URL(u, SITE + path).href}"`);
 const yaml = (o) => `---\n${Object.entries(o).filter(([, v]) => v).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join("\n")}\n---\n\n`;

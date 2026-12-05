@@ -18,6 +18,10 @@ screenshot, and its alt text says so. Do not describe it as a screenshot.
 - **900 to 1,400 words**, `##` sections only (the title is the H1), 5 to 8 sections, each answering one question a searcher has; open with 2 to 3 sentences
   with the main keyword; include a real command or snippet from the README; a `## Questions people ask` section with 3 `###` questions; a closing `## Try it`
   with the repository and project links.
+- **At least 10 links in the body** (`daily.py publish` refuses fewer): the repository and the exact docs/README files you used
+  (`https://github.com/SpaceCorps/<repo>/blob/main/...`), the project site, related posts in /blog/ (links to `/blog/<slug>.html`; the page also gets a "More from the blog" list),
+  the other SpaceCorps sites, and outside references the text depends on (standards, protocols, the API or service the tool talks to). Each URL must be one you know exists.
+- **One topic, one post.** Never write a second post about a project that already has one; if two topics overlap, link to the earlier post instead of repeating it.
 - Front matter: `title` (<60 chars, keyword first), `description` (120 to 165 chars, the script refuses more than 170), `keywords` (6 to 10),
   `alt` (one sentence: what the card shows), `status: published`. No emoji, no hype, no filler.
 - Link inside the company's sites: the game (https://play.spacecorps.tech/blog/), the engine (https://space3d.dev/blog/), other posts in /blog/.

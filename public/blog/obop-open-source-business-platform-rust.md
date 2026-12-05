@@ -18,25 +18,37 @@ If you are looking for an open-source business platform you can host yourself, o
 
 This post says what obop is, what exists in the repository today, what is only a specification so far, and how to try the part that runs.
 
+[Video](https://spacecorps.tech/blog/media/obop-teaser.mp4)
+
+*The 25-second obop teaser from our earlier post. UI shots are the real backoffice running locally with demo data.*
+
 ## What obop is
 
-obop's own tagline is "one business, one platform". Odoo is the functional reference: obop is a clean-room re-implementation of its concepts, not a copy of its code. Everything is meant to sit on one data model, so there is one record of every customer, product and invoice instead of a pile of integrations.
+obop's own tagline is "one business, one platform". [Odoo](https://www.odoo.com) is the functional reference: obop is a clean-room re-implementation of its concepts, not a copy of its code. Everything is meant to sit on one data model, so there is one record of every customer, product and invoice instead of a pile of integrations.
 
 Three design commitments set the direction:
 
--   **Completely free software.** Apache-2.0, self-hostable, with no paid tier, no enterprise layer and no per-user fee. The only paid thing planned is a hosting service run by SpaceCorps, and it restricts nothing in the software. It is planned, not offered or charged yet.
+-   **Completely free software.** [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0), self-hostable, with no paid tier, no enterprise layer and no per-user fee. The only paid thing planned is a hosting service run by SpaceCorps, and it restricts nothing in the software. It is planned, not offered or charged yet.
 -   **Agentic first, a CLI for everything.** Every capability is a typed command in the `obop` CLI, the REST API and MCP. The web interface is a client of the same commands.
 -   **One binary plus PostgreSQL.** A Rust backend and a React frontend on Vite+, with no Node on your server.
 
+![The obop project site at obop.dev: One business, one platform, with a CRM board of leads and a draft invoice waiting for a human to approve](https://spacecorps.tech/blog/media/obop-open-source-business-platform-rust-2.webp)
+
+The screenshot above is the front page of [obop.dev](https://obop.dev), with sample data as the site itself notes.
+
 ## What exists today
 
-The honest answer is in the project's own status section: this is early code. The repository contains a first working core: the `obop` binary (server, generated CLI, REST and MCP on one command catalogue), a backoffice on Vite+ driven by a registry, storage on SQLite for local use and PostgreSQL for deployments, an installable package system, and a few modules: base, product, CRM, sales and invoicing.
+The honest answer is in the project's own status section: this is early code. The repository contains a first working core: the `obop` binary (server, generated CLI, REST and MCP on one command catalogue), a backoffice on Vite+ driven by a registry, storage on [SQLite](https://www.sqlite.org) for local use and [PostgreSQL](https://www.postgresql.org) for deployments, an installable package system, and a few modules: base, product, CRM, sales and invoicing.
 
-Accounting with tax, German e-invoicing, stock and most of the Odoo-class suite exist only as specifications and as small declarative sample packages, not as finished modules. Odoo Community has 642 addon directories, and obop starts with a fraction of that breadth. There is no speed claim until a benchmark exists.
+Accounting with tax, German e-invoicing, stock and most of the Odoo-class suite exist only as specifications and as small declarative sample packages, not as finished modules. The diagram below sums up the split. Odoo Community has 642 addon directories, and obop starts with a fraction of that breadth. There is no speed claim until a benchmark exists.
+
+![A status diagram for obop: what exists in the repository today and what is only specified, drawn from the README](https://spacecorps.tech/blog/media/obop-open-source-business-platform-rust-3.webp)
+
+The diagram is drawn from the README's status section. It is not a screenshot.
 
 ## Why it is built for agents
 
-Every capability being a typed command means a person, a script and an AI agent all use the same interface. The design says agents draft and humans post: an agent can prepare an entry, and a person approves it. You bring your own AI key, and everything also works without AI. For people who write scripts or agents, the CLI, AI and integration specifications live in the repository's `docs/spec/` folder.
+Every capability being a typed command means a person, a script and an AI agent all use the same interface. The design says agents draft and humans post: an agent can prepare an entry, and a person approves it. You bring your own AI key, and everything also works without AI. For people who write scripts or agents, the CLI, AI and integration specifications live in the repository's [`docs/spec/` folder](https://github.com/SpaceCorps/obop/tree/main/docs/spec), and the open [Model Context Protocol](https://modelcontextprotocol.io/) is how agents reach the same commands.
 
 ## The books are protected by the database
 
@@ -48,7 +60,7 @@ obop treats upgrades as a feature. Migrations are planned and rehearsed before t
 
 ## Run the part that exists
 
-The operator guide, `docs/DEPLOY.md` in the repository, is written against the code that exists. To try everything on one machine, it gives these commands:
+The operator guide, [`docs/DEPLOY.md`](https://github.com/SpaceCorps/obop/blob/main/docs/DEPLOY.md) in the repository, is written against the code that exists. To try everything on one machine, it gives these commands:
 
 ```bash
 (cd web/apps/backoffice && vp build) && deploy/build-site.sh
@@ -59,7 +71,7 @@ Then open `http://127.0.0.1:8090`, create an account, create an instance, follow
 
 ## The plan and the risks
 
-The first delivery, wave W1, runs from 2027-01-01 to 2027-09-30 and aims at the smallest honest loop: the kernel, invoicing, accounting with tax, German e-invoicing, CRM and sales, and stock for one warehouse, with CLI, REST and MCP for all of it and a thin web interface. A public beta is proposed for 2027-07-06 and a first stable 1.0 for 2028-04-18. These are plans, not promises.
+The first delivery, wave W1 (see [`docs/ROADMAP.md`](https://github.com/SpaceCorps/obop/blob/main/docs/ROADMAP.md)), runs from 2027-01-01 to 2027-09-30 and aims at the smallest honest loop: the kernel, invoicing, accounting with tax, German e-invoicing, CRM and sales, and stock for one warehouse, with CLI, REST and MCP for all of it and a thin web interface. A public beta is proposed for 2027-07-06 and a first stable 1.0 for 2028-04-18. These are plans, not promises.
 
 The project is self-funded and the team is the owner plus AI agents. The README names whether that is enough to deliver on schedule as a risk, not an assumption. The latest published release is v0.2.2.
 
@@ -79,4 +91,12 @@ No. Odoo is the functional reference, and obop is a clean-room re-implementation
 
 ## Try it
 
-Read the source and the documents at [github.com/SpaceCorps/obop](https://github.com/SpaceCorps/obop), start with `docs/PRODUCT.md`, and follow the project at [obop.dev](https://obop.dev). Our earlier post, [obop: one business, one platform](https://spacecorps.tech/blog/obop.html), tells the story of the teaser and why we started. The same team also builds the [SpaceCorps 2027 game](https://play.spacecorps.tech/blog/) and the [Space3d engine](https://space3d.dev/blog/).
+Read the source and the documents at [github.com/SpaceCorps/obop](https://github.com/SpaceCorps/obop), the [README](https://github.com/SpaceCorps/obop/blob/main/README.md), start with [`docs/PRODUCT.md`](https://github.com/SpaceCorps/obop/blob/main/docs/PRODUCT.md), and follow the project at [obop.dev](https://obop.dev). The other posts of this blog are listed on the [blog index](https://spacecorps.tech/blog/). Our earlier post, [obop: one business, one platform](https://spacecorps.tech/blog/obop.html), tells the story of the teaser and why we started. The business apps are drawn with the [SpaceCorps design system](https://spacecorps.tech/blog/spacecorps-design-system-react-component-library.html), and [open-accounting-sweden](https://spacecorps.tech/blog/open-source-bookkeeping-sweden-self-hosted-rust.html) is a narrower, Swedish take on bookkeeping. The same team also builds the [SpaceCorps 2027 game](https://play.spacecorps.tech/blog/) and the [Space3d engine](https://space3d.dev/blog/); the [Space3d engine post](https://spacecorps.tech/blog/space3d-engine.html) covers the engine in detail.
+
+## More from the blog
+
+-   [obop: one business, one platform](https://spacecorps.tech/blog/obop.html)
+-   [SpaceCorps Design System: React Components and Storybook](https://spacecorps.tech/blog/spacecorps-design-system-react-component-library.html)
+-   [Spaceship CLI: Domains, DNS and Hosting from a Terminal](https://spacecorps.tech/blog/spaceship-cli-domains-dns-hosting-rust.html)
+-   [open-glass: Apple Glass UI for the Web in React and Rust](https://spacecorps.tech/blog/open-glass-apple-glass-ui-react-rust-webgl2.html)
+-   [AI Agent Job Search CLI: open-apply for Claude Code](https://spacecorps.tech/blog/ai-agent-job-search-cli-open-apply.html)
