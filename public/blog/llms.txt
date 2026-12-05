@@ -4,6 +4,7 @@
 
 ## Posts
 
+- [obop: An Open-Source Business Platform in Rust](https://spacecorps.tech/blog/obop-open-source-business-platform-rust.md): obop is a free, Apache-2.0 business platform in Rust. What exists today (invoicing, CRM, sales), what is only planned, and how to run it yourself. (2026-12-05)
 - [SpaceCorps 2027 is out: a free space MMO built on our own engine](https://spacecorps.tech/blog/spacecorps-2027.md): Three companies, 16 sectors, clans, crafting and 30-day seasons. Free on macOS, Windows and Linux. (2026-10-16)
 - [Space3d: a Rust 3D engine built for AI agents](https://spacecorps.tech/blog/space3d-engine.md): A million instances at ~1,780 fps, async that never blocks a frame, and a headless harness agents can drive. (2026-10-16)
 - [obop: one business, one platform](https://spacecorps.tech/blog/obop.md): An open-source business platform built for people and AI agents. (2026-10-16)
