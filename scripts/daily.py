@@ -57,7 +57,13 @@ def card(path, meta):
 def prepare(a):
     topics = json.loads((D / "topics.json").read_text())["topics"]
     st = state()
-    t = next((x for x in topics if x["id"] == a.topic), None) if a.topic else sorted(topics, key=lambda x: st["used"].get(x["id"], ""))[0]
+    if a.topic:
+        t = next((x for x in topics if x["id"] == a.topic), None)
+    else:
+        fresh = [x for x in topics if x["id"] not in st["used"]]
+        if not fresh and not a.repeat:
+            sys.exit("every topic has a post: add new topics to daily/topics.json (or pass --repeat)")
+        t = (fresh or sorted(topics, key=lambda x: st["used"].get(x["id"], "")))[0]
     if not t:
         sys.exit("unknown topic")
     r = json.loads(subprocess.run(["gh", "api", f"repos/SpaceCorps/{t['repo']}"], capture_output=True, text=True, check=True).stdout)
@@ -85,6 +91,9 @@ def publish(a):
         for k in ("title", "description", "keywords", "alt"):
             if not re.search(rf"^{k}: .+", t, re.M):
                 sys.exit(f"{p.name}: front matter {k} is empty")
+        n_links = len(re.findall(r"\]\((?:https?://|/)", t))
+        if n_links < 10:
+            sys.exit(f"{p.name}: {n_links} links; an article needs at least 10 (the repository and its docs, other posts, outside references)")
         if len(re.search(r"^description: (.*)$", t, re.M).group(1)) > 170 or "DRAFT:" in t:
             sys.exit(f"{p.name}: description over 170 characters, or the draft marker is still there")
         MEDIA.mkdir(parents=True, exist_ok=True); POSTS.mkdir(parents=True, exist_ok=True)
@@ -101,7 +110,7 @@ def publish(a):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", nargs="?", choices=["prepare", "publish"])
-    ap.add_argument("--topic"); ap.add_argument("--date", default=datetime.date.today().isoformat()); ap.add_argument("--list", action="store_true")
+    ap.add_argument("--topic"); ap.add_argument("--date", default=datetime.date.today().isoformat()); ap.add_argument("--list", action="store_true"); ap.add_argument("--repeat", action="store_true")
     a = ap.parse_args()
     if a.list:
         for t in json.loads((D / "topics.json").read_text())["topics"]:

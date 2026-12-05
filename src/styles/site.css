@@ -330,3 +330,10 @@ footer.site{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);pad
 .card-body>.tag{align-self:flex-start}
 /* Skip rendering work for sections far below the fold (the CLI directory and later sections). */
 #design-system,#proof-sec,.sec.defer{content-visibility:auto;contain-intrinsic-size:auto 700px}
+
+.post .related{margin-top:3rem;padding-top:.5rem;border-top:1px solid var(--line)}
+
+/* Pictures and videos inside an article body: never stretched or cropped, same spacing everywhere. */
+.post p>img,.post .figure img{display:block;max-width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.post p>img{margin:2em 0}
+.post .figure iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:1px solid var(--line);border-radius:14px;background:var(--space)}

@@ -12,7 +12,8 @@
    "id": "open-glass",
    "repo": "open-glass",
    "tag": "Open source",
-   "angle": "Apple-style glass UI on the web with Rust and WebGPU: how it works and how to use it"
+   "angle": "Apple-style glass UI on the web with Rust and WebGPU: how it works and how to use it",
+   "card": "Apple-style frosted glass UI for the web: React components over a Rust and WebAssembly optical core on WebGL2, with a CSS fallback. Pre-alpha."
   },
   {
    "id": "storybook",

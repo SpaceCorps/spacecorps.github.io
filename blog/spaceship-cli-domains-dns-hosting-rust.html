@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spaceship CLI: Domains, DNS and Hosting from a Terminal | SpaceCorps Blog</title>
+    <meta name="description" content="A native Rust CLI for the Spaceship API: check and register domains, edit DNS records, manage SellerHub listings and Hyperlift apps, with JSON output." />
+    <link rel="canonical" href="https://spacecorps.tech/blog/spaceship-cli-domains-dns-hosting-rust.html" />
+    <meta name="theme-color" content="#04070a" />
+    <meta property="og:site_name" content="SpaceCorps" />
+    <meta property="og:title" content="Spaceship CLI: Domains, DNS and Hosting from a Terminal | SpaceCorps Blog" />
+    <meta property="og:description" content="A native Rust CLI for the Spaceship API: check and register domains, edit DNS records, manage SellerHub listings and Hyperlift apps, with JSON output." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://spacecorps.tech/blog/spaceship-cli-domains-dns-hosting-rust.html" />
+    <meta property="og:image" content="https://spacecorps.tech/blog/media/2026-12-05-spaceship-cli.webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="article:published_time" content="2026-12-05" />
+    <meta property="article:author" content="SpaceCorps" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Spaceship CLI: Domains, DNS and Hosting from a Terminal | SpaceCorps Blog" />
+    <meta name="twitter:description" content="A native Rust CLI for the Spaceship API: check and register domains, edit DNS records, manage SellerHub listings and Hyperlift apps, with JSON output." />
+    <meta name="twitter:image" content="https://spacecorps.tech/blog/media/2026-12-05-spaceship-cli.webp" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="text/markdown" href="/blog/spaceship-cli-domains-dns-hosting-rust.md" />
+    <link rel="alternate" type="application/rss+xml" title="SpaceCorps Blog" href="/blog/feed.xml" />
+    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>try{var t=localStorage.getItem("sc-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}</script>
+    <script type="module" src="/src/main.js"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://spacecorps.tech/blog/spaceship-cli-domains-dns-hosting-rust.html#post","url":"https://spacecorps.tech/blog/spaceship-cli-domains-dns-hosting-rust.html","headline":"Spaceship CLI: Domains, DNS and Hosting from a Terminal","description":"A native Rust CLI for the Spaceship API: check and register domains, edit DNS records, manage SellerHub listings and Hyperlift apps, with JSON output.","datePublished":"2026-12-05","dateModified":"2026-12-05","inLanguage":"en","keywords":"Spaceship CLI, Spaceship API, domain registrar CLI, manage DNS from terminal, Hyperlift, SellerHub, domain availability check, Rust CLI, SpaceCorps","image":"https://spacecorps.tech/blog/media/2026-12-05-spaceship-cli.webp","author":{"@id":"https://spacecorps.tech/#org"},"publisher":{"@id":"https://spacecorps.tech/#org"},"mainEntityOfPage":"https://spacecorps.tech/blog/spaceship-cli-domains-dns-hosting-rust.html","isPartOf":{"@id":"https://spacecorps.tech/blog/#blog"},"articleSection":"CLI"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://spacecorps.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://spacecorps.tech/blog/"},{"@type":"ListItem","position":3,"name":"Spaceship CLI: Domains, DNS and Hosting from a Terminal","item":"https://spacecorps.tech/blog/spaceship-cli-domains-dns-hosting-rust.html"}]}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav"><div class="wrap">
+      <a class="brand" href="/" aria-label="SpaceCorps home"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="crescent"><rect width="64" height="64" fill="#fff"/><circle cx="39" cy="27" r="19" fill="#000"/></mask></defs><circle cx="29" cy="35" r="23" fill="#00cc92" mask="url(#crescent)"/><path d="M5 47C21 60 52 53 58 23" fill="none" stroke="#00cc92" stroke-width="3.4" stroke-linecap="round"/><circle cx="57" cy="17" r="5.6" fill="currentColor"/></svg><span>Space<b>Corps</b></span></a>
+      <nav class="nav-links" aria-label="Main"><a href="/#products">Products</a><a href="/#open-source">Open source</a><a href="/#design-system">Design system</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+      <a class="btn sm cta-sm" href="https://play.spacecorps.tech/">Play free</a>
+      <button class="icon-btn theme-btn" type="button" aria-label="Toggle dark mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <details class="menu"><summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="panel" aria-label="Main (mobile)"><a href="/#products">Products</a><a href="/#open-source">Open source</a><a href="/#design-system">Design system</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://play.spacecorps.tech/">Play SpaceCorps 2027</a></nav></details>
+    </div></header>
+    <main id="main">
+      <article class="post"><a href="/blog/" class="back">&larr; SpaceCorps Blog</a><h1>Spaceship CLI: Domains, DNS and Hosting from a Terminal</h1><p class="meta">SpaceCorps · <time datetime="2026-12-05">5 December 2026</time> · CLI</p>
+<figure class="figure"><img src="media/2026-12-05-spaceship-cli.webp" width="1200" height="630" alt="A card for Spaceship-Cli: a native Rust CLI and agent interface for the Spaceship domain registrar, DNS and hosting API, MIT licensed" fetchpriority="high" /><figcaption>A card for Spaceship-Cli: a native Rust CLI and agent interface for the Spaceship domain registrar, DNS and hosting API, MIT licensed</figcaption></figure>
+<p>The Spaceship CLI is a native Rust command-line tool for the <a href="https://docs.spaceship.dev/">Spaceship API</a>: you check and register domains, edit DNS records, manage contacts, work with SellerHub listings and run Hyperlift applications from the terminal. It is built for developers and for AI agents, with YAML or JSON output, and it started as a .NET prototype by Niels Bosma that SpaceCorps ported to Rust. It is at version 1.0.0 and MIT licensed.</p>
+<p><img src="media/spaceship-cli-domains-dns-hosting-rust-2.webp" alt="The Spaceship CLI documentation site: a native Rust CLI for the Spaceship domain registrar, DNS and hosting API with the install command"></p>
+<p>The screenshot is the project&#39;s <a href="https://spacecorps.github.io/Spaceship-Cli/">documentation site</a>.</p>
+<h2>What does the Spaceship CLI cover?</h2>
+<p>The <a href="https://github.com/SpaceCorps/Spaceship-Cli/blob/main/README.md">README</a> has a long command table in five groups. <code>spaceship domains</code> covers list, get, availability checks (single, or a batch of up to 20), register, renew, restore, delete, auto-renewal, nameservers, contacts, privacy, email protection, transfer authorisation codes, transfer status and lock, and personal nameservers (glue records). <code>spaceship dns</code> lists, saves and deletes records. <code>spaceship contacts</code> stores contact details and registry-specific attributes. <code>spaceship sellerhub</code> handles listings, checkout links, ownership verification, sold domains and SafePay transactions. <code>spaceship hyperlift</code> lists applications, triggers builds, reads build and runtime logs, queries metrics, restarts or scales an app and gets or sets its environment variables. A <a href="https://en.wikipedia.org/wiki/Domain_name_registrar">domain registrar</a> is the company that holds your domain registration, and <a href="https://www.spaceship.com">spaceship.com</a> is Spaceship&#39;s own site. Domain registration, renewal, restore and transfer are asynchronous, so you poll the returned operation with <code>spaceship operations get &lt;id&gt;</code>.</p>
+<h2>How do I authenticate?</h2>
+<p>Spaceship&#39;s API needs both an API key and an API secret, sent as <code>X-API-Key</code> and <code>X-API-Secret</code>. The README offers three ways, with the OS keystore recommended (macOS Keychain, Windows DPAPI or Linux Secret Service):</p>
+<pre><code class="language-bash">spaceship login
+spaceship accounts add work --api-key &quot;your-key&quot; --api-secret &quot;your-secret&quot;
+spaceship domains list -a work
+</code></pre>
+<p>You can also export <code>SPACESHIP_API_KEY</code> and <code>SPACESHIP_API_SECRET</code>, or pass <code>--api-key</code> and <code>--api-secret</code> on a single command. Each endpoint family needs its own API key scope, such as <code>domains:read</code>, <code>dnsrecords:write</code>, <code>sellerhub:read</code> or <code>hyperlift:execute</code>, and a missing scope comes back as HTTP 403 with the <code>auth_required</code> code. Install with <code>cargo install --git https://github.com/SpaceCorps/Spaceship-Cli --locked</code> or take a static binary for macOS, Linux or Windows from the <a href="https://github.com/SpaceCorps/Spaceship-Cli/releases">releases</a> page. A third-party walkthrough of buying a domain at Spaceship in the video below shows the service side of the story.</p>
+<figure class="figure">
+<iframe src="https://www.youtube-nocookie.com/embed/r1QAbnMiwNQ" title="How to Buy a Domain on Spaceship in 2026, by TheFigCo" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<figcaption>How to Buy a Domain on Spaceship in 2026, by TheFigCo. A third-party tutorial for the web dashboard, not made by SpaceCorps.</figcaption>
+</figure><h2>How do I check, register and manage domains?</h2>
+<p>The README&#39;s examples:</p>
+<pre><code class="language-bash">spaceship domains list --take 10
+spaceship domains check example.com
+spaceship domains check-batch &quot;example.com,example.net,example.org&quot;
+spaceship domains register example.com --registrant &lt;contact-id&gt; --years 1
+spaceship operations get &lt;asyncOperationId&gt;
+</code></pre>
+<p><code>register</code>, <code>renew</code> and <code>delete</code> change the account and cost money or remove a domain, so treat them as commands to run on purpose, especially when an agent is driving. The <code>example.com</code> names here are placeholders.</p>
+<h2>How do I edit DNS records?</h2>
+<pre><code class="language-bash">spaceship dns list example.com
+spaceship dns list example.com --type CNAME
+spaceship dns list example.com --name www
+spaceship dns save example.com --file records.json
+echo &#39;[{&quot;name&quot;:&quot;www&quot;,&quot;type&quot;:&quot;CNAME&quot;,&quot;cname&quot;:&quot;example.com&quot;}]&#39; | spaceship dns delete example.com
+</code></pre>
+<p><code>dns list</code> pages through the whole zone and filters locally by type or name. <code>dns save</code> adds records or updates TTLs from a JSON file or from standard input, and <code>dns delete</code> removes them the same way. The llms.txt manual lists the supported record types: A, AAAA, CNAME, MX, TXT, SRV, CAA, NS, ALIAS, HTTPS, SVCB and TLSA. Our <a href="/blog/loopia-cli-dns-records-rust.html">Loopia CLI post</a> covers the equivalent for a different registrar.</p>
+<p><img src="media/spaceship-cli-domains-dns-hosting-rust-3.webp" alt="The Spaceship CLI project card from its repository, showing a terminal window with the spaceship command and its subcommands"></p>
+<p>The card above is the <code>og-image.png</code> from the repository&#39;s <code>docs</code> folder.</p>
+<h2>What does the output look like for scripts and agents?</h2>
+<p>YAML is the default, because it is compact and readable. <code>--json</code> or <code>--format json</code> gives JSON for pipelines such as <code>spaceship domains list --json | jq &#39;.items[] | .name&#39;</code> (<a href="https://jqlang.github.io/jq/">jq</a>), and <code>--verbose</code> prints the HTTP method, URL and status to stderr. Failures are structured too, with an <code>error</code>, a <code>code</code> and a <code>detail</code>, and the exit codes are 0 success, 1 general error, 2 network or server error (retry once), 3 <code>auth_required</code>, 4 <code>not_found</code>, 5 <code>rate_limited</code>, 6 <code>invalid_input</code> and 7 <code>no_account</code>. <code>spaceship agent-readme</code> prints the operating manual, the repository ships an <code>opencli.yaml</code> description of the commands, and the site publishes an <a href="https://spacecorps.github.io/Spaceship-Cli/llms.txt">llms.txt</a>. Contributors should read <a href="https://github.com/SpaceCorps/Spaceship-Cli/blob/main/AGENTS.md">AGENTS.md</a>.</p>
+<h2>What are SellerHub and Hyperlift?</h2>
+<p>They are two Spaceship products that the API exposes, and the CLI mirrors them. SellerHub is for selling domains: <code>spaceship sellerhub create</code>, <code>update</code> and <code>delete</code> manage listings, <code>checkout</code> creates a checkout link, <code>verification</code> returns the ownership verification records, <code>sold</code> lists sold domains and the <code>safepay</code> subcommands list, get and create SafePay transactions. Hyperlift is application hosting: <code>spaceship hyperlift build &lt;id&gt;</code> triggers a build, <code>build-logs</code> and <code>logs</code> read build and runtime output, <code>scale &lt;id&gt; --scale 0</code> stops an app and <code>--scale 1</code> starts it, and <code>env get</code> and <code>env set</code> read and replace its environment variables. <code>env set</code> replaces the whole set, so read first. We describe these from the README&#39;s command table; for what the products themselves offer, Spaceship&#39;s <a href="https://docs.spaceship.dev/">API documentation</a> is the source.</p>
+<h2>Questions people ask</h2>
+<h3>Is this an official Spaceship tool?</h3>
+<p>No. It is a SpaceCorps project that wraps Spaceship&#39;s public API, documented at docs.spaceship.dev. The README credits Niels Bosma for the original .NET prototype.</p>
+<h3>Why does a command return 403?</h3>
+<p>Probably a missing scope. Each endpoint needs its own scope on the API key, and the README says a missing one returns HTTP 403 <code>auth_required</code> with &quot;Insufficient permissions&quot;.</p>
+<h3>Can I use it for several accounts?</h3>
+<p>Yes. Store named accounts with <code>spaceship accounts add</code> and select one with <code>-a</code> or <code>--account</code>; <code>spaceship accounts list</code> shows what exists.</p>
+<h2>Try it</h2>
+<p>Read the <a href="https://github.com/SpaceCorps/Spaceship-Cli">repository</a> and the <a href="https://spacecorps.github.io/Spaceship-Cli/">project site</a>. The same output and exit-code conventions run through the <a href="/blog/bugsink-cli-self-hosted-error-tracking-rust.html">Bugsink CLI</a>, the <a href="/blog/gmail-cli-rust-search-drafts-ai-agents.html">Gmail CLI</a> and <a href="/blog/ai-agent-job-search-cli-open-apply.html">open-apply</a>. For the rest of the company, see the <a href="https://play.spacecorps.tech/blog/">SpaceCorps 2027 game blog</a> and the <a href="https://space3d.dev/blog/">Space3d engine blog</a>.</p>
+
+      <aside class="related"><h2>More from the blog</h2><ul><li><a href="/blog/ai-agent-job-search-cli-open-apply.html">AI Agent Job Search CLI: open-apply for Claude Code</a></li><li><a href="/blog/loopia-cli-dns-records-rust.html">Loopia CLI: Manage Domains and DNS Records in Rust</a></li><li><a href="/blog/gmail-cli-rust-search-drafts-ai-agents.html">Gmail CLI: Search, Threads and Drafts for AI Agents</a></li><li><a href="/blog/transfer-claude-code-sessions-between-accounts.html">Transfer Claude Code Sessions Between Accounts (CLI)</a></li><li><a href="/blog/bugsink-cli-self-hosted-error-tracking-rust.html">Bugsink CLI: Triage Self-Hosted Errors from the Terminal</a></li></ul></aside>
+      </article>
+    </main>
+    <footer class="site"><div class="wrap">
+      <div class="foot">
+        <div class="about"><a class="brand" href="/" aria-label="SpaceCorps home"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="crescent"><rect width="64" height="64" fill="#fff"/><circle cx="39" cy="27" r="19" fill="#000"/></mask></defs><circle cx="29" cy="35" r="23" fill="#00cc92" mask="url(#crescent)"/><path d="M5 47C21 60 52 53 58 23" fill="none" stroke="#00cc92" stroke-width="3.4" stroke-linecap="round"/><circle cx="57" cy="17" r="5.6" fill="currentColor"/></svg><span>Space<b>Corps</b></span></a><p>SpaceCorps Technology AB. A small Swedish studio building games, a game engine, business software and developer tools in Rust.</p></div>
+        <div><p class="fh">Products</p><ul><li><a href="https://play.spacecorps.tech/">SpaceCorps 2027</a></li><li><a href="https://space3d.dev/">Space3d</a></li><li><a href="https://obop.dev/">obop</a></li><li><a href="https://github.com/SpaceCorps/swindle-releases/releases">Swindle</a></li></ul></div>
+        <div><p class="fh">Build</p><ul><li><a href="/#open-source">Rust CLI tools</a></li><li><a href="https://storybook.spacecorps.tech">Design system</a></li><li><a href="/developers.html">Developers and API</a></li><li><a href="https://github.com/SpaceCorps">GitHub</a></li><li><a href="/blog/">Blog</a></li></ul></div>
+        <div><p class="fh">Company</p><ul><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul></div>
+        <div><p class="fh">Reach us</p><ul><li><a href="mailto:hello@spacecorpstechnology.com">hello@spacecorpstechnology.com</a></li><li><a href="mailto:security@spacecorpstechnology.com">security@spacecorpstechnology.com</a></li><li><a href="https://discord.gg/VjW67tkrTb">Discord</a></li></ul></div>
+      </div>
+      <div class="legal"><span>&copy; 2026 SpaceCorps Technology AB, Sweden</span><span>No cookies. No trackers. No third-party requests.</span></div>
+    </div></footer>
+  </body>
+</html>
