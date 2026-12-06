@@ -2,35 +2,35 @@
   "items": [
     {
       "site": "Game",
-      "title": "The Storm: Fastest Ship in SpaceCorps, 15 Lasers",
-      "link": "https://play.spacecorps.tech/blog/2026-12-05-storm/",
-      "description": "The Storm in SpaceCorps 2027: base speed 350, 15 laser slots, 180,000 hull, how to craft it, its three designs and why it is a glass cannon for fast strikes.",
-      "date": "2026-12-05",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-05-storm-og.jpg"
+      "title": "The Wraith: 14-Laser Battleship Guide, SpaceCorps 2027",
+      "link": "https://play.spacecorps.tech/blog/2026-12-06-wraith/",
+      "description": "The Wraith in SpaceCorps 2027: 256,000 hull, 14 lasers, 10 hull plate slots, how to research and craft it, its five designs and abilities, and the swarm built on it.",
+      "date": "2026-12-06",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-06-wraith-og.jpg"
     },
     {
       "site": "Game",
-      "title": "Skylab: Your Real 3D Space Station in SpaceCorps 2027",
-      "link": "https://play.spacecorps.tech/blog/2026-12-05-skylab/",
-      "description": "The SpaceCorps 2027 Skylab is a 3D space station you build module by module: Solar power, farms, ore, Research Centre, bridges, Core 2 and 3 and expeditions.",
-      "date": "2026-12-05",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-05-skylab-og.jpg"
+      "title": "The Recipe Book in SpaceCorps 2027: What Every Item Takes",
+      "link": "https://play.spacecorps.tech/blog/2026-12-06-recipe-book/",
+      "description": "The SpaceCorps 2027 Recipe Book shows how to get any item as a chart, steps and a bill, and Builds turns a whole ship loadout into a cost with 15 presets.",
+      "date": "2026-12-06",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-06-recipe-book-og.jpg"
     },
     {
       "site": "Engine",
-      "title": "Async Asset Loading in Rust Without Frame Stalls",
-      "link": "https://space3d.dev/blog/async-asset-loading-rust-game-engine/",
-      "description": "Stream textures and a model over HTTP in a Rust game without blocking a frame: the Space3d async_loading example, AssetSource, AssetServer and compute_then.",
-      "date": "2026-12-05",
-      "image": "https://space3d.dev/img/blog/2026-12-05-async-loading.webp"
+      "title": "Custom Render Nodes in a Rust wgpu Engine: Depth-Tint Example",
+      "link": "https://space3d.dev/blog/custom-render-nodes-rust-wgpu-depth-tint/",
+      "description": "Draw your own full-screen pass into Space3d's frame with a RenderNode: phase slots, scene depth reads, MSAA and WebGL2 paths, shown by the frame_nodes example.",
+      "date": "2026-12-06",
+      "image": "https://space3d.dev/img/blog/2026-12-06-frame-nodes.webp"
     },
     {
       "site": "Engine",
-      "title": "GPU Particles in Rust: 200,000 to 1,000,000 Glows",
-      "link": "https://space3d.dev/blog/gpu-particles-rust-stress-test/",
-      "description": "A GPU particle system in Rust: the Space3d particles_stress example streams 200,000 additive glows from four spiral emitters, with PARTICLES for up to a million.",
-      "date": "2026-12-05",
-      "image": "https://space3d.dev/img/blog/2026-12-05-particles-stress.webp"
+      "title": "Dedicated Game Server in Rust: Authoritative Arena with Prediction",
+      "link": "https://space3d.dev/blog/dedicated-game-server-rust-authoritative-arena/",
+      "description": "A dedicated, authoritative Rust game server with Space3d: player service, rooms, client prediction, interpolation and bots, run locally with multiplayer_arena.",
+      "date": "2026-12-06",
+      "image": "https://space3d.dev/img/blog/2026-12-06-arena-server.webp"
     }
   ]
 }
