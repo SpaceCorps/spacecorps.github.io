@@ -79,8 +79,8 @@ Read the [repository](https://github.com/SpaceCorps/open-apply) and the [project
 
 ## More from the blog
 
+-   [Stack Overflow CLI: Search and Scrape via Apify](https://spacecorps.tech/blog/stackoverflow-cli-search-scrape-stack-overflow-apify-rust.html)
 -   [Sliplane CLI: Deploy Services and Postgres in Rust](https://spacecorps.tech/blog/sliplane-cli-deploy-services-postgres-rust.html)
+-   [Reddit CLI: Search and Scrape Reddit via Apify](https://spacecorps.tech/blog/reddit-cli-search-scrape-reddit-from-terminal-apify-rust.html)
 -   [Cloudflare CLI: DNS, Zones and Cache Purge in Rust](https://spacecorps.tech/blog/cloudflare-cli-dns-zones-cache-purge-rust.html)
 -   [Spaceship CLI: Domains, DNS and Hosting from a Terminal](https://spacecorps.tech/blog/spaceship-cli-domains-dns-hosting-rust.html)
--   [Loopia CLI: Manage Domains and DNS Records in Rust](https://spacecorps.tech/blog/loopia-cli-dns-records-rust.html)
--   [Gmail CLI: Search, Threads and Drafts for AI Agents](https://spacecorps.tech/blog/gmail-cli-rust-search-drafts-ai-agents.html)

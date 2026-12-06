@@ -11,9 +11,21 @@ Games, engines and the Rust that holds them together.
 
 -   CLI6 Dec 2026
     
+    ## [Stack Overflow CLI: Search and Scrape via Apify](https://spacecorps.tech/blog/stackoverflow-cli-search-scrape-stack-overflow-apify-rust.html)
+    
+    A native Rust CLI that searches and scrapes Stack Overflow questions, tags and answers through Apify, with YAML or JSON output and a manual for AI agents.
+    
+-   CLI6 Dec 2026
+    
     ## [Sliplane CLI: Deploy Services and Postgres in Rust](https://spacecorps.tech/blog/sliplane-cli-deploy-services-postgres-rust.html)
     
     A native Rust CLI for the Sliplane API: deploy Docker services, read logs, manage Postgres and S3 buckets, open SSH tunnels, with JSON output and guardrails for agents.
+    
+-   CLI6 Dec 2026
+    
+    ## [Reddit CLI: Search and Scrape Reddit via Apify](https://spacecorps.tech/blog/reddit-cli-search-scrape-reddit-from-terminal-apify-rust.html)
+    
+    A native Rust CLI that searches and scrapes Reddit posts, comments, communities and users through Apify, with YAML or JSON output and a manual for AI agents.
     
 -   CLI6 Dec 2026
     
