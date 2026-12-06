@@ -90,8 +90,8 @@ Read the [repository](https://github.com/SpaceCorps/Bugsink-Cli) and the [projec
 
 ## More from the blog
 
+-   [Sliplane CLI: Deploy Services and Postgres in Rust](https://spacecorps.tech/blog/sliplane-cli-deploy-services-postgres-rust.html)
+-   [Cloudflare CLI: DNS, Zones and Cache Purge in Rust](https://spacecorps.tech/blog/cloudflare-cli-dns-zones-cache-purge-rust.html)
 -   [Spaceship CLI: Domains, DNS and Hosting from a Terminal](https://spacecorps.tech/blog/spaceship-cli-domains-dns-hosting-rust.html)
 -   [AI Agent Job Search CLI: open-apply for Claude Code](https://spacecorps.tech/blog/ai-agent-job-search-cli-open-apply.html)
 -   [Loopia CLI: Manage Domains and DNS Records in Rust](https://spacecorps.tech/blog/loopia-cli-dns-records-rust.html)
--   [Gmail CLI: Search, Threads and Drafts for AI Agents](https://spacecorps.tech/blog/gmail-cli-rust-search-drafts-ai-agents.html)
--   [Transfer Claude Code Sessions Between Accounts (CLI)](https://spacecorps.tech/blog/transfer-claude-code-sessions-between-accounts.html)

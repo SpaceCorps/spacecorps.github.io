@@ -4,6 +4,8 @@
 
 ## Posts
 
+- [Sliplane CLI: Deploy Services and Postgres in Rust](https://spacecorps.tech/blog/sliplane-cli-deploy-services-postgres-rust.md): A native Rust CLI for the Sliplane API: deploy Docker services, read logs, manage Postgres and S3 buckets, open SSH tunnels, with JSON output and guardrails for agents. (2026-12-06)
+- [Cloudflare CLI: DNS, Zones and Cache Purge in Rust](https://spacecorps.tech/blog/cloudflare-cli-dns-zones-cache-purge-rust.md): A native Rust command line for the Cloudflare v4 API: manage zones and DNS records, migrate with BIND files, check SSL and purge the cache, with JSON output for agents. (2026-12-06)
 - [SpaceCorps Design System: React Components and Storybook](https://spacecorps.tech/blog/spacecorps-design-system-react-component-library.md): The SpaceCorps design system is @spacecorps/components: React primitives, renderers, charts and widgets with a hosted Storybook. What is in it and how to use it. (2026-12-05)
 - [Spaceship CLI: Domains, DNS and Hosting from a Terminal](https://spacecorps.tech/blog/spaceship-cli-domains-dns-hosting-rust.md): A native Rust CLI for the Spaceship API: check and register domains, edit DNS records, manage SellerHub listings and Hyperlift apps, with JSON output. (2026-12-05)
 - [open-glass: Apple Glass UI for the Web in React and Rust](https://spacecorps.tech/blog/open-glass-apple-glass-ui-react-rust-webgl2.md): open-glass is an MIT-licensed, pre-alpha React library for Apple-style frosted glass on the web, with a Rust and WebAssembly optical core. What works, what does not. (2026-12-05)

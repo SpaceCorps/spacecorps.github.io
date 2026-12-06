@@ -6,7 +6,23 @@
     <description>Notes from the build: the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software.</description>
     <language>en</language>
     <atom:link href="https://spacecorps.tech/blog/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Sat, 05 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Sliplane CLI: Deploy Services and Postgres in Rust</title>
+      <link>https://spacecorps.tech/blog/sliplane-cli-deploy-services-postgres-rust.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/sliplane-cli-deploy-services-postgres-rust.html</guid>
+      <pubDate>Sun, 06 Dec 2026 08:00:00 GMT</pubDate>
+      <category>CLI</category>
+      <description>A native Rust CLI for the Sliplane API: deploy Docker services, read logs, manage Postgres and S3 buckets, open SSH tunnels, with JSON output and guardrails for agents.</description>
+    </item>
+    <item>
+      <title>Cloudflare CLI: DNS, Zones and Cache Purge in Rust</title>
+      <link>https://spacecorps.tech/blog/cloudflare-cli-dns-zones-cache-purge-rust.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/cloudflare-cli-dns-zones-cache-purge-rust.html</guid>
+      <pubDate>Sun, 06 Dec 2026 08:00:00 GMT</pubDate>
+      <category>CLI</category>
+      <description>A native Rust command line for the Cloudflare v4 API: manage zones and DNS records, migrate with BIND files, check SSL and purge the cache, with JSON output for agents.</description>
+    </item>
     <item>
       <title>SpaceCorps Design System: React Components and Storybook</title>
       <link>https://spacecorps.tech/blog/spacecorps-design-system-react-component-library.html</link>

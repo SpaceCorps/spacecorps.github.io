@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sliplane CLI: Deploy Services and Postgres in Rust | SpaceCorps Blog</title>
+    <meta name="description" content="A native Rust CLI for the Sliplane API: deploy Docker services, read logs, manage Postgres and S3 buckets, open SSH tunnels, with JSON output and guardrails for agents." />
+    <link rel="canonical" href="https://spacecorps.tech/blog/sliplane-cli-deploy-services-postgres-rust.html" />
+    <meta name="theme-color" content="#04070a" />
+    <meta property="og:site_name" content="SpaceCorps" />
+    <meta property="og:title" content="Sliplane CLI: Deploy Services and Postgres in Rust | SpaceCorps Blog" />
+    <meta property="og:description" content="A native Rust CLI for the Sliplane API: deploy Docker services, read logs, manage Postgres and S3 buckets, open SSH tunnels, with JSON output and guardrails for agents." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://spacecorps.tech/blog/sliplane-cli-deploy-services-postgres-rust.html" />
+    <meta property="og:image" content="https://spacecorps.tech/blog/media/2026-12-06-sliplane-cli.webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="article:published_time" content="2026-12-06" />
+    <meta property="article:author" content="SpaceCorps" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sliplane CLI: Deploy Services and Postgres in Rust | SpaceCorps Blog" />
+    <meta name="twitter:description" content="A native Rust CLI for the Sliplane API: deploy Docker services, read logs, manage Postgres and S3 buckets, open SSH tunnels, with JSON output and guardrails for agents." />
+    <meta name="twitter:image" content="https://spacecorps.tech/blog/media/2026-12-06-sliplane-cli.webp" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="text/markdown" href="/blog/sliplane-cli-deploy-services-postgres-rust.md" />
+    <link rel="alternate" type="application/rss+xml" title="SpaceCorps Blog" href="/blog/feed.xml" />
+    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>try{var t=localStorage.getItem("sc-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}</script>
+    <script type="module" src="/src/main.js"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://spacecorps.tech/blog/sliplane-cli-deploy-services-postgres-rust.html#post","url":"https://spacecorps.tech/blog/sliplane-cli-deploy-services-postgres-rust.html","headline":"Sliplane CLI: Deploy Services and Postgres in Rust","description":"A native Rust CLI for the Sliplane API: deploy Docker services, read logs, manage Postgres and S3 buckets, open SSH tunnels, with JSON output and guardrails for agents.","datePublished":"2026-12-06","dateModified":"2026-12-06","inLanguage":"en","keywords":"Sliplane CLI, Sliplane API, deploy Docker from terminal, Sliplane Postgres, Sliplane SSH tunnel, Sliplane S3 bucket, Rust CLI, SpaceCorps","image":"https://spacecorps.tech/blog/media/2026-12-06-sliplane-cli.webp","author":{"@id":"https://spacecorps.tech/#org"},"publisher":{"@id":"https://spacecorps.tech/#org"},"mainEntityOfPage":"https://spacecorps.tech/blog/sliplane-cli-deploy-services-postgres-rust.html","isPartOf":{"@id":"https://spacecorps.tech/blog/#blog"},"articleSection":"CLI"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://spacecorps.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://spacecorps.tech/blog/"},{"@type":"ListItem","position":3,"name":"Sliplane CLI: Deploy Services and Postgres in Rust","item":"https://spacecorps.tech/blog/sliplane-cli-deploy-services-postgres-rust.html"}]}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav"><div class="wrap">
+      <a class="brand" href="/" aria-label="SpaceCorps home"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="crescent"><rect width="64" height="64" fill="#fff"/><circle cx="39" cy="27" r="19" fill="#000"/></mask></defs><circle cx="29" cy="35" r="23" fill="#00cc92" mask="url(#crescent)"/><path d="M5 47C21 60 52 53 58 23" fill="none" stroke="#00cc92" stroke-width="3.4" stroke-linecap="round"/><circle cx="57" cy="17" r="5.6" fill="currentColor"/></svg><span>Space<b>Corps</b></span></a>
+      <nav class="nav-links" aria-label="Main"><a href="/#products">Products</a><a href="/#open-source">Open source</a><a href="/#design-system">Design system</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+      <a class="btn sm cta-sm" href="https://play.spacecorps.tech/">Play free</a>
+      <button class="icon-btn theme-btn" type="button" aria-label="Toggle dark mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <details class="menu"><summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="panel" aria-label="Main (mobile)"><a href="/#products">Products</a><a href="/#open-source">Open source</a><a href="/#design-system">Design system</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://play.spacecorps.tech/">Play SpaceCorps 2027</a></nav></details>
+    </div></header>
+    <main id="main">
+      <article class="post"><a href="/blog/" class="back">&larr; SpaceCorps Blog</a><h1>Sliplane CLI: Deploy Services and Postgres in Rust</h1><p class="meta">SpaceCorps · <time datetime="2026-12-06">6 December 2026</time> · CLI</p>
+<figure class="figure"><img src="media/2026-12-06-sliplane-cli.webp" width="1200" height="630" alt="A card for Sliplane-Cli: a native Rust CLI and agent interface for the Sliplane cloud hosting and deployment API, MIT licensed" fetchpriority="high" /><figcaption>A card for Sliplane-Cli: a native Rust CLI and agent interface for the Sliplane cloud hosting and deployment API, MIT licensed</figcaption></figure>
+<p>The Sliplane CLI manages <a href="https://sliplane.io">Sliplane</a> servers, services, PostgreSQL databases and S3 buckets from a terminal, or lets an AI agent do it. It is a single static binary built in Rust that covers the whole Sliplane API (v0, OpenAPI spec 0.13.0), according to the <a href="https://github.com/SpaceCorps/Sliplane-Cli/blob/main/README.md">README</a>. The latest release is <a href="https://github.com/SpaceCorps/Sliplane-Cli/releases/tag/v1.4.0">v1.4.0</a>, and the repository is <a href="https://github.com/SpaceCorps/Sliplane-Cli">SpaceCorps/Sliplane-Cli</a>.</p>
+<p><img src="media/sliplane-cli-deploy-services-postgres-rust-2.webp" alt="The project card for the Sliplane CLI from the repository&#39;s docs folder"></p>
+<p>The picture is the <code>og-image.png</code> from the repository&#39;s <code>docs</code> folder, the card of the <a href="https://spacecorps.github.io/Sliplane-Cli/">project site</a>.</p>
+<h2>What does the Sliplane CLI cover?</h2>
+<p>The command groups follow the Sliplane dashboard. <code>projects</code> and <code>servers</code> handle projects and compute servers, including metrics, volumes and autoscaling. <code>services</code> creates, updates, deploys, pauses and deletes container services, reads logs and manages environment variables, domains and volumes. <code>presets</code> deploys ready-made apps from the dashboard catalog, the README names Postgres, Redis, n8n and Grafana among about 70 more. <code>postgres</code> covers managed databases, <code>buckets</code> and <code>s3</code> cover object storage, <code>ssh-keys</code> and <code>credentials</code> cover access and registry logins. If containers are new to you, this primer is short:</p>
+<figure class="figure">
+<iframe src="https://www.youtube-nocookie.com/embed/Gjnup-PuquQ" title="Docker in 100 Seconds, by Fireship" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<figcaption>Docker in 100 Seconds, by Fireship. A third-party primer on the containers Sliplane runs.</figcaption>
+</figure><h2>How do I install it and log in?</h2>
+<p>On macOS, Linux and WSL the README gives a one-line installer, and PowerShell has its own:</p>
+<pre><code class="language-sh">curl -fsSL https://github.com/SpaceCorps/Sliplane-Cli/releases/latest/download/install.sh | sh
+</code></pre>
+<p>The installer downloads the binary for your platform, verifies its SHA-256 checksum and needs no admin rights. <code>sliplane update</code> updates it, and <code>cargo install --git https://github.com/SpaceCorps/Sliplane-Cli --locked</code> builds from source. The README notes that Sliplane also ships an official CLI with the same name; the two keep separate settings, and whichever comes first on your PATH wins. Then:</p>
+<pre><code class="language-sh">sliplane login
+sliplane me -a default
+sliplane projects list -a default
+sliplane services logs --project-id prj_123 --service-id srv_abc -a default
+</code></pre>
+<p><code>sliplane login</code> opens the API keys page, reads the key without echo, checks it and stores it in the OS keystore (macOS Keychain, Windows DPAPI or Linux Secret Service). The <a href="https://github.com/SpaceCorps/Sliplane-Cli/blob/main/docs/auth.md">authentication guide</a> has the details. In CI, pipe the key in with <code>--api-key-stdin</code>.</p>
+<h2>Why does every command need --account?</h2>
+<p>Every command that talks to the API takes <code>--account</code> (<code>-a</code>). The README says this is deliberate: a machine can hold keys for several Sliplane teams, and there is no default that could send a delete to the wrong one. Wherever a command takes an id such as <code>--service-id</code>, it also takes a name (<code>--service</code>), and a name shared by two resources is refused with their ids instead of guessed. Other guardrails are described in the README&#39;s operational notes: <code>services update --env</code> replaces the whole environment and aborts if variables would be dropped, <code>--merge-env</code> keeps the rest, and <code>services set-env</code> changes a single variable. Secret values are write-only in Sliplane, so a key without the Secrets: Read scope is refused rather than allowed to overwrite plain variables with empty values.</p>
+<h2>How do I run SQL, SSH and tunnels?</h2>
+<p><code>sliplane postgres query --postgres-id &lt;id&gt; --sql &quot;&lt;sql&gt;&quot;</code> runs SQL and returns rows as data. The README says the connection always uses TLS with the certificate verified, logs in with SCRAM-SHA-256 and is read-only unless you pass <code>--write</code>. It calls that a guard against accidents, not a sandbox: the database role&#39;s privileges are the real boundary. If nothing answers, the error points at the IP allow list, and <code>sliplane postgres allowlist add --my-ip</code> adds your address. <code>0.0.0.0/0</code> needs an explicit <code>--allow-open</code>. For services, <code>sliplane services ssh --service web -a work -- ls -la /app</code> runs a command over <a href="https://www.openssh.com">OpenSSH</a>, and <code>services tunnel</code> forwards a local port into a service.</p>
+<p><img src="media/sliplane-cli-deploy-services-postgres-rust-3.webp" alt="A diagram of the temporary key lifecycle of one services ssh session, drawn for this article"></p>
+<p>This is a diagram of the README&#39;s description, not a screenshot. Each session makes a throwaway ed25519 key with an expiry, attaches it, runs <code>ssh</code>, then detaches and deletes it.</p>
+<h2>How does it work with scripts and agents?</h2>
+<p>Output is YAML, and <code>--json</code> gives JSON for <code>jq</code>. Errors go to <code>stderr</code> as a JSON envelope with <code>code</code>, <code>message</code> and <code>remediation</code>, with stable exit codes: 0 ok, 1 error, 2 network (retry once), 3 auth required, 4 not found, 5 rate limited, 6 invalid input, 7 no account. <code>sliplane agent-readme</code> prints a manual, and <code>sliplane agent init</code> writes a short section into <code>AGENTS.md</code> (or <code>--file CLAUDE.md</code>) pointing a coding agent at it. The site publishes <a href="https://spacecorps.github.io/Sliplane-Cli/llms.txt">llms.txt</a>, and the contributor guide is <a href="https://github.com/SpaceCorps/Sliplane-Cli/blob/main/AGENTS.md">AGENTS.md</a>. Commands that cost money have a way to look first: <code>presets deploy</code> and <code>autoscaling set</code> accept <code>--dry-run</code>, which prints the exact request and changes nothing, and <code>sliplane pricing</code> shows standard prices. The README also says presets print generated passwords once, because the API cannot read secrets back.</p>
+<h2>Who is it for, and what should I watch?</h2>
+<p>It is for people already on Sliplane who want deploys, logs and databases in scripts or in an agent&#39;s hands. It is not a Sliplane substitute or a general Docker tool. Some commands are destructive or cost money, such as <code>servers rescale</code>, <code>postgres restore</code> and <code>s3 rm</code>, so read the README&#39;s command tables and use <code>--dry-run</code> where it exists. The <code>s3</code> commands use an S3 key of their own, created by <code>s3 connect</code> and kept in the keystore, never your API key. Check the <a href="https://docs.sliplane.io">Sliplane documentation</a> for the platform itself.</p>
+<h2>Questions people ask</h2>
+<h3>Can I use a name instead of an id?</h3>
+<p>Yes. <code>--project</code>, <code>--service</code>, <code>--server</code>, <code>--postgres</code> and <code>--bucket</code> accept a name or an id.</p>
+<h3>Is it the official Sliplane CLI?</h3>
+<p>No. It is a SpaceCorps project built on the public API, and the README says it can coexist with the official one.</p>
+<h3>Does it work with other hosts?</h3>
+<p>No, only Sliplane. For DNS see the <a href="/blog/cloudflare-cli-dns-zones-cache-purge-rust.html">Cloudflare CLI</a>, the <a href="/blog/loopia-cli-dns-records-rust.html">Loopia CLI</a> and the <a href="/blog/spaceship-cli-domains-dns-hosting-rust.html">Spaceship CLI</a>.</p>
+<h2>Try it</h2>
+<p>Read the <a href="https://github.com/SpaceCorps/Sliplane-Cli">repository</a> and the <a href="https://spacecorps.github.io/Sliplane-Cli/">project site</a>. It shares conventions with the <a href="/blog/bugsink-cli-self-hosted-error-tracking-rust.html">Bugsink CLI</a>, the <a href="/blog/gmail-cli-rust-search-drafts-ai-agents.html">Gmail CLI</a> and the <a href="/blog/transfer-claude-code-sessions-between-accounts.html">Claude Sessions CLI</a>. More from SpaceCorps: the <a href="https://play.spacecorps.tech/blog/">game blog</a> and the <a href="https://space3d.dev/blog/">engine blog</a>.</p>
+
+      <aside class="related"><h2>More from the blog</h2><ul><li><a href="/blog/cloudflare-cli-dns-zones-cache-purge-rust.html">Cloudflare CLI: DNS, Zones and Cache Purge in Rust</a></li><li><a href="/blog/spaceship-cli-domains-dns-hosting-rust.html">Spaceship CLI: Domains, DNS and Hosting from a Terminal</a></li><li><a href="/blog/ai-agent-job-search-cli-open-apply.html">AI Agent Job Search CLI: open-apply for Claude Code</a></li><li><a href="/blog/loopia-cli-dns-records-rust.html">Loopia CLI: Manage Domains and DNS Records in Rust</a></li><li><a href="/blog/gmail-cli-rust-search-drafts-ai-agents.html">Gmail CLI: Search, Threads and Drafts for AI Agents</a></li></ul></aside>
+      </article>
+    </main>
+    <footer class="site"><div class="wrap">
+      <div class="foot">
+        <div class="about"><a class="brand" href="/" aria-label="SpaceCorps home"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="crescent"><rect width="64" height="64" fill="#fff"/><circle cx="39" cy="27" r="19" fill="#000"/></mask></defs><circle cx="29" cy="35" r="23" fill="#00cc92" mask="url(#crescent)"/><path d="M5 47C21 60 52 53 58 23" fill="none" stroke="#00cc92" stroke-width="3.4" stroke-linecap="round"/><circle cx="57" cy="17" r="5.6" fill="currentColor"/></svg><span>Space<b>Corps</b></span></a><p>SpaceCorps Technology AB. A small Swedish studio building games, a game engine, business software and developer tools in Rust.</p></div>
+        <div><p class="fh">Products</p><ul><li><a href="https://play.spacecorps.tech/">SpaceCorps 2027</a></li><li><a href="https://space3d.dev/">Space3d</a></li><li><a href="https://obop.dev/">obop</a></li><li><a href="https://github.com/SpaceCorps/swindle-releases/releases">Swindle</a></li></ul></div>
+        <div><p class="fh">Build</p><ul><li><a href="/#open-source">Rust CLI tools</a></li><li><a href="https://storybook.spacecorps.tech">Design system</a></li><li><a href="/developers.html">Developers and API</a></li><li><a href="https://github.com/SpaceCorps">GitHub</a></li><li><a href="/blog/">Blog</a></li></ul></div>
+        <div><p class="fh">Company</p><ul><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul></div>
+        <div><p class="fh">Reach us</p><ul><li><a href="mailto:hello@spacecorpstechnology.com">hello@spacecorpstechnology.com</a></li><li><a href="mailto:security@spacecorpstechnology.com">security@spacecorpstechnology.com</a></li><li><a href="https://discord.gg/VjW67tkrTb">Discord</a></li></ul></div>
+      </div>
+      <div class="legal"><span>&copy; 2026 SpaceCorps Technology AB, Sweden</span><span>No cookies. No trackers. No third-party requests.</span></div>
+    </div></footer>
+  </body>
+</html>
