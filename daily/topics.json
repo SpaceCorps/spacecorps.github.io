@@ -104,6 +104,20 @@
    "repo": "swindle-releases",
    "tag": "Game",
    "angle": "Swindle: an on-device-AI trading game for Mac"
+  },
+  {
+   "id": "open-certify",
+   "repo": "open-certify",
+   "tag": "Open source",
+   "angle": "Issuing certificates people can verify and add to LinkedIn: how open-certify works and how to self-host it",
+   "card": "A self-hostable certificate issuer in Rust: signed Open Badges 3.0 credentials, public verification pages and one-click Add to LinkedIn."
+  },
+  {
+   "id": "obop-certification",
+   "repo": "open-certify",
+   "tag": "Certification",
+   "angle": "The obop Certified Package Developer certification: what it proves, how it is earned and how it is verified",
+   "card": "Proof that you shipped a real obop package: one model, the same commands over CLI, REST and MCP, a rehearsed migration and agent approvals."
   }
  ]
 }

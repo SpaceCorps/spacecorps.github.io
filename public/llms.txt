@@ -23,7 +23,7 @@
 
 - [GitHub organisation](https://github.com/SpaceCorps): all public repositories.
 - 24 MIT-licensed Rust CLIs: Sliplane, Cloudflare, Spaceship, Loopia, Namecheap, Storage, Exa, Firecrawl, Tic, Gmail, Notify, Bugsink, HeyReach, Reddit, Twitter/X, LinkedIn, YouTube, TikTok, Product Hunt, Stack Overflow, Samsung Art Mode, GitHub Issue Importer, Claude Sessions, open-apply. Repository pattern: https://github.com/SpaceCorps/<Name>-Cli (also namecheap-cli, Github-Issue-Importer, open-apply). Output is YAML by default and JSON with --json.
-- Libraries: open-apple-models (Swift), open-android-models (Kotlin), open-glass, open-browser, open-agents, open-accounting-sweden, DiskLens.
+- Libraries: open-apple-models (Swift), open-android-models (Kotlin), open-glass, open-certify (signed Open Badges 3.0 certificates with Add to LinkedIn; live at https://open-certify.sliplane.app/), open-browser, open-agents, open-accounting-sweden, DiskLens.
 
 ## Design system
 

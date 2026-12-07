@@ -271,6 +271,7 @@ const home = `
             <li><a href="${GH}/open-browser">open-browser</a>, agentic browser automation</li>
             <li><a href="${GH}/open-agents">open-agents</a>, a CLI-first agent runner</li>
             <li><a href="${GH}/open-glass">open-glass</a>, Apple Glass UI for the web</li>
+            <li><a href="${GH}/open-certify">open-certify</a>, signed certificates with Add to LinkedIn</li>
             <li><a href="${GH}">All repositories on GitHub</a></li>
           </ul>
         </div>
@@ -584,7 +585,7 @@ for (const pg of pages) {
 }
 
 /* ---------------- Sitemap, feed, blog llms.txt ---------------- */
-const indexed = [{ path: "/", updated: "2026-12-04" }, ...pages.filter((pg) => !pg.noindex)];
+const indexed = [{ path: "/", updated: "2026-12-07" }, ...pages.filter((pg) => !pg.noindex)];
 out("public/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${indexed.map((pg) => `  <url><loc>${SITE}${pg.path}</loc><lastmod>${pg.updated}</lastmod></url>`).join("\n")}

@@ -4,6 +4,8 @@
 
 ## Posts
 
+- [open-certify: Verifiable Certificates for LinkedIn](https://spacecorps.tech/blog/open-certify-open-badges-linkedin-certificates-rust.md): A self-hosted Rust service that issues signed Open Badges 3.0 certificates with a public verification page and a one-click Add to LinkedIn button. (2026-12-07)
+- [obop Certified Package Developer: How to Earn It](https://spacecorps.tech/blog/obop-certified-package-developer.md): What the obop Certified Package Developer certificate proves, the five things your obop package must do to earn it, and how anyone can verify it. (2026-12-07)
 - [Sliplane CLI: Deploy Services and Postgres in Rust](https://spacecorps.tech/blog/sliplane-cli-deploy-services-postgres-rust.md): A native Rust CLI for the Sliplane API: deploy Docker services, read logs, manage Postgres and S3 buckets, open SSH tunnels, with JSON output and guardrails for agents. (2026-12-06)
 - [Cloudflare CLI: DNS, Zones and Cache Purge in Rust](https://spacecorps.tech/blog/cloudflare-cli-dns-zones-cache-purge-rust.md): A native Rust command line for the Cloudflare v4 API: manage zones and DNS records, migrate with BIND files, check SSL and purge the cache, with JSON output for agents. (2026-12-06)
 - [SpaceCorps Design System: React Components and Storybook](https://spacecorps.tech/blog/spacecorps-design-system-react-component-library.md): The SpaceCorps design system is @spacecorps/components: React primitives, renderers, charts and widgets with a hosted Storybook. What is in it and how to use it. (2026-12-05)

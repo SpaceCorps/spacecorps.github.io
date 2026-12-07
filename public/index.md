@@ -20,7 +20,7 @@ SpaceCorps Technology AB builds a space MMO, the Space3d engine it runs on, an o
 
 ## Open source
 
-24 MIT-licensed Rust command-line tools (Sliplane, Cloudflare, Spaceship, Loopia, Namecheap, Storage, Exa, Firecrawl, Tic, Gmail, Notify, Bugsink, HeyReach, Reddit, Twitter/X, LinkedIn, YouTube, TikTok, Product Hunt, Stack Overflow, Samsung Art Mode, GitHub Issue Importer, Claude Sessions, open-apply), plus DiskLens, open-apple-models, open-android-models, open-accounting-sweden, open-browser, open-agents and open-glass. Everything is on [github.com/SpaceCorps](https://github.com/SpaceCorps).
+24 MIT-licensed Rust command-line tools (Sliplane, Cloudflare, Spaceship, Loopia, Namecheap, Storage, Exa, Firecrawl, Tic, Gmail, Notify, Bugsink, HeyReach, Reddit, Twitter/X, LinkedIn, YouTube, TikTok, Product Hunt, Stack Overflow, Samsung Art Mode, GitHub Issue Importer, Claude Sessions, open-apply), plus DiskLens, open-apple-models, open-android-models, open-accounting-sweden, open-browser, open-agents, open-glass and [open-certify](https://github.com/SpaceCorps/open-certify) (signed certificates with an Add to LinkedIn button). Everything is on [github.com/SpaceCorps](https://github.com/SpaceCorps).
 
 ## Design system
 

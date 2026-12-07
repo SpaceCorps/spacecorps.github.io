@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>open-certify: Verifiable Certificates for LinkedIn | SpaceCorps Blog</title>
+    <meta name="description" content="A self-hosted Rust service that issues signed Open Badges 3.0 certificates with a public verification page and a one-click Add to LinkedIn button." />
+    <link rel="canonical" href="https://spacecorps.tech/blog/open-certify-open-badges-linkedin-certificates-rust.html" />
+    <meta name="theme-color" content="#04070a" />
+    <meta property="og:site_name" content="SpaceCorps" />
+    <meta property="og:title" content="open-certify: Verifiable Certificates for LinkedIn | SpaceCorps Blog" />
+    <meta property="og:description" content="A self-hosted Rust service that issues signed Open Badges 3.0 certificates with a public verification page and a one-click Add to LinkedIn button." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://spacecorps.tech/blog/open-certify-open-badges-linkedin-certificates-rust.html" />
+    <meta property="og:image" content="https://spacecorps.tech/blog/media/2026-12-07-open-certify.webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="article:published_time" content="2026-12-07" />
+    <meta property="article:author" content="SpaceCorps" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="open-certify: Verifiable Certificates for LinkedIn | SpaceCorps Blog" />
+    <meta name="twitter:description" content="A self-hosted Rust service that issues signed Open Badges 3.0 certificates with a public verification page and a one-click Add to LinkedIn button." />
+    <meta name="twitter:image" content="https://spacecorps.tech/blog/media/2026-12-07-open-certify.webp" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="text/markdown" href="/blog/open-certify-open-badges-linkedin-certificates-rust.md" />
+    <link rel="alternate" type="application/rss+xml" title="SpaceCorps Blog" href="/blog/feed.xml" />
+    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>try{var t=localStorage.getItem("sc-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}</script>
+    <script type="module" src="/src/main.js"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://spacecorps.tech/blog/open-certify-open-badges-linkedin-certificates-rust.html#post","url":"https://spacecorps.tech/blog/open-certify-open-badges-linkedin-certificates-rust.html","headline":"open-certify: Verifiable Certificates for LinkedIn","description":"A self-hosted Rust service that issues signed Open Badges 3.0 certificates with a public verification page and a one-click Add to LinkedIn button.","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"en","keywords":"open-certify, add certification to LinkedIn, Open Badges 3.0, verifiable credentials, self-hosted certificate issuer, VC-JWT Ed25519, Rust, SpaceCorps","image":"https://spacecorps.tech/blog/media/2026-12-07-open-certify.webp","author":{"@id":"https://spacecorps.tech/#org"},"publisher":{"@id":"https://spacecorps.tech/#org"},"mainEntityOfPage":"https://spacecorps.tech/blog/open-certify-open-badges-linkedin-certificates-rust.html","isPartOf":{"@id":"https://spacecorps.tech/blog/#blog"},"articleSection":"Open source"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://spacecorps.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://spacecorps.tech/blog/"},{"@type":"ListItem","position":3,"name":"open-certify: Verifiable Certificates for LinkedIn","item":"https://spacecorps.tech/blog/open-certify-open-badges-linkedin-certificates-rust.html"}]}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav"><div class="wrap">
+      <a class="brand" href="/" aria-label="SpaceCorps home"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="crescent"><rect width="64" height="64" fill="#fff"/><circle cx="39" cy="27" r="19" fill="#000"/></mask></defs><circle cx="29" cy="35" r="23" fill="#00cc92" mask="url(#crescent)"/><path d="M5 47C21 60 52 53 58 23" fill="none" stroke="#00cc92" stroke-width="3.4" stroke-linecap="round"/><circle cx="57" cy="17" r="5.6" fill="currentColor"/></svg><span>Space<b>Corps</b></span></a>
+      <nav class="nav-links" aria-label="Main"><a href="/#products">Products</a><a href="/#open-source">Open source</a><a href="/#design-system">Design system</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+      <a class="btn sm cta-sm" href="https://play.spacecorps.tech/">Play free</a>
+      <button class="icon-btn theme-btn" type="button" aria-label="Toggle dark mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <details class="menu"><summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="panel" aria-label="Main (mobile)"><a href="/#products">Products</a><a href="/#open-source">Open source</a><a href="/#design-system">Design system</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://play.spacecorps.tech/">Play SpaceCorps 2027</a></nav></details>
+    </div></header>
+    <main id="main">
+      <article class="post"><a href="/blog/" class="back">&larr; SpaceCorps Blog</a><h1>open-certify: Verifiable Certificates for LinkedIn</h1><p class="meta">SpaceCorps · <time datetime="2026-12-07">7 December 2026</time> · Open source</p>
+<figure class="figure"><img src="media/2026-12-07-open-certify.webp" width="1200" height="630" alt="A card for open-certify: a self-hostable certificate issuer in Rust with signed Open Badges 3.0 credentials and Add to LinkedIn, MIT licensed" fetchpriority="high" /><figcaption>A card for open-certify: a self-hostable certificate issuer in Rust with signed Open Badges 3.0 credentials and Add to LinkedIn, MIT licensed</figcaption></figure>
+<p>open-certify is a small, self-hostable certificate issuer written in Rust. You define certification programs, issue certificates to people, and each certificate gets a public verification page and an <strong>Add to LinkedIn profile</strong> button. Every certificate is a signed <a href="https://www.imsglobal.org/spec/ob/v3p0/">Open Badges 3.0</a> credential, so anyone can check it without trusting the page that shows it. The source is <a href="https://github.com/SpaceCorps/open-certify">SpaceCorps/open-certify</a>, MIT licensed, and SpaceCorps runs its own certifications on it at <a href="https://open-certify.sliplane.app/">open-certify.sliplane.app</a>.</p>
+<p><img src="media/open-certify-open-badges-linkedin-certificates-rust-2.webp" alt="A real certificate page served by open-certify, with its status, credential ID, evidence link and the Add to LinkedIn button"></p>
+<p>This is a screenshot of a live certificate page, <a href="https://open-certify.sliplane.app/c/SC-BHZY-D3ZR">SC-BHZY-D3ZR</a>, not a mock-up.</p>
+<h2>How does a certificate get onto a LinkedIn profile?</h2>
+<p>LinkedIn has no API that lets a third party write a certification into someone&#39;s profile. What it does offer is the <a href="https://addtoprofile.linkedin.com/">Add to Profile</a> link: a URL that opens the member&#39;s own profile with the <em>Licenses &amp; certifications</em> form already filled in. open-certify builds that link for every valid certificate, with the certification name, the issuing organization, the issue and expiry month, the credential ID and the credential URL. The member opens it while signed in and clicks <strong>Save</strong>. Nobody else can add it for them, and that is the point: the person decides what goes on their profile.</p>
+<p>The credential URL is the certificate&#39;s own page, so whoever clicks it from the profile sees the live status, not a copy. You need no LinkedIn developer app and no review. If you set <code>LINKEDIN_ORG_ID</code> to your company page&#39;s numeric id, the certification is linked to the page and shows its logo; without it LinkedIn shows the organization name as text.</p>
+<h2>What makes the certificate verifiable?</h2>
+<p>Each certificate is an Open Badges 3.0 credential, which follows the W3C <a href="https://www.w3.org/TR/vc-data-model-2.0/">Verifiable Credentials Data Model 2.0</a>. open-certify signs it as a compact JWS (&quot;VC-JWT&quot;, as in <a href="https://www.w3.org/TR/vc-jose-cose/">VC-JOSE-COSE</a>) with an Ed25519 key, the <a href="https://www.rfc-editor.org/rfc/rfc8032">EdDSA</a> scheme. The public key is published as a JWKS at <a href="https://open-certify.sliplane.app/.well-known/jwks.json">/.well-known/jwks.json</a>, so any JOSE library can check a credential offline. <code>POST /api/verify</code> does the same on the server and, if the credential was issued there, also reports revocation and expiry.</p>
+<p>The recipient&#39;s email is never shown publicly. Inside the credential it appears only as a salted SHA-256 hash, which lets the holder prove the badge is theirs without publishing the address. The <a href="https://github.com/SpaceCorps/open-certify/blob/main/README.md">README</a> lists the public endpoints: the program pages, the certificate page, the credential as JSON and as a JWT, the issuer profile and the key.</p>
+<h2>How do I issue a certificate?</h2>
+<p>The simplest way is the admin page at <code>/admin</code>: paste the admin token, pick the certification, type the recipient&#39;s name, and it returns the certificate link, the LinkedIn link and a message ready to send. It also lists issued certificates and revokes them. Scripts can use the API, as the README shows:</p>
+<pre><code class="language-sh">curl -X POST http://localhost:8080/api/certificates \
+  -H &quot;Authorization: Bearer $ADMIN_TOKEN&quot; -H &quot;Content-Type: application/json&quot; \
+  -d &#39;{&quot;program&quot;:&quot;obop-package-developer&quot;,&quot;recipient_name&quot;:&quot;Ada Lovelace&quot;,&quot;recipient_email&quot;:&quot;ada@example.com&quot;}&#39;
+</code></pre>
+<p>The response carries <code>url</code> and <code>linkedin_add_url</code>. Programs are plain JSON with a title, description, skills, the criteria for earning it and an optional validity in months; <a href="https://github.com/SpaceCorps/open-certify/blob/main/programs.example.json">programs.example.json</a> holds the two SpaceCorps programs, and <code>PROGRAMS_FILE</code> loads such a file at startup so the definitions can live in git. Revoking is one call or one button, and the page and the LinkedIn button follow at once.</p>
+<h2>How do I host it?</h2>
+<p>open-certify is one binary with SQLite storage and no other services. Configuration is environment variables: <code>PUBLIC_URL</code>, <code>ADMIN_TOKEN</code>, <code>SIGNING_KEY</code>, <code>ISSUER_NAME</code> and a few optional ones. Two of them deserve care. <code>PUBLIC_URL</code> is signed into every credential, so set the final domain before you issue anything. <code>SIGNING_KEY</code> is the Ed25519 seed; back it up, because without it no certificate you issued can be verified again.</p>
+<p>The repository has a <a href="https://github.com/SpaceCorps/open-certify/blob/main/Dockerfile">Dockerfile</a> and the README has a <a href="https://sliplane.io">Sliplane</a> recipe: a volume at <code>/data</code>, port 8080 and the health check at <code>/healthz</code>. That is how the SpaceCorps instance runs, deployed with the <a href="/blog/sliplane-cli-deploy-services-postgres-rust.html">Sliplane CLI</a>. Releases are cut by a <a href="https://github.com/SpaceCorps/open-certify/blob/main/.github/workflows/release.yml">release workflow</a> that builds binaries for Linux, macOS and Windows with checksums and provenance attestations, and a container image at <code>ghcr.io/spacecorps/open-certify</code>.</p>
+<h2>Who is it for, and what are the limits?</h2>
+<p>It suits a company, a course or a community that wants to hand out certificates people can show on LinkedIn and that others can check, without a hosted badge platform. SpaceCorps uses it for the <a href="/blog/obop-certified-package-developer.html">obop Certified Package Developer</a> certification, which is tied to <a href="/blog/obop-open-source-business-platform-rust.html">obop</a>, our open-source business platform.</p>
+<p>Be clear about what it is not. It is version 0.1, with one signing key at a time: rotating the key means older credentials no longer verify against the published key. It has one admin token, not user accounts. LinkedIn itself does not check the signature; it stores the fields and the link, and the verification happens on the certificate page. The issuer decides who earns a certificate; open-certify records and signs that decision.</p>
+<h2>Questions people ask</h2>
+<h3>Do recipients need an account?</h3>
+<p>No. They open the certificate page or the LinkedIn link. Only the issuer uses a token.</p>
+<h3>Can I verify a certificate without your server?</h3>
+<p>Yes. Fetch the public key from <code>/.well-known/jwks.json</code> and check the VC-JWT with any EdDSA-capable JOSE library. The server adds the revocation and expiry status.</p>
+<h3>Can I run it for my own organization?</h3>
+<p>Yes. It is MIT licensed. Set <code>ISSUER_NAME</code>, your own programs and your own domain in <code>PUBLIC_URL</code>.</p>
+<h2>Try it</h2>
+<p>Read the <a href="https://github.com/SpaceCorps/open-certify">repository</a> and its <a href="https://github.com/SpaceCorps/open-certify/blob/main/README.md">README</a>, look at the <a href="https://open-certify.sliplane.app/">SpaceCorps certifications</a>, and see the <a href="/blog/obop-certified-package-developer.html">obop certification</a> it issues. More from SpaceCorps: the <a href="https://play.spacecorps.tech/blog/">game blog</a> and the <a href="https://space3d.dev/blog/">engine blog</a>.</p>
+
+      <aside class="related"><h2>More from the blog</h2><ul><li><a href="/blog/open-glass-apple-glass-ui-react-rust-webgl2.html">open-glass: Apple Glass UI for the Web in React and Rust</a></li><li><a href="/blog/open-source-bookkeeping-sweden-self-hosted-rust.html">Open-Source Bookkeeping for Swedish Companies (AB)</a></li><li><a href="/blog/obop-certified-package-developer.html">obop Certified Package Developer: How to Earn It</a></li><li><a href="/blog/sliplane-cli-deploy-services-postgres-rust.html">Sliplane CLI: Deploy Services and Postgres in Rust</a></li><li><a href="/blog/cloudflare-cli-dns-zones-cache-purge-rust.html">Cloudflare CLI: DNS, Zones and Cache Purge in Rust</a></li></ul></aside>
+      </article>
+    </main>
+    <footer class="site"><div class="wrap">
+      <div class="foot">
+        <div class="about"><a class="brand" href="/" aria-label="SpaceCorps home"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="crescent"><rect width="64" height="64" fill="#fff"/><circle cx="39" cy="27" r="19" fill="#000"/></mask></defs><circle cx="29" cy="35" r="23" fill="#00cc92" mask="url(#crescent)"/><path d="M5 47C21 60 52 53 58 23" fill="none" stroke="#00cc92" stroke-width="3.4" stroke-linecap="round"/><circle cx="57" cy="17" r="5.6" fill="currentColor"/></svg><span>Space<b>Corps</b></span></a><p>SpaceCorps Technology AB. A small Swedish studio building games, a game engine, business software and developer tools in Rust.</p></div>
+        <div><p class="fh">Products</p><ul><li><a href="https://play.spacecorps.tech/">SpaceCorps 2027</a></li><li><a href="https://space3d.dev/">Space3d</a></li><li><a href="https://obop.dev/">obop</a></li><li><a href="https://github.com/SpaceCorps/swindle-releases/releases">Swindle</a></li></ul></div>
+        <div><p class="fh">Build</p><ul><li><a href="/#open-source">Rust CLI tools</a></li><li><a href="https://storybook.spacecorps.tech">Design system</a></li><li><a href="/developers.html">Developers and API</a></li><li><a href="https://github.com/SpaceCorps">GitHub</a></li><li><a href="/blog/">Blog</a></li></ul></div>
+        <div><p class="fh">Company</p><ul><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul></div>
+        <div><p class="fh">Reach us</p><ul><li><a href="mailto:hello@spacecorpstechnology.com">hello@spacecorpstechnology.com</a></li><li><a href="mailto:security@spacecorpstechnology.com">security@spacecorpstechnology.com</a></li><li><a href="https://discord.gg/VjW67tkrTb">Discord</a></li></ul></div>
+      </div>
+      <div class="legal"><span>&copy; 2026 SpaceCorps Technology AB, Sweden</span><span>No cookies. No trackers. No third-party requests.</span></div>
+    </div></footer>
+  </body>
+</html>
