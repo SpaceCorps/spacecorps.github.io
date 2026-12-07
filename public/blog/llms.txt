@@ -4,6 +4,8 @@
 
 ## Posts
 
+- [Stack Overflow CLI: Search and Scrape Questions in Rust](https://spacecorps.tech/blog/stackoverflow-cli-search-scrape-questions-answers-rust.md): A native Rust CLI that searches and scrapes Stack Overflow questions, tags and top answers through Apify, with YAML or JSON output and exit codes built for AI agents. (2026-12-07)
+- [Reddit CLI: Search and Scrape Reddit in Rust](https://spacecorps.tech/blog/reddit-cli-search-scrape-reddit-from-terminal-rust.md): A native Rust CLI that searches and scrapes Reddit posts, comments, communities and users through Apify, with YAML or JSON output and stable exit codes for AI agents. (2026-12-07)
 - [Sliplane CLI: Deploy Services and Postgres in Rust](https://spacecorps.tech/blog/sliplane-cli-deploy-services-postgres-rust.md): A native Rust CLI for the Sliplane API: deploy Docker services, read logs, manage Postgres and S3 buckets, open SSH tunnels, with JSON output and guardrails for agents. (2026-12-06)
 - [Cloudflare CLI: DNS, Zones and Cache Purge in Rust](https://spacecorps.tech/blog/cloudflare-cli-dns-zones-cache-purge-rust.md): A native Rust command line for the Cloudflare v4 API: manage zones and DNS records, migrate with BIND files, check SSL and purge the cache, with JSON output for agents. (2026-12-06)
 - [SpaceCorps Design System: React Components and Storybook](https://spacecorps.tech/blog/spacecorps-design-system-react-component-library.md): The SpaceCorps design system is @spacecorps/components: React primitives, renderers, charts and widgets with a hosted Storybook. What is in it and how to use it. (2026-12-05)

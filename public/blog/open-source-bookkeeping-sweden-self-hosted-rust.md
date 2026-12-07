@@ -90,7 +90,7 @@ Read the [README](https://github.com/SpaceCorps/open-accounting-sweden/blob/main
 ## More from the blog
 
 -   [open-glass: Apple Glass UI for the Web in React and Rust](https://spacecorps.tech/blog/open-glass-apple-glass-ui-react-rust-webgl2.html)
+-   [Stack Overflow CLI: Search and Scrape Questions in Rust](https://spacecorps.tech/blog/stackoverflow-cli-search-scrape-questions-answers-rust.html)
+-   [Reddit CLI: Search and Scrape Reddit in Rust](https://spacecorps.tech/blog/reddit-cli-search-scrape-reddit-from-terminal-rust.html)
 -   [Sliplane CLI: Deploy Services and Postgres in Rust](https://spacecorps.tech/blog/sliplane-cli-deploy-services-postgres-rust.html)
 -   [Cloudflare CLI: DNS, Zones and Cache Purge in Rust](https://spacecorps.tech/blog/cloudflare-cli-dns-zones-cache-purge-rust.html)
--   [SpaceCorps Design System: React Components and Storybook](https://spacecorps.tech/blog/spacecorps-design-system-react-component-library.html)
--   [Spaceship CLI: Domains, DNS and Hosting from a Terminal](https://spacecorps.tech/blog/spaceship-cli-domains-dns-hosting-rust.html)
