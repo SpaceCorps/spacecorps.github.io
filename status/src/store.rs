@@ -309,6 +309,11 @@ CREATE TABLE IF NOT EXISTS servers (
     flying INTEGER NOT NULL
 );
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS daily_pilots (
+    day INTEGER PRIMARY KEY,
+    pilots INTEGER NOT NULL,
+    ts INTEGER NOT NULL
+);
 ";
 
 /// The table of the split by client: one row per tier, bucket and server, with the sum and the peak
@@ -660,6 +665,116 @@ impl Store {
             servers,
             series: all,
             down,
+        })
+    }
+}
+
+/// The different pilots of each UTC day, as the game counts them (`GET /api/servers/daily`), and
+/// their 7-day rolling average.
+///
+/// The game keeps a year of its own rows and a deleted account takes its rows with it, so what the
+/// recorder has seen is kept here for ever, and a day is never lowered: an upsert keeps the larger of
+/// the two numbers (today only grows while it lasts; a past day only shrinks when an account goes).
+pub const DAY: i64 = 86_400;
+
+/// One point of the daily series: the start of the UTC day (Unix seconds), the pilots that day, and
+/// the mean of that day and the six before it (`None` for today, which is not over, and where any
+/// of the seven days is missing).
+pub type DailyPoint = (i64, i64, Option<f64>);
+
+/// The answer of `GET /api/status/daily`.
+#[derive(Debug, Serialize, PartialEq)]
+pub struct Daily {
+    pub range: &'static str,
+    /// The first day shown and the last (today, UTC).
+    pub from: i64,
+    pub to: i64,
+    /// The first day the recorder knows of: nothing earlier exists.
+    pub since: Option<i64>,
+    /// When the game was last read for these numbers.
+    pub updated: Option<i64>,
+    pub generated: i64,
+    pub days: Vec<DailyPoint>,
+}
+
+/// The 7-day rolling mean of `days` (sorted, one day apart where nothing is missing) at each day of
+/// `from..`: the mean of the day and the six before it, when all seven are known and the day is over.
+pub fn rolling(days: &[(i64, i64)], from: i64, today: i64) -> Vec<DailyPoint> {
+    let known: BTreeMap<i64, i64> = days.iter().copied().collect();
+    days.iter()
+        .filter(|(d, _)| *d >= from)
+        .map(|&(d, n)| {
+            let week: Option<Vec<i64>> =
+                (0..7).map(|k| known.get(&(d - k * DAY)).copied()).collect();
+            let avg = match week {
+                Some(w) if d < today => {
+                    Some((w.iter().sum::<i64>() as f64 / 7.0 * 10.0).round() / 10.0)
+                }
+                _ => None,
+            };
+            (d, n, avg)
+        })
+        .collect()
+}
+
+impl Store {
+    /// Records what the game said of each day (`(day start, pilots)`), read at `ts`. Returns the days written.
+    pub fn record_daily(&mut self, days: &[(i64, i64)], ts: i64) -> rusqlite::Result<usize> {
+        let tx = self.conn.transaction()?;
+        let mut n = 0;
+        for &(day, pilots) in days {
+            if day.rem_euclid(DAY) != 0 || pilots < 0 {
+                continue;
+            }
+            n += tx.execute(
+                "INSERT INTO daily_pilots (day, pilots, ts) VALUES (?1, ?2, ?3)
+                 ON CONFLICT (day) DO UPDATE SET pilots = MAX(pilots, excluded.pilots), ts = excluded.ts",
+                params![day, pilots, ts],
+            )?;
+        }
+        tx.execute(
+            "INSERT INTO meta (key, value) VALUES ('daily_ts', ?1) ON CONFLICT (key) DO UPDATE SET value = excluded.value",
+            params![ts],
+        )?;
+        tx.commit()?;
+        Ok(n)
+    }
+
+    /// The daily series for a range (`day` and `week` read as a week: one point a day needs a few).
+    pub fn daily(&self, range: Range, now: i64) -> rusqlite::Result<Daily> {
+        let today = now - now.rem_euclid(DAY);
+        let since: Option<i64> =
+            self.conn
+                .query_row("SELECT MIN(day) FROM daily_pilots", [], |r| r.get(0))?;
+        let span = match range {
+            Range::Day | Range::Week => Some(7),
+            Range::Month => Some(30),
+            Range::Quarter => Some(91),
+            Range::Year => Some(365),
+            Range::All => None,
+        };
+        let from = match (span, since) {
+            (Some(n), Some(s)) => (today - (n - 1) * DAY).max(s),
+            (Some(n), None) => today - (n - 1) * DAY,
+            (None, Some(s)) => s,
+            (None, None) => today,
+        };
+        let mut stmt = self.conn.prepare(
+            "SELECT day, pilots FROM daily_pilots WHERE day BETWEEN ?1 AND ?2 ORDER BY day",
+        )?;
+        let rows: Vec<(i64, i64)> = stmt
+            .query_map(params![from - 6 * DAY, today], |r| {
+                Ok((r.get(0)?, r.get(1)?))
+            })?
+            .collect::<rusqlite::Result<_>>()?;
+        Ok(Daily {
+            range: range.name(),
+            from,
+            to: today,
+            since,
+            updated: self.meta("daily_ts")?,
+            generated: now,
+            days: rolling(&rows, from, today),
         })
     }
 }

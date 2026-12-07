@@ -1,7 +1,8 @@
 //! The status service: samples the game's server list every minute into SQLite and serves the series.
 //!
 //! Environment: `STATUS_DB` (default `/data/status.db`), `STATUS_ADDR` (default `0.0.0.0:8090`),
-//! `STATUS_SOURCE_URL` (default the game's public `/api/servers`), `STATUS_RECORD=off` (serve a database, sample nothing).
+//! `STATUS_SOURCE_URL` (default the game's public `/api/servers`), `STATUS_DAILY_URL` (default the game's public
+//! `/api/servers/daily`), `STATUS_RECORD=off` (serve a database, sample nothing).
 
 use spacecorps_status::api::Api;
 use spacecorps_status::sampler::{self, unix_now};
@@ -28,6 +29,7 @@ fn main() {
     let db = env("STATUS_DB", "/data/status.db");
     let addr = env("STATUS_ADDR", "0.0.0.0:8090");
     let url = env("STATUS_SOURCE_URL", source::DEFAULT_URL);
+    let daily_url = env("STATUS_DAILY_URL", source::DEFAULT_DAILY_URL);
 
     // The container is PID 1: without a handler SIGTERM would be ignored and a deploy would wait for the kill.
     ctrlc::set_handler(|| {
@@ -49,7 +51,7 @@ fn main() {
     } else {
         std::thread::spawn({
             let url = url.clone();
-            move || sampler::run(writer, url)
+            move || sampler::run(writer, url, daily_url)
         });
     }
 

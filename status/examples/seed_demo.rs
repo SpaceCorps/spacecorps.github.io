@@ -2,7 +2,8 @@
 //! history exists: `cargo run --example seed_demo -- demo.db 400`. Never use the file in production; run the
 //! service on it with `STATUS_RECORD=off` so nothing real is mixed in. The split by client is seeded
 //! for the last 60 days only (`cargo run --example seed_demo -- demo.db 400 60`), like a game that
-//! began reporting it recently; give 0 as the third argument for a database without any split.
+//! began reporting it recently; give 0 as the third argument for a database without any split. The
+//! different pilots of each day are seeded for every day.
 
 use spacecorps_status::sampler::unix_now;
 use spacecorps_status::store::{Platforms, Sample, ServerSample, Store};
@@ -110,5 +111,23 @@ fn main() {
         store.record(&sample).expect("record");
         t += if t > now - 2 * 86_400 { 60 } else { 300 };
     }
+    // the different pilots of each day: a few times the evening peak, more at the weekend, today so far
+    let today = now - now % 86_400;
+    let mut daily = Vec::new();
+    for d in 0..=days {
+        let day = today - (days - d) * 86_400;
+        let growth = 0.4 + 0.9 * d as f64 / days.max(1) as f64;
+        let weekend = if (day / 86_400 + 3) % 7 >= 5 {
+            1.25
+        } else {
+            1.0
+        };
+        let mut n = (140.0 * growth * weekend * (1.0 + 0.25 * noise())).max(0.0);
+        if day == today {
+            n *= (now - today) as f64 / 86_400.0;
+        }
+        daily.push((day, n as i64));
+    }
+    store.record_daily(&daily, now).expect("record daily");
     println!("seeded {days} days of SYNTHETIC history into {path}");
 }

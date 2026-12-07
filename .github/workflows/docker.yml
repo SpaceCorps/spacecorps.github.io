@@ -61,9 +61,10 @@ jobs:
         run: docker build -t spacecorps-status .
       - name: Smoke test
         run: |
-          docker run -d --name status -p 8090:8090 -e STATUS_SOURCE_URL=http://127.0.0.1:9/none spacecorps-status
+          docker run -d --name status -p 8090:8090 -e STATUS_SOURCE_URL=http://127.0.0.1:9/none -e STATUS_DAILY_URL=http://127.0.0.1:9/none spacecorps-status
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8090/healthz && break || sleep 1; done
           test "$(curl -fsS http://127.0.0.1:8090/healthz)" = "ok"
           curl -fsS "http://127.0.0.1:8090/api/status/series?range=day" | grep -q '"range":"day"'
           test "$(curl -s -o /dev/null -w '%{http_code}' 'http://127.0.0.1:8090/api/status/series?range=decade')" = "400"
+          curl -fsS "http://127.0.0.1:8090/api/status/daily?range=month" | grep -q '"range":"month"'
           docker rm -f status
