@@ -2,13 +2,25 @@
 title: "Blog | SpaceCorps"
 description: "Notes from the build: the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software."
 canonical: "https://spacecorps.tech/blog/"
-updated: "2026-12-06"
+updated: "2026-12-07"
 ---
 
 # Notes from the build.
 
 Games, engines and the Rust that holds them together.
 
+-   Open source7 Dec 2026
+    
+    ## [open-certify: Verifiable Certificates for LinkedIn](https://spacecorps.tech/blog/open-certify-open-badges-linkedin-certificates-rust.html)
+    
+    A self-hosted Rust service that issues signed Open Badges 3.0 certificates with a public verification page and a one-click Add to LinkedIn button.
+    
+-   Certification7 Dec 2026
+    
+    ## [obop Certified Package Developer: How to Earn It](https://spacecorps.tech/blog/obop-certified-package-developer.html)
+    
+    What the obop Certified Package Developer certificate proves, the five things your obop package must do to earn it, and how anyone can verify it.
+    
 -   CLI6 Dec 2026
     
     ## [Sliplane CLI: Deploy Services and Postgres in Rust](https://spacecorps.tech/blog/sliplane-cli-deploy-services-postgres-rust.html)
