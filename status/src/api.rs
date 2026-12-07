@@ -1,6 +1,9 @@
 //! The read API: `GET /api/status/series?range=day|week|month|quarter|year|all`, and the same with
 //! `&by=platform` for the split of the pilots by client (steam, desktop, ios, android, web, unknown).
 //!
+//! `GET /api/status/daily?range=week|month|quarter|year|all` gives the different pilots of each UTC
+//! day and their 7-day rolling average (`day` reads as `week`).
+//!
 //! Public and read-only: player counts that the game already shows on its login screen. Answers are
 //! kept for 30 seconds in memory, so a crowd on the page costs one query per range per half minute.
 
@@ -44,6 +47,8 @@ impl Reply {
 pub struct Api {
     /// Built answers by range and view (`true`: by platform).
     cache: Mutex<HashMap<(Range, bool), Built>>,
+    /// Built daily answers by range.
+    daily: Mutex<HashMap<Range, Built>>,
 }
 
 /// The value of `name` in a query string.
@@ -121,7 +126,48 @@ impl Api {
                     }
                 }
             }
-            (_, "/healthz" | "/api/status/series") => Reply::error(405, "GET only"),
+            ("GET" | "HEAD", "/api/status/daily") => {
+                let Some(range) = Range::parse(query_value(query, "range").unwrap_or("month"))
+                else {
+                    return Reply::error(400, "range must be week, month, quarter, year or all");
+                };
+                if let Some((at, body)) = self
+                    .daily
+                    .lock()
+                    .unwrap_or_else(|e| e.into_inner())
+                    .get(&range)
+                    && now - at < KEEP_SECS
+                {
+                    return Reply {
+                        status: 200,
+                        content_type: "application/json",
+                        body: body.clone(),
+                        max_age: KEEP_SECS,
+                    };
+                }
+                match store.daily(range, now) {
+                    Ok(d) => {
+                        let body = serde_json::to_vec(&d).unwrap_or_default();
+                        self.daily
+                            .lock()
+                            .unwrap_or_else(|e| e.into_inner())
+                            .insert(range, (now, body.clone()));
+                        Reply {
+                            status: 200,
+                            content_type: "application/json",
+                            body,
+                            max_age: KEEP_SECS,
+                        }
+                    }
+                    Err(e) => {
+                        eprintln!("daily {range:?}: {e}");
+                        Reply::error(500, "the history could not be read")
+                    }
+                }
+            }
+            (_, "/healthz" | "/api/status/series" | "/api/status/daily") => {
+                Reply::error(405, "GET only")
+            }
             _ => Reply::error(404, "not found"),
         }
     }

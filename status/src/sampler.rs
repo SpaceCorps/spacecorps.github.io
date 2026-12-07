@@ -44,18 +44,36 @@ fn describe(sample: &Sample) -> String {
     format!("{} {}", sample.ts, servers.join(" "))
 }
 
+/// Every how many looks the daily pilots are read (the game keeps its answer 5 minutes).
+pub const DAILY_EVERY: u64 = 10;
+
+/// One look at the game's daily pilots, recorded; the line for the log. A source that cannot be
+/// read (an older game without the route) changes nothing.
+pub fn daily_once(store: &mut Store, agent: &ureq::Agent, url: &str, ts: i64) -> String {
+    match source::fetch_daily(agent, url) {
+        Ok(days) => match store.record_daily(&days, ts) {
+            Ok(n) => format!("{ts} daily pilots: {n} days"),
+            Err(e) => format!("{ts} daily pilots could not be recorded: {e}"),
+        },
+        Err(why) => format!("{ts} daily pilots unreadable: {why}"),
+    }
+}
+
 /// Seconds to the next full minute.
 pub fn until_next_minute(now: i64) -> Duration {
     Duration::from_secs((60 - now.rem_euclid(60)) as u64)
 }
 
-/// Runs for ever: sample on the minute, prune about every hour.
-pub fn run(mut store: Store, url: String) -> ! {
+/// Runs for ever: sample on the minute, read the daily pilots every ten minutes, prune about every hour.
+pub fn run(mut store: Store, url: String, daily_url: String) -> ! {
     let agent = source::agent();
     let mut looks: u64 = 0;
     loop {
         println!("{}", sample_once(&mut store, &agent, &url));
         looks += 1;
+        if looks % DAILY_EVERY == 1 {
+            println!("{}", daily_once(&mut store, &agent, &daily_url, unix_now()));
+        }
         if looks % 60 == 1 {
             match store.prune(unix_now()) {
                 Ok(0) => {}

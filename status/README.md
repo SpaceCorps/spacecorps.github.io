@@ -14,6 +14,12 @@ Once a minute, on the minute, it reads the game's public server list, `GET https
 
 and a `total` row that sums all servers. From game 0.5.11 each row also carries the pilots by client, see [the split by client](#the-split-by-client). A pilot flying on Singapore or US East is connected to that node only (Home's station hub is closed while he flies), so the sum counts nobody twice. When Home itself cannot be read, a sample is still written: Home down, 0 online, and no rows for the nodes (they are only known through Home). The history shows the hole instead of skipping it.
 
+## Pilots per day
+
+Every ten minutes it also reads `GET https://play.spacecorps.xyz/api/servers/daily` (public, CORS `*`, kept 5 minutes on the game side): the number of **different pilots who played each UTC day**, for the last 400 days, today so far included. It is the game's own count (a pilot with a game connection to Home that day, the same rows as the admins' "Daily active pilots"), one number a day, nothing about any pilot. This is what tells how many people use the game, where `online` only says how many are on at the same time.
+
+The numbers go into `daily_pilots` (`day`, `pilots`, `ts`), kept for ever. A day is **never lowered**: the upsert keeps the larger number (today only grows while it lasts; a past day drops in the game only when an account is deleted, and the game itself keeps a year). Because the game answers 400 days at once, the first read fills the history back to when the game began counting, and a recorder that was down catches up on its next read. A game without the route (older than this) answers 404: nothing is written, the log says so.
+
 ## Storage and roll-ups
 
 Every sample goes into three resolutions at once (an upsert per tier, so each is always current and there is no roll-up job):
@@ -54,6 +60,17 @@ From game 0.5.11 every row of the server list has `onlineByPlatform`: `{"steam":
 
 The step is the finest of 1, 5, 30 and 120 minutes, 6 hours, 1 day and 1 week that keeps a series under 400 points over the part of the range that has data. A full install gets 5 minutes for a day, 30 minutes for a week, 2 hours for a month, 6 hours for 3 months and a day for a year or all time (a week beyond about 400 days).
 
+### Pilots per day
+
+`GET /api/status/daily?range=week|month|quarter|year|all` (default `month`; `day` reads as `week`), cached 30 s like the series:
+
+```json
+{ "range": "month", "from": 1794009600, "to": 1796515200, "since": 1762041600, "updated": 1796558400, "generated": 1796558430,
+  "days": [[1794009600, 158, 192.0], ..., [1796515200, 92, null]] }
+```
+
+Each point is `[t, pilots, avg7]`: `t` the start of the UTC day, `pilots` the different pilots that day, `avg7` the mean of that day and the six before it (read from the days before the window too), rounded to one decimal. `avg7` is `null` for today, which is not over, and where any of the seven days is unknown. `since` is the first day known, `updated` the last read of the game (`null`: never).
+
 ### By client
 
 `GET /api/status/series?range=...&by=platform` gives the same ranges split by client:
@@ -78,7 +95,7 @@ The step is the finest of 1, 5, 30 and 120 minutes, 6 hours, 1 day and 1 week th
 ## Run
 
 ```bash
-cargo test                      # 25 tests, no network (a local HTTP server stands in for the game)
+cargo test                      # 31 tests, no network (a local HTTP server stands in for the game)
 cargo clippy --all-targets -- -D warnings
 cargo run                       # records into /data/status.db unless STATUS_DB says otherwise
 docker build -t spacecorps-status . && docker run --rm -p 8090:8090 -v status-data:/data spacecorps-status
@@ -89,9 +106,10 @@ docker build -t spacecorps-status . && docker run --rm -p 8090:8090 -v status-da
 | `STATUS_DB` | `/data/status.db` | the SQLite file (WAL); put a volume under `/data` |
 | `STATUS_ADDR` | `0.0.0.0:8090` | where the read API listens |
 | `STATUS_SOURCE_URL` | `https://play.spacecorps.xyz/api/servers` | the server list to sample |
+| `STATUS_DAILY_URL` | `https://play.spacecorps.xyz/api/servers/daily` | the different pilots per day to read every ten minutes |
 | `STATUS_RECORD` | `on` | `off`: serve a database and sample nothing |
 
-To look at the chart before there is history, `cargo run --example seed_demo -- demo.db 400 60` writes 400 days of **synthetic** samples, the split by client for the last 60 days (third argument; 0 for none); serve them with `STATUS_RECORD=off STATUS_DB=demo.db` and never mix that file with a real one.
+To look at the chart before there is history, `cargo run --example seed_demo -- demo.db 400 60` writes 400 days of **synthetic** samples, the split by client for the last 60 days (third argument; 0 for none) and the pilots of every day; serve them with `STATUS_RECORD=off STATUS_DB=demo.db` and never mix that file with a real one.
 
 ## Deploy (Sliplane)
 

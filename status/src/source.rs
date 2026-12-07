@@ -15,6 +15,8 @@ use serde::Deserialize;
 use std::time::Duration;
 
 pub const DEFAULT_URL: &str = "https://play.spacecorps.xyz/api/servers";
+/// The game's count of different pilots per UTC day (`{"days": [[day start, pilots], ...], ...}`).
+pub const DEFAULT_DAILY_URL: &str = "https://play.spacecorps.xyz/api/servers/daily";
 const AGENT: &str = "spacecorps-status/0.1 (+https://spacecorps.tech/status.html)";
 
 #[derive(Deserialize)]
@@ -123,4 +125,26 @@ pub fn fetch(agent: &ureq::Agent, url: &str, ts: i64) -> Result<Sample, String> 
         .read_to_string()
         .map_err(|e| format!("{url}: {e}"))?;
     parse(&body, ts)
+}
+
+#[derive(Deserialize)]
+struct DailyList {
+    days: Vec<(i64, i64)>,
+}
+
+/// Reads the game's daily pilots: `(day start, pilots)`, oldest first.
+pub fn parse_daily(body: &str) -> Result<Vec<(i64, i64)>, String> {
+    let list: DailyList =
+        serde_json::from_str(body).map_err(|e| format!("not a list of days: {e}"))?;
+    Ok(list.days)
+}
+
+/// One look at the daily pilots.
+pub fn fetch_daily(agent: &ureq::Agent, url: &str) -> Result<Vec<(i64, i64)>, String> {
+    let mut res = agent.get(url).call().map_err(|e| format!("{url}: {e}"))?;
+    let body = res
+        .body_mut()
+        .read_to_string()
+        .map_err(|e| format!("{url}: {e}"))?;
+    parse_daily(&body)
 }
