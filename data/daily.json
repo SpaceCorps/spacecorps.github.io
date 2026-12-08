@@ -2,19 +2,19 @@
   "items": [
     {
       "site": "Game",
-      "title": "The Wraith: 14-Laser Battleship Guide, SpaceCorps 2027",
-      "link": "https://play.spacecorps.tech/blog/2026-12-06-wraith/",
-      "description": "The Wraith in SpaceCorps 2027: 256,000 hull, 14 lasers, 10 hull plate slots, how to research and craft it, its five designs and abilities, and the swarm built on it.",
+      "title": "SpaceCorps 2027 Compared: How It Stacks Up Against Every Major Space MMO",
+      "link": "https://play.spacecorps.tech/blog/2026-12-06-space-mmo-comparison/",
+      "description": "SpaceCorps 2027 against DarkOrbit, EVE Online, EVE Echoes, Elite Dangerous, Star Citizen, No Man&#x27;s Sky, Star Conflict and X4: one table, a fair verdict and a 1v1 article for each.",
       "date": "2026-12-06",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-06-wraith-og.jpg"
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-06-space-mmo-comparison-og.jpg"
     },
     {
       "site": "Game",
-      "title": "The Recipe Book in SpaceCorps 2027: What Every Item Takes",
-      "link": "https://play.spacecorps.tech/blog/2026-12-06-recipe-book/",
-      "description": "The SpaceCorps 2027 Recipe Book shows how to get any item as a chart, steps and a bill, and Builds turns a whole ship loadout into a cost with 15 presets.",
+      "title": "SpaceCorps 2027 vs DarkOrbit Reloaded: Two Click-to-Fly Space MMOs Compared",
+      "link": "https://play.spacecorps.tech/blog/2026-12-06-spacecorps-vs-darkorbit/",
+      "description": "SpaceCorps 2027 and DarkOrbit Reloaded side by side: companies, maps, ships, gates, PvP, platforms, seasons and how each one makes money. A fair, linked comparison.",
       "date": "2026-12-06",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-06-recipe-book-og.jpg"
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-06-spacecorps-vs-darkorbit-og.jpg"
     },
     {
       "site": "Engine",
