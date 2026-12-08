@@ -6,7 +6,23 @@
     <description>Notes from the build: the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software.</description>
     <language>en</language>
     <atom:link href="https://spacecorps.tech/blog/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Mon, 07 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Stack Overflow CLI: Search and Scrape in Rust</title>
+      <link>https://spacecorps.tech/blog/stackoverflow-cli-search-scrape-questions-answers-rust.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/stackoverflow-cli-search-scrape-questions-answers-rust.html</guid>
+      <pubDate>Tue, 08 Dec 2026 08:00:00 GMT</pubDate>
+      <category>CLI</category>
+      <description>A native Rust CLI that searches Stack Overflow questions by tag, scrapes tag pages and question URLs with answers via Apify, and prints YAML or JSON for agents.</description>
+    </item>
+    <item>
+      <title>Reddit CLI: Search and Scrape Reddit from Rust</title>
+      <link>https://spacecorps.tech/blog/reddit-cli-search-scrape-reddit-from-terminal.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/reddit-cli-search-scrape-reddit-from-terminal.html</guid>
+      <pubDate>Tue, 08 Dec 2026 08:00:00 GMT</pubDate>
+      <category>CLI</category>
+      <description>A native Rust CLI that searches Reddit posts, comments, communities and users and scrapes threads through Apify, with JSON output and exit codes for AI agents.</description>
+    </item>
     <item>
       <title>open-certify: Verifiable Certificates for LinkedIn</title>
       <link>https://spacecorps.tech/blog/open-certify-open-badges-linkedin-certificates-rust.html</link>

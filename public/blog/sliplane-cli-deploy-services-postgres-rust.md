@@ -87,8 +87,8 @@ Read the [repository](https://github.com/SpaceCorps/Sliplane-Cli) and the [proje
 
 ## More from the blog
 
+-   [Stack Overflow CLI: Search and Scrape in Rust](https://spacecorps.tech/blog/stackoverflow-cli-search-scrape-questions-answers-rust.html)
+-   [Reddit CLI: Search and Scrape Reddit from Rust](https://spacecorps.tech/blog/reddit-cli-search-scrape-reddit-from-terminal.html)
 -   [Cloudflare CLI: DNS, Zones and Cache Purge in Rust](https://spacecorps.tech/blog/cloudflare-cli-dns-zones-cache-purge-rust.html)
 -   [Spaceship CLI: Domains, DNS and Hosting from a Terminal](https://spacecorps.tech/blog/spaceship-cli-domains-dns-hosting-rust.html)
 -   [AI Agent Job Search CLI: open-apply for Claude Code](https://spacecorps.tech/blog/ai-agent-job-search-cli-open-apply.html)
--   [Loopia CLI: Manage Domains and DNS Records in Rust](https://spacecorps.tech/blog/loopia-cli-dns-records-rust.html)
--   [Gmail CLI: Search, Threads and Drafts for AI Agents](https://spacecorps.tech/blog/gmail-cli-rust-search-drafts-ai-agents.html)

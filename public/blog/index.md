@@ -2,13 +2,25 @@
 title: "Blog | SpaceCorps"
 description: "Notes from the build: the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software."
 canonical: "https://spacecorps.tech/blog/"
-updated: "2026-12-07"
+updated: "2026-12-08"
 ---
 
 # Notes from the build.
 
 Games, engines and the Rust that holds them together.
 
+-   CLI8 Dec 2026
+    
+    ## [Stack Overflow CLI: Search and Scrape in Rust](https://spacecorps.tech/blog/stackoverflow-cli-search-scrape-questions-answers-rust.html)
+    
+    A native Rust CLI that searches Stack Overflow questions by tag, scrapes tag pages and question URLs with answers via Apify, and prints YAML or JSON for agents.
+    
+-   CLI8 Dec 2026
+    
+    ## [Reddit CLI: Search and Scrape Reddit from Rust](https://spacecorps.tech/blog/reddit-cli-search-scrape-reddit-from-terminal.html)
+    
+    A native Rust CLI that searches Reddit posts, comments, communities and users and scrapes threads through Apify, with JSON output and exit codes for AI agents.
+    
 -   Open source7 Dec 2026
     
     ## [open-certify: Verifiable Certificates for LinkedIn](https://spacecorps.tech/blog/open-certify-open-badges-linkedin-certificates-rust.html)
