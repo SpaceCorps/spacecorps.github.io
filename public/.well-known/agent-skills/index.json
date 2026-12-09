@@ -6,7 +6,7 @@
       "type": "skill-md",
       "description": "Find and use SpaceCorps resources: call the spaceemit electron emission REST API, pick and install a SpaceCorps Rust CLI, and look up the SpaceCorps 2027 game, the Space3d engine and obop.",
       "url": "https://spacecorps.tech/.well-known/agent-skills/spacecorps/SKILL.md",
-      "digest": "sha256:f5c2529d01431c6d96d267cde0b83eb873d09ea56d7e2848cd29d2433ecfb1f4"
+      "digest": "sha256:141e311efdd1e7ae744796b873ffc62d781ce0e2cada09fe3cde1b78ded26467"
     }
   ]
 }

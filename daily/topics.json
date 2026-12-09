@@ -103,7 +103,8 @@
    "id": "swindle",
    "repo": "swindle-releases",
    "tag": "Game",
-   "angle": "Swindle: an on-device-AI trading game for Mac"
+   "angle": "Swindle: an on-device-AI trading game for Mac",
+   "card": "A top-down pixel-art trading game for Mac. 100 days, one debt, and vendors played by Apple's on-device Foundation Models. Release 0.1.0."
   },
   {
    "id": "open-certify",

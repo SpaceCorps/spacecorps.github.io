@@ -11,8 +11,13 @@
   "open-apply": "2026-12-05",
   "open-certify": "2026-12-07",
   "open-glass": "2026-12-05",
+  "reddit-cli": "2026-12-08",
   "sliplane-cli": "2026-12-06",
+  "space3d": "2026-10-16",
   "spaceship-cli": "2026-12-05",
-  "storybook": "2026-12-05"
+  "stackoverflow-cli": "2026-12-08",
+  "storybook": "2026-12-05",
+  "swindle": "2026-12-09",
+  "tiktok-cli": "2026-12-09"
  }
 }
