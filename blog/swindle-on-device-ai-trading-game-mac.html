@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Swindle: A Mac Trading Game with On-Device AI Vendors | SpaceCorps Blog</title>
+    <meta name="description" content="Swindle is a top-down pixel-art trading game for Mac with vendors played by Apple on-device Foundation Models. What 0.1.0 needs, how to install it and what is missing." />
+    <link rel="canonical" href="https://spacecorps.tech/blog/swindle-on-device-ai-trading-game-mac.html" />
+    <meta name="theme-color" content="#04070a" />
+    <meta property="og:site_name" content="SpaceCorps" />
+    <meta property="og:title" content="Swindle: A Mac Trading Game with On-Device AI Vendors | SpaceCorps Blog" />
+    <meta property="og:description" content="Swindle is a top-down pixel-art trading game for Mac with vendors played by Apple on-device Foundation Models. What 0.1.0 needs, how to install it and what is missing." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://spacecorps.tech/blog/swindle-on-device-ai-trading-game-mac.html" />
+    <meta property="og:image" content="https://spacecorps.tech/blog/media/2026-12-09-swindle.webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="article:published_time" content="2026-12-09" />
+    <meta property="article:author" content="SpaceCorps" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Swindle: A Mac Trading Game with On-Device AI Vendors | SpaceCorps Blog" />
+    <meta name="twitter:description" content="Swindle is a top-down pixel-art trading game for Mac with vendors played by Apple on-device Foundation Models. What 0.1.0 needs, how to install it and what is missing." />
+    <meta name="twitter:image" content="https://spacecorps.tech/blog/media/2026-12-09-swindle.webp" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="text/markdown" href="/blog/swindle-on-device-ai-trading-game-mac.md" />
+    <link rel="alternate" type="application/rss+xml" title="SpaceCorps Blog" href="/blog/feed.xml" />
+    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>try{var t=localStorage.getItem("sc-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}</script>
+    <script type="module" src="/src/main.js"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://spacecorps.tech/blog/swindle-on-device-ai-trading-game-mac.html#post","url":"https://spacecorps.tech/blog/swindle-on-device-ai-trading-game-mac.html","headline":"Swindle: A Mac Trading Game with On-Device AI Vendors","description":"Swindle is a top-down pixel-art trading game for Mac with vendors played by Apple on-device Foundation Models. What 0.1.0 needs, how to install it and what is missing.","datePublished":"2026-12-09","dateModified":"2026-12-09","inLanguage":"en","keywords":"Swindle game, on-device AI game, Apple Foundation Models game, AI NPC trading game, Mac pixel-art game, Apple Intelligence game, LLM vendors, SpaceCorps","image":"https://spacecorps.tech/blog/media/2026-12-09-swindle.webp","author":{"@id":"https://spacecorps.tech/#org"},"publisher":{"@id":"https://spacecorps.tech/#org"},"mainEntityOfPage":"https://spacecorps.tech/blog/swindle-on-device-ai-trading-game-mac.html","isPartOf":{"@id":"https://spacecorps.tech/blog/#blog"},"articleSection":"Game"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://spacecorps.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://spacecorps.tech/blog/"},{"@type":"ListItem","position":3,"name":"Swindle: A Mac Trading Game with On-Device AI Vendors","item":"https://spacecorps.tech/blog/swindle-on-device-ai-trading-game-mac.html"}]}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav"><div class="wrap">
+      <a class="brand" href="/" aria-label="SpaceCorps home"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="crescent"><rect width="64" height="64" fill="#fff"/><circle cx="39" cy="27" r="19" fill="#000"/></mask></defs><circle cx="29" cy="35" r="23" fill="#00cc92" mask="url(#crescent)"/><path d="M5 47C21 60 52 53 58 23" fill="none" stroke="#00cc92" stroke-width="3.4" stroke-linecap="round"/><circle cx="57" cy="17" r="5.6" fill="currentColor"/></svg><span>Space<b>Corps</b></span></a>
+      <nav class="nav-links" aria-label="Main"><a href="/#products">Products</a><a href="/#open-source">Open source</a><a href="/#design-system">Design system</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+      <a class="btn sm cta-sm" href="https://play.spacecorps.tech/">Play free</a>
+      <button class="icon-btn theme-btn" type="button" aria-label="Toggle dark mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <details class="menu"><summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="panel" aria-label="Main (mobile)"><a href="/#products">Products</a><a href="/#open-source">Open source</a><a href="/#design-system">Design system</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://play.spacecorps.tech/">Play SpaceCorps 2027</a></nav></details>
+    </div></header>
+    <main id="main">
+      <article class="post"><a href="/blog/" class="back">&larr; SpaceCorps Blog</a><h1>Swindle: A Mac Trading Game with On-Device AI Vendors</h1><p class="meta">SpaceCorps · <time datetime="2026-12-09">9 December 2026</time> · Game</p>
+<figure class="figure"><img src="media/2026-12-09-swindle.webp" width="1200" height="630" alt="A card for Swindle: a top-down pixel-art trading game for Mac with vendors played by Apple's on-device Foundation Models, release 0.1.0" fetchpriority="high" /><figcaption>A card for Swindle: a top-down pixel-art trading game for Mac with vendors played by Apple's on-device Foundation Models, release 0.1.0</figcaption></figure>
+<p>Swindle is a top-down pixel-art trading game for the Mac in which the bazaar&#39;s vendors are played by an AI model that runs on your own machine. Its tagline is &quot;100 days. One debt. Every word for sale.&quot; The first public release is <a href="https://github.com/SpaceCorps/swindle-releases/releases/tag/v0.1.0">Swindle 0.1.0</a> of 26 September 2026, published through the <a href="https://github.com/SpaceCorps/swindle-releases">swindle-releases</a> repository, which holds downloads only. This post sticks to what that README, the release notes and the <a href="https://spacecorps.tech/">SpaceCorps site</a> say: the game is early, and there is no source code to read in that repository.</p>
+<p><img src="media/swindle-on-device-ai-trading-game-mac-2.webp" alt="A facts table for Swindle 0.1.0 drawn from the release page"></p>
+<p>The table is drawn for this article from the release page. It is not a screenshot of the game, because the repository publishes none.</p>
+<h2>What is Swindle?</h2>
+<p>According to the <a href="https://github.com/SpaceCorps/swindle-releases/blob/main/README.md">README</a>, Swindle is a top-down pixel-art trading game from SpaceCorps. The vendors are played by Apple&#39;s on-device Foundation Models, &quot;so they talk, haggle, remember and judge your lies in character, with nothing leaving the device.&quot; The <a href="https://spacecorps.tech/#products">SpaceCorps home page</a> gives the shape of a run: a trading game with on-device AI characters, where you have 100 days to hit a quota in a bazaar of LLM-driven characters. Nothing more about the rules, the map or the goods is published, so this post does not guess.</p>
+<h2>Why run the vendors on the device?</h2>
+<p>Most games with talking characters call a cloud model. Swindle takes the other route: Apple&#39;s <a href="https://developer.apple.com/documentation/foundationmodels">Foundation Models framework</a> gives apps access to the model that ships with Apple Intelligence, and the README states the consequence plainly, nothing leaves the device. For a game built around bargaining and lying that has practical meaning. What you type to a vendor stays on your Mac, according to the README.</p>
+<p>Apple presents the framework in its developer sessions, including this one on what is new:</p>
+<figure class="figure">
+<iframe src="https://www.youtube-nocookie.com/embed/Xrv8m_EHCbg" title="WWDC26: What's new in the Foundation Models framework, by Apple Developer" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<figcaption>WWDC26: What's new in the Foundation Models framework, by Apple Developer. A third-party video about the platform, not about Swindle itself.</figcaption>
+</figure><h2>What do I need to play it?</h2>
+<p>The README lists the requirements:</p>
+<ul>
+<li>macOS 27 or later on Apple silicon.</li>
+<li>Apple Intelligence turned on for the on-device vendors. Without it, scripted vendors play, and the release notes say the title screen tells you so.</li>
+<li>iPhone and iPad: coming later.</li>
+</ul>
+<p>The Mac build is a single archive, <code>swindle-v0.1.0-macos-arm64.tar.gz</code>, about 10.7 MB, which contains <code>Swindle.app</code>. There is no Intel Mac or Windows build in the release.</p>
+<p><img src="media/swindle-on-device-ai-trading-game-mac-3.webp" alt="A diagram of who plays the vendors in Swindle with Apple Intelligence on and off, drawn for this article"></p>
+<p>This is a diagram of the README&#39;s description, not a screenshot. It shows the two modes the release notes describe.</p>
+<h2>How do I install it?</h2>
+<p>The README gives two places to get the game: <a href="https://hangar.sliplane.app">Hangar</a> or the <a href="https://github.com/SpaceCorps/swindle-releases/releases">Releases page</a>. Download the archive, unpack it and open <code>Swindle.app</code>. The README also warns about the first launch: the Mac build is not notarized yet, so macOS blocks it the first time. Open the app once, go to System Settings, then Privacy &amp; Security, and click <strong>Open Anyway</strong> next to &quot;Swindle was blocked&quot;. That is a normal macOS path for software that is not notarized, and it is a real cost of an early build, so only do it if you trust the source. The only source this post vouches for is the SpaceCorps repository above.</p>
+<h2>What is the technology behind the AI characters?</h2>
+<p>The Swindle repository does not describe its internals. The SpaceCorps home page does list a second project next to Swindle: <a href="https://github.com/SpaceCorps/open-apple-models">open-apple-models</a>, described as agentic tool calling for Apple Foundation Models, as a Swift package, a command-line tool and an OpenAI-compatible server for on-device game AI, NPC dialogue and decisions. Its <a href="https://github.com/SpaceCorps/open-apple-models/blob/main/README.md">README</a> is a good picture of what is possible with the framework. It explains that the small on-device model needs steering to call tools reliably, it offers NPC personas with memory and a relationship score, and it picks decisions from a fixed list of options. It is marked pre-release, with measurements only from macOS 27 on an Apple silicon Mac. Whether Swindle uses it is not stated in the Swindle repository, so read the two as related projects, not as one product.</p>
+<h2>What is early or missing?</h2>
+<p>Be clear about the state of 0.1.0. The build is not notarized. It runs on Apple silicon Macs with macOS 27 or later only. iPhone and iPad versions are announced as coming later, with no date. The repository has no source, no screenshots and no changelog beyond the first release note, and this post has not played the game or measured it, so it makes no claim about how good the vendors&#39; haggling is. What exists today is a release you can download and try.</p>
+<h2>Where does it fit in SpaceCorps?</h2>
+<p>SpaceCorps builds games, a game engine and tools in Rust. The multiplayer space game <a href="/blog/spacecorps-2027.html">SpaceCorps 2027</a> runs on the in-house engine described in <a href="/blog/space3d-engine.html">Space3d: a Rust 3D engine built for AI agents</a>; Swindle is a separate, Mac-only game built around Apple&#39;s on-device model. Both have a place on the <a href="https://play.spacecorps.tech/blog/">game blog</a> and the <a href="https://space3d.dev/blog/">engine blog</a>. If you like the idea of software that agents and people both operate, the same company&#39;s command-line tools such as the <a href="/blog/gmail-cli-rust-search-drafts-ai-agents.html">Gmail CLI</a> follow it.</p>
+<h2>Questions people ask</h2>
+<h3>Does Swindle need an internet connection?</h3>
+<p>The README says the vendors run on-device and nothing leaves the device. It does not say whether the download or any other feature needs a connection, so check the release page.</p>
+<h3>Can I play without Apple Intelligence?</h3>
+<p>Yes, in a reduced form: scripted vendors play instead, and the title screen says so.</p>
+<h3>Is Swindle on iPhone or iPad?</h3>
+<p>Not yet. The README says iPhone and iPad are coming later.</p>
+<h2>Try it</h2>
+<p>Get the build from the <a href="https://github.com/SpaceCorps/swindle-releases/releases">Releases page</a> or <a href="https://hangar.sliplane.app">Hangar</a>, read the <a href="https://github.com/SpaceCorps/swindle-releases/blob/main/README.md">README</a>, and see the <a href="https://github.com/SpaceCorps/open-apple-models/blob/main/docs/RESEARCH.md">open-apple-models research notes</a> for the framework behind it all. Apple&#39;s own page on <a href="https://www.apple.com/apple-intelligence/">Apple Intelligence</a> explains what the setting enables.</p>
+
+      <aside class="related"><h2>More from the blog</h2><ul><li><a href="/blog/spacecorps-2027.html">SpaceCorps 2027 is out: a free space MMO built on our own engine</a></li><li><a href="/blog/tiktok-cli-scrape-tiktok-profiles-hashtags-rust.html">TikTok CLI: Scrape TikTok Profiles and Hashtags in Rust</a></li><li><a href="/blog/stackoverflow-cli-search-scrape-questions-answers-rust.html">Stack Overflow CLI: Search and Scrape in Rust</a></li><li><a href="/blog/reddit-cli-search-scrape-reddit-from-terminal.html">Reddit CLI: Search and Scrape Reddit from Rust</a></li><li><a href="/blog/open-certify-open-badges-linkedin-certificates-rust.html">open-certify: Verifiable Certificates for LinkedIn</a></li></ul></aside>
+      </article>
+    </main>
+    <footer class="site"><div class="wrap">
+      <div class="foot">
+        <div class="about"><a class="brand" href="/" aria-label="SpaceCorps home"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="crescent"><rect width="64" height="64" fill="#fff"/><circle cx="39" cy="27" r="19" fill="#000"/></mask></defs><circle cx="29" cy="35" r="23" fill="#00cc92" mask="url(#crescent)"/><path d="M5 47C21 60 52 53 58 23" fill="none" stroke="#00cc92" stroke-width="3.4" stroke-linecap="round"/><circle cx="57" cy="17" r="5.6" fill="currentColor"/></svg><span>Space<b>Corps</b></span></a><p>SpaceCorps Technology AB. A small Swedish studio building games, a game engine, business software and developer tools in Rust.</p></div>
+        <div><p class="fh">Products</p><ul><li><a href="https://play.spacecorps.tech/">SpaceCorps 2027</a></li><li><a href="https://space3d.dev/">Space3d</a></li><li><a href="https://obop.dev/">obop</a></li><li><a href="https://github.com/SpaceCorps/swindle-releases/releases">Swindle</a></li></ul></div>
+        <div><p class="fh">Build</p><ul><li><a href="/#open-source">Rust CLI tools</a></li><li><a href="https://storybook.spacecorps.tech">Design system</a></li><li><a href="/developers.html">Developers and API</a></li><li><a href="https://github.com/SpaceCorps">GitHub</a></li><li><a href="/blog/">Blog</a></li></ul></div>
+        <div><p class="fh">Company</p><ul><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul></div>
+        <div><p class="fh">Reach us</p><ul><li><a href="mailto:hello@spacecorpstechnology.com">hello@spacecorpstechnology.com</a></li><li><a href="mailto:security@spacecorpstechnology.com">security@spacecorpstechnology.com</a></li><li><a href="https://discord.gg/VjW67tkrTb">Discord</a></li></ul></div>
+      </div>
+      <div class="legal"><span>&copy; 2026 SpaceCorps Technology AB, Sweden</span><span>No cookies. No trackers. No third-party requests.</span></div>
+    </div></footer>
+  </body>
+</html>
