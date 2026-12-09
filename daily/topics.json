@@ -119,6 +119,675 @@
    "tag": "Certification",
    "angle": "The obop Certified Package Developer certification: what it proves, how it is earned and how it is verified",
    "card": "Proof that you shipped a real obop package: one model, the same commands over CLI, REST and MCP, a rehearsed migration and agent approvals."
+  },
+  {
+   "id": "open-apple-models",
+   "repo": "open-apple-models",
+   "repos": [],
+   "tag": "Open source",
+   "tags": [
+    "Swift",
+    "Apple Intelligence",
+    "tool calling",
+    "on-device AI",
+    "CLI"
+   ],
+   "angle": "Real tool calls from Apple's on-device Foundation Models: why fm serve and the Swift loop fall short, and how the oam CLI, OpenAI-compatible server and steering fix it",
+   "card": "Tool calling, agent loops and game AI for Apple's on-device Foundation Models: a Swift package, the oam CLI and an OpenAI-compatible server. Pre-release.",
+   "sources": [
+    "https://github.com/SpaceCorps/open-apple-models",
+    "https://github.com/SpaceCorps/open-apple-models/blob/main/README.md",
+    "https://github.com/SpaceCorps/open-apple-models/blob/main/docs/RESEARCH.md",
+    "https://github.com/SpaceCorps/open-apple-models/blob/main/docs/CLI.md",
+    "https://github.com/SpaceCorps/open-apple-models/blob/main/docs/SERVER.md",
+    "https://github.com/SpaceCorps/open-apple-models/blob/main/docs/ARCHITECTURE.md",
+    "https://github.com/SpaceCorps/open-apple-models/blob/main/docs/PROTOCOL.md",
+    "https://spacecorps.github.io/open-apple-models/",
+    "https://developer.apple.com/apple-intelligence/acceptable-use-requirements-for-the-foundation-models-framework/"
+   ],
+   "images": [
+    "https://raw.githubusercontent.com/SpaceCorps/open-apple-models/main/docs/og-image.png"
+   ],
+   "video": "https://developer.apple.com/videos/play/wwdc2025/286/",
+   "video_title": "Meet the Foundation Models framework, Apple WWDC25 session 286",
+   "facts": "README: pre-release, no tagged releases (depend on main), library reports 0.1.0, protocol v1.0, OS 27 required, MIT. RESEARCH.md measured fm serve returning 0 of 54 tool-call requests and .required looping 40+ calls (3 of 3 runs); oam steers each model step separately. Measurements on macOS 27 Apple silicon only; nothing measured on iPhone/iPad/Vision Pro. Say so."
+  },
+  {
+   "id": "open-apple-models-npc",
+   "repo": "open-apple-models",
+   "tag": "Game",
+   "tags": [
+    "NPC dialogue",
+    "game AI",
+    "Swift",
+    "on-device AI",
+    "Space3d"
+   ],
+   "angle": "Game AI on a 3B on-device model: grounded NPC dialogue, DecisionEngine and ContentGenerator, and how a game engine executes the tools",
+   "card": "NPC dialogue, decisions and content generation on Apple's on-device model: a grounded shopkeeper, guardrail fallbacks and engine-executed tools.",
+   "sources": [
+    "https://github.com/SpaceCorps/open-apple-models/blob/main/docs/GAMES.md",
+    "https://github.com/SpaceCorps/open-apple-models/blob/main/README.md",
+    "https://github.com/SpaceCorps/open-apple-models/blob/main/docs/PROTOCOL.md",
+    "https://github.com/SpaceCorps/open-apple-models/blob/main/docs/ARCHITECTURE.md",
+    "https://github.com/SpaceCorps/open-apple-models/blob/main/bindings/README.md",
+    "https://github.com/SpaceCorps/open-apple-models",
+    "https://github.com/SpaceCorps/open-android-models",
+    "https://spacecorps.github.io/open-apple-models/",
+    "https://space3d.dev/blog/",
+    "https://play.spacecorps.tech/blog/"
+   ],
+   "images": [
+    "https://raw.githubusercontent.com/SpaceCorps/open-apple-models/main/docs/og-image.png"
+   ],
+   "video": "https://developer.apple.com/videos/play/wwdc2025/301/",
+   "video_title": "Deep dive into the Foundation Models framework, Apple WWDC25 session 301",
+   "facts": "docs/GAMES.md sections: WorldState, Persona, NPC (turns, grounding policy, streaming, external tools, memory and relationship, automatic context management, guardrail fallbacks, barks, save and restore), DecisionEngine, ContentGenerator, prompting tips for the ~3B model, measured performance. README demo: swift run oam demo tavern (innkeeper Mira). Do not repeat the tool-calling post; link to it. Link the Swindle post for a shipped on-device-AI game.",
+   "repos": []
+  },
+  {
+   "id": "open-android-models",
+   "repo": "open-android-models",
+   "tag": "Open source",
+   "tags": [
+    "Kotlin",
+    "Android",
+    "Gemini Nano",
+    "AICore",
+    "on-device AI"
+   ],
+   "angle": "Tool calling on Gemini Nano, which has none: step envelopes, repair, and why the library is honestly marked not yet run on AICore hardware",
+   "card": "Agentic tool calling, NPCs and decisions on Android's on-device Gemini Nano via ML Kit GenAI, the sibling of open-apple-models. Pre-release.",
+   "sources": [
+    "https://github.com/SpaceCorps/open-android-models",
+    "https://github.com/SpaceCorps/open-android-models/blob/main/README.md",
+    "https://github.com/SpaceCorps/open-android-models/blob/main/docs/DESIGN.md",
+    "https://github.com/SpaceCorps/open-android-models/blob/main/docs/PROTOCOL.md",
+    "https://github.com/SpaceCorps/open-apple-models",
+    "https://developers.google.com/ml-kit/genai-terms",
+    "https://developers.google.com/ml-kit/genai",
+    "https://developer.android.com/ai/gemini-nano"
+   ],
+   "images": [],
+   "video": "https://www.youtube.com/watch?v=PoqJh_60Wrw",
+   "video_title": "ML Kit's GenAI Prompt API, Android Developers",
+   "facts": "README: 0.1.0-SNAPSHOT, pre-release, NOT yet run on a Gemini Nano device (JVM scripted model; tuned against Apple ~3B proxy via oam serve), nothing on a remote Maven repo, MIT. ML Kit GenAI terms prohibit services directed at under-18s: state it prominently. Modules oam-core, oam-game, oam-mlkit; OamJni bridge; ScriptedLanguageModel, OpenAICompatibleModel. No image assets in repo: use the generated card. Verify the two Google URLs before publishing.",
+   "repos": []
+  },
+  {
+   "id": "spacemd-molecular-dynamics",
+   "repo": "Space3d-Molecular",
+   "tag": "Open source",
+   "tags": [
+    "molecular dynamics",
+    "Rust",
+    "simulation",
+    "Space3d",
+    "nanotip"
+   ],
+   "angle": "Running molecular dynamics with spacemd and watching it live in molviewer: the input format, reports and the coupled spacetip nanotip run (not the emission API, which has its own post)",
+   "card": "Molecular dynamics in Rust: spacemd runs crystals, liquids and metals, spacetip heats a nanotip with its own emission, molviewer shows it live on Space3d.",
+   "sources": [
+    "https://github.com/SpaceCorps/Space3d-Molecular",
+    "https://github.com/SpaceCorps/Space3d-Molecular/blob/main/README.md",
+    "https://github.com/SpaceCorps/Space3d-Molecular/blob/main/docs/md-input.md",
+    "https://github.com/SpaceCorps/Space3d-Molecular/blob/main/docs/md-reports.md",
+    "https://github.com/SpaceCorps/Space3d-Molecular/blob/main/docs/tip.md",
+    "https://github.com/SpaceCorps/Space3d-Molecular/tree/main/examples/md",
+    "https://spacecorps-registry.sliplane.app",
+    "/blog/getelec-spaceemit.html",
+    "/blog/space3d-engine.html",
+    "https://space3d.dev/blog/"
+   ],
+   "images": [
+    "https://raw.githubusercontent.com/SpaceCorps/Space3d-Molecular/main/assets/molviewer-tip.png",
+    "https://raw.githubusercontent.com/SpaceCorps/Space3d-Molecular/main/assets/molviewer-cu.png",
+    "https://raw.githubusercontent.com/SpaceCorps/Space3d-Molecular/main/assets/molviewer-argon.png"
+   ],
+   "video": "https://www.youtube.com/watch?v=veBZYlD6AF4",
+   "video_title": "Molecular Dynamics in 5 Minutes, MD Simulators",
+   "facts": "Public interface repo only: engines are Rust crates/binaries from the SpaceCorps registry, source not in repo; licence NOASSERTION so do not say open source or MIT. Commands: spacemd example tip > tip.json; spacemd tip tip.json -o tip-out (27k-atom Cu tip, 4 V/nm, ~15 s on 16 cores per README). x86_64 binaries need AVX2. Link, do not repeat, the getelec-spaceemit post.",
+   "repos": []
+  },
+  {
+   "id": "open-agents",
+   "repo": "open-agents",
+   "tag": "CLI",
+   "tags": [
+    "AI agents",
+    "Claude Code",
+    "Codex",
+    "promptware",
+    "Rust"
+   ],
+   "angle": "One interface over seven coding-agent CLIs, and promptware: agent memory that survives the run and is edited as prose",
+   "card": "Drive claude, codex, gemini, opencode, copilot, agy or any OpenAI-compatible proxy from one CLI, with promptware memory the agent writes itself.",
+   "sources": [
+    "https://github.com/SpaceCorps/open-agents",
+    "https://github.com/SpaceCorps/open-agents/blob/main/README.md",
+    "https://github.com/SpaceCorps/open-browser",
+    "https://claude.com/claude-code",
+    "https://github.com/SpaceCorps/brainwares",
+    "https://github.com/openai/codex",
+    "https://github.com/google-gemini/gemini-cli",
+    "https://opencode.ai",
+    "https://github.com/github/copilot-cli",
+    "/blog/ai-agent-job-search-cli-open-apply.html",
+    "/blog/transfer-claude-code-sessions-between-accounts.html"
+   ],
+   "images": [],
+   "video": "https://www.youtube.com/watch?v=mHkK1EKT3ns",
+   "video_title": "Give Your Coding Agents a Brain, Coding Crash Courses",
+   "facts": "Install: cargo install --git https://github.com/SpaceCorps/open-agents open-agents-cli; oa doctor; oa run --promptware=Reflect '...'. Promptware = folder with Program.md, Memory/, Tools/ compiled into one immutable prompt; reflection is prompt-driven, nothing in the repo scores or expires memories. No releases, licence not declared on GitHub (NOASSERTION): do not claim a licence. Commands oa runs list/logs/cancel, --detach, --dry-run, --json.",
+   "repos": []
+  },
+  {
+   "id": "open-browser",
+   "repo": "open-browser",
+   "tag": "CLI",
+   "tags": [
+    "browser automation",
+    "AI agents",
+    "Chrome",
+    "Rust",
+    "Tauri"
+   ],
+   "angle": "Give an agent a real, logged-in Chrome with one shell command per browser capability: sessions, fleets, automations and the three surfaces from one declaration",
+   "card": "Agentic browser automation in Rust: 24 commands, persistent Chrome profiles, fleets of agents and a web UI, all generated from one action registry.",
+   "sources": [
+    "https://github.com/SpaceCorps/open-browser",
+    "https://github.com/SpaceCorps/open-browser/blob/main/README.md",
+    "https://github.com/SpaceCorps/open-browser/blob/main/apps/web/README.md",
+    "https://github.com/SpaceCorps/open-agents",
+    "https://github.com/SpaceCorps/open-browser/tree/main/crates/open-browser-core/src/actions",
+    "https://tauri.app",
+    "/blog/gmail-cli-rust-search-drafts-ai-agents.html"
+   ],
+   "images": [],
+   "video": "https://www.youtube.com/watch?v=Wm6-B5sgCl8",
+   "video_title": "Give Your Coding Agent a Real Browser (Chrome DevTools MCP), CLI Stack",
+   "facts": "README: ob doctor; ob session start --headed; ob agent run '...'; 24 actions listed by ob actions list; ob agent run -n 12 starts twelve agents; ob serve on 127.0.0.1:8787; the repo never calls a model, it shells out to open-agents. Profile dir ~/.open-browser/profiles/<session>/ holds real cookies: stress the security note. Licence NOASSERTION. No images: icons only, use the generated card.",
+   "repos": []
+  },
+  {
+   "id": "brainwares",
+   "repo": "brainwares",
+   "tag": "CLI",
+   "tags": [
+    "AI agents",
+    "memory",
+    "markdown",
+    "Rust",
+    "knowledge graph"
+   ],
+   "angle": "Obsidian-style linked markdown memory for coding agents that flags a memory OUTDATED when the code it describes changes",
+   "card": "A memory vault for code: [[wiki-linked]] markdown notes tied to file hashes, so memories go OUTDATED when the code changes. Rust CLI, MIT.",
+   "sources": [
+    "https://github.com/SpaceCorps/brainwares",
+    "https://github.com/SpaceCorps/brainwares/blob/main/README.md",
+    "https://github.com/SpaceCorps/open-agents",
+    "https://github.com/SpaceCorps/open-browser",
+    "https://obsidian.md",
+    "https://help.obsidian.md/links",
+    "/blog/ai-agent-job-search-cli-open-apply.html"
+   ],
+   "images": [],
+   "video": "https://www.youtube.com/watch?v=BgXYKWMau04",
+   "video_title": "How to See Backlinks in Obsidian, Lvl 99 TechSkillz",
+   "facts": "Commands: bw init, status, add, link, update, shake, query, read, compile, integrate, doctor, ui, index. Vault .brainwares/ with config.json, memories/, programs/, logs/. Frontmatter references path + hash. Build from source with cargo build --release; no releases. MIT. No images.",
+   "repos": []
+  },
+  {
+   "id": "github-issue-importer",
+   "repo": "Github-Issue-Importer",
+   "tag": "CLI",
+   "tags": [
+    "GitHub",
+    "issues",
+    "Rust",
+    "CLI",
+    "project management"
+   ],
+   "angle": "Bulk-importing GitHub issues from YAML or JSON without duplicates: validate, dry-run, import-log idempotency and multi-account safety",
+   "card": "Import issues from YAML or JSON into GitHub repositories, idempotently: validate first, dry-run, then re-run safely. Native Rust CLI, MIT, v1.0.0.",
+   "sources": [
+    "https://github.com/SpaceCorps/Github-Issue-Importer",
+    "https://github.com/SpaceCorps/Github-Issue-Importer/blob/main/README.md",
+    "https://spacecorps.github.io/Github-Issue-Importer/",
+    "https://github.com/SpaceCorps/Github-Issue-Importer/releases/tag/v1.0.0",
+    "https://github.com/SpaceCorps/Github-Issue-Importer/blob/main/docs/index.md",
+    "https://github.com/nielsbosma/GithubIssueImporter",
+    "https://docs.github.com/en/rest/issues/issues",
+    "https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work",
+    "/blog/sliplane-cli-deploy-services-postgres-rust.html"
+   ],
+   "images": [
+    "https://raw.githubusercontent.com/SpaceCorps/Github-Issue-Importer/main/docs/og-image.png"
+   ],
+   "video": "https://www.youtube.com/watch?v=FTJJdsQdV8U",
+   "video_title": "How to Create Milestones in Github, JOSHUA",
+   "facts": "Binary gh-issue-import; validate -f issues.yaml, import issues.yaml --repo owner/repo -a work --dry-run; import-log.json prevents duplicates on re-run; mutating calls require --account; exit codes 0..5 and error envelope on stderr. Ported from nielsbosma/GithubIssueImporter. v1.0.0 published 2026-09-24.",
+   "repos": []
+  },
+  {
+   "id": "namecheap-cli",
+   "repo": "namecheap-cli",
+   "tag": "CLI",
+   "tags": [
+    "Namecheap",
+    "DNS",
+    "domains",
+    "Rust",
+    "CLI"
+   ],
+   "angle": "Namecheap from the terminal: the API IP-whitelist gotcha, availability checks, host records and the sandbox",
+   "card": "Check domain availability, manage DNS host records and nameservers at Namecheap from a fast Rust CLI, with JSON output and a sandbox mode.",
+   "sources": [
+    "https://github.com/SpaceCorps/namecheap-cli",
+    "https://github.com/SpaceCorps/namecheap-cli/blob/main/README.md",
+    "https://github.com/SpaceCorps/namecheap-cli/releases/tag/v1.0.0",
+    "https://www.namecheap.com/support/api/intro/",
+    "https://www.namecheap.com/support/api/methods/",
+    "/blog/spaceship-cli-domains-dns-hosting-rust.html",
+    "/blog/cloudflare-cli-dns-zones-cache-purge-rust.html",
+    "/blog/loopia-cli-dns-records-rust.html"
+   ],
+   "images": [],
+   "video": "https://www.youtube.com/watch?v=022sjge1pQM",
+   "video_title": "How to Add DNS Records in Namecheap (A, CNAME, TXT), Checkmark Academy",
+   "facts": "Needs API user, API key and whitelisted client IP; namecheap-cli ip detects public IP; config set or NAMECHEAP_* env vars; domains check/list/info; dns list/add/delete/set-custom/set-default; --json; --sandbox. Build from source (cargo build --release); a v1.0.0 release exists but has no binary assets. Different from the Loopia, Spaceship, Cloudflare posts: link them. Check the Namecheap docs URLs before publishing.",
+   "repos": []
+  },
+  {
+   "id": "deploy-workflow-cloudflare-sliplane-spaceship",
+   "repo": "Sliplane-Cli",
+   "repos": [
+    "Cloudflare-Cli",
+    "Spaceship-Cli"
+   ],
+   "tag": "How-to",
+   "tags": [
+    "deployment",
+    "DNS",
+    "CLI",
+    "AI agents",
+    "workflow"
+   ],
+   "angle": "How-to: ship a service end to end from the terminal by combining the Sliplane, Spaceship and Cloudflare CLIs, with an agent allowed to run each step",
+   "card": "One deploy from the terminal: register and delegate a domain with spaceship, deploy and wire it with sliplane, then proxy, SSL-check and purge with cloudflare.",
+   "sources": [
+    "https://github.com/SpaceCorps/Sliplane-Cli/blob/main/README.md",
+    "https://github.com/SpaceCorps/Spaceship-Cli/blob/main/README.md",
+    "https://github.com/SpaceCorps/Cloudflare-Cli/blob/main/README.md",
+    "https://spacecorps.github.io/Sliplane-Cli/",
+    "https://spacecorps.github.io/Spaceship-Cli/",
+    "https://spacecorps.github.io/Cloudflare-Cli/",
+    "https://github.com/SpaceCorps/Sliplane-Cli/releases/tag/v1.4.0",
+    "https://sliplane.io",
+    "https://developers.cloudflare.com/dns/",
+    "/blog/sliplane-cli-deploy-services-postgres-rust.html",
+    "/blog/spaceship-cli-domains-dns-hosting-rust.html",
+    "/blog/cloudflare-cli-dns-zones-cache-purge-rust.html"
+   ],
+   "images": [
+    "https://raw.githubusercontent.com/SpaceCorps/Sliplane-Cli/main/docs/og-image.png",
+    "https://raw.githubusercontent.com/SpaceCorps/Spaceship-Cli/main/docs/og-image.png",
+    "https://raw.githubusercontent.com/SpaceCorps/Cloudflare-Cli/main/docs/og-image.png"
+   ],
+   "video": "https://www.youtube.com/watch?v=7hY3gp_-9EU",
+   "video_title": "Adding a new domain to Cloudflare, Cloudflare",
+   "facts": "Real commands: spaceship domains check example.com; spaceship domains register ... --registrant <id> then spaceship operations get <id>; spaceship domains nameservers <domain> --provider custom (see README for flags); cloudflare zones add --name; cloudflare records import/export (BIND), records proxy --on, settings set --name ssl --value full, ssl status, zones purge-cache --everything; sliplane services create --image / deploy --wait / set-env / add-domain / logs --follow, presets deploy, --env-file/--secret-env-file, --merge-env vs --env, secrets:read scope. All CLIs use --account explicitly and print JSON with --json plus stable exit codes. Write it as a workflow, mark steps not run by us as such, do not invent flags beyond the READMEs (double-check Spaceship nameservers flags in README)."
+  },
+  {
+   "id": "sliplane-cli-changelog",
+   "repo": "Sliplane-Cli",
+   "tag": "Release notes",
+   "tags": [
+    "changelog",
+    "Sliplane",
+    "Rust",
+    "CLI",
+    "autoscaling"
+   ],
+   "angle": "Sliplane CLI changelog from v1.0.0 to v1.4.0: 65 to 77 API operations, presets, SSH tunnels, SQL queries, autoscaling and what the notes admit is unverified",
+   "card": "Five releases in ten weeks: v1.0.0 to v1.4.0 added presets, SSH, read-only SQL, bucket access, autoscaling and hidden Postgres secrets.",
+   "sources": [
+    "https://github.com/SpaceCorps/Sliplane-Cli/releases",
+    "https://github.com/SpaceCorps/Sliplane-Cli/releases/tag/v1.0.0",
+    "https://github.com/SpaceCorps/Sliplane-Cli/releases/tag/v1.1.0",
+    "https://github.com/SpaceCorps/Sliplane-Cli/releases/tag/v1.2.0",
+    "https://github.com/SpaceCorps/Sliplane-Cli/releases/tag/v1.3.0",
+    "https://github.com/SpaceCorps/Sliplane-Cli/releases/tag/v1.4.0",
+    "https://github.com/SpaceCorps/Sliplane-Cli/blob/main/README.md",
+    "https://spacecorps.github.io/Sliplane-Cli/",
+    "https://docs.sliplane.io",
+    "/blog/sliplane-cli-deploy-services-postgres-rust.html"
+   ],
+   "images": [
+    "https://raw.githubusercontent.com/SpaceCorps/Sliplane-Cli/main/docs/og-image.png"
+   ],
+   "video": "https://www.youtube.com/watch?v=BZ_9NDtgUhA",
+   "video_title": "How to update Docker containers on Sliplane, Lukas",
+   "facts": "Dates (UTC): v1.0.0 2026-09-23, v1.1.0 2026-10-25 (API 0.10.0, 77 operations, was 65 at spec 0.5.0; fix: --merge-env no longer blanks variables; --from/--to HTTP 400 fix), v1.2.0 2026-10-29 (API 0.11.0, rotate-deploy-hook, 78 operations), v1.3.0 2026-11-01 (installers, update, presets, logs --follow, ssh/tunnel, postgres query read-only, s3, agent init, PARITY.md), v1.4.0 2026-11-27 (autoscaling get/set/clear for servers and postgres, Postgres secrets <hidden> unless --show-secrets, API spec 0.13.0). Releases carry a 'Not verified against the live Sliplane service' section: report it plainly. Do not retell the existing sliplane-cli post; this is a version-by-version roundup. Re-read each release body before writing.",
+   "repos": []
+  },
+  {
+   "id": "web-research-firecrawl-exa",
+   "repo": "Firecrawl-Cli",
+   "repos": [
+    "Exa-Cli"
+   ],
+   "tag": "How-to",
+   "tags": [
+    "web research",
+    "AI agents",
+    "scraping",
+    "search API",
+    "CLI"
+   ],
+   "angle": "How-to: a terminal research loop for an AI agent, with exa for neural search and answers and firecrawl for scraping, mapping and crawling the pages it finds",
+   "card": "Search with exa, read with firecrawl: a research workflow from the shell with YAML output, --json for agents, OS-keystore keys and stable error codes.",
+   "sources": [
+    "https://github.com/SpaceCorps/Firecrawl-Cli",
+    "https://github.com/SpaceCorps/Firecrawl-Cli/blob/main/README.md",
+    "https://spacecorps.github.io/Firecrawl-Cli/",
+    "https://github.com/SpaceCorps/Firecrawl-Cli/releases/tag/v1.0.0",
+    "https://github.com/SpaceCorps/Exa-Cli",
+    "https://github.com/SpaceCorps/Exa-Cli/blob/main/README.md",
+    "https://spacecorps.github.io/Exa-Cli/",
+    "https://firecrawl.dev",
+    "https://exa.ai",
+    "https://docs.exa.ai",
+    "https://docs.firecrawl.dev",
+    "https://github.com/nielsbosma/Exa.Console",
+    "/blog/stackoverflow-cli-search-scrape-questions-answers-rust.html",
+    "/blog/reddit-cli-search-scrape-reddit-from-terminal.html"
+   ],
+   "images": [
+    "https://raw.githubusercontent.com/SpaceCorps/Firecrawl-Cli/main/docs/og-image.png",
+    "https://raw.githubusercontent.com/SpaceCorps/Exa-Cli/main/docs/og-image.png"
+   ],
+   "video": "https://www.youtube.com/watch?v=rmYEVTtxWRc",
+   "video_title": "Firecrawl Complete Tutorial, Vivek Pol",
+   "facts": "exa search ... --category news/people, --highlights, --text, --summary, --type deep; exa contents URL --text; exa answer; firecrawl scrape URL --formats markdown; firecrawl map URL --search blog; firecrawl crawl start URL --limit 100 --max-depth 2 / status / cancel; firecrawl search; FIRECRAWL_API_URL for self-hosted. Both use login, accounts add, --json, agent-readme, exit-code envelopes. v1.0.0 for both on 2026-09-24. Both are MIT. Two covers-in-one post: not a repeat of either alone because no existing post covers them."
+  },
+  {
+   "id": "youtube-cli",
+   "repo": "Youtube-Cli",
+   "tag": "CLI",
+   "tags": [
+    "YouTube",
+    "Apify",
+    "scraping",
+    "Rust",
+    "CLI"
+   ],
+   "angle": "Searching and scraping YouTube from a Rust CLI via Apify: videos, Shorts, channels, playlists and subtitle downloads",
+   "card": "Search YouTube and scrape videos, channels and playlists from a Rust CLI via Apify, with subtitle download in SRT, VTT or plain text. v1.0.0, MIT.",
+   "sources": [
+    "https://github.com/SpaceCorps/Youtube-Cli",
+    "https://github.com/SpaceCorps/Youtube-Cli/blob/main/README.md",
+    "https://spacecorps.github.io/Youtube-Cli/",
+    "https://github.com/SpaceCorps/Youtube-Cli/releases/tag/v1.0.0",
+    "https://github.com/SpaceCorps/Youtube-Cli/blob/main/docs/index.md",
+    "https://apify.com",
+    "https://console.apify.com/account/integrations",
+    "/blog/tiktok-cli-scrape-tiktok-profiles-hashtags-rust.html",
+    "/blog/reddit-cli-search-scrape-reddit-from-terminal.html",
+    "/blog/stackoverflow-cli-search-scrape-questions-answers-rust.html"
+   ],
+   "images": [
+    "https://raw.githubusercontent.com/SpaceCorps/Youtube-Cli/main/docs/og-image.png"
+   ],
+   "video": "https://www.youtube.com/watch?v=RjHzznQy6hI",
+   "video_title": "How to scrape YouTube videos, channels, and comments, Apify",
+   "facts": "Binary youtube; login, search with --max-results/--max-shorts/--max-streams/--sort/--date/--length/--hd/--4k/--download-subs/--subs-lang/--subs-format; scrape of video, channel (--sort POPULAR), playlist; APIFY_TOKEN. Same family as reddit/tiktok/stackoverflow posts: do not repeat their install/auth text, focus on YouTube. Mention Apify usage is billed by Apify only if the README says it; otherwise do not state prices.",
+   "repos": []
+  },
+  {
+   "id": "storage-cli",
+   "repo": "Storage-Cli",
+   "tag": "CLI",
+   "tags": [
+    "Azure Blob Storage",
+    "SAS URL",
+    "Rust",
+    "CLI",
+    "file sharing"
+   ],
+   "angle": "Share a folder as a time-limited link: zip, upload to Azure Blob Storage and get a read-only SAS URL in one command",
+   "card": "Upload a file or folder to Azure Blob Storage and get back a time-limited read-only SAS link. Folders are zipped without .git or node_modules. Rust, MIT.",
+   "sources": [
+    "https://github.com/SpaceCorps/Storage-Cli",
+    "https://github.com/SpaceCorps/Storage-Cli/blob/main/README.md",
+    "https://spacecorps.github.io/Storage-Cli/",
+    "https://github.com/SpaceCorps/Storage-Cli/releases/tag/v1.0.0",
+    "https://github.com/SpaceCorps/Storage-Cli/blob/main/docs/index.md",
+    "https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview",
+    "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction",
+    "/blog/gmail-cli-rust-search-drafts-ai-agents.html"
+   ],
+   "images": [
+    "https://raw.githubusercontent.com/SpaceCorps/Storage-Cli/main/docs/og-image.png"
+   ],
+   "video": "https://www.youtube.com/watch?v=0HBDjEigg6Y",
+   "video_title": "Shared access signature in Azure storage account explained, Cloud Tech Ram",
+   "facts": "Binary storage; storage accounts add ivy-tendril --account-name ... --container ...; storage upload <profile> ./report.pdf; folders auto-zipped excluding .git, bin, obj, node_modules; SAS defaults to 30 days; reads existing Storage.Console config.yaml; replaces the legacy .NET tool by Niels Bosma. Never print real account names beyond what the README shows (it shows an example profile).",
+   "repos": []
+  },
+  {
+   "id": "samsung-artmode-cli",
+   "repo": "Samsung-Artmode-Cli",
+   "tag": "CLI",
+   "tags": [
+    "Samsung The Frame",
+    "home automation",
+    "Rust",
+    "CLI",
+    "Art Mode"
+   ],
+   "angle": "Controlling a Samsung The Frame TV's Art Mode from the shell: pairing, uploads, mattes, brightness and slideshows",
+   "card": "Pair with a Samsung The Frame TV, upload art, set mattes and brightness and run a shuffled slideshow from a Rust command line. v1.0.0, MIT.",
+   "sources": [
+    "https://github.com/SpaceCorps/Samsung-Artmode-Cli",
+    "https://github.com/SpaceCorps/Samsung-Artmode-Cli/blob/main/README.md",
+    "https://spacecorps.github.io/Samsung-Artmode-Cli/",
+    "https://github.com/SpaceCorps/Samsung-Artmode-Cli/releases/tag/v1.0.0",
+    "https://github.com/SpaceCorps/Samsung-Artmode-Cli/blob/main/docs/index.md",
+    "https://www.samsung.com/us/tvs/the-frame/",
+    "/blog/gmail-cli-rust-search-drafts-ai-agents.html"
+   ],
+   "images": [
+    "https://raw.githubusercontent.com/SpaceCorps/Samsung-Artmode-Cli/main/docs/og-image.png"
+   ],
+   "video": "https://www.youtube.com/watch?v=A9ebBkX-9TE",
+   "video_title": "SAMSUNG The Frame: How to Add Your Own Photos to Art Mode, HardReset.Info",
+   "facts": "samsung-artmode pair --name living-room (SSDP discovery, press Allow on TV, token in OS keystore); status, current, list --category MY-C0002, upload photo.jpg --matte flexible_polar --select, matte set, brightness set 0-10, slideshow --interval 30 --shuffle; uploads PNG or JPEG over a TCP socket. Home-automation angle; no TV models are claimed beyond 'The Frame' in the README.",
+   "repos": []
+  },
+  {
+   "id": "notify-cli",
+   "repo": "Notify-Cli",
+   "tag": "CLI",
+   "tags": [
+    "notifications",
+    "Slack",
+    "Gmail",
+    "Rust",
+    "CLI"
+   ],
+   "angle": "Make a long job or an agent tell you when it is done: desktop notifications, blocking dialogs, Slack webhooks and Gmail from one Rust command",
+   "card": "Send a desktop notification, a blocking message box, a Slack webhook post or a Gmail email from one Rust CLI, on macOS, Linux and Windows.",
+   "sources": [
+    "https://github.com/SpaceCorps/Notify-Cli",
+    "https://github.com/SpaceCorps/Notify-Cli/blob/main/README.md",
+    "https://spacecorps.github.io/Notify-Cli/",
+    "https://github.com/SpaceCorps/Notify-Cli/releases/tag/v1.0.0",
+    "https://github.com/SpaceCorps/Notify-Cli/blob/main/docs/index.md",
+    "https://api.slack.com/messaging/webhooks",
+    "https://developers.google.com/gmail/api",
+    "/blog/gmail-cli-rust-search-drafts-ai-agents.html",
+    "/blog/bugsink-cli-self-hosted-error-tracking-rust.html"
+   ],
+   "images": [
+    "https://raw.githubusercontent.com/SpaceCorps/Notify-Cli/main/docs/og-image.png"
+   ],
+   "video": "https://www.youtube.com/watch?v=QbX1wlPxDG4",
+   "video_title": "Slack Webhook integration in 2 mins, Shivesh Abhishek",
+   "facts": "notify system --title ... (osascript / notify-send / PowerShell NotifyIcon), notify message-box (blocks until OK), notify slack --webhook-url or saved profile, --json-payload Block Kit, notify email work --to ... --attach --draft (Gmail REST API), notify accounts add alerts --type slack. Originally Notify.Console by Niels Bosma. Release v1.0.0 has no binary assets: build from source.",
+   "repos": []
+  },
+  {
+   "id": "disklens",
+   "repo": "DiskLens",
+   "tag": "Open source",
+   "tags": [
+    "disk usage",
+    "Rust",
+    "CLI",
+    "desktop app",
+    "macOS"
+   ],
+   "angle": "Find what is eating the disk: percentage-of-disk gauges in the terminal, and the same engine as a native desktop explorer",
+   "card": "Disk space visualizer in Rust: per-folder gauges as a percentage of the whole disk, parallel scanning, JSON output and an optional native GUI. v0.1.0, MIT.",
+   "sources": [
+    "https://github.com/SpaceCorps/DiskLens",
+    "https://github.com/SpaceCorps/DiskLens/blob/main/README.md",
+    "https://github.com/SpaceCorps/DiskLens/releases/tag/v0.1.0",
+    "https://github.com/SpaceCorps/DiskLens/actions",
+    "https://docs.rs/rayon",
+    "https://www.rust-lang.org",
+    "/blog/space3d-engine.html"
+   ],
+   "images": [],
+   "video": "https://www.youtube.com/watch?v=4slHXd-Z_Mw",
+   "video_title": "NCDU: Find Out Whats Eating Your Disk Space (Linux), KristalOfComputer",
+   "facts": "disklens ~/git -n 10; -a for hidden; --json; --gui; colour thresholds Massive >5% of disk, Heavy 1-5%, Moderate 0.2-1%, Light <0.2%; rayon parallel traversal; dev-artifact filter (.git, node_modules, target, build); move to trash with preview. v0.1.0 released 2026-09-26. Quote the example output only as the README shows it. No screenshots in README: use the generated card.",
+   "repos": []
+  },
+  {
+   "id": "web-demo-generator",
+   "repo": "web-demo-generator",
+   "tag": "Open source",
+   "tags": [
+    "Playwright",
+    "Claude",
+    "release notes",
+    "video",
+    "TypeScript"
+   ],
+   "angle": "Turn a patchnote or a real component into a short demo video: Claude or a component harness, Playwright recording, optional ffmpeg MP4",
+   "card": "Generate animated demo videos of UI changes for patchnotes and PR reviews: Claude or your real components, recorded with Playwright to WebM or MP4.",
+   "sources": [
+    "https://github.com/SpaceCorps/web-demo-generator",
+    "https://github.com/SpaceCorps/web-demo-generator/blob/main/README.md",
+    "https://playwright.dev",
+    "https://ffmpeg.org",
+    "https://vite.dev",
+    "https://docs.anthropic.com",
+    "/blog/spacecorps-design-system-react-component-library.html",
+    "/blog/open-glass-apple-glass-ui-react-rust-webgl2.html"
+   ],
+   "images": [],
+   "video": "https://www.youtube.com/watch?v=Ayq3rSg-2yA",
+   "video_title": "Playwright Screencast API: Record Browser Tests with Annotations, KidzCode AI",
+   "facts": "Two ways to get a page: component harness (Vite dev server mounting a template with fixtures, generateComponentDemo) or Claude-written mimic page; Playwright records WebM/VP8; ffmpeg transcodes to H.264 mp4, otherwise a truthfully named .webm; read result.videoPath. CLI: npx web-demo-generator --prompt ... --format mp4. Needs ANTHROPIC_API_KEY. Licence: README badge says MIT but GitHub shows no licence file: say 'README states MIT'. Check docs.anthropic.com link.",
+   "repos": []
+  },
+  {
+   "id": "storybook-charts",
+   "repo": "storybook",
+   "tag": "Design system",
+   "tags": [
+    "charts",
+    "React",
+    "data visualisation",
+    "Storybook",
+    "design system"
+   ],
+   "angle": "The SpaceCorps chart set: ten chart types as React components, with the repository's own visual-regression snapshots as the screenshots",
+   "card": "Area, bar, chord, funnel, gauge, line, pie, radar, Sankey and scatter charts as React components in @spacecorps/components, tested as visual snapshots.",
+   "sources": [
+    "https://github.com/SpaceCorps/storybook",
+    "https://github.com/SpaceCorps/storybook/blob/development/README.md",
+    "https://storybook.spacecorps.tech",
+    "https://github.com/SpaceCorps/storybook/tree/development/.storybook/__image_snapshots__",
+    "https://github.com/SpaceCorps/storybook/releases",
+    "/blog/spacecorps-design-system-react-component-library.html",
+    "https://react.dev",
+    "https://storybook.js.org/docs/writing-tests/visual-testing"
+   ],
+   "images": [
+    "https://raw.githubusercontent.com/SpaceCorps/storybook/development/.storybook/__image_snapshots__/charts-areachart--default-light-medium.png",
+    "https://raw.githubusercontent.com/SpaceCorps/storybook/development/.storybook/__image_snapshots__/charts-sankeychart--default-light-medium.png",
+    "https://raw.githubusercontent.com/SpaceCorps/storybook/development/.storybook/__image_snapshots__/charts-radarchart--default-light-medium.png",
+    "https://raw.githubusercontent.com/SpaceCorps/storybook/development/.storybook/__image_snapshots__/charts-gaugechart--default-light-medium.png"
+   ],
+   "video": "https://www.youtube.com/watch?v=lYCrn4XzBxY",
+   "video_title": "Storybook Test Bootcamp week 7: Visual tests, Chromatic",
+   "facts": "Snapshot directories exist for charts-areachart, barchart, chordchart, funnelchart, gaugechart, linechart, piechart, radarchart, sankeychart, scatterchart (default branch is development, not main). Subpath export @spacecorps/components/charts. Package is on GitHub Packages and 'restricted': say access is needed. Read the repo source for each chart's props before describing them; the README itself says little about charts. Link, do not repeat, the existing design-system post. Latest release v0.2.3 (2026-10-28).",
+   "repos": []
+  },
+  {
+   "id": "storybook-forms",
+   "repo": "storybook",
+   "tag": "Design system",
+   "tags": [
+    "forms",
+    "accessibility",
+    "React",
+    "Field",
+    "design system"
+   ],
+   "angle": "Accessible forms in the SpaceCorps design system: Field wiring, password input, dates and times, and the spacing rule",
+   "card": "Field wires labels, hints, errors and aria attributes into Input, Select, DatePicker and more in @spacecorps/components. Form spacing is one rule.",
+   "sources": [
+    "https://github.com/SpaceCorps/storybook",
+    "https://github.com/SpaceCorps/storybook/blob/development/README.md",
+    "https://storybook.spacecorps.tech",
+    "https://github.com/SpaceCorps/storybook/tree/development/.storybook/__image_snapshots__",
+    "https://react-hook-form.com",
+    "https://www.w3.org/WAI/ARIA/apg/",
+    "https://www.radix-ui.com",
+    "/blog/spacecorps-design-system-react-component-library.html"
+   ],
+   "images": [
+    "https://raw.githubusercontent.com/SpaceCorps/storybook/development/.storybook/__image_snapshots__/ui-field--default-light-medium.png",
+    "https://raw.githubusercontent.com/SpaceCorps/storybook/development/.storybook/__image_snapshots__/patterns-auth-forms--sign-in-spacing-light-medium.png"
+   ],
+   "video": "https://www.youtube.com/watch?v=7hsSkvXJjYg",
+   "video_title": "Storybook Test Bootcamp week 8: Accessibility tests, Chromatic",
+   "facts": "README section 2b: Field wires id, aria-describedby, aria-invalid, aria-required, name, disabled into Input, Textarea, Select, Checkbox, Switch, RadioGroup, NumberInput, DatePicker, DateRangePicker, TimeInput, MultipleSelector; FieldReset for portalled overlays; password toggle default on (passwordToggle={false}); form spacing = gap-1.5 inside Field, flex flex-col gap-4 between; Patterns/Auth forms stories measure it.",
+   "repos": []
+  },
+  {
+   "id": "gilect",
+   "repo": "gilect",
+   "tag": "Open source",
+   "tags": [
+    "WebGL",
+    "React",
+    "Three.js",
+    "glass UI",
+    "shaders"
+   ],
+   "angle": "Gilect: Apple-style glass on the web through a Mirror Pattern that syncs real DOM elements with a shared WebGL overlay, and how it differs from open-glass",
+   "card": "A React library for Apple-style glass effects with WebGL: refraction, blur and chromatic aberration over normal HTML and CSS via a shared canvas. MIT.",
+   "sources": [
+    "https://github.com/SpaceCorps/gilect",
+    "https://github.com/SpaceCorps/gilect/blob/main/README.md",
+    "https://github.com/SpaceCorps/gilect/releases",
+    "https://threejs.org",
+    "https://r3f.docs.pmnd.rs",
+    "/blog/open-glass-apple-glass-ui-react-rust-webgl2.html",
+    "https://spacecorps.github.io/open-glass/",
+    "https://github.com/SpaceCorps/open-glass"
+   ],
+   "images": [],
+   "video": "https://www.youtube.com/watch?v=eQRLi3jI3JA",
+   "video_title": "Apple Liquid Glass using WebGL Threejs React Three Fiber, Anderson Mancini",
+   "facts": "npm install gilect three @react-three/fiber; GilectRoot provider initialises the shared canvas; GlassPane component; Mirror Pattern; 8 releases v0.0.2 to v0.0.11 all on 2026-01-04. README is short (278 words): read the repo source and releases before writing and keep the post modest. Contrast with open-glass (Rust/WebGPU/WebGL2 core) by linking the existing post, no comparative performance claims.",
+   "repos": []
   }
  ]
 }
