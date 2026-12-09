@@ -25,3 +25,10 @@ screenshot, and its alt text says so. Do not describe it as a screenshot.
 - Front matter: `title` (<60 chars, keyword first), `description` (120 to 165 chars, the script refuses more than 170), `keywords` (6 to 10),
   `alt` (one sentence: what the card shows), `status: published`. No emoji, no hype, no filler.
 - Link inside the company's sites: the game (https://play.spacecorps.tech/blog/), the engine (https://space3d.dev/blog/), other posts in /blog/.
+
+## Topic fields
+
+`daily/topics.json` entries need `id`, `repo`, `tag`, `angle` and `card`; `daily.py` reads only those. Newer entries also carry hints for the writer, all
+gathered from the repositories with `gh` and checked to resolve: `tags`, `repos` (extra repositories for how-to posts), `sources` (README, docs, release and
+outside URLs, plus `/blog/` posts to link), `images` (the project's own raw image URLs), `video` and `video_title` (an explainer to embed), and `facts` (what the
+README says, including what is pre-release or unverified). They are starting points: still read the README before writing.
