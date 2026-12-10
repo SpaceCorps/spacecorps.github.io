@@ -4,6 +4,8 @@
 
 ## Posts
 
+- [oam: Real Tool Calls from Apple's On-Device Model](https://spacecorps.tech/blog/oam-tool-calling-apple-foundation-models-swift-cli-server.md): open-apple-models gives Apple's on-device Foundation Models real tool calls: a Swift package, the oam CLI and an OpenAI-compatible server. Pre-release, macOS 27. (2026-12-10)
+- [On-Device NPC Dialogue with Apple Foundation Models](https://spacecorps.tech/blog/on-device-npc-dialogue-apple-foundation-models-swift.md): Game AI on Apple's on-device model: grounded NPC dialogue, a DecisionEngine and ContentGenerator in Swift, with measured latency and guardrail fallbacks. (2026-12-10)
 - [TikTok CLI: Scrape TikTok Profiles and Hashtags in Rust](https://spacecorps.tech/blog/tiktok-cli-scrape-tiktok-profiles-hashtags-rust.md): A native Rust CLI that scrapes TikTok profiles, hashtags, search results and single videos through Apify, with YAML or JSON output and exit codes built for AI agents. (2026-12-09)
 - [Swindle: A Mac Trading Game with On-Device AI Vendors](https://spacecorps.tech/blog/swindle-on-device-ai-trading-game-mac.md): Swindle is a top-down pixel-art trading game for Mac with vendors played by Apple on-device Foundation Models. What 0.1.0 needs, how to install it and what is missing. (2026-12-09)
 - [Stack Overflow CLI: Search and Scrape in Rust](https://spacecorps.tech/blog/stackoverflow-cli-search-scrape-questions-answers-rust.md): A native Rust CLI that searches Stack Overflow questions by tag, scrapes tag pages and question URLs with answers via Apify, and prints YAML or JSON for agents. (2026-12-08)
