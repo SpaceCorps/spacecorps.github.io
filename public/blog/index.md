@@ -2,13 +2,25 @@
 title: "Blog | SpaceCorps"
 description: "Notes from the build: the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software."
 canonical: "https://spacecorps.tech/blog/"
-updated: "2026-12-09"
+updated: "2026-12-10"
 ---
 
 # Notes from the build.
 
 Games, engines and the Rust that holds them together.
 
+-   Open source10 Dec 2026
+    
+    ## [oam: Real Tool Calls from Apple's On-Device Model](https://spacecorps.tech/blog/oam-tool-calling-apple-foundation-models-swift-cli-server.html)
+    
+    open-apple-models gives Apple's on-device Foundation Models real tool calls: a Swift package, the oam CLI and an OpenAI-compatible server. Pre-release, macOS 27.
+    
+-   Game10 Dec 2026
+    
+    ## [On-Device NPC Dialogue with Apple Foundation Models](https://spacecorps.tech/blog/on-device-npc-dialogue-apple-foundation-models-swift.html)
+    
+    Game AI on Apple's on-device model: grounded NPC dialogue, a DecisionEngine and ContentGenerator in Swift, with measured latency and guardrail fallbacks.
+    
 -   CLI9 Dec 2026
     
     ## [TikTok CLI: Scrape TikTok Profiles and Hashtags in Rust](https://spacecorps.tech/blog/tiktok-cli-scrape-tiktok-profiles-hashtags-rust.html)

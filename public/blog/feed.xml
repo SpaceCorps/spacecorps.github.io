@@ -6,7 +6,23 @@
     <description>Notes from the build: the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software.</description>
     <language>en</language>
     <atom:link href="https://spacecorps.tech/blog/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Wed, 09 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>oam: Real Tool Calls from Apple's On-Device Model</title>
+      <link>https://spacecorps.tech/blog/oam-tool-calling-apple-foundation-models-swift-cli-server.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/oam-tool-calling-apple-foundation-models-swift-cli-server.html</guid>
+      <pubDate>Thu, 10 Dec 2026 08:00:00 GMT</pubDate>
+      <category>Open source</category>
+      <description>open-apple-models gives Apple's on-device Foundation Models real tool calls: a Swift package, the oam CLI and an OpenAI-compatible server. Pre-release, macOS 27.</description>
+    </item>
+    <item>
+      <title>On-Device NPC Dialogue with Apple Foundation Models</title>
+      <link>https://spacecorps.tech/blog/on-device-npc-dialogue-apple-foundation-models-swift.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/on-device-npc-dialogue-apple-foundation-models-swift.html</guid>
+      <pubDate>Thu, 10 Dec 2026 08:00:00 GMT</pubDate>
+      <category>Game</category>
+      <description>Game AI on Apple's on-device model: grounded NPC dialogue, a DecisionEngine and ContentGenerator in Swift, with measured latency and guardrail fallbacks.</description>
+    </item>
     <item>
       <title>TikTok CLI: Scrape TikTok Profiles and Hashtags in Rust</title>
       <link>https://spacecorps.tech/blog/tiktok-cli-scrape-tiktok-profiles-hashtags-rust.html</link>
