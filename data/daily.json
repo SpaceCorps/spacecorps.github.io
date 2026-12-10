@@ -2,35 +2,35 @@
   "items": [
     {
       "site": "Game",
-      "title": "SpaceCorps 2027 Compared: How It Stacks Up Against Every Major Space MMO",
-      "link": "https://play.spacecorps.tech/blog/2026-12-06-space-mmo-comparison/",
-      "description": "SpaceCorps 2027 against DarkOrbit, EVE Online, EVE Echoes, Elite Dangerous, Star Citizen, No Man&#x27;s Sky, Star Conflict and X4: one table, a fair verdict and a 1v1 article for each.",
-      "date": "2026-12-06",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-06-space-mmo-comparison-og.jpg"
+      "title": "P.E.T. Guide: Cradle, Station, Retriever and Mole",
+      "link": "https://play.spacecorps.tech/blog/2026-12-09-pets/",
+      "description": "How P.E.T.s work in SpaceCorps 2027: hatch one in the Cradle from a Cluster Chunk, dock it in a Station for boosts and let a Retriever or Mole work while you fly.",
+      "date": "2026-12-09",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-09-pets-og.jpg"
     },
     {
       "site": "Game",
-      "title": "SpaceCorps 2027 vs DarkOrbit Reloaded: Two Click-to-Fly Space MMOs Compared",
-      "link": "https://play.spacecorps.tech/blog/2026-12-06-spacecorps-vs-darkorbit/",
-      "description": "SpaceCorps 2027 and DarkOrbit Reloaded side by side: companies, maps, ships, gates, PvP, platforms, seasons and how each one makes money. A fair, linked comparison.",
-      "date": "2026-12-06",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-06-spacecorps-vs-darkorbit-og.jpg"
+      "title": "Goombah Alien Guide: Stats, Behaviour, Loot, Rewards",
+      "link": "https://play.spacecorps.tech/blog/2026-12-09-goombah/",
+      "description": "The Goombah in SpaceCorps 2027: a Class IV cruiser with 32,000 hull and 48,000 shield that never starts a fight, how its chase works, what it pays and what it drops.",
+      "date": "2026-12-09",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-09-goombah-og.jpg"
     },
     {
       "site": "Engine",
-      "title": "Custom Render Nodes in a Rust wgpu Engine: Depth-Tint Example",
-      "link": "https://space3d.dev/blog/custom-render-nodes-rust-wgpu-depth-tint/",
-      "description": "Draw your own full-screen pass into Space3d's frame with a RenderNode: phase slots, scene depth reads, MSAA and WebGL2 paths, shown by the frame_nodes example.",
-      "date": "2026-12-06",
-      "image": "https://space3d.dev/img/blog/2026-12-06-frame-nodes.webp"
+      "title": "Procedural Jungle Shooter in Rust: Space3d OVERGROWTH",
+      "link": "https://space3d.dev/blog/procedural-jungle-shooter-rust-engine-overgrowth/",
+      "description": "OVERGROWTH is a first-person shooter built on Space3d where everything is generated at startup: 16,000 instanced plants, ruins, light shafts and synthesized sound.",
+      "date": "2026-12-09",
+      "image": "https://space3d.dev/img/blog/2026-12-09-jungle-shooter.webp"
     },
     {
       "site": "Engine",
-      "title": "Dedicated Game Server in Rust: Authoritative Arena with Prediction",
-      "link": "https://space3d.dev/blog/dedicated-game-server-rust-authoritative-arena/",
-      "description": "A dedicated, authoritative Rust game server with Space3d: player service, rooms, client prediction, interpolation and bots, run locally with multiplayer_arena.",
-      "date": "2026-12-06",
-      "image": "https://space3d.dev/img/blog/2026-12-06-arena-server.webp"
+      "title": "Rust 3D Game Template: space3d new --template 3d",
+      "link": "https://space3d.dev/blog/rust-3d-game-template-space3d-new-physics-ball/",
+      "description": "The space3d new 3d template gives you a rolling-ball physics game with named input actions, touch regions, a follow camera, input-driven tests and golden screenshots.",
+      "date": "2026-12-09",
+      "image": "https://space3d.dev/img/blog/2026-12-09-template-3d.webp"
     }
   ]
 }
