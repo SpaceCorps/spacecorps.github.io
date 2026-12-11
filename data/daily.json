@@ -2,35 +2,35 @@
   "items": [
     {
       "site": "Game",
-      "title": "P.E.T. Guide: Cradle, Station, Retriever and Mole",
-      "link": "https://play.spacecorps.tech/blog/2026-12-09-pets/",
-      "description": "How P.E.T.s work in SpaceCorps 2027: hatch one in the Cradle from a Cluster Chunk, dock it in a Station for boosts and let a Retriever or Mole work while you fly.",
-      "date": "2026-12-09",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-09-pets-og.jpg"
+      "title": "Swarms in SpaceCorps 2027: Bosses and Followers",
+      "link": "https://play.spacecorps.tech/blog/2026-12-10-swarms/",
+      "description": "Swarms in SpaceCorps 2027: seven groups of aliens led by a boss, where they roam, how they heal, how a kill pays by damage, and when each one comes back.",
+      "date": "2026-12-10",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-10-swarms-og.jpg"
     },
     {
       "site": "Game",
-      "title": "Goombah Alien Guide: Stats, Behaviour, Loot, Rewards",
-      "link": "https://play.spacecorps.tech/blog/2026-12-09-goombah/",
-      "description": "The Goombah in SpaceCorps 2027: a Class IV cruiser with 32,000 hull and 48,000 shield that never starts a fight, how its chase works, what it pays and what it drops.",
+      "title": "Rockets in SpaceCorps 2027: Types, Tiers, Costs",
+      "link": "https://play.spacecorps.tech/blog/2026-12-09-rockets/",
+      "description": "Rockets in SpaceCorps 2027: twelve normal rockets in four kinds and three tiers, a shared 3 second timer, ten special rockets, and what each costs in Credits.",
       "date": "2026-12-09",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-09-goombah-og.jpg"
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-09-rockets-og.jpg"
     },
     {
       "site": "Engine",
-      "title": "Procedural Jungle Shooter in Rust: Space3d OVERGROWTH",
-      "link": "https://space3d.dev/blog/procedural-jungle-shooter-rust-engine-overgrowth/",
-      "description": "OVERGROWTH is a first-person shooter built on Space3d where everything is generated at startup: 16,000 instanced plants, ruins, light shafts and synthesized sound.",
-      "date": "2026-12-09",
-      "image": "https://space3d.dev/img/blog/2026-12-09-jungle-shooter.webp"
+      "title": "Editor Panels, Prefabs and Gizmos in a Rust Game Engine",
+      "link": "https://space3d.dev/blog/editor-panels-in-space3d/",
+      "description": "How the Space3d editor docks its panels, selects several entities, snaps gizmos and restores play mode, and how to add your own EditorPanel in a few lines of Rust.",
+      "date": "2026-12-10",
+      "image": "https://space3d.dev/img/blog/2026-12-10-editor-panels.webp"
     },
     {
       "site": "Engine",
-      "title": "Rust 3D Game Template: space3d new --template 3d",
-      "link": "https://space3d.dev/blog/rust-3d-game-template-space3d-new-physics-ball/",
-      "description": "The space3d new 3d template gives you a rolling-ball physics game with named input actions, touch regions, a follow camera, input-driven tests and golden screenshots.",
-      "date": "2026-12-09",
-      "image": "https://space3d.dev/img/blog/2026-12-09-template-3d.webp"
+      "title": "Rust Wasm Game Size: Shrinking a Web Build with Space3d",
+      "link": "https://space3d.dev/blog/web-size-in-space3d/",
+      "description": "What a Space3d web build weighs and why: the size-tuned profile, wasm-opt, brotli files and the measured numbers for hello and city_demo, with the web_demo scene.",
+      "date": "2026-12-10",
+      "image": "https://space3d.dev/img/blog/2026-12-10-web-size.webp"
     }
   ]
 }
