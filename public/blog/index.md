@@ -2,13 +2,25 @@
 title: "Blog | SpaceCorps"
 description: "Notes from the build: the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software."
 canonical: "https://spacecorps.tech/blog/"
-updated: "2026-12-10"
+updated: "2026-12-11"
 ---
 
 # Notes from the build.
 
 Games, engines and the Rust that holds them together.
 
+-   Open source11 Dec 2026
+    
+    ## [spacemd: Molecular Dynamics in Rust, Viewed Live](https://spacecorps.tech/blog/spacemd-molecular-dynamics-rust-nanotip-molviewer.html)
+    
+    spacemd runs molecular dynamics for crystals, liquids and metals from one JSON file, spacetip heats a nanotip with its own emission, and molviewer shows it live.
+    
+-   Open source11 Dec 2026
+    
+    ## [Tool Calling on Android's Gemini Nano with Kotlin](https://spacecorps.tech/blog/oam-android-gemini-nano-tool-calling-kotlin.html)
+    
+    open-android-models adds tool calling, NPCs and decisions to Gemini Nano through ML Kit GenAI. A Kotlin library, pre-release and not yet run on a Gemini Nano device.
+    
 -   Open source10 Dec 2026
     
     ## [oam: Real Tool Calls from Apple's On-Device Model](https://spacecorps.tech/blog/oam-tool-calling-apple-foundation-models-swift-cli-server.html)
