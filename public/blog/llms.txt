@@ -4,6 +4,8 @@
 
 ## Posts
 
+- [spacemd: Molecular Dynamics in Rust, Viewed Live](https://spacecorps.tech/blog/spacemd-molecular-dynamics-rust-nanotip-molviewer.md): spacemd runs molecular dynamics for crystals, liquids and metals from one JSON file, spacetip heats a nanotip with its own emission, and molviewer shows it live. (2026-12-11)
+- [Tool Calling on Android's Gemini Nano with Kotlin](https://spacecorps.tech/blog/oam-android-gemini-nano-tool-calling-kotlin.md): open-android-models adds tool calling, NPCs and decisions to Gemini Nano through ML Kit GenAI. A Kotlin library, pre-release and not yet run on a Gemini Nano device. (2026-12-11)
 - [oam: Real Tool Calls from Apple's On-Device Model](https://spacecorps.tech/blog/oam-tool-calling-apple-foundation-models-swift-cli-server.md): open-apple-models gives Apple's on-device Foundation Models real tool calls: a Swift package, the oam CLI and an OpenAI-compatible server. Pre-release, macOS 27. (2026-12-10)
 - [On-Device NPC Dialogue with Apple Foundation Models](https://spacecorps.tech/blog/on-device-npc-dialogue-apple-foundation-models-swift.md): Game AI on Apple's on-device model: grounded NPC dialogue, a DecisionEngine and ContentGenerator in Swift, with measured latency and guardrail fallbacks. (2026-12-10)
 - [TikTok CLI: Scrape TikTok Profiles and Hashtags in Rust](https://spacecorps.tech/blog/tiktok-cli-scrape-tiktok-profiles-hashtags-rust.md): A native Rust CLI that scrapes TikTok profiles, hashtags, search results and single videos through Apify, with YAML or JSON output and exit codes built for AI agents. (2026-12-09)

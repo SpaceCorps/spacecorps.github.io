@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>spacemd: Molecular Dynamics in Rust, Viewed Live | SpaceCorps Blog</title>
+    <meta name="description" content="spacemd runs molecular dynamics for crystals, liquids and metals from one JSON file, spacetip heats a nanotip with its own emission, and molviewer shows it live." />
+    <link rel="canonical" href="https://spacecorps.tech/blog/spacemd-molecular-dynamics-rust-nanotip-molviewer.html" />
+    <meta name="theme-color" content="#04070a" />
+    <meta property="og:site_name" content="SpaceCorps" />
+    <meta property="og:title" content="spacemd: Molecular Dynamics in Rust, Viewed Live | SpaceCorps Blog" />
+    <meta property="og:description" content="spacemd runs molecular dynamics for crystals, liquids and metals from one JSON file, spacetip heats a nanotip with its own emission, and molviewer shows it live." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://spacecorps.tech/blog/spacemd-molecular-dynamics-rust-nanotip-molviewer.html" />
+    <meta property="og:image" content="https://spacecorps.tech/blog/media/2026-12-11-spacemd-molecular-dynamics.webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="article:published_time" content="2026-12-11" />
+    <meta property="article:author" content="SpaceCorps" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="spacemd: Molecular Dynamics in Rust, Viewed Live | SpaceCorps Blog" />
+    <meta name="twitter:description" content="spacemd runs molecular dynamics for crystals, liquids and metals from one JSON file, spacetip heats a nanotip with its own emission, and molviewer shows it live." />
+    <meta name="twitter:image" content="https://spacecorps.tech/blog/media/2026-12-11-spacemd-molecular-dynamics.webp" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="text/markdown" href="/blog/spacemd-molecular-dynamics-rust-nanotip-molviewer.md" />
+    <link rel="alternate" type="application/rss+xml" title="SpaceCorps Blog" href="/blog/feed.xml" />
+    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>try{var t=localStorage.getItem("sc-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}</script>
+    <script type="module" src="/src/main.js"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://spacecorps.tech/blog/spacemd-molecular-dynamics-rust-nanotip-molviewer.html#post","url":"https://spacecorps.tech/blog/spacemd-molecular-dynamics-rust-nanotip-molviewer.html","headline":"spacemd: Molecular Dynamics in Rust, Viewed Live","description":"spacemd runs molecular dynamics for crystals, liquids and metals from one JSON file, spacetip heats a nanotip with its own emission, and molviewer shows it live.","datePublished":"2026-12-11","dateModified":"2026-12-11","inLanguage":"en","keywords":"molecular dynamics Rust, spacemd, spacetip nanotip simulation, molviewer, EAM copper simulation, LAMMPS alternative, Nosé-Hoover thermostat, field emission heating, Space3d-Molecular, SpaceCorps","image":"https://spacecorps.tech/blog/media/2026-12-11-spacemd-molecular-dynamics.webp","author":{"@id":"https://spacecorps.tech/#org"},"publisher":{"@id":"https://spacecorps.tech/#org"},"mainEntityOfPage":"https://spacecorps.tech/blog/spacemd-molecular-dynamics-rust-nanotip-molviewer.html","isPartOf":{"@id":"https://spacecorps.tech/blog/#blog"},"articleSection":"Open source"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://spacecorps.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://spacecorps.tech/blog/"},{"@type":"ListItem","position":3,"name":"spacemd: Molecular Dynamics in Rust, Viewed Live","item":"https://spacecorps.tech/blog/spacemd-molecular-dynamics-rust-nanotip-molviewer.html"}]}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav"><div class="wrap">
+      <a class="brand" href="/" aria-label="SpaceCorps home"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="crescent"><rect width="64" height="64" fill="#fff"/><circle cx="39" cy="27" r="19" fill="#000"/></mask></defs><circle cx="29" cy="35" r="23" fill="#00cc92" mask="url(#crescent)"/><path d="M5 47C21 60 52 53 58 23" fill="none" stroke="#00cc92" stroke-width="3.4" stroke-linecap="round"/><circle cx="57" cy="17" r="5.6" fill="currentColor"/></svg><span>Space<b>Corps</b></span></a>
+      <nav class="nav-links" aria-label="Main"><a href="/#products">Products</a><a href="/#open-source">Open source</a><a href="/#design-system">Design system</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+      <a class="btn sm cta-sm" href="https://play.spacecorps.tech/">Play free</a>
+      <button class="icon-btn theme-btn" type="button" aria-label="Toggle dark mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <details class="menu"><summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="panel" aria-label="Main (mobile)"><a href="/#products">Products</a><a href="/#open-source">Open source</a><a href="/#design-system">Design system</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://play.spacecorps.tech/">Play SpaceCorps 2027</a></nav></details>
+    </div></header>
+    <main id="main">
+      <article class="post"><a href="/blog/" class="back">&larr; SpaceCorps Blog</a><h1>spacemd: Molecular Dynamics in Rust, Viewed Live</h1><p class="meta">SpaceCorps · <time datetime="2026-12-11">11 December 2026</time> · Open source</p>
+<figure class="figure"><img src="media/2026-12-11-spacemd-molecular-dynamics.webp" width="1200" height="630" alt="A card for Space3d-Molecular: molecular dynamics in Rust, where spacemd runs crystals, liquids and metals, spacetip heats a nanotip with its own emission and molviewer shows it live on Space3d" fetchpriority="high" /><figcaption>A card for Space3d-Molecular: molecular dynamics in Rust, where spacemd runs crystals, liquids and metals, spacetip heats a nanotip with its own emission and molviewer shows it live on Space3d</figcaption></figure>
+<p>spacemd is a molecular dynamics engine written in Rust that runs crystals, liquids, ionic solids, metals and water from a single JSON input file. It is one part of the <a href="https://github.com/SpaceCorps/Space3d-Molecular">Space3d-Molecular repository</a>, which also holds spacetip, a coupled simulation of a metal nanotip heated by its own electron emission, and molviewer, a live 3-D viewer. This post follows the repository&#39;s <a href="https://github.com/SpaceCorps/Space3d-Molecular/blob/main/README.md">README</a> and docs. One caveat first: the repository holds the public interface, not the engine source.</p>
+<h2>What does the Space3d-Molecular repository contain?</h2>
+<p>The README says the repository holds install instructions, the API reference, input and report formats and runnable client examples. The engines themselves are Rust crates and prebuilt binaries from the SpaceCorps package registry, and their source is not in the repository. The README&#39;s table lists four components: spacemd (molecular dynamics), spaceemit (thermal-field electron emission as an HTTP/JSON API), spacetip (the two combined) and molviewer (the live view). The emission API has its own write-up in <a href="/blog/getelec-spaceemit.html">GETELEC and spaceemit</a>, so this post stays on the dynamics side.</p>
+<h2>How do I run a first simulation?</h2>
+<p>Install the command-line tool from the registry, then run a built-in example. The registry at <a href="https://spacecorps-registry.sliplane.app">https://spacecorps-registry.sliplane.app</a> needs no account or token. Add it to <code>~/.cargo/config.toml</code> once:</p>
+<pre><code class="language-toml">[registries.spacecorps]
+index = &quot;sparse+https://spacecorps-registry.sliplane.app/index/&quot;
+</code></pre>
+<pre><code class="language-sh">cargo install spacemd-cli --registry spacecorps
+spacemd example argon &gt; argon.json   # liquid argon, 2 048 atoms
+spacemd run argon.json               # thermo.csv, report.json, summary.md, g(r), MSD, VACF, trajectory
+</code></pre>
+<p>Prebuilt binaries exist for macOS, static Linux and Windows. The README notes that x86_64 binaries need AVX2, which means Intel Haswell or AMD Excavator from 2013 or newer.</p>
+<p><img src="media/spacemd-molecular-dynamics-rust-nanotip-molviewer-2.webp" alt="A copper crystal in the live molviewer window, a screenshot from the repository&#39;s assets folder"></p>
+<p>This is a real screenshot from the repository&#39;s assets: a copper crystal in molviewer.</p>
+<h2>What does the input file look like?</h2>
+<p>A simulation is one JSON file with a system, a list of potentials, neighbour settings, a list of stages and an output block, as described in <a href="https://github.com/SpaceCorps/Space3d-Molecular/blob/main/docs/md-input.md">docs/md-input.md</a>. Two unit systems exist: <code>metal</code> (angstrom, eV, femtoseconds, kelvin) and reduced <code>lj</code>. Unknown keys are rejected, so typos fail loudly.</p>
+<p>The system can be a crystal lattice (<code>fcc</code>, <code>bcc</code>, <code>sc</code>, <code>diamond</code>, <code>rocksalt</code>), a random gas, a water box or atoms loaded from an extended-XYZ file. The potentials listed in the docs are Lennard-Jones, Morse, Buckingham, damped shifted-force Coulomb, Ewald summation, embedded-atom method, harmonic bonds and angles, and an oscillating electric field. The EAM potential reads LAMMPS <code>setfl</code> and <code>funcfl</code> files, and a built-in <code>johnson_cu</code> model exists for demos and tests only; the docs say to load a published file for production work. Ensembles are NVE, NVT (Langevin, Nosé-Hoover chains, Berendsen) and Berendsen NPT, plus energy minimisation with cell relaxation. Ready-made inputs for argon, Lennard-Jones, NaCl, copper and water are in the <a href="https://github.com/SpaceCorps/Space3d-Molecular/tree/main/examples/md">examples folder</a>.</p>
+<h2>What do the reports tell me?</h2>
+<p>Every run writes <code>summary.md</code>, <code>report.json</code>, <code>thermo.csv</code>, <code>rdf.csv</code>, <code>msd.csv</code>, <code>vacf.csv</code>, a trajectory and <code>final.extxyz</code>, per <a href="https://github.com/SpaceCorps/Space3d-Molecular/blob/main/docs/md-reports.md">docs/md-reports.md</a>. Each energy term is reported separately, named after its potential, and the full pressure tensor is included. Statistics carry a block-averaged standard error following Flyvbjerg and Petersen, which suits correlated MD data. Each stage also gets a conserved-quantity drift, a stationarity flag and, when the second half of the stage is stationary, a heat capacity from fluctuations. Structure and dynamics come as g(r) with coordination number and diffusion coefficients from both the mean squared displacement and the velocity autocorrelation. A real sample is in <a href="https://github.com/SpaceCorps/Space3d-Molecular/blob/main/examples/md/sample-output/summary.md"><code>sample-output/summary.md</code></a>.</p>
+<p>For a primer on what the method does, this third-party video is a short introduction:</p>
+<figure class="figure">
+<iframe src="https://www.youtube-nocookie.com/embed/veBZYlD6AF4" title="Molecular Dynamics in 5 Minutes, by MD Simulators" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<figcaption>Molecular Dynamics in 5 Minutes, by MD Simulators. A third-party video, not about spacemd.</figcaption>
+</figure><h2>What is the spacetip nanotip run?</h2>
+<p>spacetip couples the engines. A copper tip on a substrate sits under a strong applied field. Atoms move by molecular dynamics, an electrostatic solve gives each surface atom its local field, and spaceemit turns that field into emission current and Nottingham heat per atom. The heat flows back into the lattice together with Joule heating and conduction to the substrate. The <a href="https://github.com/SpaceCorps/Space3d-Molecular/blob/main/docs/tip.md">guide</a> calls out one modelling choice: because real emission heating is slow on MD time scales, an explicit acceleration factor multiplies every heat flow, and steady-state temperatures do not depend on it.</p>
+<pre><code class="language-sh">spacemd example tip &gt; tip.json   # 27k-atom Cu tip under 4 V/nm
+spacemd tip tip.json -o tip-out  # current, fields, Nottingham/Joule power, tip temperatures over time
+</code></pre>
+<p>According to the README, in the example the apex reaches about 12 V/nm, emits about 43 µA and heats to about 460 K within a few picoseconds. The <a href="https://en.wikipedia.org/wiki/Nottingham_effect">Nottingham effect</a> is the heating or cooling that comes with emitted electrons carrying away energy. A second example, <code>tip_thermionic</code>, shows a hot, low-work-function tip where Nottingham cooling takes over.</p>
+<p><img src="media/spacemd-molecular-dynamics-rust-nanotip-molviewer-3.webp" alt="An argon simulation in molviewer, a screenshot from the repository&#39;s assets folder"></p>
+<p>This second screenshot, also from the repository&#39;s assets, shows the argon example in molviewer.</p>
+<h2>How fast is it, and how is it checked?</h2>
+<p>The README&#39;s performance table lists a Lennard-Jones liquid of 32k atoms at 40 million atom-steps per second on an Apple M4 Max with 16 threads, and 3.9 million on one thread of an AMD EPYC 7502P. The emission-heated Cu tip with 27k atoms over 20 ps takes 13 s on the M4 Max. The validation table compares against published values: the Lennard-Jones pressure at T* = 2.0 and ρ* = 0.8 is 5.286 ± 0.021 against Johnson et al.&#39;s 5.312, the NaCl Madelung constant is 1.74756459 against 1.747565, and liquid argon self-diffusion at 94.4 K falls at 2.43 to 2.55 × 10⁻⁵ cm²/s against <a href="https://doi.org/10.1103/PhysRev.136.A405">Rahman&#39;s 1964 value</a> of 2.43 × 10⁻⁵. These are the project&#39;s own numbers, not independent benchmarks. For the same class of tool in wider use, see <a href="https://www.lammps.org">LAMMPS</a>.</p>
+<h2>Questions people ask</h2>
+<h3>Is Space3d-Molecular open source?</h3>
+<p>Partly. The documentation and examples in the repository are MIT. The spacemd, spaceemit and spacetip crates and binaries use the PolyForm Shield 1.0.0 licence, which the README summarises as free for any purpose except building a product that competes with them. molviewer and the Space3d engine are proprietary and not distributed, so you cannot run the viewer yourself.</p>
+<h3>Which units does spacemd use?</h3>
+<p><code>metal</code> units match LAMMPS <code>metal</code> units except that time is in femtoseconds, not picoseconds. The <code>lj</code> system uses reduced units.</p>
+<h3>Can I drive it from Rust?</h3>
+<p>Yes. <code>cargo add spacemd --registry spacecorps</code> adds the engine, and the tip guide shows a Rust example with <code>TipSimulation</code>.</p>
+<h2>Try it</h2>
+<p>Start with the <a href="https://github.com/SpaceCorps/Space3d-Molecular">repository</a>, run the two commands above and open <code>summary.md</code>. The engine behind molviewer is described in <a href="/blog/space3d-engine.html">Space3d</a>. More from the company is on the <a href="https://space3d.dev/blog/">engine blog</a> and the <a href="https://play.spacecorps.tech/blog/">game blog</a>.</p>
+
+      <aside class="related"><h2>More from the blog</h2><ul><li><a href="/blog/oam-android-gemini-nano-tool-calling-kotlin.html">Tool Calling on Android's Gemini Nano with Kotlin</a></li><li><a href="/blog/oam-tool-calling-apple-foundation-models-swift-cli-server.html">oam: Real Tool Calls from Apple's On-Device Model</a></li><li><a href="/blog/open-certify-open-badges-linkedin-certificates-rust.html">open-certify: Verifiable Certificates for LinkedIn</a></li><li><a href="/blog/open-glass-apple-glass-ui-react-rust-webgl2.html">open-glass: Apple Glass UI for the Web in React and Rust</a></li><li><a href="/blog/open-source-bookkeeping-sweden-self-hosted-rust.html">Open-Source Bookkeeping for Swedish Companies (AB)</a></li></ul></aside>
+      </article>
+    </main>
+    <footer class="site"><div class="wrap">
+      <div class="foot">
+        <div class="about"><a class="brand" href="/" aria-label="SpaceCorps home"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="crescent"><rect width="64" height="64" fill="#fff"/><circle cx="39" cy="27" r="19" fill="#000"/></mask></defs><circle cx="29" cy="35" r="23" fill="#00cc92" mask="url(#crescent)"/><path d="M5 47C21 60 52 53 58 23" fill="none" stroke="#00cc92" stroke-width="3.4" stroke-linecap="round"/><circle cx="57" cy="17" r="5.6" fill="currentColor"/></svg><span>Space<b>Corps</b></span></a><p>SpaceCorps Technology AB. A small Swedish studio building games, a game engine, business software and developer tools in Rust.</p></div>
+        <div><p class="fh">Products</p><ul><li><a href="https://play.spacecorps.tech/">SpaceCorps 2027</a></li><li><a href="https://space3d.dev/">Space3d</a></li><li><a href="https://obop.dev/">obop</a></li><li><a href="https://github.com/SpaceCorps/swindle-releases/releases">Swindle</a></li></ul></div>
+        <div><p class="fh">Build</p><ul><li><a href="/#open-source">Rust CLI tools</a></li><li><a href="https://storybook.spacecorps.tech">Design system</a></li><li><a href="/developers.html">Developers and API</a></li><li><a href="https://github.com/SpaceCorps">GitHub</a></li><li><a href="/blog/">Blog</a></li></ul></div>
+        <div><p class="fh">Company</p><ul><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul></div>
+        <div><p class="fh">Reach us</p><ul><li><a href="mailto:hello@spacecorpstechnology.com">hello@spacecorpstechnology.com</a></li><li><a href="mailto:security@spacecorpstechnology.com">security@spacecorpstechnology.com</a></li><li><a href="https://discord.gg/VjW67tkrTb">Discord</a></li></ul></div>
+      </div>
+      <div class="legal"><span>&copy; 2026 SpaceCorps Technology AB, Sweden</span><span>No cookies. No trackers. No third-party requests.</span></div>
+    </div></footer>
+  </body>
+</html>
