@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>open-agents: One CLI for Claude, Codex and Gemini | SpaceCorps Blog</title>
+    <meta name="description" content="open-agents is a Rust CLI that drives claude, codex, gemini and four more agent CLIs with one set of flags, plus promptware memory the agent writes itself." />
+    <link rel="canonical" href="https://spacecorps.tech/blog/open-agents-cli-promptware-memory-claude-codex-gemini.html" />
+    <meta name="theme-color" content="#04070a" />
+    <meta property="og:site_name" content="SpaceCorps" />
+    <meta property="og:title" content="open-agents: One CLI for Claude, Codex and Gemini | SpaceCorps Blog" />
+    <meta property="og:description" content="open-agents is a Rust CLI that drives claude, codex, gemini and four more agent CLIs with one set of flags, plus promptware memory the agent writes itself." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://spacecorps.tech/blog/open-agents-cli-promptware-memory-claude-codex-gemini.html" />
+    <meta property="og:image" content="https://spacecorps.tech/blog/media/2026-12-12-open-agents.webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="article:published_time" content="2026-12-12" />
+    <meta property="article:author" content="SpaceCorps" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="open-agents: One CLI for Claude, Codex and Gemini | SpaceCorps Blog" />
+    <meta name="twitter:description" content="open-agents is a Rust CLI that drives claude, codex, gemini and four more agent CLIs with one set of flags, plus promptware memory the agent writes itself." />
+    <meta name="twitter:image" content="https://spacecorps.tech/blog/media/2026-12-12-open-agents.webp" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="text/markdown" href="/blog/open-agents-cli-promptware-memory-claude-codex-gemini.md" />
+    <link rel="alternate" type="application/rss+xml" title="SpaceCorps Blog" href="/blog/feed.xml" />
+    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>try{var t=localStorage.getItem("sc-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}</script>
+    <script type="module" src="/src/main.js"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://spacecorps.tech/blog/open-agents-cli-promptware-memory-claude-codex-gemini.html#post","url":"https://spacecorps.tech/blog/open-agents-cli-promptware-memory-claude-codex-gemini.html","headline":"open-agents: One CLI for Claude, Codex and Gemini","description":"open-agents is a Rust CLI that drives claude, codex, gemini and four more agent CLIs with one set of flags, plus promptware memory the agent writes itself.","datePublished":"2026-12-12","dateModified":"2026-12-12","inLanguage":"en","keywords":"open-agents, coding agent CLI, promptware, agent memory, Claude Code, Codex CLI, Gemini CLI, opencode, Rust CLI, SpaceCorps","image":"https://spacecorps.tech/blog/media/2026-12-12-open-agents.webp","author":{"@id":"https://spacecorps.tech/#org"},"publisher":{"@id":"https://spacecorps.tech/#org"},"mainEntityOfPage":"https://spacecorps.tech/blog/open-agents-cli-promptware-memory-claude-codex-gemini.html","isPartOf":{"@id":"https://spacecorps.tech/blog/#blog"},"articleSection":"CLI"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://spacecorps.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://spacecorps.tech/blog/"},{"@type":"ListItem","position":3,"name":"open-agents: One CLI for Claude, Codex and Gemini","item":"https://spacecorps.tech/blog/open-agents-cli-promptware-memory-claude-codex-gemini.html"}]}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav"><div class="wrap">
+      <a class="brand" href="/" aria-label="SpaceCorps home"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="crescent"><rect width="64" height="64" fill="#fff"/><circle cx="39" cy="27" r="19" fill="#000"/></mask></defs><circle cx="29" cy="35" r="23" fill="#00cc92" mask="url(#crescent)"/><path d="M5 47C21 60 52 53 58 23" fill="none" stroke="#00cc92" stroke-width="3.4" stroke-linecap="round"/><circle cx="57" cy="17" r="5.6" fill="currentColor"/></svg><span>Space<b>Corps</b></span></a>
+      <nav class="nav-links" aria-label="Main"><a href="/#products">Products</a><a href="/#open-source">Open source</a><a href="/#design-system">Design system</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+      <a class="btn sm cta-sm" href="https://play.spacecorps.tech/">Play free</a>
+      <button class="icon-btn theme-btn" type="button" aria-label="Toggle dark mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <details class="menu"><summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="panel" aria-label="Main (mobile)"><a href="/#products">Products</a><a href="/#open-source">Open source</a><a href="/#design-system">Design system</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://play.spacecorps.tech/">Play SpaceCorps 2027</a></nav></details>
+    </div></header>
+    <main id="main">
+      <article class="post"><a href="/blog/" class="back">&larr; SpaceCorps Blog</a><h1>open-agents: One CLI for Claude, Codex and Gemini</h1><p class="meta">SpaceCorps · <time datetime="2026-12-12">12 December 2026</time> · CLI</p>
+<figure class="figure"><img src="media/2026-12-12-open-agents.webp" width="1200" height="630" alt="A card for open-agents: drive claude, codex, gemini, opencode, copilot, agy or any OpenAI-compatible proxy from one CLI, with promptware memory the agent writes itself" fetchpriority="high" /><figcaption>A card for open-agents: drive claude, codex, gemini, opencode, copilot, agy or any OpenAI-compatible proxy from one CLI, with promptware memory the agent writes itself</figcaption></figure>
+<p>open-agents is a Rust command-line tool that drives any locally installed coding-agent CLI from one interface and gives the agent memory that survives the run. It ships as the binary <code>oa</code> (also called <code>open-agents</code>). This post summarises the <a href="https://github.com/SpaceCorps/open-agents/blob/main/README.md">repository README</a>: what the two ideas are, which providers it supports, and what the README says about licence and limits. The repository has no releases yet, so you install it from source.</p>
+<h2>What problem does open-agents solve?</h2>
+<p>Claude Code, Codex, Gemini CLI and the others all take a prompt and stream back JSON, but each spells it differently. According to the README, open-agents knows each one&#39;s argv, its environment, its stdin convention, its reasoning-effort levels and how it signals that it is done. You pick a provider and a model, and the flags stay the same. It never installs or authenticates these tools: it drives the binary you already have, with the credentials it already has.</p>
+<h2>Which providers does it drive?</h2>
+<p>Seven, listed in the README: <code>claude</code> (<a href="https://claude.com/claude-code">Claude Code</a>), <code>codex</code> (<a href="https://github.com/openai/codex">Codex</a>), <code>gemini</code> (<a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a>, which has no effort levels), <code>opencode</code> (<a href="https://opencode.ai">opencode.ai</a>), <code>copilot</code> (run through <code>gh</code>, the <a href="https://github.com/github/copilot-cli">Copilot CLI</a>), <code>antigravity</code> (binary <code>agy</code>, <a href="https://antigravity.google">Antigravity</a>) and <code>proxy</code>, which is any <a href="https://platform.openai.com/docs/api-reference/chat">OpenAI-compatible</a> endpoint reached through opencode with <code>--base-url</code>.</p>
+<p><img src="media/open-agents-cli-promptware-memory-claude-codex-gemini-3.webp" alt="A table of the seven providers, their binaries and notes, redrawn for this article from the README"></p>
+<p>The table above is redrawn from the README and is not a screenshot. <code>oa doctor</code> reports which of these binaries are on your PATH and links the rest. <code>oa models list --provider=codex</code> prints what a provider advertises, which the README says is not a whitelist.</p>
+<h2>What is a promptware?</h2>
+<p>A promptware is a folder with a <code>Program.md</code>, a <code>Memory/</code> directory and a <code>Tools/</code> directory. When you run one, open-agents compiles it into a single immutable prompt the README calls firmware. The firmware lists the agent&#39;s current memory, tells it how to read those files, and ends with a Reflection step that tells it to write back what it learned. The next run starts with that memory in the prompt.</p>
+<p><img src="media/open-agents-cli-promptware-memory-claude-codex-gemini-2.webp" alt="A diagram of Program.md, Memory and Tools compiled into firmware, sent through oa run to an agent CLI, with a reflection step writing memory back, drawn for this article"></p>
+<p>This diagram is drawn for this article from the README and is not a screenshot. On disk it looks like this under <code>~/.open-agents/</code>: <code>agents/Reflect/Program.md</code> (what the agent is for), <code>agents/Reflect/Memory/*.md</code> (what it learned), <code>agents/Reflect/Tools/*</code> (scripts its program may call), <code>runs/00007.prompt.md</code> (the exact firmware sent), <code>runs/00007.jsonl</code> (the raw event stream) and <code>runs.sqlite3</code> (the run index). Memory files are one fact each, named for the fact, cross-referenced with <code>[[other-file]]</code>.</p>
+<h2>How do I run it?</h2>
+<p>The README&#39;s quick start is three lines:</p>
+<pre><code class="language-bash">cargo install --git https://github.com/SpaceCorps/open-agents open-agents-cli
+oa doctor
+oa run --promptware=Reflect &quot;find the slowest test in this repo and say why it is slow&quot;
+</code></pre>
+<p>Other commands from the README: <code>oa run --provider=codex --effort=high &quot;...&quot;</code> for a one-off run with no memory, <code>echo &quot;...&quot; | oa run --provider=claude</code> to feed a prompt on stdin, <code>oa promptware new Researcher</code> and <code>oa promptware edit Researcher</code> to create and edit one, and <code>--dry-run</code> to see exactly what would be sent without sending it. Every command takes <code>--json</code>, so anything you can do interactively you can script, and <code>oa completions zsh &gt; ~/.zfunc/_oa</code> sets up shell completion.</p>
+<h2>How does the memory actually learn?</h2>
+<p>By prose, not code. The README is direct about this: nothing in the repository parses a reflection, scores a memory or expires one. The agent writes memories by shelling back into <code>open-agents memory write</code>, because the firmware told it to. You can also manage memory by hand with <code>oa memory list</code>, <code>read</code>, <code>write</code> and <code>delete</code>. The README&#39;s consequence is that you can change how your agents learn by editing prose, and that memory files are plain markdown in a plain directory: commit them, diff them, delete stale ones. The same idea of memory as markdown files appears in the sibling repository <a href="https://github.com/SpaceCorps/brainwares">brainwares</a>, a memory vault system for code files.</p>
+<p>Here is a video on giving coding agents a memory, by a third party and not about open-agents:</p>
+<figure class="figure">
+<iframe src="https://www.youtube-nocookie.com/embed/mHkK1EKT3ns" title="Give Your Coding Agents a Brain, by Coding Crash Courses" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<figcaption>Give Your Coding Agents a Brain (Works for Claude Code, Codex and Cursor), by Coding Crash Courses. A third-party video, not about open-agents.</figcaption>
+</figure><h2>How do I run long jobs and configure defaults?</h2>
+<p>Use <code>--detach</code> to start a run in the background, then <code>oa runs list</code>, <code>oa runs logs 00007 --follow</code> and <code>oa runs cancel 00007</code>. Defaults live in <code>~/.open-agents/config.yaml</code> with per-promptware overrides: the README&#39;s example sets <code>provider: claude</code>, <code>effort: high</code> and <code>timeoutSeconds: 1800</code>, then overrides the <code>Researcher</code> promptware to use <code>codex</code> at <code>xhigh</code>. Precedence is global, then per-promptware, then the command line. The library crate <code>open-agents-core</code> (providers, the firmware compiler, the run supervisor and store) is usable on its own, and <a href="https://github.com/SpaceCorps/open-agents/blob/main/AGENTS.md">AGENTS.md</a> lists the invariants that are easy to break.</p>
+<p>For a real consumer, see <a href="https://github.com/SpaceCorps/open-browser">open-browser</a>, which hands its tasks to open-agents. We cover it in <a href="/blog/open-browser-agentic-browser-automation-chrome-rust-cli.html">giving an agent a real logged-in Chrome</a>. Other agent-facing tools from SpaceCorps include <a href="/blog/ai-agent-job-search-cli-open-apply.html">open-apply</a> and <a href="/blog/gmail-cli-rust-search-drafts-ai-agents.html">Gmail-Cli</a>, and <a href="/blog/transfer-claude-code-sessions-between-accounts.html">Claude-Sessions-Cli</a> moves Claude Code sessions between accounts.</p>
+<h2>Questions people ask</h2>
+<h3>Does open-agents call a model API itself?</h3>
+<p>No. It shells out to the provider CLI you already have installed and logged in. The <code>proxy</code> provider is the exception in spirit: it points opencode at any OpenAI-compatible endpoint you give with <code>--base-url</code>.</p>
+<h3>What is the licence?</h3>
+<p>The README says FSL-1.1-ALv2, the <a href="https://fsl.software">Functional Source License</a>: source-available, free for any use that is not a competing product, converting to Apache 2.0 two years after each release. It is not an OSI open-source licence, and the <a href="https://github.com/SpaceCorps/open-agents/blob/main/LICENSE">LICENSE file</a> is in the repository.</p>
+<h3>Is it ready for production?</h3>
+<p>The repository has no releases and the README makes no stability claims, so treat it as early. Run <code>cargo test</code>, <code>cargo clippy --all-targets -- -D warnings</code> and <code>cargo fmt --all --check</code> if you build it yourself.</p>
+<h2>Try it</h2>
+<p>Install with the <code>cargo install</code> line above, run <code>oa doctor</code>, and read the <a href="https://github.com/SpaceCorps/open-agents/blob/main/README.md">README</a> or browse the <a href="https://github.com/SpaceCorps/open-agents">repository</a>. Built in <a href="https://www.rust-lang.org">Rust</a>. More from SpaceCorps is on the <a href="https://play.spacecorps.tech/blog/">game blog</a> and the <a href="https://space3d.dev/blog/">engine blog</a>.</p>
+
+      <aside class="related"><h2>More from the blog</h2><ul><li><a href="/blog/open-browser-agentic-browser-automation-chrome-rust-cli.html">open-browser: Give AI Agents a Real Logged-in Chrome</a></li><li><a href="/blog/tiktok-cli-scrape-tiktok-profiles-hashtags-rust.html">TikTok CLI: Scrape TikTok Profiles and Hashtags in Rust</a></li><li><a href="/blog/stackoverflow-cli-search-scrape-questions-answers-rust.html">Stack Overflow CLI: Search and Scrape in Rust</a></li><li><a href="/blog/reddit-cli-search-scrape-reddit-from-terminal.html">Reddit CLI: Search and Scrape Reddit from Rust</a></li><li><a href="/blog/sliplane-cli-deploy-services-postgres-rust.html">Sliplane CLI: Deploy Services and Postgres in Rust</a></li></ul></aside>
+      </article>
+    </main>
+    <footer class="site"><div class="wrap">
+      <div class="foot">
+        <div class="about"><a class="brand" href="/" aria-label="SpaceCorps home"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="crescent"><rect width="64" height="64" fill="#fff"/><circle cx="39" cy="27" r="19" fill="#000"/></mask></defs><circle cx="29" cy="35" r="23" fill="#00cc92" mask="url(#crescent)"/><path d="M5 47C21 60 52 53 58 23" fill="none" stroke="#00cc92" stroke-width="3.4" stroke-linecap="round"/><circle cx="57" cy="17" r="5.6" fill="currentColor"/></svg><span>Space<b>Corps</b></span></a><p>SpaceCorps Technology AB. A small Swedish studio building games, a game engine, business software and developer tools in Rust.</p></div>
+        <div><p class="fh">Products</p><ul><li><a href="https://play.spacecorps.tech/">SpaceCorps 2027</a></li><li><a href="https://space3d.dev/">Space3d</a></li><li><a href="https://obop.dev/">obop</a></li><li><a href="https://github.com/SpaceCorps/swindle-releases/releases">Swindle</a></li></ul></div>
+        <div><p class="fh">Build</p><ul><li><a href="/#open-source">Rust CLI tools</a></li><li><a href="https://storybook.spacecorps.tech">Design system</a></li><li><a href="/developers.html">Developers and API</a></li><li><a href="https://github.com/SpaceCorps">GitHub</a></li><li><a href="/blog/">Blog</a></li></ul></div>
+        <div><p class="fh">Company</p><ul><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul></div>
+        <div><p class="fh">Reach us</p><ul><li><a href="mailto:hello@spacecorpstechnology.com">hello@spacecorpstechnology.com</a></li><li><a href="mailto:security@spacecorpstechnology.com">security@spacecorpstechnology.com</a></li><li><a href="https://discord.gg/VjW67tkrTb">Discord</a></li></ul></div>
+      </div>
+      <div class="legal"><span>&copy; 2026 SpaceCorps Technology AB, Sweden</span><span>No cookies. No trackers. No third-party requests.</span></div>
+    </div></footer>
+  </body>
+</html>
