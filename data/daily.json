@@ -2,35 +2,35 @@
   "items": [
     {
       "site": "Game",
-      "title": "Swarms in SpaceCorps 2027: Bosses and Followers",
-      "link": "https://play.spacecorps.tech/blog/2026-12-10-swarms/",
-      "description": "Swarms in SpaceCorps 2027: seven groups of aliens led by a boss, where they roam, how they heal, how a kill pays by damage, and when each one comes back.",
-      "date": "2026-12-10",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-10-swarms-og.jpg"
+      "title": "Wipe Timeline: The 30-Day Season Cycle Explained",
+      "link": "https://play.spacecorps.tech/blog/2026-12-11-wipe-timeline/",
+      "description": "The SpaceCorps 2027 wipe timeline: the five phases of a 30-day season, what the Blackhole Eruption keeps and resets, the Wipe Point store and the caps.",
+      "date": "2026-12-11",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-11-wipe-timeline-og.jpg"
     },
     {
       "site": "Game",
-      "title": "Rockets in SpaceCorps 2027: Types, Tiers, Costs",
-      "link": "https://play.spacecorps.tech/blog/2026-12-09-rockets/",
-      "description": "Rockets in SpaceCorps 2027: twelve normal rockets in four kinds and three tiers, a shared 3 second timer, ten special rockets, and what each costs in Credits.",
-      "date": "2026-12-09",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-09-rockets-og.jpg"
+      "title": "Ship Designs in SpaceCorps 2027: 13 Conversions",
+      "link": "https://play.spacecorps.tech/blog/2026-12-11-ship-designs/",
+      "description": "Ship designs in SpaceCorps 2027: thirteen conversions of the Paragon, Storm, Ironclad and Wraith, what each trades, how to research one and what it costs in Thulium.",
+      "date": "2026-12-11",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-11-ship-designs-og.jpg"
     },
     {
       "site": "Engine",
-      "title": "Editor Panels, Prefabs and Gizmos in a Rust Game Engine",
-      "link": "https://space3d.dev/blog/editor-panels-in-space3d/",
-      "description": "How the Space3d editor docks its panels, selects several entities, snaps gizmos and restores play mode, and how to add your own EditorPanel in a few lines of Rust.",
-      "date": "2026-12-10",
-      "image": "https://space3d.dev/img/blog/2026-12-10-editor-panels.webp"
+      "title": "Faster Rust Game Builds: Space3d Build Speed Guide",
+      "link": "https://space3d.dev/blog/build-speed-in-space3d/",
+      "description": "How the Space3d workspace cut a cold Rust test build from 30.6 to 21.2 minutes: merged test binaries, rust-lld, nextest, with the measured numbers.",
+      "date": "2026-12-11",
+      "image": "https://space3d.dev/img/blog/2026-12-11-build-speed.webp"
     },
     {
       "site": "Engine",
-      "title": "Rust Wasm Game Size: Shrinking a Web Build with Space3d",
-      "link": "https://space3d.dev/blog/web-size-in-space3d/",
-      "description": "What a Space3d web build weighs and why: the size-tuned profile, wasm-opt, brotli files and the measured numbers for hello and city_demo, with the web_demo scene.",
-      "date": "2026-12-10",
-      "image": "https://space3d.dev/img/blog/2026-12-10-web-size.webp"
+      "title": "Rust PBR Materials: Maps, Shading and glTF Import",
+      "link": "https://space3d.dev/blog/materials-guide-in-space3d/",
+      "description": "How Space3d materials work in Rust: texture maps and color spaces, tangents, the Standard shading model, glTF import and pipeline prewarm, from the docs.",
+      "date": "2026-12-11",
+      "image": "https://space3d.dev/img/blog/2026-12-11-materials-guide.webp"
     }
   ]
 }
