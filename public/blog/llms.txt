@@ -4,6 +4,8 @@
 
 ## Posts
 
+- [open-browser: Give AI Agents a Real Logged-in Chrome](https://spacecorps.tech/blog/open-browser-agentic-browser-automation-chrome-rust-cli.md): open-browser gives an agent a persistent Chrome profile and one shell command per browser action, with fleets, automations and a web UI. Rust, early. (2026-12-12)
+- [open-agents: One CLI for Claude, Codex and Gemini](https://spacecorps.tech/blog/open-agents-cli-promptware-memory-claude-codex-gemini.md): open-agents is a Rust CLI that drives claude, codex, gemini and four more agent CLIs with one set of flags, plus promptware memory the agent writes itself. (2026-12-12)
 - [spacemd: Molecular Dynamics in Rust, Viewed Live](https://spacecorps.tech/blog/spacemd-molecular-dynamics-rust-nanotip-molviewer.md): spacemd runs molecular dynamics for crystals, liquids and metals from one JSON file, spacetip heats a nanotip with its own emission, and molviewer shows it live. (2026-12-11)
 - [Tool Calling on Android's Gemini Nano with Kotlin](https://spacecorps.tech/blog/oam-android-gemini-nano-tool-calling-kotlin.md): open-android-models adds tool calling, NPCs and decisions to Gemini Nano through ML Kit GenAI. A Kotlin library, pre-release and not yet run on a Gemini Nano device. (2026-12-11)
 - [oam: Real Tool Calls from Apple's On-Device Model](https://spacecorps.tech/blog/oam-tool-calling-apple-foundation-models-swift-cli-server.md): open-apple-models gives Apple's on-device Foundation Models real tool calls: a Swift package, the oam CLI and an OpenAI-compatible server. Pre-release, macOS 27. (2026-12-10)
