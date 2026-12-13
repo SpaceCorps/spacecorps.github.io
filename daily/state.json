@@ -1,8 +1,10 @@
 {
  "used": {
+  "brainwares": "2026-12-13",
   "bugsink-cli": "2026-12-05",
   "claude-sessions-cli": "2026-12-05",
   "cloudflare-cli": "2026-12-06",
+  "github-issue-importer": "2026-12-13",
   "gmail-cli": "2026-12-05",
   "loopia-cli": "2026-12-05",
   "obop": "2026-12-05",
