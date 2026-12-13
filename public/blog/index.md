@@ -2,13 +2,25 @@
 title: "Blog | SpaceCorps"
 description: "Notes from the build: the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software."
 canonical: "https://spacecorps.tech/blog/"
-updated: "2026-12-12"
+updated: "2026-12-13"
 ---
 
 # Notes from the build.
 
 Games, engines and the Rust that holds them together.
 
+-   CLI13 Dec 2026
+    
+    ## [gh-issue-import: Bulk-Import GitHub Issues Safely](https://spacecorps.tech/blog/github-issue-importer-bulk-import-issues-yaml-json-rust-cli.html)
+    
+    gh-issue-import bulk-imports GitHub issues from YAML or JSON with validation, dry runs and an import log so re-running never duplicates. Rust CLI, MIT, v1.0.0.
+    
+-   CLI13 Dec 2026
+    
+    ## [brainwares: Agent Memory That Flags Stale Code](https://spacecorps.tech/blog/brainwares-markdown-memory-vault-outdated-code-rust-cli.html)
+    
+    brainwares (bw) keeps wiki-linked markdown memory for coding agents and marks a note OUTDATED when the code it references changes. Rust CLI, MIT, early.
+    
 -   CLI12 Dec 2026
     
     ## [open-browser: Give AI Agents a Real Logged-in Chrome](https://spacecorps.tech/blog/open-browser-agentic-browser-automation-chrome-rust-cli.html)
