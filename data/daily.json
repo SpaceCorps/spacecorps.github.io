@@ -2,6 +2,14 @@
   "items": [
     {
       "site": "Game",
+      "title": "SpaceCorps Combat: Damage, Crits and Shields Explained",
+      "link": "https://play.spacecorps.tech/blog/2026-12-12-combat/",
+      "description": "How combat works in SpaceCorps 2027: the damage roll, critical hits, range, shield absorbance, boss fights and repairs, all taken from the wiki.",
+      "date": "2026-12-12",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-12-combat-og.jpg"
+    },
+    {
+      "site": "Game",
       "title": "Wipe Timeline: The 30-Day Season Cycle Explained",
       "link": "https://play.spacecorps.tech/blog/2026-12-11-wipe-timeline/",
       "description": "The SpaceCorps 2027 wipe timeline: the five phases of a 30-day season, what the Blackhole Eruption keeps and resets, the Wipe Point store and the caps.",
@@ -9,28 +17,20 @@
       "image": "https://play.spacecorps.tech/img/blog/2026-12-11-wipe-timeline-og.jpg"
     },
     {
-      "site": "Game",
-      "title": "Ship Designs in SpaceCorps 2027: 13 Conversions",
-      "link": "https://play.spacecorps.tech/blog/2026-12-11-ship-designs/",
-      "description": "Ship designs in SpaceCorps 2027: thirteen conversions of the Paragon, Storm, Ironclad and Wraith, what each trades, how to research one and what it costs in Thulium.",
-      "date": "2026-12-11",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-11-ship-designs-og.jpg"
+      "site": "Engine",
+      "title": "Rust Game Performance and the Frame Budget in Space3d",
+      "link": "https://space3d.dev/blog/frame-budget-in-space3d/",
+      "description": "Rust game performance in Space3d: never block the frame, draw with few calls, upload only changes. See the rules and how to measure them on a million cubes.",
+      "date": "2026-12-12",
+      "image": "https://space3d.dev/img/blog/2026-12-12-frame-budget.webp"
     },
     {
       "site": "Engine",
-      "title": "Faster Rust Game Builds: Space3d Build Speed Guide",
-      "link": "https://space3d.dev/blog/build-speed-in-space3d/",
-      "description": "How the Space3d workspace cut a cold Rust test build from 30.6 to 21.2 minutes: merged test binaries, rust-lld, nextest, with the measured numbers.",
-      "date": "2026-12-11",
-      "image": "https://space3d.dev/img/blog/2026-12-11-build-speed.webp"
-    },
-    {
-      "site": "Engine",
-      "title": "Rust PBR Materials: Maps, Shading and glTF Import",
-      "link": "https://space3d.dev/blog/materials-guide-in-space3d/",
-      "description": "How Space3d materials work in Rust: texture maps and color spaces, tangents, the Standard shading model, glTF import and pipeline prewarm, from the docs.",
-      "date": "2026-12-11",
-      "image": "https://space3d.dev/img/blog/2026-12-11-materials-guide.webp"
+      "title": "Rust Engine API Stability and the Space3d Graphics Policy",
+      "link": "https://space3d.dev/blog/graphics-api-policy-in-space3d/",
+      "description": "How Space3d keeps its Rust graphics API stable: Default config structs, non-exhaustive enums, frozen types and an ownership map, shown on the graphics showcase.",
+      "date": "2026-12-12",
+      "image": "https://space3d.dev/img/blog/2026-12-12-graphics-api-policy.webp"
     }
   ]
 }
