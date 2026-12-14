@@ -51,7 +51,7 @@ File, network and database I/O return tasks; CPU-heavy work goes to a compute po
 
 ## Where it runs
 
-Desktop, web (wasm), Android and iOS from one codebase, with a `space3d` CLI that scaffolds, builds for each platform, serves the web build and publishes releases. Space3d is proprietary; the SpaceCorps 2027 game that ships on it is [downloadable](https://play.spacecorps.tech/).
+Desktop, web (wasm), Android and iOS from one codebase, with a `space3d` CLI that scaffolds, builds for each platform, serves the web build and publishes releases. Space3d is open source under Apache-2.0 at [github.com/SpaceCorps/Space3d](https://github.com/SpaceCorps/Space3d); the SpaceCorps 2027 game that ships on it is [downloadable](https://play.spacecorps.tech/).
 
 ## Read next on our other sites
 

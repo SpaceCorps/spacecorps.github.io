@@ -3,7 +3,7 @@ title: "spacemd: Molecular Dynamics in Rust, Viewed Live"
 description: "spacemd runs molecular dynamics for crystals, liquids and metals from one JSON file, spacetip heats a nanotip with its own emission, and molviewer shows it live."
 canonical: "https://spacecorps.tech/blog/spacemd-molecular-dynamics-rust-nanotip-molviewer.html"
 date: "2026-12-11"
-updated: "2026-12-11"
+updated: "2026-12-14"
 ---
 
 # spacemd: Molecular Dynamics in Rust, Viewed Live
@@ -80,7 +80,7 @@ The README's performance table lists a Lennard-Jones liquid of 32k atoms at 40 m
 
 ### Is Space3d-Molecular open source?
 
-Partly. The documentation and examples in the repository are MIT. The spacemd, spaceemit and spacetip crates and binaries use the PolyForm Shield 1.0.0 licence, which the README summarises as free for any purpose except building a product that competes with them. molviewer and the Space3d engine are proprietary and not distributed, so you cannot run the viewer yourself.
+Partly. The documentation and examples in the repository are MIT. The spacemd, spaceemit and spacetip crates and binaries use the PolyForm Shield 1.0.0 licence, which the README summarises as free for any purpose except building a product that competes with them. molviewer is proprietary and not distributed, so you cannot run the viewer yourself. The [Space3d engine](https://github.com/SpaceCorps/Space3d) it is built on is open source under Apache-2.0.
 
 ### Which units does spacemd use?
 
