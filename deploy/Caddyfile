@@ -91,11 +91,19 @@
 	@html_md path_regexp html_md ^(.+)\.html\.md$
 	handle @html_md {
 		rewrite * {re.html_md.1}.md
+		header X-Robots-Tag noindex
 		import markdown_response
 	}
 	handle /blog.md {
 		rewrite * /blog/index.md
+		header X-Robots-Tag noindex
 		import markdown_response
+	}
+
+	# /blog/ is page 1 of the blog index; there is no second address for it.
+	@blogpage1 path /blog/page /blog/page/ /blog/page/1 /blog/page/1/
+	handle @blogpage1 {
+		redir /blog/ permanent
 	}
 
 	# The API catalog (RFC 9727) and the discovery files under /.well-known are read cross-origin by crawlers.
@@ -103,6 +111,7 @@
 		root * /srv
 		import static_headers
 		header Access-Control-Allow-Origin *
+		header X-Robots-Tag noindex
 		@catalog path /.well-known/api-catalog
 		header @catalog Content-Type "application/linkset+json; profile=\"https://www.rfc-editor.org/info/rfc9727\""
 		@json path *.json
@@ -124,6 +133,10 @@
 		header @md Content-Type "text/markdown; charset=utf-8"
 		@feed path /blog/feed.xml
 		header @feed Content-Type "application/rss+xml; charset=utf-8"
+		# The files for agents and feed readers stay readable by everyone, but are kept out of search results: they
+		# duplicate the HTML pages. The HTML pages, the sitemap and robots.txt carry no such header.
+		@noindex path *.md /llms.txt /blog/llms.txt /blog/feed.xml /openapi.json
+		header @noindex X-Robots-Tag noindex
 		@openapi path /openapi.json
 		header @openapi Access-Control-Allow-Origin *
 
