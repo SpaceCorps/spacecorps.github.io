@@ -1,5 +1,5 @@
 ---
-title: "Swindle: A Mac Trading Game with On-Device AI Vendors | SpaceCorps Blog"
+title: "Swindle: A Mac Trading Game with On-Device AI Vendors"
 description: "Swindle is a top-down pixel-art trading game for Mac with vendors played by Apple on-device Foundation Models. What 0.1.0 needs, how to install it and what is missing."
 canonical: "https://spacecorps.tech/blog/swindle-on-device-ai-trading-game-mac.html"
 date: "2026-12-09"
@@ -82,10 +82,17 @@ Not yet. The README says iPhone and iPad are coming later.
 
 Get the build from the [Releases page](https://github.com/SpaceCorps/swindle-releases/releases) or [Hangar](https://hangar.sliplane.app), read the [README](https://github.com/SpaceCorps/swindle-releases/blob/main/README.md), and see the [open-apple-models research notes](https://github.com/SpaceCorps/open-apple-models/blob/main/docs/RESEARCH.md) for the framework behind it all. Apple's own page on [Apple Intelligence](https://www.apple.com/apple-intelligence/) explains what the setting enables.
 
+## Read next on our other sites
+
+-   [SpaceCorps 2027: free space MMO](https://play.spacecorps.tech/)
+-   [SpaceCorps 2027 game blog](https://play.spacecorps.tech/blog/)
+
 ## More from the blog
 
 -   [On-Device NPC Dialogue with Apple Foundation Models](https://spacecorps.tech/blog/on-device-npc-dialogue-apple-foundation-models-swift.html)
 -   [SpaceCorps 2027 is out: a free space MMO built on our own engine](https://spacecorps.tech/blog/spacecorps-2027.html)
 -   [namecheap-cli: Namecheap Domains and DNS in Rust](https://spacecorps.tech/blog/namecheap-cli-domain-availability-dns-records-api-sandbox-rust.html)
 -   [Deploy from the Terminal: Spaceship, Cloudflare, Sliplane](https://spacecorps.tech/blog/deploy-workflow-cloudflare-sliplane-spaceship.html)
--   [gh-issue-import: Bulk-Import GitHub Issues Safely](https://spacecorps.tech/blog/github-issue-importer-bulk-import-issues-yaml-json-rust-cli.html)
+
+- [Stack Overflow CLI: Search and Scrape in Rust](https://spacecorps.tech/blog/stackoverflow-cli-search-scrape-questions-answers-rust.html)
+- [TikTok CLI: Scrape TikTok Profiles and Hashtags in Rust](https://spacecorps.tech/blog/tiktok-cli-scrape-tiktok-profiles-hashtags-rust.html)

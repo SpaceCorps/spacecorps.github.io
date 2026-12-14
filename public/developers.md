@@ -1,8 +1,8 @@
 ---
 title: "Developers: spaceemit API, Rust CLIs and docs | SpaceCorps"
-description: "Developer resources from SpaceCorps: the spaceemit electron emission REST API (OpenAPI 3.1, no key needed), 24 open-source Rust CLIs, the Space3d engine docs and machine-readable files for agents."
+description: "For developers: the spaceemit electron emission REST API (no key needed), 24 open-source Rust CLIs, the Space3d engine docs and machine-readable files for agents."
 canonical: "https://spacecorps.tech/developers.html"
-updated: "2026-12-04"
+updated: "2026-12-14"
 ---
 
 # Developers: APIs, CLIs and docs.

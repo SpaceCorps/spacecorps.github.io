@@ -1,5 +1,5 @@
 ---
-title: "Tool Calling on Android's Gemini Nano with Kotlin | SpaceCorps Blog"
+title: "Tool Calling on Android's Gemini Nano with Kotlin"
 description: "open-android-models adds tool calling, NPCs and decisions to Gemini Nano through ML Kit GenAI. A Kotlin library, pre-release and not yet run on a Gemini Nano device."
 canonical: "https://spacecorps.tech/blog/oam-android-gemini-nano-tool-calling-kotlin.html"
 date: "2026-12-11"
@@ -97,8 +97,10 @@ Read the [design notes](https://github.com/SpaceCorps/open-android-models/blob/m
 
 ## More from the blog
 
--   [spacemd: Molecular Dynamics in Rust, Viewed Live](https://spacecorps.tech/blog/spacemd-molecular-dynamics-rust-nanotip-molviewer.html)
--   [oam: Real Tool Calls from Apple's On-Device Model](https://spacecorps.tech/blog/oam-tool-calling-apple-foundation-models-swift-cli-server.html)
 -   [open-certify: Verifiable Certificates for LinkedIn](https://spacecorps.tech/blog/open-certify-open-badges-linkedin-certificates-rust.html)
 -   [open-glass: Apple Glass UI for the Web in React and Rust](https://spacecorps.tech/blog/open-glass-apple-glass-ui-react-rust-webgl2.html)
 -   [Open-Source Bookkeeping for Swedish Companies (AB)](https://spacecorps.tech/blog/open-source-bookkeeping-sweden-self-hosted-rust.html)
+-   [namecheap-cli: Namecheap Domains and DNS in Rust](https://spacecorps.tech/blog/namecheap-cli-domain-availability-dns-records-api-sandbox-rust.html)
+
+- [oam: Real Tool Calls from Apple's On-Device Model](https://spacecorps.tech/blog/oam-tool-calling-apple-foundation-models-swift-cli-server.html)
+- [spacemd: Molecular Dynamics in Rust, Viewed Live](https://spacecorps.tech/blog/spacemd-molecular-dynamics-rust-nanotip-molviewer.html)

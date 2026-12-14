@@ -1,5 +1,5 @@
 ---
-title: "open-certify: Verifiable Certificates for LinkedIn | SpaceCorps Blog"
+title: "open-certify: Verifiable Certificates for LinkedIn"
 description: "A self-hosted Rust service that issues signed Open Badges 3.0 certificates with a public verification page and a one-click Add to LinkedIn button."
 canonical: "https://spacecorps.tech/blog/open-certify-open-badges-linkedin-certificates-rust.html"
 date: "2026-12-07"
@@ -80,4 +80,6 @@ Read the [repository](https://github.com/SpaceCorps/open-certify) and its [READM
 -   [Tool Calling on Android's Gemini Nano with Kotlin](https://spacecorps.tech/blog/oam-android-gemini-nano-tool-calling-kotlin.html)
 -   [oam: Real Tool Calls from Apple's On-Device Model](https://spacecorps.tech/blog/oam-tool-calling-apple-foundation-models-swift-cli-server.html)
 -   [open-glass: Apple Glass UI for the Web in React and Rust](https://spacecorps.tech/blog/open-glass-apple-glass-ui-react-rust-webgl2.html)
--   [Open-Source Bookkeeping for Swedish Companies (AB)](https://spacecorps.tech/blog/open-source-bookkeeping-sweden-self-hosted-rust.html)
+
+- [obop Certified Package Developer: How to Earn It](https://spacecorps.tech/blog/obop-certified-package-developer.html)
+- [Reddit CLI: Search and Scrape Reddit from Rust](https://spacecorps.tech/blog/reddit-cli-search-scrape-reddit-from-terminal.html)

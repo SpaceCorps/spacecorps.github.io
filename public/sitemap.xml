@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://spacecorps.tech/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://spacecorps.tech/about.html</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://spacecorps.tech/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://spacecorps.tech/about.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://spacecorps.tech/contact.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://spacecorps.tech/privacy.html</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://spacecorps.tech/developers.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://spacecorps.tech/developers.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://spacecorps.tech/blog/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://spacecorps.tech/blog/page/2/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://spacecorps.tech/blog/page/3/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://spacecorps.tech/blog/namecheap-cli-domain-availability-dns-records-api-sandbox-rust.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://spacecorps.tech/blog/deploy-workflow-cloudflare-sliplane-spaceship.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://spacecorps.tech/blog/github-issue-importer-bulk-import-issues-yaml-json-rust-cli.html</loc><lastmod>2026-12-13</lastmod></url>
@@ -34,8 +36,8 @@
   <url><loc>https://spacecorps.tech/blog/gmail-cli-rust-search-drafts-ai-agents.html</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://spacecorps.tech/blog/transfer-claude-code-sessions-between-accounts.html</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://spacecorps.tech/blog/bugsink-cli-self-hosted-error-tracking-rust.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://spacecorps.tech/blog/spacecorps-2027.html</loc><lastmod>2026-10-16</lastmod></url>
-  <url><loc>https://spacecorps.tech/blog/space3d-engine.html</loc><lastmod>2026-10-16</lastmod></url>
-  <url><loc>https://spacecorps.tech/blog/obop.html</loc><lastmod>2026-10-16</lastmod></url>
-  <url><loc>https://spacecorps.tech/blog/getelec-spaceemit.html</loc><lastmod>2026-10-16</lastmod></url>
+  <url><loc>https://spacecorps.tech/blog/spacecorps-2027.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://spacecorps.tech/blog/space3d-engine.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://spacecorps.tech/blog/obop.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://spacecorps.tech/blog/getelec-spaceemit.html</loc><lastmod>2026-12-14</lastmod></url>
 </urlset>

@@ -1,5 +1,5 @@
 ---
-title: "gh-issue-import: Bulk-Import GitHub Issues Safely | SpaceCorps Blog"
+title: "gh-issue-import: Bulk-Import GitHub Issues Safely"
 description: "gh-issue-import bulk-imports GitHub issues from YAML or JSON with validation, dry runs and an import log so re-running never duplicates. Rust CLI, MIT, v1.0.0."
 canonical: "https://spacecorps.tech/blog/github-issue-importer-bulk-import-issues-yaml-json-rust-cli.html"
 date: "2026-12-13"
@@ -113,7 +113,9 @@ Install the binary, run `gh-issue-import login`, write a small `issues.yaml`, th
 ## More from the blog
 
 -   [namecheap-cli: Namecheap Domains and DNS in Rust](https://spacecorps.tech/blog/namecheap-cli-domain-availability-dns-records-api-sandbox-rust.html)
--   [brainwares: Agent Memory That Flags Stale Code](https://spacecorps.tech/blog/brainwares-markdown-memory-vault-outdated-code-rust-cli.html)
 -   [open-browser: Give AI Agents a Real Logged-in Chrome](https://spacecorps.tech/blog/open-browser-agentic-browser-automation-chrome-rust-cli.html)
 -   [open-agents: One CLI for Claude, Codex and Gemini](https://spacecorps.tech/blog/open-agents-cli-promptware-memory-claude-codex-gemini.html)
 -   [TikTok CLI: Scrape TikTok Profiles and Hashtags in Rust](https://spacecorps.tech/blog/tiktok-cli-scrape-tiktok-profiles-hashtags-rust.html)
+
+- [brainwares: Agent Memory That Flags Stale Code](https://spacecorps.tech/blog/brainwares-markdown-memory-vault-outdated-code-rust-cli.html)
+- [Deploy from the Terminal: Spaceship, Cloudflare, Sliplane](https://spacecorps.tech/blog/deploy-workflow-cloudflare-sliplane-spaceship.html)

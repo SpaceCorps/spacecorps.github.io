@@ -1,5 +1,5 @@
 ---
-title: "namecheap-cli: Namecheap Domains and DNS in Rust | SpaceCorps Blog"
+title: "namecheap-cli: Namecheap Domains and DNS in Rust"
 description: "namecheap-cli checks Namecheap domain availability and manages DNS host records and nameservers from a Rust CLI, with JSON output and a sandbox mode."
 canonical: "https://spacecorps.tech/blog/namecheap-cli-domain-availability-dns-records-api-sandbox-rust.html"
 date: "2026-12-14"
@@ -134,4 +134,5 @@ Build the binary, run `namecheap-cli ip`, whitelist the address, run `config set
 -   [brainwares: Agent Memory That Flags Stale Code](https://spacecorps.tech/blog/brainwares-markdown-memory-vault-outdated-code-rust-cli.html)
 -   [open-browser: Give AI Agents a Real Logged-in Chrome](https://spacecorps.tech/blog/open-browser-agentic-browser-automation-chrome-rust-cli.html)
 -   [open-agents: One CLI for Claude, Codex and Gemini](https://spacecorps.tech/blog/open-agents-cli-promptware-memory-claude-codex-gemini.html)
--   [TikTok CLI: Scrape TikTok Profiles and Hashtags in Rust](https://spacecorps.tech/blog/tiktok-cli-scrape-tiktok-profiles-hashtags-rust.html)
+
+- [Deploy from the Terminal: Spaceship, Cloudflare, Sliplane](https://spacecorps.tech/blog/deploy-workflow-cloudflare-sliplane-spaceship.html)

@@ -1,9 +1,9 @@
 ---
 title: "obop: one business, one platform | SpaceCorps Blog"
-description: "obop is a business platform from SpaceCorps, being built to be open source: CRM, sales, invoicing and more on one data model, with generated REST, OpenAPI and MCP for people and AI agents."
+description: "obop is SpaceCorps' open-source business platform in the making: CRM, sales and invoicing on one data model, with REST, OpenAPI and MCP for people and AI agents."
 canonical: "https://spacecorps.tech/blog/obop.html"
 date: "2026-10-16"
-updated: "2026-10-16"
+updated: "2026-12-14"
 ---
 
 # obop: one business, one platform
@@ -36,3 +36,19 @@ The backend is Rust and the frontend is built with Vite+. Locally it runs on SQL
 ## Try it
 
 Read more at [obop.dev](https://obop.dev) or browse the [source](https://github.com/SpaceCorps/obop).
+
+## Read next on our other sites
+
+-   [obop, the AI-first business platform](https://obop.dev/)
+-   [obop blog](https://obop.dev/blog/)
+-   [obop documentation](https://obop.dev/docs/)
+
+## More from the blog
+
+-   [obop: An Open-Source Business Platform in Rust](https://spacecorps.tech/blog/obop-open-source-business-platform-rust.html)
+-   [namecheap-cli: Namecheap Domains and DNS in Rust](https://spacecorps.tech/blog/namecheap-cli-domain-availability-dns-records-api-sandbox-rust.html)
+-   [Deploy from the Terminal: Spaceship, Cloudflare, Sliplane](https://spacecorps.tech/blog/deploy-workflow-cloudflare-sliplane-spaceship.html)
+-   [gh-issue-import: Bulk-Import GitHub Issues Safely](https://spacecorps.tech/blog/github-issue-importer-bulk-import-issues-yaml-json-rust-cli.html)
+
+- [47,000× faster electron emission: spaceemit vs GETELEC](https://spacecorps.tech/blog/getelec-spaceemit.html)
+- [Space3d: a Rust 3D engine built for AI agents](https://spacecorps.tech/blog/space3d-engine.html)

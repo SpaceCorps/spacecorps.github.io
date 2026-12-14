@@ -1,5 +1,5 @@
 ---
-title: "Spaceship CLI: Domains, DNS and Hosting from a Terminal | SpaceCorps Blog"
+title: "Spaceship CLI: Domains, DNS and Hosting from a Terminal"
 description: "A native Rust CLI for the Spaceship API: check and register domains, edit DNS records, manage SellerHub listings and Hyperlift apps, with JSON output."
 canonical: "https://spacecorps.tech/blog/spaceship-cli-domains-dns-hosting-rust.html"
 date: "2026-12-05"
@@ -102,4 +102,6 @@ Read the [repository](https://github.com/SpaceCorps/Spaceship-Cli) and the [proj
 -   [gh-issue-import: Bulk-Import GitHub Issues Safely](https://spacecorps.tech/blog/github-issue-importer-bulk-import-issues-yaml-json-rust-cli.html)
 -   [brainwares: Agent Memory That Flags Stale Code](https://spacecorps.tech/blog/brainwares-markdown-memory-vault-outdated-code-rust-cli.html)
 -   [open-browser: Give AI Agents a Real Logged-in Chrome](https://spacecorps.tech/blog/open-browser-agentic-browser-automation-chrome-rust-cli.html)
--   [open-agents: One CLI for Claude, Codex and Gemini](https://spacecorps.tech/blog/open-agents-cli-promptware-memory-claude-codex-gemini.html)
+
+- [open-glass: Apple Glass UI for the Web in React and Rust](https://spacecorps.tech/blog/open-glass-apple-glass-ui-react-rust-webgl2.html)
+- [SpaceCorps Design System: React Components and Storybook](https://spacecorps.tech/blog/spacecorps-design-system-react-component-library.html)

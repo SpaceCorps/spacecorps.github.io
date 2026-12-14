@@ -1,4 +1,4 @@
-import { readdirSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig } from "vite-plus";
 
@@ -18,6 +18,10 @@ export default defineConfig({
         notfound: resolve(__dirname, "404.html"),
         blog: resolve(__dirname, "blog/index.html"),
         // every generated post page (the daily posts add one a day)
+        // blog index pages 2, 3, ...
+        ...Object.fromEntries(
+          (existsSync(resolve(__dirname, "blog/page")) ? readdirSync(resolve(__dirname, "blog/page")) : []).map((n) => ["blog_page_" + n, resolve(__dirname, "blog/page", n, "index.html")]),
+        ),
         ...Object.fromEntries(
           readdirSync(resolve(__dirname, "blog"))
             .filter((f) => f.endsWith(".html") && f !== "index.html")

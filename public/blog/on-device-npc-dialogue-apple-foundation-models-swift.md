@@ -1,5 +1,5 @@
 ---
-title: "On-Device NPC Dialogue with Apple Foundation Models | SpaceCorps Blog"
+title: "On-Device NPC Dialogue with Apple Foundation Models"
 description: "Game AI on Apple's on-device model: grounded NPC dialogue, a DecisionEngine and ContentGenerator in Swift, with measured latency and guardrail fallbacks."
 canonical: "https://spacecorps.tech/blog/on-device-npc-dialogue-apple-foundation-models-swift.html"
 date: "2026-12-10"
@@ -92,10 +92,17 @@ iOS, iPadOS and visionOS are supported targets, but nothing has been measured on
 
 Read [docs/GAMES.md](https://github.com/SpaceCorps/open-apple-models/blob/main/docs/GAMES.md), clone the [repository](https://github.com/SpaceCorps/open-apple-models), and browse the [documentation site](https://spacecorps.github.io/open-apple-models/). More posts are on the [game blog](https://play.spacecorps.tech/blog/) and the [engine blog](https://space3d.dev/blog/), and the platform is documented by [Apple](https://developer.apple.com/documentation/foundationmodels).
 
+## Read next on our other sites
+
+-   [SpaceCorps 2027: free space MMO](https://play.spacecorps.tech/)
+-   [SpaceCorps 2027 game blog](https://play.spacecorps.tech/blog/)
+
 ## More from the blog
 
 -   [Swindle: A Mac Trading Game with On-Device AI Vendors](https://spacecorps.tech/blog/swindle-on-device-ai-trading-game-mac.html)
 -   [SpaceCorps 2027 is out: a free space MMO built on our own engine](https://spacecorps.tech/blog/spacecorps-2027.html)
 -   [namecheap-cli: Namecheap Domains and DNS in Rust](https://spacecorps.tech/blog/namecheap-cli-domain-availability-dns-records-api-sandbox-rust.html)
 -   [Deploy from the Terminal: Spaceship, Cloudflare, Sliplane](https://spacecorps.tech/blog/deploy-workflow-cloudflare-sliplane-spaceship.html)
--   [gh-issue-import: Bulk-Import GitHub Issues Safely](https://spacecorps.tech/blog/github-issue-importer-bulk-import-issues-yaml-json-rust-cli.html)
+
+- [TikTok CLI: Scrape TikTok Profiles and Hashtags in Rust](https://spacecorps.tech/blog/tiktok-cli-scrape-tiktok-profiles-hashtags-rust.html)
+- [oam: Real Tool Calls from Apple's On-Device Model](https://spacecorps.tech/blog/oam-tool-calling-apple-foundation-models-swift-cli-server.html)

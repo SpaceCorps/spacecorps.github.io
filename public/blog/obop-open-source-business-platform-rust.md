@@ -93,10 +93,18 @@ No. Odoo is the functional reference, and obop is a clean-room re-implementation
 
 Read the source and the documents at [github.com/SpaceCorps/obop](https://github.com/SpaceCorps/obop), the [README](https://github.com/SpaceCorps/obop/blob/main/README.md), start with [`docs/PRODUCT.md`](https://github.com/SpaceCorps/obop/blob/main/docs/PRODUCT.md), and follow the project at [obop.dev](https://obop.dev). The other posts of this blog are listed on the [blog index](https://spacecorps.tech/blog/). Our earlier post, [obop: one business, one platform](https://spacecorps.tech/blog/obop.html), tells the story of the teaser and why we started. The business apps are drawn with the [SpaceCorps design system](https://spacecorps.tech/blog/spacecorps-design-system-react-component-library.html), and [open-accounting-sweden](https://spacecorps.tech/blog/open-source-bookkeeping-sweden-self-hosted-rust.html) is a narrower, Swedish take on bookkeeping. The same team also builds the [SpaceCorps 2027 game](https://play.spacecorps.tech/blog/) and the [Space3d engine](https://space3d.dev/blog/); the [Space3d engine post](https://spacecorps.tech/blog/space3d-engine.html) covers the engine in detail.
 
+## Read next on our other sites
+
+-   [obop, the AI-first business platform](https://obop.dev/)
+-   [obop blog](https://obop.dev/blog/)
+-   [obop documentation](https://obop.dev/docs/)
+
 ## More from the blog
 
 -   [obop: one business, one platform](https://spacecorps.tech/blog/obop.html)
 -   [namecheap-cli: Namecheap Domains and DNS in Rust](https://spacecorps.tech/blog/namecheap-cli-domain-availability-dns-records-api-sandbox-rust.html)
 -   [Deploy from the Terminal: Spaceship, Cloudflare, Sliplane](https://spacecorps.tech/blog/deploy-workflow-cloudflare-sliplane-spaceship.html)
 -   [gh-issue-import: Bulk-Import GitHub Issues Safely](https://spacecorps.tech/blog/github-issue-importer-bulk-import-issues-yaml-json-rust-cli.html)
--   [brainwares: Agent Memory That Flags Stale Code](https://spacecorps.tech/blog/brainwares-markdown-memory-vault-outdated-code-rust-cli.html)
+
+- [Loopia CLI: Manage Domains and DNS Records in Rust](https://spacecorps.tech/blog/loopia-cli-dns-records-rust.html)
+- [Open-Source Bookkeeping for Swedish Companies (AB)](https://spacecorps.tech/blog/open-source-bookkeeping-sweden-self-hosted-rust.html)

@@ -1,9 +1,9 @@
 ---
 title: "Space3d: a Rust 3D engine built for AI agents | SpaceCorps Blog"
-description: "Space3d is the cross-platform Rust 3D engine behind SpaceCorps 2027: GPU-driven rendering of a million instances at ~1,780 fps, never-block-the-frame async, and a headless deterministic test harness agents can drive."
+description: "Space3d is the Rust 3D engine behind SpaceCorps 2027: a million instances at ~1,780 fps, async that never blocks a frame and headless tests agents can drive."
 canonical: "https://spacecorps.tech/blog/space3d-engine.html"
 date: "2026-10-16"
-updated: "2026-10-16"
+updated: "2026-12-14"
 ---
 
 # Space3d: a Rust 3D engine built for AI agents
@@ -52,3 +52,19 @@ File, network and database I/O return tasks; CPU-heavy work goes to a compute po
 ## Where it runs
 
 Desktop, web (wasm), Android and iOS from one codebase, with a `space3d` CLI that scaffolds, builds for each platform, serves the web build and publishes releases. Space3d is proprietary; the SpaceCorps 2027 game that ships on it is [downloadable](https://play.spacecorps.tech/).
+
+## Read next on our other sites
+
+-   [A procedural jungle shooter in Rust: the Space3d OVERGROWTH demo](https://space3d.dev/blog/procedural-jungle-shooter-rust-engine-overgrowth/)
+-   [Space3d engine blog](https://space3d.dev/blog/)
+-   [Space3d, the Rust game engine](https://space3d.dev/)
+
+## More from the blog
+
+-   [namecheap-cli: Namecheap Domains and DNS in Rust](https://spacecorps.tech/blog/namecheap-cli-domain-availability-dns-records-api-sandbox-rust.html)
+-   [Deploy from the Terminal: Spaceship, Cloudflare, Sliplane](https://spacecorps.tech/blog/deploy-workflow-cloudflare-sliplane-spaceship.html)
+-   [gh-issue-import: Bulk-Import GitHub Issues Safely](https://spacecorps.tech/blog/github-issue-importer-bulk-import-issues-yaml-json-rust-cli.html)
+-   [brainwares: Agent Memory That Flags Stale Code](https://spacecorps.tech/blog/brainwares-markdown-memory-vault-outdated-code-rust-cli.html)
+
+- [obop: one business, one platform](https://spacecorps.tech/blog/obop.html)
+- [SpaceCorps 2027 is out: a free space MMO built on our own engine](https://spacecorps.tech/blog/spacecorps-2027.html)

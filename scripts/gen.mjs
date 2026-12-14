@@ -1,7 +1,7 @@
 // Generates the static HTML pages (index, about, contact, privacy, 404, blog/*) from data/ and content/.
 // Run: pnpm run gen   (the build runs it first). The generated .html files are committed so Vite+ can use
 // them as entry points and reviewers can read them. Edit this file, never the generated pages.
-import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from "node:fs";
 import { marked } from "marked";
 import { createHash } from "node:crypto";
 import TurndownService from "turndown";
@@ -17,6 +17,17 @@ const weeks = Math.max(1, Math.round((new Date(stats.game.latestDate) - new Date
 const arrow = `<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>`;
 
 const MARK = `<svg viewBox="18 18 204 204" aria-hidden="true"><defs><mask id="sc-mark" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240"><rect width="240" height="240" fill="#fff"/><path transform="translate(134 106) rotate(45) scale(1.3)" d="M0,-31.75 A48 48 0 0 1 12,0 L12,4 L24,16 L24,28 L12,22 L-12,22 L-24,28 L-24,16 L-12,4 L-12,0 A48 48 0 0 1 0,-31.75 Z M-7,27 L7,27 L0,42 Z" fill="#000"/><circle transform="translate(134 106) rotate(45) scale(1.3)" cx="0" cy="-8" r="6.5" fill="#fff"/><circle cx="81.7" cy="158.3" r="5" fill="#000"/><circle cx="80" cy="96" r="10" fill="#000"/></mask></defs><circle cx="124" cy="116" r="82" fill="currentColor" mask="url(#sc-mark)"/><circle cx="62.0" cy="178.0" r="5" fill="currentColor"/><circle cx="49.3" cy="190.7" r="5" fill="currentColor"/></svg>`;
+
+// The company's other sites. Footer, home, blog and posts link to them with descriptive anchor text.
+const GAME = "https://play.spacecorps.tech";
+const ENGINE = "https://space3d.dev";
+const OBOP = "https://obop.dev";
+const SITES = [
+  { tag: "Game", head: "The game", name: "SpaceCorps 2027", text: "A free-to-play space MMO: download it, read how features work and look up ships and aliens.", links: [[`${GAME}/`, "SpaceCorps 2027: free space MMO"], [`${GAME}/blog/`, "SpaceCorps 2027 game blog"], [`${GAME}/wiki.html`, "SpaceCorps 2027 wiki"]] },
+  { tag: "Engine", head: "The engine", name: "Space3d", text: "Our open-source Rust game engine, with runnable examples and headless rendering.", links: [[`${ENGINE}/`, "Space3d: Rust game engine"], [`${ENGINE}/blog/`, "Space3d engine blog"]] },
+  { tag: "Business platform", head: "The business platform", name: "obop", text: "An AI-first, open-source business platform: agents propose, people approve. Early code.", links: [[`${OBOP}/`, "obop: AI-first business platform"], [`${OBOP}/blog/`, "obop blog"], [`${OBOP}/docs/`, "obop documentation"]] },
+];
+const siteLinks = (s) => s.links.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("");
 
 const NAV = [
   ["Products", "/#products"],
@@ -77,10 +88,10 @@ function shell({ title, desc, path, body, cur, og = "/og-image.png", ogSize = [1
 ${body}
     </main>
     <footer class="site"><div class="wrap">
+      <nav class="foot-sites" aria-label="SpaceCorps sites">${SITES.map((s) => `<div><p class="fh">${s.head}</p><ul>${siteLinks(s)}</ul></div>`).join("")}</nav>
       <div class="foot">
         <div class="about"><a class="brand" href="/" aria-label="SpaceCorps home">${MARK}<span>Space<b>Corps</b></span></a><p>SpaceCorps Technology AB. A small Swedish studio building games, a game engine, business software and developer tools in Rust.</p></div>
-        <div><p class="fh">Products</p><ul><li><a href="https://play.spacecorps.tech/">SpaceCorps 2027</a></li><li><a href="https://space3d.dev/">Space3d</a></li><li><a href="https://obop.dev/">obop</a></li><li><a href="${GH}/swindle-releases/releases">Swindle</a></li></ul></div>
-        <div><p class="fh">Build</p><ul><li><a href="/#open-source">Rust CLI tools</a></li><li><a href="https://storybook.spacecorps.tech">Design system</a></li><li><a href="/developers.html">Developers and API</a></li><li><a href="${GH}">GitHub</a></li><li><a href="/blog/">Blog</a></li></ul></div>
+        <div><p class="fh">Build</p><ul><li><a href="/#open-source">Rust CLI tools</a></li><li><a href="https://storybook.spacecorps.tech">Design system</a></li><li><a href="/developers.html">Developers and API</a></li><li><a href="${GH}">GitHub</a></li><li><a href="/blog/">SpaceCorps company blog</a></li><li><a href="${GH}/swindle-releases/releases">Swindle releases</a></li></ul></div>
         <div><p class="fh">Company</p><ul><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul></div>
         <div><p class="fh">Reach us</p><ul><li><a href="mailto:hello@spacecorpstechnology.com">hello@spacecorpstechnology.com</a></li><li><a href="mailto:security@spacecorpstechnology.com">security@spacecorpstechnology.com</a></li><li><a href="https://discord.gg/VjW67tkrTb">Discord</a></li></ul></div>
       </div>
@@ -191,7 +202,7 @@ const home = `
               <div class="card-top"><span class="tag live"><span class="dot"></span>Live</span><span class="tag">Game</span><span class="meta">v${stats.game.latest.replace(/^v/, "")} &middot; ${fmtDate(stats.game.latestDate)}</span></div>
               <h3><a href="https://play.spacecorps.tech/">SpaceCorps 2027</a></h3>
               <p>A free-to-play space MMO: fly for a corporation, hunt aliens with your clan and climb the season ranking. Desktop clients for macOS, Windows and Linux, an Android build and a browser build, all on our own engine.</p>
-              <div class="links"><a class="primary" href="https://play.spacecorps.tech/">Download</a><a href="https://web.spacecorps.xyz/">Play in browser</a><a href="https://play.spacecorps.tech/patchnotes.html">Patch notes</a><a href="/blog/spacecorps-2027.html">Read the launch post</a></div>
+              <div class="links"><a class="primary" href="https://play.spacecorps.tech/">Download</a><a href="https://web.spacecorps.xyz/">Play in browser</a><a href="${GAME}/blog/">SpaceCorps game blog</a><a href="${GAME}/wiki.html">SpaceCorps wiki</a><a href="https://play.spacecorps.tech/patchnotes.html">Patch notes</a><a href="/blog/spacecorps-2027.html">Read the launch post</a></div>
             </div>
           </article>
           <article class="card hud span-5">
@@ -203,7 +214,7 @@ const home = `
 <span class="p">$</span> cargo install --git ${GH}/Space3d space3d-cli
 <span class="p">$</span> space3d new my_game
 <span class="p">$</span> space3d run</pre>
-              <div class="links"><a href="https://space3d.dev/">space3d.dev</a><a href="${GH}/Space3d">Source</a><a href="/blog/space3d-engine.html">How it works</a></div>
+              <div class="links"><a href="${ENGINE}/">Space3d Rust game engine</a><a href="${ENGINE}/blog/">Space3d engine blog</a><a href="${GH}/Space3d">Source</a><a href="/blog/space3d-engine.html">How it works</a></div>
             </div>
             <div class="shot wide">${picture("station", [800, 1600], "A space station in SpaceCorps 2027, rendered by Space3d", "(max-width:980px) 100vw, 500px", 'width="1600" height="900" loading="lazy" decoding="async"')}</div>
           </article>
@@ -211,10 +222,10 @@ const home = `
             <div class="card-body">
               <div class="card-top"><span class="tag">Business software</span><span class="tag">Pre-1.0</span></div>
               <h3><a href="https://obop.dev/">obop</a></h3>
-              <p>One business, one platform: an open-source business OS in Rust and Vite+, with sales, CRM, invoicing and stock as modules on one data model. Agents propose, humans approve. Early code, not a finished product.</p>
+              <p>One business, one platform: an AI-first, open-source business platform in Rust and Vite+, with sales, CRM, invoicing and stock as modules on one data model. Agents propose, humans approve. Early code, not a finished product.</p>
               <div class="chips" role="list" aria-label="obop modules"><span class="chip on" role="listitem">CRM</span><span class="chip on" role="listitem">Sales</span><span class="chip on" role="listitem">Invoicing</span><span class="chip on" role="listitem">Contacts</span><span class="chip on" role="listitem">Products</span><span class="chip off" role="listitem">Accounting</span><span class="chip off" role="listitem">Inventory</span><span class="chip off" role="listitem">+ marketplace</span></div>
               <p class="meta">Solid: available. Dashed: marketplace modules.</p>
-              <div class="links"><a href="https://obop.dev/">obop.dev</a><a href="${GH}/obop">Source</a></div>
+              <div class="links"><a href="${OBOP}/">obop business platform</a><a href="${OBOP}/blog/">obop blog</a><a href="${OBOP}/docs/">obop docs</a><a href="${GH}/obop">Source</a></div>
             </div>
           </article>
           <article class="card hud span-4">
@@ -312,6 +323,7 @@ const home = `
       <section class="sec defer" aria-labelledby="blog-h"><div class="wrap">
         ${SECTION("06", "blog", "Blog", "Notes from the build.")}
         <div class="posts">${posts.slice(0, 4).map((p) => `<article class="card hud post-card"><div class="card-body"><div class="card-top"><span class="tag">${p.tag}</span><span class="meta"><time datetime="${p.date}">${fmtDate(p.date)}</time></span></div><h3><a href="/blog/${p.slug}.html">${esc(p.t)}</a></h3><p>${esc(p.d)}</p></div></article>`).join("")}</div>
+        <div class="cta-row"><a class="btn o" href="/blog/">All ${posts.length} posts on the SpaceCorps blog</a></div>
       </div></section>
 
       <section class="band space wrap" aria-labelledby="contact-h">
@@ -353,6 +365,13 @@ const crumbs = (...items) => ({
 const postUrl = (p) => `${SITE}/blog/${p.slug}.html`;
 const postImage = (p) => (p.image ? `/blog/media/${p.image}` : `/blog/media/${p.slug}-poster.jpg`);
 const postImageSize = { "spacecorps-2027": [1920, 1080], "space3d-engine": [1920, 1080], obop: [1080, 1080], "getelec-spaceemit": [1080, 1080] };
+// Self-hosted videos in a post get a VideoObject (seconds from ffprobe). Third-party YouTube embeds are not ours to describe.
+const VIDEO_SECONDS = { "spacecorps-2027.mp4": 37, "space3d-engine.mp4": 38, "obop-teaser.mp4": 25, "getelec-spaceemit.mp4": 34 };
+const videoObjects = (p, body) => [...body.matchAll(/<video[^>]*poster="media\/([^"]+)"[^>]*>\s*<source src="media\/([^"]+)"[^>]*>\s*<\/video>\s*(?:<figcaption>([\s\S]*?)<\/figcaption>)?/g)].map(([, poster, file, caption]) => ({
+  "@type": "VideoObject", name: p.t, description: caption ? caption.replace(/<[^>]+>/g, "").trim() : p.d,
+  thumbnailUrl: `${SITE}/blog/media/${poster}`, contentUrl: `${SITE}/blog/media/${file}`, uploadDate: `${p.date}T08:00:00+00:00`,
+  ...(VIDEO_SECONDS[file] ? { duration: `PT${VIDEO_SECONDS[file]}S` } : {}), publisher: { "@id": ORG_ID },
+}));
 const blogPosting = (p, full = false) => ({
   "@type": "BlogPosting", "@id": `${postUrl(p)}#post`, url: postUrl(p), headline: p.t, description: p.d,
   datePublished: p.date, dateModified: p.updated, inLanguage: "en", ...(p.keywords ? { keywords: p.keywords } : {}),
@@ -401,7 +420,7 @@ const head = (h, lead) => `      <div class="wrap"><header class="page-head"><p 
 const miniCard = (tag, name, text, href) => `<article class="card hud"><div class="card-body"><span class="tag">${tag}</span><h3><a href="${href}">${name}</a></h3><p>${text}</p></div></article>`;
 
 page("about.html", {
-  md: "/about.md", updated: "2026-11-21",
+  md: "/about.md", updated: "2026-12-14",
   jsonld: ld(ORG, { "@type": "AboutPage", url: `${SITE}/about.html`, name: "About SpaceCorps", about: { "@id": ORG_ID }, isPartOf: { "@id": `${SITE}/#website` } }, crumbs(["About", "/about.html"])),
   title: "About | SpaceCorps", cur: "/about.html", path: "/about.html",
   desc: "SpaceCorps Technology AB: a small Swedish company building games, the Space3d engine, business software and open-source Rust tools.",
@@ -418,7 +437,7 @@ page("about.html", {
         <h2>Custom physics software</h2>
         <p>We also build software for researchers. See the <a href="/blog/getelec-spaceemit.html">spaceemit case study</a>: electron-emission modelling 47,000&times; faster than the reference tool.</p>
         <h2>Elsewhere</h2>
-        <p><a href="https://play.spacecorps.tech/">play.spacecorps.tech</a> game downloads &middot; <a href="https://web.spacecorps.xyz/">web.spacecorps.xyz</a> browser game &middot; <a href="https://space3d.dev/">space3d.dev</a> &middot; <a href="https://obop.dev/">obop.dev</a> &middot; <a href="https://storybook.spacecorps.tech">storybook.spacecorps.tech</a> &middot; <a href="${GH}">GitHub</a></p>
+        <ul>${SITES.flatMap((s) => s.links).map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}<li><a href="https://web.spacecorps.xyz/">SpaceCorps 2027 in the browser</a></li><li><a href="https://storybook.spacecorps.tech">SpaceCorps design system (Storybook)</a></li><li><a href="${GH}">SpaceCorps on GitHub</a></li></ul>
       </div></div>`,
 });
 
@@ -449,7 +468,7 @@ page("contact.html", {
 
 page("privacy.html", {
   md: "/privacy.md", updated: "2026-11-21",
-  jsonld: ld({ "@type": "WebPage", url: `${SITE}/privacy.html`, name: "Privacy", publisher: { "@id": ORG_ID }, isPartOf: { "@id": `${SITE}/#website` } }, crumbs(["Privacy", "/privacy.html"])),
+  jsonld: ld(ORG, { "@type": "WebPage", url: `${SITE}/privacy.html`, name: "Privacy", publisher: { "@id": ORG_ID }, isPartOf: { "@id": `${SITE}/#website` } }, crumbs(["Privacy", "/privacy.html"])),
   title: "Privacy | SpaceCorps", path: "/privacy.html",
   desc: "spacecorps.tech sets no cookies, runs no analytics and loads nothing from third parties.",
   body: `${head("This site collects nothing about you.")}
@@ -483,9 +502,10 @@ const exampleReq = `curl -sS ${apiBase}/v1/emission \\
   -H 'Content-Type: application/json' \\
   -d '{"field": 5, "workFunction": 4.5, "radius": 50, "temperature": 300}'`;
 page("developers.html", {
-  title: "Developers: spaceemit API, Rust CLIs and docs | SpaceCorps", cur: "/developers.html", path: "/developers.html", md: "/developers.md", updated: "2026-12-04",
-  desc: "Developer resources from SpaceCorps: the spaceemit electron emission REST API (OpenAPI 3.1, no key needed), 24 open-source Rust CLIs, the Space3d engine docs and machine-readable files for agents.",
+  title: "Developers: spaceemit API, Rust CLIs and docs | SpaceCorps", cur: "/developers.html", path: "/developers.html", md: "/developers.md", updated: "2026-12-14",
+  desc: "For developers: the spaceemit electron emission REST API (no key needed), 24 open-source Rust CLIs, the Space3d engine docs and machine-readable files for agents.",
   jsonld: ld(
+    ORG,
     { "@type": "WebAPI", "@id": `${SITE}/developers.html#spaceemit-api`, name: api.info.title, description: "Thermal-field electron emission from metal and semiconductor surfaces: current density, Nottingham heat, energy spectra, barrier, transmission and I–V fitting.", url: `${SITE}/developers.html#spaceemit-api`, documentation: `${SITE}/openapi.json`, provider: { "@id": ORG_ID }, offers: { "@type": "Offer", price: "0", priceCurrency: "EUR", description: "Hosted instance: free, rate-limited, no API key." } },
     crumbs(["Developers", "/developers.html"]),
   ),
@@ -526,31 +546,68 @@ ${ops.map((o) => `          <tr><td>${o.m}</td><td><code>${esc(o.path)}</code></
 });
 
 /* ---------------- Blog ---------------- */
-page("blog/index.html", {
-  md: "/blog/index.md", updated: posts.map((p) => p.updated).sort().at(-1),
-  jsonld: ld({ "@type": "Blog", "@id": `${SITE}/blog/#blog`, url: `${SITE}/blog/`, name: "SpaceCorps Blog", description: "Notes from the build: the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software.", inLanguage: "en", publisher: { "@id": ORG_ID }, blogPost: posts.map((p) => blogPosting(p)) }, crumbs(["Blog", "/blog/"])),
-  title: "Blog | SpaceCorps", cur: "/blog/", path: "/blog/",
-  desc: "Notes from the build: the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software.",
-  body: `${head("Notes from the build.", "Games, engines and the Rust that holds them together.")}
-      <ul class="post-list" style="margin-top:36px">${posts.map((p) => `<li><article class="card hud"><div class="card-body"><div class="card-top"><span class="tag">${p.tag}</span><span class="meta"><time datetime="${p.date}">${fmtDate(p.date)}</time></span></div><h2><a href="/blog/${p.slug}.html">${esc(p.t)}</a></h2><p>${esc(p.d)}</p></div></article></li>`).join("")}</ul></div>`,
-});
+// Static, crawlable index: /blog/, then /blog/page/2/, ... (newest first, PAGE_SIZE posts each), every page linking to all others.
+const PAGE_SIZE = 12;
+const pageCount = Math.max(1, Math.ceil(posts.length / PAGE_SIZE));
+const pageUrl = (n) => (n === 1 ? "/blog/" : `/blog/page/${n}/`);
+const newestPost = posts.map((p) => p.updated).sort().at(-1);
+const pager = (n) => pageCount < 2 ? "" : `
+      <nav class="pager" aria-label="Blog pages">${n > 1 ? `<a href="${pageUrl(n - 1)}" rel="prev">&larr; Newer posts</a>` : ""}${Array.from({ length: pageCount }, (_, i) => i + 1).map((i) => `<a href="${pageUrl(i)}" aria-label="Blog page ${i}"${i === n ? ' aria-current="page"' : ""}>${i}</a>`).join("")}${n < pageCount ? `<a href="${pageUrl(n + 1)}" rel="next">Older posts &rarr;</a>` : ""}</nav>`;
+const sitesStrip = `
+      <section class="sites-strip" aria-labelledby="sites-h"><h2 id="sites-h">Blogs and docs of our products</h2><div>${SITES.map((s) => `<article class="card hud"><div class="card-body"><span class="tag">${s.tag}</span><h3>${s.name}</h3><p>${s.text}</p><ul>${siteLinks(s)}</ul></div></article>`).join("")}</div></section>`;
+// Page numbers that no longer exist must not survive a rebuild.
+rmSync("blog/page", { recursive: true, force: true });
+rmSync("public/blog/page", { recursive: true, force: true });
+for (let n = 1; n <= pageCount; n++) {
+  const list = posts.slice((n - 1) * PAGE_SIZE, n * PAGE_SIZE);
+  const path = pageUrl(n);
+  const first = n === 1;
+  page(`${path.slice(1)}index.html`, {
+    md: `${path}index.md`, updated: newestPost, cur: "/blog/", path,
+    jsonld: ld(ORG, { "@type": first ? "Blog" : "CollectionPage", "@id": `${SITE}${path}#blog`, url: `${SITE}${path}`, name: first ? "SpaceCorps Blog" : `SpaceCorps Blog, page ${n}`, description: "Notes from the build: the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software.", inLanguage: "en", publisher: { "@id": ORG_ID }, ...(first ? { blogPost: list.map((p) => blogPosting(p)) } : { isPartOf: { "@id": `${SITE}/blog/#blog` }, hasPart: list.map((p) => blogPosting(p)) }) }, first ? crumbs(["Blog", "/blog/"]) : crumbs(["Blog", "/blog/"], [`Page ${n}`, path])),
+    title: first ? "SpaceCorps Blog: games, Rust engine and tools" : `SpaceCorps Blog, page ${n} of ${pageCount}`,
+    desc: first ? "Notes from the build: the SpaceCorps 2027 game, the Space3d Rust engine, obop, open-source command-line tools and custom physics software." : `Page ${n} of ${pageCount} of the SpaceCorps blog: posts from ${fmtDate(list.at(-1).date)} to ${fmtDate(list[0].date)} on our games, engine and Rust tools.`,
+    body: `${head(first ? "Notes from the build." : `Notes from the build, page ${n}.`, "Games, engines and the Rust that holds them together.")}
+      <ul class="post-list" style="margin-top:36px">${list.map((p) => `<li><article class="card hud"><div class="card-body"><div class="card-top"><span class="tag">${p.tag}</span><span class="meta"><time datetime="${p.date}">${fmtDate(p.date)}</time></span></div><h2><a href="/blog/${p.slug}.html">${esc(p.t)}</a></h2><p>${esc(p.d)}</p></div></article></li>`).join("")}</ul>${pager(n)}${sitesStrip}</div>`,
+  });
+}
 
-// "More from the blog" under a daily post: the posts that share its tag first, then the newest
-const related = (p) => {
-  const others = posts.filter((q) => q !== p).sort((a, b) => (Number(b.tag === p.tag) - Number(a.tag === p.tag)) || b.date.localeCompare(a.date)).slice(0, 5);
+// Links from a post to the other sites: by slug first, else by tag.
+const ELSEWHERE = {
+  games: [[`${GAME}/`, "SpaceCorps 2027: free space MMO"], [`${GAME}/blog/`, "SpaceCorps 2027 game blog"]],
+  game: [[`${GAME}/blog/2026-12-14-how-to-play/`, "How to play SpaceCorps 2027: the beginner tutorial"], [`${GAME}/blog/2026-12-14-clan-dungeons/`, "SpaceCorps 2027 clan dungeons"], [`${GAME}/blog/`, "SpaceCorps 2027 game blog"], [`${GAME}/wiki.html`, "SpaceCorps 2027 wiki: ships, weapons and aliens"]],
+  engine: [[`${ENGINE}/blog/procedural-jungle-shooter-rust-engine-overgrowth/`, "A procedural jungle shooter in Rust: the Space3d OVERGROWTH demo"], [`${ENGINE}/blog/`, "Space3d engine blog"], [`${ENGINE}/`, "Space3d, the Rust game engine"]],
+  obop: [[`${OBOP}/`, "obop, the AI-first business platform"], [`${OBOP}/blog/`, "obop blog"], [`${OBOP}/docs/`, "obop documentation"]],
+};
+const ELSEWHERE_BY_SLUG = { "spacecorps-2027": "game", "getelec-spaceemit": "engine", "spacemd-molecular-dynamics-rust-nanotip-molviewer": "engine", "obop-certified-package-developer": "obop" };
+const ELSEWHERE_BY_TAG = { Game: "games", Engine: "engine", Product: "obop" };
+const elsewhere = (p) => {
+  const links = ELSEWHERE[ELSEWHERE_BY_SLUG[p.slug] ?? ELSEWHERE_BY_TAG[p.tag]];
+  return links ? `\n      <aside class="related"><h2>Read next on our other sites</h2><ul>${links.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul></aside>` : "";
+};
+// "More from the blog" under every post: the posts that share its tag first, then the newest. The newer and older neighbour
+// are linked as well, so no post depends on the index alone to be found.
+const related = (p, skip) => {
+  const others = posts.filter((q) => q !== p && !skip.includes(q)).sort((a, b) => (Number(b.tag === p.tag) - Number(a.tag === p.tag)) || b.date.localeCompare(a.date)).slice(0, 4);
   return others.length ? `\n      <aside class="related"><h2>More from the blog</h2><ul>${others.map((q) => `<li><a href="/blog/${q.slug}.html">${esc(q.t)}</a></li>`).join("")}</ul></aside>` : "";
 };
-for (const p of posts) {
+const neighbours = (i) => {
+  const newer = posts[i - 1], older = posts[i + 1];
+  return `\n      <nav class="post-nav" aria-label="Newer and older posts">${older ? `<a href="/blog/${older.slug}.html" rel="prev"><small>Older</small>${esc(older.t)}</a>` : ""}${newer ? `<a href="/blog/${newer.slug}.html" rel="next"><small>Newer</small>${esc(newer.t)}</a>` : ""}</nav>`;
+};
+for (const [i, p] of posts.entries()) {
   const body = p.src.replace(/<!--[a-z]+:.*?-->\n?/gs, "");
   const title = field(p.src, "title"), meta = field(p.src, "meta"), desc = field(p.src, "desc");
-  const seo = (field(p.src, "seo") ?? `${title} | SpaceCorps`).replace(/&amp;/g, "&");
+  let seo = (field(p.src, "seo") ?? `${title} | SpaceCorps`).replace(/&amp;/g, "&");
+  // Search results cut titles at about 65 characters: drop the site suffix rather than the words.
+  if (seo.length > 65) seo = seo.replace(/ \| SpaceCorps( Blog)?$/, "");
   page(`blog/${p.slug}.html`, {
     title: seo, desc, path: `/blog/${p.slug}.html`, cur: "/blog/", md: `/blog/${p.slug}.md`,
     og: postImage(p), ogSize: p.imageSize ?? postImageSize[p.slug], ogType: "article", published: p.date, updated: p.updated,
     heading: title.replace(/&amp;/g, "&"), date: p.date,
-    jsonld: ld(blogPosting(p, true), crumbs(["Blog", "/blog/"], [title.replace(/&amp;/g, "&"), `/blog/${p.slug}.html`])),
+    jsonld: ld(ORG, blogPosting(p, true), ...videoObjects(p, body), crumbs(["Blog", "/blog/"], [title.replace(/&amp;/g, "&"), `/blog/${p.slug}.html`])),
     body: `      <article class="post"><a href="/blog/" class="back">&larr; SpaceCorps Blog</a><h1>${title}</h1><p class="meta">${meta.replace(/(\d{1,2} \w+ \d{4})/, `<time datetime="${p.date}">$1</time>`)}</p>
-${body}${p.daily ? related(p) : ""}
+${body}${elsewhere(p)}${related(p, [posts[i - 1], posts[i + 1]])}${neighbours(i)}
       </article>`,
   });
 }
@@ -564,6 +621,7 @@ const td = new TurndownService({ headingStyle: "atx", codeBlockStyle: "fenced", 
 td.use(gfm);
 td.remove(["script", "style", "svg", "button", "canvas"]);
 td.addRule("eyebrow", { filter: (n) => n.nodeName === "P" && /\beyebrow\b/.test(n.getAttribute("class") ?? ""), replacement: () => "" });
+td.addRule("pager", { filter: (n) => n.nodeName === "NAV" && /\bpost-nav\b/.test(n.getAttribute("class") ?? ""), replacement: (_, n) => `\n\n${Array.from(n.querySelectorAll("a")).map((a) => `- [${a.lastChild.textContent}](${a.getAttribute("href")})`).join("\n")}\n\n` });
 td.addRule("back", { filter: (n) => n.nodeName === "A" && /\bback\b/.test(n.getAttribute("class") ?? ""), replacement: () => "" });
 td.addRule("video", {
   filter: "video",
@@ -585,7 +643,10 @@ for (const pg of pages) {
 }
 
 /* ---------------- Sitemap, feed, blog llms.txt ---------------- */
-const indexed = [{ path: "/", updated: "2026-12-07" }, ...pages.filter((pg) => !pg.noindex)];
+// The home page changes with the newest post and the daily strip, not only when its own text does.
+const HOME_UPDATED = "2026-12-14";
+const homeUpdated = [HOME_UPDATED, newestPost, ...dailyItems.map((d) => d.date)].filter(Boolean).sort().at(-1);
+const indexed = [{ path: "/", updated: homeUpdated }, ...pages.filter((pg) => !pg.noindex)];
 out("public/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${indexed.map((pg) => `  <url><loc>${SITE}${pg.path}</loc><lastmod>${pg.updated}</lastmod></url>`).join("\n")}
@@ -602,7 +663,7 @@ out("public/blog/feed.xml", `<?xml version="1.0" encoding="UTF-8"?>
     <description>Notes from the build: the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software.</description>
     <language>en</language>
     <atom:link href="${SITE}/blog/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>${rfc822(posts.map((p) => p.updated).sort().at(-1))}</lastBuildDate>
+    <lastBuildDate>${rfc822(newestPost)}</lastBuildDate>
 ${[...posts].sort((a, b) => b.date.localeCompare(a.date)).map((p) => `    <item>
       <title>${xml(p.t)}</title>
       <link>${postUrl(p)}</link>

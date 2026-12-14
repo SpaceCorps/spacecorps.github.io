@@ -3,7 +3,7 @@ title: "SpaceCorps 2027 is out: a free space MMO | SpaceCorps Blog"
 description: "SpaceCorps 2027 is a free-to-play space MMO for macOS, Windows and Linux, built on the Space3d engine: three companies, 16 sectors, clans, crafting and 30-day seasons."
 canonical: "https://spacecorps.tech/blog/spacecorps-2027.html"
 date: "2026-10-16"
-updated: "2026-10-16"
+updated: "2026-12-14"
 ---
 
 # SpaceCorps 2027 is out: a free space MMO built on our own engine
@@ -43,3 +43,20 @@ SpaceCorps 2027 is a native game on [Space3d](https://spacecorps.tech/blog/space
 -   **Languages:** 13, including English, German, French, Spanish, Japanese, Korean and Simplified Chinese.
 
 **Early days.** The player base is small and we ship updates constantly (v0.4.22 went out on 15 October). Some translations have had no native review yet. Tell us what is broken.
+
+## Read next on our other sites
+
+-   [How to play SpaceCorps 2027: the beginner tutorial](https://play.spacecorps.tech/blog/2026-12-14-how-to-play/)
+-   [SpaceCorps 2027 clan dungeons](https://play.spacecorps.tech/blog/2026-12-14-clan-dungeons/)
+-   [SpaceCorps 2027 game blog](https://play.spacecorps.tech/blog/)
+-   [SpaceCorps 2027 wiki: ships, weapons and aliens](https://play.spacecorps.tech/wiki.html)
+
+## More from the blog
+
+-   [On-Device NPC Dialogue with Apple Foundation Models](https://spacecorps.tech/blog/on-device-npc-dialogue-apple-foundation-models-swift.html)
+-   [Swindle: A Mac Trading Game with On-Device AI Vendors](https://spacecorps.tech/blog/swindle-on-device-ai-trading-game-mac.html)
+-   [namecheap-cli: Namecheap Domains and DNS in Rust](https://spacecorps.tech/blog/namecheap-cli-domain-availability-dns-records-api-sandbox-rust.html)
+-   [Deploy from the Terminal: Spaceship, Cloudflare, Sliplane](https://spacecorps.tech/blog/deploy-workflow-cloudflare-sliplane-spaceship.html)
+
+- [Space3d: a Rust 3D engine built for AI agents](https://spacecorps.tech/blog/space3d-engine.html)
+- [Bugsink CLI: Triage Self-Hosted Errors from the Terminal](https://spacecorps.tech/blog/bugsink-cli-self-hosted-error-tracking-rust.html)

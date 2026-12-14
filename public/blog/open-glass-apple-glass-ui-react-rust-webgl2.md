@@ -1,5 +1,5 @@
 ---
-title: "open-glass: Apple Glass UI for the Web in React and Rust | SpaceCorps Blog"
+title: "open-glass: Apple Glass UI for the Web in React and Rust"
 description: "open-glass is an MIT-licensed, pre-alpha React library for Apple-style frosted glass on the web, with a Rust and WebAssembly optical core. What works, what does not."
 canonical: "https://spacecorps.tech/blog/open-glass-apple-glass-ui-react-rust-webgl2.html"
 date: "2026-12-05"
@@ -85,4 +85,6 @@ Open the [live playground](https://spacecorps.github.io/open-glass/), read the [
 -   [Tool Calling on Android's Gemini Nano with Kotlin](https://spacecorps.tech/blog/oam-android-gemini-nano-tool-calling-kotlin.html)
 -   [oam: Real Tool Calls from Apple's On-Device Model](https://spacecorps.tech/blog/oam-tool-calling-apple-foundation-models-swift-cli-server.html)
 -   [open-certify: Verifiable Certificates for LinkedIn](https://spacecorps.tech/blog/open-certify-open-badges-linkedin-certificates-rust.html)
--   [Open-Source Bookkeeping for Swedish Companies (AB)](https://spacecorps.tech/blog/open-source-bookkeeping-sweden-self-hosted-rust.html)
+
+- [AI Agent Job Search CLI: open-apply for Claude Code](https://spacecorps.tech/blog/ai-agent-job-search-cli-open-apply.html)
+- [Spaceship CLI: Domains, DNS and Hosting from a Terminal](https://spacecorps.tech/blog/spaceship-cli-domains-dns-hosting-rust.html)

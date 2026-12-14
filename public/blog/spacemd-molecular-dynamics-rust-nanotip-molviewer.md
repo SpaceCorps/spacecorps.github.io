@@ -1,5 +1,5 @@
 ---
-title: "spacemd: Molecular Dynamics in Rust, Viewed Live | SpaceCorps Blog"
+title: "spacemd: Molecular Dynamics in Rust, Viewed Live"
 description: "spacemd runs molecular dynamics for crystals, liquids and metals from one JSON file, spacetip heats a nanotip with its own emission, and molviewer shows it live."
 canonical: "https://spacecorps.tech/blog/spacemd-molecular-dynamics-rust-nanotip-molviewer.html"
 date: "2026-12-11"
@@ -94,10 +94,18 @@ Yes. `cargo add spacemd --registry spacecorps` adds the engine, and the tip guid
 
 Start with the [repository](https://github.com/SpaceCorps/Space3d-Molecular), run the two commands above and open `summary.md`. The engine behind molviewer is described in [Space3d](https://spacecorps.tech/blog/space3d-engine.html). More from the company is on the [engine blog](https://space3d.dev/blog/) and the [game blog](https://play.spacecorps.tech/blog/).
 
+## Read next on our other sites
+
+-   [A procedural jungle shooter in Rust: the Space3d OVERGROWTH demo](https://space3d.dev/blog/procedural-jungle-shooter-rust-engine-overgrowth/)
+-   [Space3d engine blog](https://space3d.dev/blog/)
+-   [Space3d, the Rust game engine](https://space3d.dev/)
+
 ## More from the blog
 
--   [Tool Calling on Android's Gemini Nano with Kotlin](https://spacecorps.tech/blog/oam-android-gemini-nano-tool-calling-kotlin.html)
 -   [oam: Real Tool Calls from Apple's On-Device Model](https://spacecorps.tech/blog/oam-tool-calling-apple-foundation-models-swift-cli-server.html)
 -   [open-certify: Verifiable Certificates for LinkedIn](https://spacecorps.tech/blog/open-certify-open-badges-linkedin-certificates-rust.html)
 -   [open-glass: Apple Glass UI for the Web in React and Rust](https://spacecorps.tech/blog/open-glass-apple-glass-ui-react-rust-webgl2.html)
 -   [Open-Source Bookkeeping for Swedish Companies (AB)](https://spacecorps.tech/blog/open-source-bookkeeping-sweden-self-hosted-rust.html)
+
+- [Tool Calling on Android's Gemini Nano with Kotlin](https://spacecorps.tech/blog/oam-android-gemini-nano-tool-calling-kotlin.html)
+- [open-agents: One CLI for Claude, Codex and Gemini](https://spacecorps.tech/blog/open-agents-cli-promptware-memory-claude-codex-gemini.html)

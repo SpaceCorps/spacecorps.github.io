@@ -1,5 +1,5 @@
 ---
-title: "AI Agent Job Search CLI: open-apply for Claude Code | SpaceCorps Blog"
+title: "AI Agent Job Search CLI: open-apply for Claude Code"
 description: "open-apply is a Rust CLI that lets an AI agent run a job search: find postings, prepare materials, record applications, triage replies. Pre-1.0, MIT licensed."
 canonical: "https://spacecorps.tech/blog/ai-agent-job-search-cli-open-apply.html"
 date: "2026-12-05"
@@ -83,4 +83,6 @@ Read the [repository](https://github.com/SpaceCorps/open-apply) and the [project
 -   [gh-issue-import: Bulk-Import GitHub Issues Safely](https://spacecorps.tech/blog/github-issue-importer-bulk-import-issues-yaml-json-rust-cli.html)
 -   [brainwares: Agent Memory That Flags Stale Code](https://spacecorps.tech/blog/brainwares-markdown-memory-vault-outdated-code-rust-cli.html)
 -   [open-browser: Give AI Agents a Real Logged-in Chrome](https://spacecorps.tech/blog/open-browser-agentic-browser-automation-chrome-rust-cli.html)
--   [open-agents: One CLI for Claude, Codex and Gemini](https://spacecorps.tech/blog/open-agents-cli-promptware-memory-claude-codex-gemini.html)
+
+- [Open-Source Bookkeeping for Swedish Companies (AB)](https://spacecorps.tech/blog/open-source-bookkeeping-sweden-self-hosted-rust.html)
+- [open-glass: Apple Glass UI for the Web in React and Rust](https://spacecorps.tech/blog/open-glass-apple-glass-ui-react-rust-webgl2.html)

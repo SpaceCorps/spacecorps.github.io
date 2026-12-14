@@ -1,5 +1,5 @@
 ---
-title: "TikTok CLI: Scrape TikTok Profiles and Hashtags in Rust | SpaceCorps Blog"
+title: "TikTok CLI: Scrape TikTok Profiles and Hashtags in Rust"
 description: "A native Rust CLI that scrapes TikTok profiles, hashtags, search results and single videos through Apify, with YAML or JSON output and exit codes built for AI agents."
 canonical: "https://spacecorps.tech/blog/tiktok-cli-scrape-tiktok-profiles-hashtags-rust.html"
 date: "2026-12-09"
@@ -127,4 +127,6 @@ Read the [repository](https://github.com/SpaceCorps/TikTok-Cli), start from the 
 -   [gh-issue-import: Bulk-Import GitHub Issues Safely](https://spacecorps.tech/blog/github-issue-importer-bulk-import-issues-yaml-json-rust-cli.html)
 -   [brainwares: Agent Memory That Flags Stale Code](https://spacecorps.tech/blog/brainwares-markdown-memory-vault-outdated-code-rust-cli.html)
 -   [open-browser: Give AI Agents a Real Logged-in Chrome](https://spacecorps.tech/blog/open-browser-agentic-browser-automation-chrome-rust-cli.html)
--   [open-agents: One CLI for Claude, Codex and Gemini](https://spacecorps.tech/blog/open-agents-cli-promptware-memory-claude-codex-gemini.html)
+
+- [Swindle: A Mac Trading Game with On-Device AI Vendors](https://spacecorps.tech/blog/swindle-on-device-ai-trading-game-mac.html)
+- [On-Device NPC Dialogue with Apple Foundation Models](https://spacecorps.tech/blog/on-device-npc-dialogue-apple-foundation-models-swift.html)
