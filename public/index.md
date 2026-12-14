@@ -18,6 +18,12 @@ SpaceCorps Technology AB builds a space MMO, the Space3d engine it runs on, an o
 | Space3d-Molecular | Molecular dynamics (spacemd) and electron emission (spaceemit) | Docs repository, hosted API | [docs](https://github.com/SpaceCorps/Space3d-Molecular), [case study](https://spacecorps.tech/blog/getelec-spaceemit.html) |
 | Swindle | Trading game for Mac with on-device AI NPCs | Release 0.1.0 | [releases](https://github.com/SpaceCorps/swindle-releases/releases) |
 
+## Our other sites
+
+- [SpaceCorps 2027: free space MMO](https://play.spacecorps.tech/), its [game blog](https://play.spacecorps.tech/blog/) and [wiki](https://play.spacecorps.tech/wiki.html)
+- [Space3d: Rust game engine](https://space3d.dev/) and the [engine blog](https://space3d.dev/blog/)
+- [obop: AI-first business platform](https://obop.dev/), the [obop blog](https://obop.dev/blog/) and [documentation](https://obop.dev/docs/)
+
 ## Open source
 
 24 MIT-licensed Rust command-line tools (Sliplane, Cloudflare, Spaceship, Loopia, Namecheap, Storage, Exa, Firecrawl, Tic, Gmail, Notify, Bugsink, HeyReach, Reddit, Twitter/X, LinkedIn, YouTube, TikTok, Product Hunt, Stack Overflow, Samsung Art Mode, GitHub Issue Importer, Claude Sessions, open-apply), plus DiskLens, open-apple-models, open-android-models, open-accounting-sweden, open-browser, open-agents, open-glass and [open-certify](https://github.com/SpaceCorps/open-certify) (signed certificates with an Add to LinkedIn button). Everything is on [github.com/SpaceCorps](https://github.com/SpaceCorps).

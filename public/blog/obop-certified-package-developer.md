@@ -1,5 +1,5 @@
 ---
-title: "obop Certified Package Developer: How to Earn It | SpaceCorps Blog"
+title: "obop Certified Package Developer: How to Earn It"
 description: "What the obop Certified Package Developer certificate proves, the five things your obop package must do to earn it, and how anyone can verify it."
 canonical: "https://spacecorps.tech/blog/obop-certified-package-developer.html"
 date: "2026-12-07"
@@ -76,10 +76,18 @@ There is a second program, SpaceCorps Certified Forward-Deployed AI Engineer, li
 
 Start with [obop.dev](https://obop.dev/) and the [obop repository](https://github.com/SpaceCorps/obop), build your package, and send the link through the [contact page](https://spacecorps.tech/contact.html) for review. The certificates are issued with [open-certify](https://github.com/SpaceCorps/open-certify). More from SpaceCorps: the [game blog](https://play.spacecorps.tech/blog/) and the [engine blog](https://space3d.dev/blog/).
 
+## Read next on our other sites
+
+-   [obop, the AI-first business platform](https://obop.dev/)
+-   [obop blog](https://obop.dev/blog/)
+-   [obop documentation](https://obop.dev/docs/)
+
 ## More from the blog
 
 -   [namecheap-cli: Namecheap Domains and DNS in Rust](https://spacecorps.tech/blog/namecheap-cli-domain-availability-dns-records-api-sandbox-rust.html)
 -   [Deploy from the Terminal: Spaceship, Cloudflare, Sliplane](https://spacecorps.tech/blog/deploy-workflow-cloudflare-sliplane-spaceship.html)
 -   [gh-issue-import: Bulk-Import GitHub Issues Safely](https://spacecorps.tech/blog/github-issue-importer-bulk-import-issues-yaml-json-rust-cli.html)
 -   [brainwares: Agent Memory That Flags Stale Code](https://spacecorps.tech/blog/brainwares-markdown-memory-vault-outdated-code-rust-cli.html)
--   [open-browser: Give AI Agents a Real Logged-in Chrome](https://spacecorps.tech/blog/open-browser-agentic-browser-automation-chrome-rust-cli.html)
+
+- [Sliplane CLI: Deploy Services and Postgres in Rust](https://spacecorps.tech/blog/sliplane-cli-deploy-services-postgres-rust.html)
+- [open-certify: Verifiable Certificates for LinkedIn](https://spacecorps.tech/blog/open-certify-open-badges-linkedin-certificates-rust.html)

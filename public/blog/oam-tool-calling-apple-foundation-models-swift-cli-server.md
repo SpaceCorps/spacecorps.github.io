@@ -1,5 +1,5 @@
 ---
-title: "oam: Real Tool Calls from Apple's On-Device Model | SpaceCorps Blog"
+title: "oam: Real Tool Calls from Apple's On-Device Model"
 description: "open-apple-models gives Apple's on-device Foundation Models real tool calls: a Swift package, the oam CLI and an OpenAI-compatible server. Pre-release, macOS 27."
 canonical: "https://spacecorps.tech/blog/oam-tool-calling-apple-foundation-models-swift-cli-server.html"
 date: "2026-12-10"
@@ -103,7 +103,9 @@ Start with the [repository](https://github.com/SpaceCorps/open-apple-models) and
 ## More from the blog
 
 -   [spacemd: Molecular Dynamics in Rust, Viewed Live](https://spacecorps.tech/blog/spacemd-molecular-dynamics-rust-nanotip-molviewer.html)
--   [Tool Calling on Android's Gemini Nano with Kotlin](https://spacecorps.tech/blog/oam-android-gemini-nano-tool-calling-kotlin.html)
 -   [open-certify: Verifiable Certificates for LinkedIn](https://spacecorps.tech/blog/open-certify-open-badges-linkedin-certificates-rust.html)
 -   [open-glass: Apple Glass UI for the Web in React and Rust](https://spacecorps.tech/blog/open-glass-apple-glass-ui-react-rust-webgl2.html)
 -   [Open-Source Bookkeeping for Swedish Companies (AB)](https://spacecorps.tech/blog/open-source-bookkeeping-sweden-self-hosted-rust.html)
+
+- [On-Device NPC Dialogue with Apple Foundation Models](https://spacecorps.tech/blog/on-device-npc-dialogue-apple-foundation-models-swift.html)
+- [Tool Calling on Android's Gemini Nano with Kotlin](https://spacecorps.tech/blog/oam-android-gemini-nano-tool-calling-kotlin.html)

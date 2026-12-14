@@ -1,5 +1,5 @@
 ---
-title: "Gmail CLI: Search, Threads and Drafts for AI Agents | SpaceCorps Blog"
+title: "Gmail CLI: Search, Threads and Drafts for AI Agents"
 description: "A native Rust command line for the Gmail API: search mail, read threads, fetch attachments and write drafts that are never sent. Made for developers and AI agents."
 canonical: "https://spacecorps.tech/blog/gmail-cli-rust-search-drafts-ai-agents.html"
 date: "2026-12-05"
@@ -93,4 +93,6 @@ Install with `cargo install --git https://github.com/SpaceCorps/Gmail-Cli --lock
 -   [gh-issue-import: Bulk-Import GitHub Issues Safely](https://spacecorps.tech/blog/github-issue-importer-bulk-import-issues-yaml-json-rust-cli.html)
 -   [brainwares: Agent Memory That Flags Stale Code](https://spacecorps.tech/blog/brainwares-markdown-memory-vault-outdated-code-rust-cli.html)
 -   [open-browser: Give AI Agents a Real Logged-in Chrome](https://spacecorps.tech/blog/open-browser-agentic-browser-automation-chrome-rust-cli.html)
--   [open-agents: One CLI for Claude, Codex and Gemini](https://spacecorps.tech/blog/open-agents-cli-promptware-memory-claude-codex-gemini.html)
+
+- [Transfer Claude Code Sessions Between Accounts (CLI)](https://spacecorps.tech/blog/transfer-claude-code-sessions-between-accounts.html)
+- [Loopia CLI: Manage Domains and DNS Records in Rust](https://spacecorps.tech/blog/loopia-cli-dns-records-rust.html)

@@ -8,6 +8,8 @@ python3 scripts/daily.py prepare [--topic ID]   pick the least recently used top
 python3 scripts/daily.py publish                                     move published drafts to content/daily + public/blog/media, run gen.mjs
 ```
 
+Commit everything `gen.mjs` writes, including the blog index pages in `blog/page/` and `public/blog/page/`.
+
 The image is a generated card (name, description, language, licence, repository) made from the repository's real metadata. It is a card, not a
 screenshot, and its alt text says so. Do not describe it as a screenshot.
 

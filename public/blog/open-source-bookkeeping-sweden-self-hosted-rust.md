@@ -1,5 +1,5 @@
 ---
-title: "Open-Source Bookkeeping for Swedish Companies (AB) | SpaceCorps Blog"
+title: "Open-Source Bookkeeping for Swedish Companies (AB)"
 description: "open-accounting-sweden is a pre-alpha, MIT-licensed, self-hosted bookkeeping system in Rust for Swedish small companies: what works, what is unbuilt."
 canonical: "https://spacecorps.tech/blog/open-source-bookkeeping-sweden-self-hosted-rust.html"
 date: "2026-12-05"
@@ -93,4 +93,6 @@ Read the [README](https://github.com/SpaceCorps/open-accounting-sweden/blob/main
 -   [Tool Calling on Android's Gemini Nano with Kotlin](https://spacecorps.tech/blog/oam-android-gemini-nano-tool-calling-kotlin.html)
 -   [oam: Real Tool Calls from Apple's On-Device Model](https://spacecorps.tech/blog/oam-tool-calling-apple-foundation-models-swift-cli-server.html)
 -   [open-certify: Verifiable Certificates for LinkedIn](https://spacecorps.tech/blog/open-certify-open-badges-linkedin-certificates-rust.html)
--   [open-glass: Apple Glass UI for the Web in React and Rust](https://spacecorps.tech/blog/open-glass-apple-glass-ui-react-rust-webgl2.html)
+
+- [obop: An Open-Source Business Platform in Rust](https://spacecorps.tech/blog/obop-open-source-business-platform-rust.html)
+- [AI Agent Job Search CLI: open-apply for Claude Code](https://spacecorps.tech/blog/ai-agent-job-search-cli-open-apply.html)

@@ -19,6 +19,12 @@
 - [Space3d-Molecular](https://github.com/SpaceCorps/Space3d-Molecular): molecular dynamics (spacemd) and thermal-field electron emission (spaceemit). Hosted spaceemit REST API, described by https://spacecorps.tech/openapi.json (server https://spaceemit-api.sliplane.app).
 - [Swindle](https://github.com/SpaceCorps/swindle-releases): trading game for Mac with on-device AI NPCs (release 0.1.0).
 
+## Blogs and docs of the products
+
+- [SpaceCorps 2027 game blog](https://play.spacecorps.tech/blog/) and [wiki](https://play.spacecorps.tech/wiki.html)
+- [Space3d engine blog](https://space3d.dev/blog/)
+- [obop blog](https://obop.dev/blog/) and [obop documentation](https://obop.dev/docs/)
+
 ## Open source
 
 - [GitHub organisation](https://github.com/SpaceCorps): all public repositories.

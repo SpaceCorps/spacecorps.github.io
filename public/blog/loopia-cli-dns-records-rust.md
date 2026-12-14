@@ -1,5 +1,5 @@
 ---
-title: "Loopia CLI: Manage Domains and DNS Records in Rust | SpaceCorps Blog"
+title: "Loopia CLI: Manage Domains and DNS Records in Rust"
 description: "A native Rust command line for the Loopia XML-RPC API: list domains, add subdomains, edit DNS records and read invoices, with JSON output for scripts and agents."
 canonical: "https://spacecorps.tech/blog/loopia-cli-dns-records-rust.html"
 date: "2026-12-05"
@@ -95,4 +95,6 @@ Read the [repository](https://github.com/SpaceCorps/Loopia-Cli) and the [project
 -   [gh-issue-import: Bulk-Import GitHub Issues Safely](https://spacecorps.tech/blog/github-issue-importer-bulk-import-issues-yaml-json-rust-cli.html)
 -   [brainwares: Agent Memory That Flags Stale Code](https://spacecorps.tech/blog/brainwares-markdown-memory-vault-outdated-code-rust-cli.html)
 -   [open-browser: Give AI Agents a Real Logged-in Chrome](https://spacecorps.tech/blog/open-browser-agentic-browser-automation-chrome-rust-cli.html)
--   [open-agents: One CLI for Claude, Codex and Gemini](https://spacecorps.tech/blog/open-agents-cli-promptware-memory-claude-codex-gemini.html)
+
+- [Gmail CLI: Search, Threads and Drafts for AI Agents](https://spacecorps.tech/blog/gmail-cli-rust-search-drafts-ai-agents.html)
+- [obop: An Open-Source Business Platform in Rust](https://spacecorps.tech/blog/obop-open-source-business-platform-rust.html)

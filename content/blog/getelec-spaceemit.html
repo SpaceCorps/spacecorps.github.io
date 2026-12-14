@@ -1,7 +1,8 @@
 <!--title:47,000× faster electron emission: what we built for a client, and how it compares to GETELEC-->
 <!--meta:SpaceCorps · 16 October 2026 · Case study · Physics &amp; simulation-->
+<!--updated:2026-12-14-->
 <!--seo:47,000× faster electron emission: spaceemit vs GETELEC | SpaceCorps Blog-->
-<!--desc:A client needed thermal-field electron emission for nanotips at scale. We built spaceemit in Rust: 17 µs per point instead of 650 ms, agreeing with GETELEC to a median 0.0007 % in current density.-->
+<!--desc:We built spaceemit, custom Rust software for electron emission: 17 µs per point instead of 650 ms, matching GETELEC to a median 0.0007 % in current density.-->
 <p class="lede">
         A client needed to compute electron emission from metal nanotips across millions of
         field, geometry and temperature combinations. The reference tool (GETELEC) took about 650 ms per point for current density plus Nottingham heat. We built <code>spaceemit</code> in Rust: 17 µs per point, agreeing with GETELEC to 0.0007 % (median) in current density.

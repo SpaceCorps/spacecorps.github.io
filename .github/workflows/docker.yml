@@ -37,6 +37,13 @@ jobs:
           curl -fsS http://127.0.0.1:8080/.well-known/agent-skills/index.json | grep -q '"skills"'
           # the players-online page moved to the game site: 301 there, the API stays here
           test "$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' http://127.0.0.1:8080/status.html)" = "301 https://play.spacecorps.tech/status/"
+          # search engines: the Markdown twins, feed and discovery files are noindex, the pages are not
+          for u in /about.md /blog/obop.md /about.html.md /blog/feed.xml /llms.txt /.well-known/api-catalog; do curl -fsS -D - -o /dev/null "http://127.0.0.1:8080$u" | grep -qi '^x-robots-tag: noindex' || { echo "missing noindex: $u"; exit 1; }; done
+          for u in / /blog/ /blog/page/2/ /blog/obop.html /sitemap.xml /robots.txt; do ! curl -fsS -D - -o /dev/null "http://127.0.0.1:8080$u" | grep -qi '^x-robots-tag' || { echo "unexpected noindex: $u"; exit 1; }; done
+          # blog pagination: page 2 is a real page with its own canonical, /blog/page/1/ goes to /blog/
+          curl -fsS http://127.0.0.1:8080/blog/page/2/ | grep -q '<link rel="canonical" href="https://spacecorps.tech/blog/page/2/"'
+          curl -fsS -H 'Accept: text/markdown' http://127.0.0.1:8080/blog/page/2/ | grep -q '^# '
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/blog/page/1/)" = "301"
           # no STATUS_UPSTREAM here: the status path answers 502 and the rest of the site is fine
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/api/status/series)" = "502"
           docker rm -f site

@@ -1,5 +1,5 @@
 ---
-title: "Bugsink CLI: Triage Self-Hosted Errors from the Terminal | SpaceCorps Blog"
+title: "Bugsink CLI: Triage Self-Hosted Errors from the Terminal"
 description: "A native Rust CLI for the self-hosted Bugsink error tracker: list issues, read stack traces, resolve or mute them, with JSON output and an agent manual built in."
 canonical: "https://spacecorps.tech/blog/bugsink-cli-self-hosted-error-tracking-rust.html"
 date: "2026-12-05"
@@ -94,4 +94,6 @@ Read the [repository](https://github.com/SpaceCorps/Bugsink-Cli) and the [projec
 -   [gh-issue-import: Bulk-Import GitHub Issues Safely](https://spacecorps.tech/blog/github-issue-importer-bulk-import-issues-yaml-json-rust-cli.html)
 -   [brainwares: Agent Memory That Flags Stale Code](https://spacecorps.tech/blog/brainwares-markdown-memory-vault-outdated-code-rust-cli.html)
 -   [open-browser: Give AI Agents a Real Logged-in Chrome](https://spacecorps.tech/blog/open-browser-agentic-browser-automation-chrome-rust-cli.html)
--   [open-agents: One CLI for Claude, Codex and Gemini](https://spacecorps.tech/blog/open-agents-cli-promptware-memory-claude-codex-gemini.html)
+
+- [SpaceCorps 2027 is out: a free space MMO built on our own engine](https://spacecorps.tech/blog/spacecorps-2027.html)
+- [Transfer Claude Code Sessions Between Accounts (CLI)](https://spacecorps.tech/blog/transfer-claude-code-sessions-between-accounts.html)

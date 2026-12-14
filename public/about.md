@@ -2,7 +2,7 @@
 title: "About | SpaceCorps"
 description: "SpaceCorps Technology AB: a small Swedish company building games, the Space3d engine, business software and open-source Rust tools."
 canonical: "https://spacecorps.tech/about.html"
-updated: "2026-11-21"
+updated: "2026-12-14"
 ---
 
 # A small studio with its own engine.
@@ -43,4 +43,14 @@ We also build software for researchers. See the [spaceemit case study](https://s
 
 ## Elsewhere
 
-[play.spacecorps.tech](https://play.spacecorps.tech/) game downloads · [web.spacecorps.xyz](https://web.spacecorps.xyz/) browser game · [space3d.dev](https://space3d.dev/) · [obop.dev](https://obop.dev/) · [storybook.spacecorps.tech](https://storybook.spacecorps.tech) · [GitHub](https://github.com/SpaceCorps)
+-   [SpaceCorps 2027: free space MMO](https://play.spacecorps.tech/)
+-   [SpaceCorps 2027 game blog](https://play.spacecorps.tech/blog/)
+-   [SpaceCorps 2027 wiki](https://play.spacecorps.tech/wiki.html)
+-   [Space3d: Rust game engine](https://space3d.dev/)
+-   [Space3d engine blog](https://space3d.dev/blog/)
+-   [obop: AI-first business platform](https://obop.dev/)
+-   [obop blog](https://obop.dev/blog/)
+-   [obop documentation](https://obop.dev/docs/)
+-   [SpaceCorps 2027 in the browser](https://web.spacecorps.xyz/)
+-   [SpaceCorps design system (Storybook)](https://storybook.spacecorps.tech)
+-   [SpaceCorps on GitHub](https://github.com/SpaceCorps)

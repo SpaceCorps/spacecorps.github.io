@@ -1,0 +1,92 @@
+---
+title: "SpaceCorps Blog, page 3 of 3"
+description: "Page 3 of 3 of the SpaceCorps blog: posts from 16 Oct 2026 to 5 Dec 2026 on our games, engine and Rust tools."
+canonical: "https://spacecorps.tech/blog/page/3/"
+updated: "2026-12-14"
+---
+
+# Notes from the build, page 3.
+
+Games, engines and the Rust that holds them together.
+
+-   CLI5 Dec 2026
+    
+    ## [Loopia CLI: Manage Domains and DNS Records in Rust](https://spacecorps.tech/blog/loopia-cli-dns-records-rust.html)
+    
+    A native Rust command line for the Loopia XML-RPC API: list domains, add subdomains, edit DNS records and read invoices, with JSON output for scripts and agents.
+    
+-   CLI5 Dec 2026
+    
+    ## [Gmail CLI: Search, Threads and Drafts for AI Agents](https://spacecorps.tech/blog/gmail-cli-rust-search-drafts-ai-agents.html)
+    
+    A native Rust command line for the Gmail API: search mail, read threads, fetch attachments and write drafts that are never sent. Made for developers and AI agents.
+    
+-   CLI5 Dec 2026
+    
+    ## [Transfer Claude Code Sessions Between Accounts (CLI)](https://spacecorps.tech/blog/transfer-claude-code-sessions-between-accounts.html)
+    
+    Lost your Claude desktop Code-tab sessions after switching account or organization? claude-sessions, a Rust CLI, copies them to the profile the app shows.
+    
+-   CLI5 Dec 2026
+    
+    ## [Bugsink CLI: Triage Self-Hosted Errors from the Terminal](https://spacecorps.tech/blog/bugsink-cli-self-hosted-error-tracking-rust.html)
+    
+    A native Rust CLI for the self-hosted Bugsink error tracker: list issues, read stack traces, resolve or mute them, with JSON output and an agent manual built in.
+    
+-   Game16 Oct 2026
+    
+    ## [SpaceCorps 2027 is out: a free space MMO built on our own engine](https://spacecorps.tech/blog/spacecorps-2027.html)
+    
+    Three companies, 16 sectors, clans, crafting and 30-day seasons. Free on macOS, Windows and Linux.
+    
+-   Engine16 Oct 2026
+    
+    ## [Space3d: a Rust 3D engine built for AI agents](https://spacecorps.tech/blog/space3d-engine.html)
+    
+    A million instances at ~1,780 fps, async that never blocks a frame, and a headless harness agents can drive.
+    
+-   Product16 Oct 2026
+    
+    ## [obop: one business, one platform](https://spacecorps.tech/blog/obop.html)
+    
+    An open-source business platform built for people and AI agents.
+    
+-   Case study16 Oct 2026
+    
+    ## [47,000× faster electron emission: spaceemit vs GETELEC](https://spacecorps.tech/blog/getelec-spaceemit.html)
+    
+    Custom Rust physics software for a client: 17 µs per point instead of 650 ms, with matching results.
+    
+
+[← Newer posts](https://spacecorps.tech/blog/page/2/)[1](https://spacecorps.tech/blog/)[2](https://spacecorps.tech/blog/page/2/)[3](https://spacecorps.tech/blog/page/3/)
+
+## Blogs and docs of our products
+
+Game
+
+### SpaceCorps 2027
+
+A free-to-play space MMO: download it, read how features work and look up ships and aliens.
+
+-   [SpaceCorps 2027: free space MMO](https://play.spacecorps.tech/)
+-   [SpaceCorps 2027 game blog](https://play.spacecorps.tech/blog/)
+-   [SpaceCorps 2027 wiki](https://play.spacecorps.tech/wiki.html)
+
+Engine
+
+### Space3d
+
+Our open-source Rust game engine, with runnable examples and headless rendering.
+
+-   [Space3d: Rust game engine](https://space3d.dev/)
+-   [Space3d engine blog](https://space3d.dev/blog/)
+
+Business platform
+
+### obop
+
+An AI-first, open-source business platform: agents propose, people approve. Early code.
+
+-   [obop: AI-first business platform](https://obop.dev/)
+-   [obop blog](https://obop.dev/blog/)
+-   [obop documentation](https://obop.dev/docs/)

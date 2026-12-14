@@ -1,5 +1,5 @@
 ---
-title: "Cloudflare CLI: DNS, Zones and Cache Purge in Rust | SpaceCorps Blog"
+title: "Cloudflare CLI: DNS, Zones and Cache Purge in Rust"
 description: "A native Rust command line for the Cloudflare v4 API: manage zones and DNS records, migrate with BIND files, check SSL and purge the cache, with JSON output for agents."
 canonical: "https://spacecorps.tech/blog/cloudflare-cli-dns-zones-cache-purge-rust.html"
 date: "2026-12-06"
@@ -98,4 +98,6 @@ Read the [repository](https://github.com/SpaceCorps/Cloudflare-Cli), the [projec
 -   [gh-issue-import: Bulk-Import GitHub Issues Safely](https://spacecorps.tech/blog/github-issue-importer-bulk-import-issues-yaml-json-rust-cli.html)
 -   [brainwares: Agent Memory That Flags Stale Code](https://spacecorps.tech/blog/brainwares-markdown-memory-vault-outdated-code-rust-cli.html)
 -   [open-browser: Give AI Agents a Real Logged-in Chrome](https://spacecorps.tech/blog/open-browser-agentic-browser-automation-chrome-rust-cli.html)
--   [open-agents: One CLI for Claude, Codex and Gemini](https://spacecorps.tech/blog/open-agents-cli-promptware-memory-claude-codex-gemini.html)
+
+- [SpaceCorps Design System: React Components and Storybook](https://spacecorps.tech/blog/spacecorps-design-system-react-component-library.html)
+- [Sliplane CLI: Deploy Services and Postgres in Rust](https://spacecorps.tech/blog/sliplane-cli-deploy-services-postgres-rust.html)

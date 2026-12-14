@@ -1,0 +1,2 @@
+# LF everywhere: scripts/gen.mjs reads these files and hashes SKILL.md, so a CRLF checkout changes its output.
+* text=auto eol=lf
