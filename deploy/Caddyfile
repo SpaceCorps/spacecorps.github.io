@@ -103,7 +103,7 @@
 	# /blog/ is page 1 of the blog index; there is no second address for it.
 	@blogpage1 path /blog/page /blog/page/ /blog/page/1 /blog/page/1/
 	handle @blogpage1 {
-		redir /blog/ permanent
+		redir * /blog/ permanent
 	}
 
 	# The API catalog (RFC 9727) and the discovery files under /.well-known are read cross-origin by crawlers.
