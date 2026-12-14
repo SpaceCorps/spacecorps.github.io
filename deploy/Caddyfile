@@ -85,6 +85,7 @@
 	}
 	handle @agent_mode {
 		rewrite * /index.md
+		header X-Robots-Tag noindex
 		import markdown_response
 	}
 
