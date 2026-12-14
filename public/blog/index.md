@@ -2,13 +2,25 @@
 title: "Blog | SpaceCorps"
 description: "Notes from the build: the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software."
 canonical: "https://spacecorps.tech/blog/"
-updated: "2026-12-13"
+updated: "2026-12-14"
 ---
 
 # Notes from the build.
 
 Games, engines and the Rust that holds them together.
 
+-   CLI14 Dec 2026
+    
+    ## [namecheap-cli: Namecheap Domains and DNS in Rust](https://spacecorps.tech/blog/namecheap-cli-domain-availability-dns-records-api-sandbox-rust.html)
+    
+    namecheap-cli checks Namecheap domain availability and manages DNS host records and nameservers from a Rust CLI, with JSON output and a sandbox mode.
+    
+-   How-to14 Dec 2026
+    
+    ## [Deploy from the Terminal: Spaceship, Cloudflare, Sliplane](https://spacecorps.tech/blog/deploy-workflow-cloudflare-sliplane-spaceship.html)
+    
+    Ship a service from the terminal: register a domain with the Spaceship CLI, set up DNS with Cloudflare-Cli, deploy with the Sliplane CLI. Agent-friendly.
+    
 -   CLI13 Dec 2026
     
     ## [gh-issue-import: Bulk-Import GitHub Issues Safely](https://spacecorps.tech/blog/github-issue-importer-bulk-import-issues-yaml-json-rust-cli.html)

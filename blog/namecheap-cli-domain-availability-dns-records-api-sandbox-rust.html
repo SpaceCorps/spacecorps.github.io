@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>namecheap-cli: Namecheap Domains and DNS in Rust | SpaceCorps Blog</title>
+    <meta name="description" content="namecheap-cli checks Namecheap domain availability and manages DNS host records and nameservers from a Rust CLI, with JSON output and a sandbox mode." />
+    <link rel="canonical" href="https://spacecorps.tech/blog/namecheap-cli-domain-availability-dns-records-api-sandbox-rust.html" />
+    <meta name="theme-color" content="#04070a" />
+    <meta property="og:site_name" content="SpaceCorps" />
+    <meta property="og:title" content="namecheap-cli: Namecheap Domains and DNS in Rust | SpaceCorps Blog" />
+    <meta property="og:description" content="namecheap-cli checks Namecheap domain availability and manages DNS host records and nameservers from a Rust CLI, with JSON output and a sandbox mode." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://spacecorps.tech/blog/namecheap-cli-domain-availability-dns-records-api-sandbox-rust.html" />
+    <meta property="og:image" content="https://spacecorps.tech/blog/media/2026-12-14-namecheap-cli.webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="article:published_time" content="2026-12-14" />
+    <meta property="article:author" content="SpaceCorps" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="namecheap-cli: Namecheap Domains and DNS in Rust | SpaceCorps Blog" />
+    <meta name="twitter:description" content="namecheap-cli checks Namecheap domain availability and manages DNS host records and nameservers from a Rust CLI, with JSON output and a sandbox mode." />
+    <meta name="twitter:image" content="https://spacecorps.tech/blog/media/2026-12-14-namecheap-cli.webp" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="text/markdown" href="/blog/namecheap-cli-domain-availability-dns-records-api-sandbox-rust.md" />
+    <link rel="alternate" type="application/rss+xml" title="SpaceCorps Blog" href="/blog/feed.xml" />
+    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>try{var t=localStorage.getItem("sc-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}</script>
+    <script type="module" src="/src/main.js"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://spacecorps.tech/blog/namecheap-cli-domain-availability-dns-records-api-sandbox-rust.html#post","url":"https://spacecorps.tech/blog/namecheap-cli-domain-availability-dns-records-api-sandbox-rust.html","headline":"namecheap-cli: Namecheap Domains and DNS in Rust","description":"namecheap-cli checks Namecheap domain availability and manages DNS host records and nameservers from a Rust CLI, with JSON output and a sandbox mode.","datePublished":"2026-12-14","dateModified":"2026-12-14","inLanguage":"en","keywords":"Namecheap CLI, Namecheap API, Namecheap DNS records command line, check domain availability, Namecheap API IP whitelist, Namecheap sandbox, custom nameservers, Rust CLI, SpaceCorps","image":"https://spacecorps.tech/blog/media/2026-12-14-namecheap-cli.webp","author":{"@id":"https://spacecorps.tech/#org"},"publisher":{"@id":"https://spacecorps.tech/#org"},"mainEntityOfPage":"https://spacecorps.tech/blog/namecheap-cli-domain-availability-dns-records-api-sandbox-rust.html","isPartOf":{"@id":"https://spacecorps.tech/blog/#blog"},"articleSection":"CLI"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://spacecorps.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://spacecorps.tech/blog/"},{"@type":"ListItem","position":3,"name":"namecheap-cli: Namecheap Domains and DNS in Rust","item":"https://spacecorps.tech/blog/namecheap-cli-domain-availability-dns-records-api-sandbox-rust.html"}]}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav"><div class="wrap">
+      <a class="brand" href="/" aria-label="SpaceCorps home"><svg viewBox="18 18 204 204" aria-hidden="true"><defs><mask id="sc-mark" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240"><rect width="240" height="240" fill="#fff"/><path transform="translate(134 106) rotate(45) scale(1.3)" d="M0,-31.75 A48 48 0 0 1 12,0 L12,4 L24,16 L24,28 L12,22 L-12,22 L-24,28 L-24,16 L-12,4 L-12,0 A48 48 0 0 1 0,-31.75 Z M-7,27 L7,27 L0,42 Z" fill="#000"/><circle transform="translate(134 106) rotate(45) scale(1.3)" cx="0" cy="-8" r="6.5" fill="#fff"/><circle cx="81.7" cy="158.3" r="5" fill="#000"/><circle cx="80" cy="96" r="10" fill="#000"/></mask></defs><circle cx="124" cy="116" r="82" fill="currentColor" mask="url(#sc-mark)"/><circle cx="62.0" cy="178.0" r="5" fill="currentColor"/><circle cx="49.3" cy="190.7" r="5" fill="currentColor"/></svg><span>Space<b>Corps</b></span></a>
+      <nav class="nav-links" aria-label="Main"><a href="/#products">Products</a><a href="/#open-source">Open source</a><a href="/#design-system">Design system</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+      <a class="btn sm cta-sm" href="https://play.spacecorps.tech/">Play free</a>
+      <button class="icon-btn theme-btn" type="button" aria-label="Toggle dark mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <details class="menu"><summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="panel" aria-label="Main (mobile)"><a href="/#products">Products</a><a href="/#open-source">Open source</a><a href="/#design-system">Design system</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://play.spacecorps.tech/">Play SpaceCorps 2027</a></nav></details>
+    </div></header>
+    <main id="main">
+      <article class="post"><a href="/blog/" class="back">&larr; SpaceCorps Blog</a><h1>namecheap-cli: Namecheap Domains and DNS in Rust</h1><p class="meta">SpaceCorps · <time datetime="2026-12-14">14 December 2026</time> · CLI</p>
+<figure class="figure"><img src="media/2026-12-14-namecheap-cli.webp" width="1200" height="630" alt="A card for namecheap-cli: Check domain availability, manage DNS host records and nameservers at Namecheap from a fast Rust CLI, with JSON output and a sandbox mode." fetchpriority="high" /><figcaption>A card for namecheap-cli: Check domain availability, manage DNS host records and nameservers at Namecheap from a fast Rust CLI, with JSON output and a sandbox mode.</figcaption></figure>
+<p>namecheap-cli is a Rust command-line tool for <a href="https://www.namecheap.com/">Namecheap</a>: it checks domain availability, lists the domains in your account, and adds, deletes and switches DNS host records and nameservers from the terminal. If you manage domains at Namecheap and want to script it, this is the tool the README describes. This post follows the <a href="https://github.com/SpaceCorps/namecheap-cli/blob/main/README.md">repository README</a> step by step, starting with the part that trips people up: the API only accepts requests from a whitelisted IP address.</p>
+<h2>What can namecheap-cli do?</h2>
+<p>The README lists these features: availability and premium pricing checks for several domains at once; listing registered domains with search, sort and paging; domain details (status, expiration, nameservers, WhoisGuard); listing, adding and deleting DNS host records (A, AAAA, CNAME, TXT, MX and so on); switching between Namecheap BasicDNS and custom nameservers; storing credentials in local config, environment variables or flags; a helper that prints your public IP; and structured JSON output for any command with <code>--json</code>.</p>
+<p>The project is licensed under the <a href="https://github.com/SpaceCorps/namecheap-cli/blob/main/LICENSE">MIT License</a> and has a <a href="https://github.com/SpaceCorps/namecheap-cli/releases/tag/v1.0.0">v1.0.0 release</a>, published on 24 September 2026. That release has no prebuilt binary attached, so you build it yourself, as the next section shows.</p>
+<p><img src="media/namecheap-cli-domain-availability-dns-records-api-sandbox-rust-2.webp" alt="A diagram of the four setup steps: find your IP, whitelist it, store credentials, then use the commands, drawn for this article from the README"></p>
+<p>The diagram above was drawn for this article from the README&#39;s setup section. It is not a screenshot.</p>
+<h2>How do you install it and set up API access?</h2>
+<p>There is no package or installer in the README. You need <a href="https://www.rust-lang.org/">Rust</a> (1.80 or newer is recommended) and you build from source:</p>
+<pre><code class="language-bash">git clone https://github.com/SpaceCorps/namecheap-cli.git
+cd namecheap-cli
+cargo build --release
+</code></pre>
+<p>The binary is then at <code>target/release/namecheap-cli</code>. If you want prebuilt binaries and an installer, the README does not offer that for this project; some of the sibling SpaceCorps CLIs do, such as the <a href="/blog/sliplane-cli-deploy-services-postgres-rust.html">Sliplane CLI</a>.</p>
+<p>Next, the credentials. The Namecheap API needs three things, according to the README: an API username, an API key (generated under Profile, Tools, Business and Dev Tools, Namecheap API Access) and a whitelisted client IP, because Namecheap enforces IP whitelisting. Namecheap&#39;s own pages on <a href="https://www.namecheap.com/support/api/intro/">API access</a> and the <a href="https://www.namecheap.com/support/api/methods/">API methods</a> are the reference for the account side. Those pages sit behind bot protection, so open them in a browser.</p>
+<p>The CLI has a helper for the IP step. Run it, then add the printed address to Whitelisted IPs in the dashboard:</p>
+<pre><code class="language-bash">namecheap-cli ip
+</code></pre>
+<p>Then save the credentials once:</p>
+<pre><code class="language-bash">namecheap-cli config set --api-user &lt;YOUR_USER&gt; --api-key &lt;YOUR_KEY&gt; --client-ip &lt;YOUR_IP&gt;
+namecheap-cli config show
+</code></pre>
+<p>Or use environment variables instead: <code>NAMECHEAP_API_USER</code>, <code>NAMECHEAP_API_KEY</code>, <code>NAMECHEAP_CLIENT_IP</code> and <code>NAMECHEAP_SANDBOX</code>. Credentials can also be passed as flags. The README says &quot;stored securely in local configuration&quot; but does not say where the file lives or whether it uses an OS keystore, so treat the config file as sensitive. If your public IP changes, for example on a home connection, the whitelist step has to be repeated; that is a Namecheap rule, not something the CLI can bypass.</p>
+<h2>How do you check domain availability?</h2>
+<p>Give <code>domains check</code> one or more names. The README says it reports availability and premium pricing for all of them in one call:</p>
+<pre><code class="language-bash">namecheap-cli domains check example.com mycoolapp.io rustacean.dev
+namecheap-cli domains check example.com --json
+</code></pre>
+<p>To see what you already own, use <code>domains list</code> (with <code>--search</code>, <code>--page</code> and <code>--page-size</code>) and <code>domains info example.com</code> for status, expiration, nameservers and WhoisGuard. For comparison, the <a href="/blog/spaceship-cli-domains-dns-hosting-rust.html">Spaceship CLI post</a> covers the same availability workflow at a different registrar, including registering a domain, which namecheap-cli does not do according to its README.</p>
+<h2>How do you manage DNS records from the terminal?</h2>
+<p>The README shows list, add and delete for host records:</p>
+<pre><code class="language-bash">namecheap-cli dns list example.com
+namecheap-cli dns add example.com --name &quot;@&quot; --type &quot;A&quot; --address &quot;192.0.2.1&quot; --ttl 1800
+namecheap-cli dns add example.com --name &quot;www&quot; --type &quot;CNAME&quot; --address &quot;example.com.&quot;
+namecheap-cli dns delete example.com --name &quot;www&quot; --type &quot;CNAME&quot;
+</code></pre>
+<p>If you want to see the same steps in the dashboard first, here is a third-party video on adding A, CNAME and TXT records at Namecheap. It is not about this tool:</p>
+<figure class="figure">
+<iframe src="https://www.youtube-nocookie.com/embed/022sjge1pQM" title="How to Add DNS Records in Namecheap (A, CNAME, TXT) - Step-by-Step 2026, by Checkmark Academy" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<figcaption>How to Add DNS Records in Namecheap (A, CNAME, TXT), by Checkmark Academy. A third-party video, not about namecheap-cli.</figcaption>
+</figure><p>The README does not document an update command or a record-by-ID selector; <code>delete</code> takes a name and a type. It also does not describe how a delete treats several records with the same name and type, so run <code>dns list</code> before and after.</p>
+<h2>How do you move DNS to Cloudflare or another provider?</h2>
+<p>Two commands switch who answers DNS for the domain:</p>
+<pre><code class="language-bash">namecheap-cli dns set-custom example.com --nameservers &quot;ns1.example.com,ns2.example.com&quot;
+namecheap-cli dns set-default example.com
+</code></pre>
+<p><code>set-custom</code> points the domain at custom nameservers, with Cloudflare and Route53 named as examples in the README, and <code>set-default</code> goes back to Namecheap DNS. A sensible order if you are moving to Cloudflare is to create the zone and import the records first, then change nameservers. The <a href="/blog/cloudflare-cli-dns-zones-cache-purge-rust.html">Cloudflare CLI post</a> shows the zone and import side, and the <a href="https://developers.cloudflare.com/dns/">Cloudflare DNS documentation</a> explains the model. At a Swedish registrar the equivalent is in the <a href="/blog/loopia-cli-dns-records-rust.html">Loopia CLI post</a>.</p>
+<p><img src="media/namecheap-cli-domain-availability-dns-records-api-sandbox-rust-3.webp" alt="A diagram of the namecheap-cli command groups: domains, dns, nameservers and global flags, drawn for this article from the README"></p>
+<p>Again a diagram drawn for this article, not a screenshot.</p>
+<h2>How do you test safely with the sandbox?</h2>
+<p>Pass <code>--sandbox</code> as a global flag, or set <code>--sandbox true</code> in <code>config set</code>, to run against the Namecheap Sandbox API instead of production:</p>
+<pre><code class="language-bash">namecheap-cli --sandbox domains check sandbox-test-123.com
+</code></pre>
+<p>The README gives no more detail, so check Namecheap&#39;s <a href="https://www.namecheap.com/support/knowledgebase/article.aspx/9739/63/api-faq/">API FAQ</a> for how the sandbox account and its credentials differ from production.</p>
+<h2>Questions people ask</h2>
+<h3>Why does the CLI say my IP is not whitelisted?</h3>
+<p>Namecheap enforces IP whitelisting on the API, and the CLI sends the client IP you configured. Run <code>namecheap-cli ip</code>, add that address in the dashboard and make sure the same value is in <code>config set --client-ip</code> or <code>NAMECHEAP_CLIENT_IP</code>. The README states the requirement but lists no specific error text.</p>
+<h3>Can it register or renew domains?</h3>
+<p>Not according to the README. Its features are availability checks, listing and inspecting domains, host records and nameservers. Registration is not listed.</p>
+<h3>Can an AI agent use it?</h3>
+<p>The README says every command can print structured JSON with <code>--json</code>, which makes it scriptable. Unlike the Sliplane, Gmail and Cloudflare CLIs from SpaceCorps, it does not document an <code>agent-readme</code> command or stable exit codes, so an agent would need those details supplied separately.</p>
+<h2>Try it</h2>
+<p>Build the binary, run <code>namecheap-cli ip</code>, whitelist the address, run <code>config set</code>, and start with <code>domains check</code>. Source and issues are in the <a href="https://github.com/SpaceCorps/namecheap-cli">namecheap-cli repository</a>. More from SpaceCorps is on the <a href="https://play.spacecorps.tech/blog/">game blog</a> and the <a href="https://space3d.dev/blog/">engine blog</a>, and the related <a href="/blog/deploy-workflow-cloudflare-sliplane-spaceship.html">deploy workflow post</a> chains three sibling CLIs together.</p>
+
+      <aside class="related"><h2>More from the blog</h2><ul><li><a href="/blog/github-issue-importer-bulk-import-issues-yaml-json-rust-cli.html">gh-issue-import: Bulk-Import GitHub Issues Safely</a></li><li><a href="/blog/brainwares-markdown-memory-vault-outdated-code-rust-cli.html">brainwares: Agent Memory That Flags Stale Code</a></li><li><a href="/blog/open-browser-agentic-browser-automation-chrome-rust-cli.html">open-browser: Give AI Agents a Real Logged-in Chrome</a></li><li><a href="/blog/open-agents-cli-promptware-memory-claude-codex-gemini.html">open-agents: One CLI for Claude, Codex and Gemini</a></li><li><a href="/blog/tiktok-cli-scrape-tiktok-profiles-hashtags-rust.html">TikTok CLI: Scrape TikTok Profiles and Hashtags in Rust</a></li></ul></aside>
+      </article>
+    </main>
+    <footer class="site"><div class="wrap">
+      <div class="foot">
+        <div class="about"><a class="brand" href="/" aria-label="SpaceCorps home"><svg viewBox="18 18 204 204" aria-hidden="true"><defs><mask id="sc-mark" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240"><rect width="240" height="240" fill="#fff"/><path transform="translate(134 106) rotate(45) scale(1.3)" d="M0,-31.75 A48 48 0 0 1 12,0 L12,4 L24,16 L24,28 L12,22 L-12,22 L-24,28 L-24,16 L-12,4 L-12,0 A48 48 0 0 1 0,-31.75 Z M-7,27 L7,27 L0,42 Z" fill="#000"/><circle transform="translate(134 106) rotate(45) scale(1.3)" cx="0" cy="-8" r="6.5" fill="#fff"/><circle cx="81.7" cy="158.3" r="5" fill="#000"/><circle cx="80" cy="96" r="10" fill="#000"/></mask></defs><circle cx="124" cy="116" r="82" fill="currentColor" mask="url(#sc-mark)"/><circle cx="62.0" cy="178.0" r="5" fill="currentColor"/><circle cx="49.3" cy="190.7" r="5" fill="currentColor"/></svg><span>Space<b>Corps</b></span></a><p>SpaceCorps Technology AB. A small Swedish studio building games, a game engine, business software and developer tools in Rust.</p></div>
+        <div><p class="fh">Products</p><ul><li><a href="https://play.spacecorps.tech/">SpaceCorps 2027</a></li><li><a href="https://space3d.dev/">Space3d</a></li><li><a href="https://obop.dev/">obop</a></li><li><a href="https://github.com/SpaceCorps/swindle-releases/releases">Swindle</a></li></ul></div>
+        <div><p class="fh">Build</p><ul><li><a href="/#open-source">Rust CLI tools</a></li><li><a href="https://storybook.spacecorps.tech">Design system</a></li><li><a href="/developers.html">Developers and API</a></li><li><a href="https://github.com/SpaceCorps">GitHub</a></li><li><a href="/blog/">Blog</a></li></ul></div>
+        <div><p class="fh">Company</p><ul><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul></div>
+        <div><p class="fh">Reach us</p><ul><li><a href="mailto:hello@spacecorpstechnology.com">hello@spacecorpstechnology.com</a></li><li><a href="mailto:security@spacecorpstechnology.com">security@spacecorpstechnology.com</a></li><li><a href="https://discord.gg/VjW67tkrTb">Discord</a></li></ul></div>
+      </div>
+      <div class="legal"><span>&copy; 2026 SpaceCorps Technology AB, Sweden</span><span>No cookies. No trackers. No third-party requests.</span></div>
+    </div></footer>
+  </body>
+</html>
