@@ -6,7 +6,23 @@
     <description>Notes from the build: the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software.</description>
     <language>en</language>
     <atom:link href="https://spacecorps.tech/blog/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Mon, 14 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Web Research from the Shell with exa and firecrawl</title>
+      <link>https://spacecorps.tech/blog/web-research-cli-exa-search-firecrawl-scrape-ai-agents.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/web-research-cli-exa-search-firecrawl-scrape-ai-agents.html</guid>
+      <pubDate>Tue, 15 Dec 2026 08:00:00 GMT</pubDate>
+      <category>How-to</category>
+      <description>A terminal research workflow for people and AI agents: search and answer with the exa CLI, then scrape, map and crawl pages with the firecrawl CLI, both in Rust.</description>
+    </item>
+    <item>
+      <title>Sliplane CLI Changelog: v1.0.0 to v1.4.0</title>
+      <link>https://spacecorps.tech/blog/sliplane-cli-changelog-v1-0-to-v1-4-autoscaling-ssh.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/sliplane-cli-changelog-v1-0-to-v1-4-autoscaling-ssh.html</guid>
+      <pubDate>Tue, 15 Dec 2026 08:00:00 GMT</pubDate>
+      <category>Release notes</category>
+      <description>Version-by-version Sliplane CLI changelog: 65 to 78 API operations, presets, SSH tunnels, read-only SQL, autoscaling and what each release says is unverified.</description>
+    </item>
     <item>
       <title>namecheap-cli: Namecheap Domains and DNS in Rust</title>
       <link>https://spacecorps.tech/blog/namecheap-cli-domain-availability-dns-records-api-sandbox-rust.html</link>
