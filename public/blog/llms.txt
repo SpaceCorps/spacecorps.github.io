@@ -4,6 +4,8 @@
 
 ## Posts
 
+- [Web Research from the Shell with exa and firecrawl](https://spacecorps.tech/blog/web-research-cli-exa-search-firecrawl-scrape-ai-agents.md): A terminal research workflow for people and AI agents: search and answer with the exa CLI, then scrape, map and crawl pages with the firecrawl CLI, both in Rust. (2026-12-15)
+- [Sliplane CLI Changelog: v1.0.0 to v1.4.0](https://spacecorps.tech/blog/sliplane-cli-changelog-v1-0-to-v1-4-autoscaling-ssh.md): Version-by-version Sliplane CLI changelog: 65 to 78 API operations, presets, SSH tunnels, read-only SQL, autoscaling and what each release says is unverified. (2026-12-15)
 - [namecheap-cli: Namecheap Domains and DNS in Rust](https://spacecorps.tech/blog/namecheap-cli-domain-availability-dns-records-api-sandbox-rust.md): namecheap-cli checks Namecheap domain availability and manages DNS host records and nameservers from a Rust CLI, with JSON output and a sandbox mode. (2026-12-14)
 - [Deploy from the Terminal: Spaceship, Cloudflare, Sliplane](https://spacecorps.tech/blog/deploy-workflow-cloudflare-sliplane-spaceship.md): Ship a service from the terminal: register a domain with the Spaceship CLI, set up DNS with Cloudflare-Cli, deploy with the Sliplane CLI. Agent-friendly. (2026-12-14)
 - [gh-issue-import: Bulk-Import GitHub Issues Safely](https://spacecorps.tech/blog/github-issue-importer-bulk-import-issues-yaml-json-rust-cli.md): gh-issue-import bulk-imports GitHub issues from YAML or JSON with validation, dry runs and an import log so re-running never duplicates. Rust CLI, MIT, v1.0.0. (2026-12-13)
