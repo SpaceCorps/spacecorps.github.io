@@ -85,7 +85,7 @@ The README calls it an agent interface: structured YAML by default, `--json` for
 
 ## What does it cost?
 
-The CLI is free under the MIT licence. Apify is separate. The pricing page says free Apify accounts include a monthly credit of \$5, and that higher volume is billed by Apify on compute units and proxy usage; see [Apify pricing](https://apify.com/pricing) for current terms. Keep `--max-results` low while you experiment. The README does not promise complete or fresh results, which are whatever the actor returns, and it describes no write actions: this is read-only research. The project began as a .NET prototype, [Youtube.Console](https://github.com/nielsbosma/Youtube.Console) by Niels Bosma, and was rebuilt in Rust by SpaceCorps.
+The CLI is free under the MIT licence. Apify is separate. The pricing page says free Apify accounts include a monthly credit of $5, and that higher volume is billed by Apify on compute units and proxy usage; see [Apify pricing](https://apify.com/pricing) for current terms. Keep `--max-results` low while you experiment. The README does not promise complete or fresh results, which are whatever the actor returns, and it describes no write actions: this is read-only research. The project began as a .NET prototype, [Youtube.Console](https://github.com/nielsbosma/Youtube.Console) by Niels Bosma, and was rebuilt in Rust by SpaceCorps.
 
 ## Questions people ask
 
