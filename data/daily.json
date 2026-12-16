@@ -2,35 +2,35 @@
   "items": [
     {
       "site": "Game",
-      "title": "Solo Gates: spin for parts, fly alone",
-      "link": "https://play.spacecorps.tech/blog/2026-12-15-solo-gates/",
-      "description": "How SpaceCorps solo gates work: spin the Energy Materializer for gate parts, the pity guarantee, the five arenas, bosses, lives and what a clear pays.",
-      "date": "2026-12-15",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-15-solo-gates-og.jpg"
+      "title": "SpaceCorps Wipe Points: every source",
+      "link": "https://play.spacecorps.tech/blog/2026-12-16-wipe-points/",
+      "description": "Where SpaceCorps Wipe Points come from: alien kill milestones, missions and Dormant Knowledge, the 1,105 a wipe they pay, and what the points buy.",
+      "date": "2026-12-16",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-16-wipe-points-og.jpg"
     },
     {
       "site": "Game",
-      "title": "Company pilots: your allies and the Company page",
-      "link": "https://play.spacecorps.tech/blog/2026-12-15-company-pilots/",
-      "description": "SpaceCorps company pilots explained: the NPC squads on every company sector, what they hunt, the repair ships at base, and how the Company page changes sides.",
-      "date": "2026-12-15",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-15-company-pilots-og.jpg"
+      "title": "SpaceCorps ship builds: plan a loadout",
+      "link": "https://play.spacecorps.tech/blog/2026-12-16-builds/",
+      "description": "How SpaceCorps ship builds work: 15 presets, the editor, the full cost with what you own taken off, import, export and sharing a loadout as text.",
+      "date": "2026-12-16",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-16-builds-og.jpg"
     },
     {
       "site": "Engine",
-      "title": "Directional Shadows in a Rust Game Engine",
-      "link": "https://space3d.dev/blog/directional-shadows-rust-game-engine/",
-      "description": "How the Space3d pbr_showcase example casts the sun's shadow in Rust: one DirectionalShadow component, a top-down fit, a filter, and an S key that removes it.",
-      "date": "2026-12-15",
-      "image": "https://space3d.dev/img/blog/2026-12-15-directional-shadows.webp"
+      "title": "FXAA Anti-Aliasing in a Rust Game Engine",
+      "link": "https://space3d.dev/blog/fxaa-anti-aliasing-rust-game-engine/",
+      "description": "How FXAA anti-aliasing works in Space3d: PostProcess::with_fxaa and FxaaQuality, the pass after tonemapping, the quality table and a before and after crop.",
+      "date": "2026-12-16",
+      "image": "https://space3d.dev/img/blog/2026-12-16-fxaa-anti-aliasing.webp"
     },
     {
       "site": "Engine",
-      "title": "Tonemapping in Rust: AgX, ACES and Reinhard",
-      "link": "https://space3d.dev/blog/tonemapping-rust-game-engine-agx-aces-reinhard/",
-      "description": "Compare the Tonemapper choices of the Space3d post_processing example in Rust: AgX, AcesFitted, Reinhard and the rest, on one HDR space frame and one PostProcess.",
-      "date": "2026-12-15",
-      "image": "https://space3d.dev/img/blog/2026-12-15-tonemappers.webp"
+      "title": "Screen-Space Distortion in Rust: Shockwave and Haze",
+      "link": "https://space3d.dev/blog/screen-space-distortion-rust-shockwave-heat-haze/",
+      "description": "Screen-space distortion in Rust with Space3d: a DistortionMaterial ring for a warp shockwave and noise strips for engine heat haze, from the post_processing example.",
+      "date": "2026-12-16",
+      "image": "https://space3d.dev/img/blog/2026-12-16-screen-distortion.webp"
     }
   ]
 }
