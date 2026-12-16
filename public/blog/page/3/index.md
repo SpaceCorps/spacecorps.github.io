@@ -2,13 +2,25 @@
 title: "SpaceCorps Blog, page 3 of 3"
 description: "Page 3 of 3 of the SpaceCorps blog: posts from 16 Oct 2026 to 5 Dec 2026 on our games, engine and Rust tools."
 canonical: "https://spacecorps.tech/blog/page/3/"
-updated: "2026-12-15"
+updated: "2026-12-16"
 ---
 
 # Notes from the build, page 3.
 
 Games, engines and the Rust that holds them together.
 
+-   Open source5 Dec 2026
+    
+    ## [open-glass: Apple Glass UI for the Web in React and Rust](https://spacecorps.tech/blog/open-glass-apple-glass-ui-react-rust-webgl2.html)
+    
+    open-glass is an MIT-licensed, pre-alpha React library for Apple-style frosted glass on the web, with a Rust and WebAssembly optical core. What works, what does not.
+    
+-   CLI5 Dec 2026
+    
+    ## [AI Agent Job Search CLI: open-apply for Claude Code](https://spacecorps.tech/blog/ai-agent-job-search-cli-open-apply.html)
+    
+    open-apply is a Rust CLI that lets an AI agent run a job search: find postings, prepare materials, record applications, triage replies. Pre-1.0, MIT licensed.
+    
 -   Open source5 Dec 2026
     
     ## [Open-Source Bookkeeping for Swedish Companies (AB)](https://spacecorps.tech/blog/open-source-bookkeeping-sweden-self-hosted-rust.html)

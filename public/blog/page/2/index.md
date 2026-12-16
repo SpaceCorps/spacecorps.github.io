@@ -1,14 +1,26 @@
 ---
 title: "SpaceCorps Blog, page 2 of 3"
-description: "Page 2 of 3 of the SpaceCorps blog: posts from 5 Dec 2026 to 9 Dec 2026 on our games, engine and Rust tools."
+description: "Page 2 of 3 of the SpaceCorps blog: posts from 5 Dec 2026 to 10 Dec 2026 on our games, engine and Rust tools."
 canonical: "https://spacecorps.tech/blog/page/2/"
-updated: "2026-12-15"
+updated: "2026-12-16"
 ---
 
 # Notes from the build, page 2.
 
 Games, engines and the Rust that holds them together.
 
+-   Open source10 Dec 2026
+    
+    ## [oam: Real Tool Calls from Apple's On-Device Model](https://spacecorps.tech/blog/oam-tool-calling-apple-foundation-models-swift-cli-server.html)
+    
+    open-apple-models gives Apple's on-device Foundation Models real tool calls: a Swift package, the oam CLI and an OpenAI-compatible server. Pre-release, macOS 27.
+    
+-   Game10 Dec 2026
+    
+    ## [On-Device NPC Dialogue with Apple Foundation Models](https://spacecorps.tech/blog/on-device-npc-dialogue-apple-foundation-models-swift.html)
+    
+    Game AI on Apple's on-device model: grounded NPC dialogue, a DecisionEngine and ContentGenerator in Swift, with measured latency and guardrail fallbacks.
+    
 -   CLI9 Dec 2026
     
     ## [TikTok CLI: Scrape TikTok Profiles and Hashtags in Rust](https://spacecorps.tech/blog/tiktok-cli-scrape-tiktok-profiles-hashtags-rust.html)
@@ -68,18 +80,6 @@ Games, engines and the Rust that holds them together.
     ## [Spaceship CLI: Domains, DNS and Hosting from a Terminal](https://spacecorps.tech/blog/spaceship-cli-domains-dns-hosting-rust.html)
     
     A native Rust CLI for the Spaceship API: check and register domains, edit DNS records, manage SellerHub listings and Hyperlift apps, with JSON output.
-    
--   Open source5 Dec 2026
-    
-    ## [open-glass: Apple Glass UI for the Web in React and Rust](https://spacecorps.tech/blog/open-glass-apple-glass-ui-react-rust-webgl2.html)
-    
-    open-glass is an MIT-licensed, pre-alpha React library for Apple-style frosted glass on the web, with a Rust and WebAssembly optical core. What works, what does not.
-    
--   CLI5 Dec 2026
-    
-    ## [AI Agent Job Search CLI: open-apply for Claude Code](https://spacecorps.tech/blog/ai-agent-job-search-cli-open-apply.html)
-    
-    open-apply is a Rust CLI that lets an AI agent run a job search: find postings, prepare materials, record applications, triage replies. Pre-1.0, MIT licensed.
     
 
 [← Newer posts](https://spacecorps.tech/blog/)[1](https://spacecorps.tech/blog/)[2](https://spacecorps.tech/blog/page/2/)[3](https://spacecorps.tech/blog/page/3/)[Older posts →](https://spacecorps.tech/blog/page/3/)
