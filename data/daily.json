@@ -2,35 +2,35 @@
   "items": [
     {
       "site": "Game",
-      "title": "Clan dungeons in SpaceCorps 2027: maze, loot zones, Warlord",
-      "link": "https://play.spacecorps.tech/blog/2026-12-14-clan-dungeons/",
-      "description": "How clan dungeons work in SpaceCorps 2027, with a video of the LAG clan&#x27;s run: party size, stages, the maze, loot zones, the boss room, the Warlord and the pay.",
-      "date": "2026-12-14",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-14-clan-dungeons-og.jpg"
+      "title": "Solo Gates: spin for parts, fly alone",
+      "link": "https://play.spacecorps.tech/blog/2026-12-15-solo-gates/",
+      "description": "How SpaceCorps solo gates work: spin the Energy Materializer for gate parts, the pity guarantee, the five arenas, bosses, lives and what a clear pays.",
+      "date": "2026-12-15",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-15-solo-gates-og.jpg"
     },
     {
       "site": "Game",
-      "title": "How to play SpaceCorps 2027: a beginner tutorial",
-      "link": "https://play.spacecorps.tech/blog/2026-12-14-how-to-play/",
-      "description": "A beginner guide to SpaceCorps 2027 with a 24-minute video: worlds and companies, flying, settings, the hangar, quests, equipment, the Skylab, combat and the season.",
-      "date": "2026-12-14",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-14-how-to-play-og.jpg"
+      "title": "Company pilots: your allies and the Company page",
+      "link": "https://play.spacecorps.tech/blog/2026-12-15-company-pilots/",
+      "description": "SpaceCorps company pilots explained: the NPC squads on every company sector, what they hunt, the repair ships at base, and how the Company page changes sides.",
+      "date": "2026-12-15",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-15-company-pilots-og.jpg"
     },
     {
       "site": "Engine",
-      "title": "Color Grading with a 3D LUT in a Rust Game Engine",
-      "link": "https://space3d.dev/blog/color-grading-3d-lut-rust-game-engine/",
-      "description": "How the Space3d post_processing example grades a scene in Rust: ColorGrading for temperature, saturation and contrast, plus a ColorLut from a .cube file.",
-      "date": "2026-12-14",
-      "image": "https://space3d.dev/img/blog/2026-12-14-color-grading-lut.webp"
+      "title": "Directional Shadows in a Rust Game Engine",
+      "link": "https://space3d.dev/blog/directional-shadows-rust-game-engine/",
+      "description": "How the Space3d pbr_showcase example casts the sun's shadow in Rust: one DirectionalShadow component, a top-down fit, a filter, and an S key that removes it.",
+      "date": "2026-12-15",
+      "image": "https://space3d.dev/img/blog/2026-12-15-directional-shadows.webp"
     },
     {
       "site": "Engine",
-      "title": "Skybox and Image-Based Lighting in a Rust Game Engine",
-      "link": "https://space3d.dev/blog/skybox-image-based-lighting-rust-game-engine/",
-      "description": "How the Space3d pbr_showcase example builds one HDR nebula cubemap in Rust and uses it twice: as a Skybox behind the scene and as an EnvironmentLight.",
-      "date": "2026-12-14",
-      "image": "https://space3d.dev/img/blog/2026-12-14-skybox-ibl.webp"
+      "title": "Tonemapping in Rust: AgX, ACES and Reinhard",
+      "link": "https://space3d.dev/blog/tonemapping-rust-game-engine-agx-aces-reinhard/",
+      "description": "Compare the Tonemapper choices of the Space3d post_processing example in Rust: AgX, AcesFitted, Reinhard and the rest, on one HDR space frame and one PostProcess.",
+      "date": "2026-12-15",
+      "image": "https://space3d.dev/img/blog/2026-12-15-tonemappers.webp"
     }
   ]
 }
