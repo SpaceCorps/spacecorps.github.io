@@ -6,7 +6,23 @@
     <description>Notes from the build: the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software.</description>
     <language>en</language>
     <atom:link href="https://spacecorps.tech/blog/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Tue, 15 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Youtube CLI: Search and Scrape YouTube in Rust</title>
+      <link>https://spacecorps.tech/blog/youtube-cli-search-scrape-youtube-subtitles-rust.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/youtube-cli-search-scrape-youtube-subtitles-rust.html</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 GMT</pubDate>
+      <category>CLI</category>
+      <description>A native Rust CLI that searches YouTube and scrapes videos, Shorts, channels and playlists through Apify, with SRT, VTT and plain-text subtitle download.</description>
+    </item>
+    <item>
+      <title>Storage CLI: Share a Folder as an Azure SAS Link</title>
+      <link>https://spacecorps.tech/blog/storage-cli-azure-blob-sas-link-share-folder-rust.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/storage-cli-azure-blob-sas-link-share-folder-rust.html</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 GMT</pubDate>
+      <category>CLI</category>
+      <description>A native Rust CLI that zips a folder, uploads it to Azure Blob Storage and prints a time-limited, read-only SAS URL in one command, with an agent-ready JSON mode.</description>
+    </item>
     <item>
       <title>Web Research from the Shell with exa and firecrawl</title>
       <link>https://spacecorps.tech/blog/web-research-cli-exa-search-firecrawl-scrape-ai-agents.html</link>

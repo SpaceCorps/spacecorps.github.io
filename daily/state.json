@@ -27,9 +27,11 @@
   "spacemd-molecular-dynamics": "2026-12-11",
   "spaceship-cli": "2026-12-05",
   "stackoverflow-cli": "2026-12-08",
+  "storage-cli": "2026-12-16",
   "storybook": "2026-12-05",
   "swindle": "2026-12-09",
   "tiktok-cli": "2026-12-09",
-  "web-research-firecrawl-exa": "2026-12-15"
+  "web-research-firecrawl-exa": "2026-12-15",
+  "youtube-cli": "2026-12-16"
  }
 }
