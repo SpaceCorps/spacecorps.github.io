@@ -1,14 +1,26 @@
 ---
-title: "SpaceCorps Blog, page 3 of 3"
-description: "Page 3 of 3 of the SpaceCorps blog: posts from 16 Oct 2026 to 5 Dec 2026 on our games, engine and Rust tools."
+title: "SpaceCorps Blog, page 3 of 4"
+description: "Page 3 of 4 of the SpaceCorps blog: posts from 16 Oct 2026 to 5 Dec 2026 on our games, engine and Rust tools."
 canonical: "https://spacecorps.tech/blog/page/3/"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 
 # Notes from the build, page 3.
 
 Games, engines and the Rust that holds them together.
 
+-   Design system5 Dec 2026
+    
+    ## [SpaceCorps Design System: React Components and Storybook](https://spacecorps.tech/blog/spacecorps-design-system-react-component-library.html)
+    
+    The SpaceCorps design system is @spacecorps/components: React primitives, renderers, charts and widgets with a hosted Storybook. What is in it and how to use it.
+    
+-   CLI5 Dec 2026
+    
+    ## [Spaceship CLI: Domains, DNS and Hosting from a Terminal](https://spacecorps.tech/blog/spaceship-cli-domains-dns-hosting-rust.html)
+    
+    A native Rust CLI for the Spaceship API: check and register domains, edit DNS records, manage SellerHub listings and Hyperlift apps, with JSON output.
+    
 -   Open source5 Dec 2026
     
     ## [open-glass: Apple Glass UI for the Web in React and Rust](https://spacecorps.tech/blog/open-glass-apple-glass-ui-react-rust-webgl2.html)
@@ -69,20 +81,8 @@ Games, engines and the Rust that holds them together.
     
     A million instances at ~1,780 fps, async that never blocks a frame, and a headless harness agents can drive.
     
--   Product16 Oct 2026
-    
-    ## [obop: one business, one platform](https://spacecorps.tech/blog/obop.html)
-    
-    An open-source business platform built for people and AI agents.
-    
--   Case study16 Oct 2026
-    
-    ## [47,000× faster electron emission: spaceemit vs GETELEC](https://spacecorps.tech/blog/getelec-spaceemit.html)
-    
-    Custom Rust physics software for a client: 17 µs per point instead of 650 ms, with matching results.
-    
 
-[← Newer posts](https://spacecorps.tech/blog/page/2/)[1](https://spacecorps.tech/blog/)[2](https://spacecorps.tech/blog/page/2/)[3](https://spacecorps.tech/blog/page/3/)
+[← Newer posts](https://spacecorps.tech/blog/page/2/)[1](https://spacecorps.tech/blog/)[2](https://spacecorps.tech/blog/page/2/)[3](https://spacecorps.tech/blog/page/3/)[4](https://spacecorps.tech/blog/page/4/)[Older posts →](https://spacecorps.tech/blog/page/4/)
 
 ## Blogs and docs of our products
 
