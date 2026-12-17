@@ -2,35 +2,35 @@
   "items": [
     {
       "site": "Game",
-      "title": "SpaceCorps Wipe Points: every source",
-      "link": "https://play.spacecorps.tech/blog/2026-12-16-wipe-points/",
-      "description": "Where SpaceCorps Wipe Points come from: alien kill milestones, missions and Dormant Knowledge, the 1,105 a wipe they pay, and what the points buy.",
-      "date": "2026-12-16",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-16-wipe-points-og.jpg"
+      "title": "SpaceCorps Season Store: permanent buffs",
+      "link": "https://play.spacecorps.tech/blog/2026-12-17-season-store/",
+      "description": "The SpaceCorps Season Store sells nine permanent buffs for Wipe Points: what each costs, how far it goes, and why they survive every season wipe.",
+      "date": "2026-12-17",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-17-season-store-og.jpg"
     },
     {
       "site": "Game",
-      "title": "SpaceCorps ship builds: plan a loadout",
-      "link": "https://play.spacecorps.tech/blog/2026-12-16-builds/",
-      "description": "How SpaceCorps ship builds work: 15 presets, the editor, the full cost with what you own taken off, import, export and sharing a loadout as text.",
-      "date": "2026-12-16",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-16-builds-og.jpg"
+      "title": "SpaceCorps Danger Sectors: the PvP core",
+      "link": "https://play.spacecorps.tech/blog/2026-12-17-danger-sectors/",
+      "description": "The SpaceCorps Danger Sectors DS-1 to DS-4 are the central PvP sectors: pulsars, giant excavators, the Dormant Swamp, and how to stay alive in them.",
+      "date": "2026-12-17",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-17-danger-sectors-og.jpg"
     },
     {
       "site": "Engine",
-      "title": "FXAA Anti-Aliasing in a Rust Game Engine",
-      "link": "https://space3d.dev/blog/fxaa-anti-aliasing-rust-game-engine/",
-      "description": "How FXAA anti-aliasing works in Space3d: PostProcess::with_fxaa and FxaaQuality, the pass after tonemapping, the quality table and a before and after crop.",
-      "date": "2026-12-16",
-      "image": "https://space3d.dev/img/blog/2026-12-16-fxaa-anti-aliasing.webp"
+      "title": "Bloom in a Rust Game Engine: HDR Glow in Space3d",
+      "link": "https://space3d.dev/blog/bloom-rust-game-engine-hdr-glow/",
+      "description": "How bloom works in Space3d: the Bloom threshold, intensity and scatter, the prefilter and mip chain, and a before and after crop of lasers and engine glow.",
+      "date": "2026-12-17",
+      "image": "https://space3d.dev/img/blog/2026-12-17-bloom-hdr-glow.webp"
     },
     {
       "site": "Engine",
-      "title": "Screen-Space Distortion in Rust: Shockwave and Haze",
-      "link": "https://space3d.dev/blog/screen-space-distortion-rust-shockwave-heat-haze/",
-      "description": "Screen-space distortion in Rust with Space3d: a DistortionMaterial ring for a warp shockwave and noise strips for engine heat haze, from the post_processing example.",
-      "date": "2026-12-16",
-      "image": "https://space3d.dev/img/blog/2026-12-16-screen-distortion.webp"
+      "title": "Vignette, Chromatic Aberration and Film Grain in Rust",
+      "link": "https://space3d.dev/blog/vignette-chromatic-aberration-film-grain-rust/",
+      "description": "Vignette, chromatic aberration and film grain in Space3d: the PostProcess builder calls, the settings the engine documents and crops of what each pass does to the pixels.",
+      "date": "2026-12-17",
+      "image": "https://space3d.dev/img/blog/2026-12-17-lens-effects-vignette-grain.webp"
     }
   ]
 }
