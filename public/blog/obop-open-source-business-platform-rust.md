@@ -102,9 +102,9 @@ Read the source and the documents at [github.com/SpaceCorps/obop](https://github
 ## More from the blog
 
 -   [obop: one business, one platform](https://spacecorps.tech/blog/obop.html)
+-   [Samsung Art Mode CLI: Control The Frame TV in Rust](https://spacecorps.tech/blog/samsung-artmode-cli-rust-control-frame-tv-art-mode.html)
+-   [Notify CLI: Slack, Gmail and Desktop Alerts in Rust](https://spacecorps.tech/blog/notify-cli-rust-slack-webhook-gmail-desktop-alerts.html)
 -   [Youtube CLI: Search and Scrape YouTube in Rust](https://spacecorps.tech/blog/youtube-cli-search-scrape-youtube-subtitles-rust.html)
--   [Storage CLI: Share a Folder as an Azure SAS Link](https://spacecorps.tech/blog/storage-cli-azure-blob-sas-link-share-folder-rust.html)
--   [Web Research from the Shell with exa and firecrawl](https://spacecorps.tech/blog/web-research-cli-exa-search-firecrawl-scrape-ai-agents.html)
 
 - [Loopia CLI: Manage Domains and DNS Records in Rust](https://spacecorps.tech/blog/loopia-cli-dns-records-rust.html)
 - [Open-Source Bookkeeping for Swedish Companies (AB)](https://spacecorps.tech/blog/open-source-bookkeeping-sweden-self-hosted-rust.html)

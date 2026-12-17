@@ -4,6 +4,8 @@
 
 ## Posts
 
+- [Samsung Art Mode CLI: Control The Frame TV in Rust](https://spacecorps.tech/blog/samsung-artmode-cli-rust-control-frame-tv-art-mode.md): A native Rust CLI for Samsung The Frame Art Mode: pair over your local network, upload photos, set mattes and brightness, and run a shuffled slideshow. (2026-12-17)
+- [Notify CLI: Slack, Gmail and Desktop Alerts in Rust](https://spacecorps.tech/blog/notify-cli-rust-slack-webhook-gmail-desktop-alerts.md): A native Rust CLI that sends desktop notifications, blocking dialogs, Slack webhook posts and Gmail emails from one command, with JSON output for AI agents. (2026-12-17)
 - [Youtube CLI: Search and Scrape YouTube in Rust](https://spacecorps.tech/blog/youtube-cli-search-scrape-youtube-subtitles-rust.md): A native Rust CLI that searches YouTube and scrapes videos, Shorts, channels and playlists through Apify, with SRT, VTT and plain-text subtitle download. (2026-12-16)
 - [Storage CLI: Share a Folder as an Azure SAS Link](https://spacecorps.tech/blog/storage-cli-azure-blob-sas-link-share-folder-rust.md): A native Rust CLI that zips a folder, uploads it to Azure Blob Storage and prints a time-limited, read-only SAS URL in one command, with an agent-ready JSON mode. (2026-12-16)
 - [Web Research from the Shell with exa and firecrawl](https://spacecorps.tech/blog/web-research-cli-exa-search-firecrawl-scrape-ai-agents.md): A terminal research workflow for people and AI agents: search and answer with the exa CLI, then scrape, map and crawl pages with the firecrawl CLI, both in Rust. (2026-12-15)

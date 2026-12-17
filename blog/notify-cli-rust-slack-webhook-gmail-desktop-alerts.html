@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notify CLI: Slack, Gmail and Desktop Alerts in Rust</title>
+    <meta name="description" content="A native Rust CLI that sends desktop notifications, blocking dialogs, Slack webhook posts and Gmail emails from one command, with JSON output for AI agents." />
+    <link rel="canonical" href="https://spacecorps.tech/blog/notify-cli-rust-slack-webhook-gmail-desktop-alerts.html" />
+    <meta name="theme-color" content="#04070a" />
+    <meta property="og:site_name" content="SpaceCorps" />
+    <meta property="og:title" content="Notify CLI: Slack, Gmail and Desktop Alerts in Rust" />
+    <meta property="og:description" content="A native Rust CLI that sends desktop notifications, blocking dialogs, Slack webhook posts and Gmail emails from one command, with JSON output for AI agents." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://spacecorps.tech/blog/notify-cli-rust-slack-webhook-gmail-desktop-alerts.html" />
+    <meta property="og:image" content="https://spacecorps.tech/blog/media/2026-12-17-notify-cli.webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="article:published_time" content="2026-12-17" />
+    <meta property="article:author" content="SpaceCorps" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Notify CLI: Slack, Gmail and Desktop Alerts in Rust" />
+    <meta name="twitter:description" content="A native Rust CLI that sends desktop notifications, blocking dialogs, Slack webhook posts and Gmail emails from one command, with JSON output for AI agents." />
+    <meta name="twitter:image" content="https://spacecorps.tech/blog/media/2026-12-17-notify-cli.webp" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="text/markdown" href="/blog/notify-cli-rust-slack-webhook-gmail-desktop-alerts.md" />
+    <link rel="alternate" type="application/rss+xml" title="SpaceCorps Blog" href="/blog/feed.xml" />
+    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>try{var t=localStorage.getItem("sc-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}</script>
+    <script type="module" src="/src/main.js"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://spacecorps.tech/#org","name":"SpaceCorps Technology AB","alternateName":"SpaceCorps","legalName":"SpaceCorps Technology AB","url":"https://spacecorps.tech/","logo":{"@type":"ImageObject","url":"https://spacecorps.tech/apple-touch-icon.png","width":180,"height":180},"image":"https://spacecorps.tech/og-image.png","description":"Swedish software company building the SpaceCorps 2027 space MMO, the Space3d game engine in Rust, the obop open-source business platform and open-source Rust command-line tools.","email":"hello@spacecorpstechnology.com","address":{"@type":"PostalAddress","streetAddress":"Mandelgatan 6","postalCode":"194 37","addressLocality":"Upplands Väsby","addressCountry":"SE"},"vatID":"SE559608617201","identifier":{"@type":"PropertyValue","propertyID":"Swedish organisation number","value":"559608-6172"},"contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"hello@spacecorpstechnology.com","url":"https://spacecorps.tech/contact.html","availableLanguage":["English","Swedish"]},{"@type":"ContactPoint","contactType":"security","email":"security@spacecorpstechnology.com","url":"https://spacecorps.tech/.well-known/security.txt"}],"knowsAbout":["Space MMO games","Game engines","Rust programming","Command-line tools","Business software","Electron emission simulation"],"sameAs":["https://github.com/SpaceCorps","https://discord.gg/VjW67tkrTb","https://play.spacecorps.tech/","https://space3d.dev/","https://obop.dev/"]},{"@type":"BlogPosting","@id":"https://spacecorps.tech/blog/notify-cli-rust-slack-webhook-gmail-desktop-alerts.html#post","url":"https://spacecorps.tech/blog/notify-cli-rust-slack-webhook-gmail-desktop-alerts.html","headline":"Notify CLI: Slack, Gmail and Desktop Alerts in Rust","description":"A native Rust CLI that sends desktop notifications, blocking dialogs, Slack webhook posts and Gmail emails from one command, with JSON output for AI agents.","datePublished":"2026-12-17","dateModified":"2026-12-17","inLanguage":"en","keywords":"notify CLI, Slack webhook from terminal, send Gmail from command line, desktop notification CLI, notify when command finishes, Rust CLI, message box CLI, AI agent notifications, SpaceCorps","image":"https://spacecorps.tech/blog/media/2026-12-17-notify-cli.webp","author":{"@id":"https://spacecorps.tech/#org"},"publisher":{"@id":"https://spacecorps.tech/#org"},"mainEntityOfPage":"https://spacecorps.tech/blog/notify-cli-rust-slack-webhook-gmail-desktop-alerts.html","isPartOf":{"@id":"https://spacecorps.tech/blog/#blog"},"articleSection":"CLI"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://spacecorps.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://spacecorps.tech/blog/"},{"@type":"ListItem","position":3,"name":"Notify CLI: Slack, Gmail and Desktop Alerts in Rust","item":"https://spacecorps.tech/blog/notify-cli-rust-slack-webhook-gmail-desktop-alerts.html"}]}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav"><div class="wrap">
+      <a class="brand" href="/" aria-label="SpaceCorps home"><svg viewBox="18 18 204 204" aria-hidden="true"><defs><mask id="sc-mark" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240"><rect width="240" height="240" fill="#fff"/><path transform="translate(134 106) rotate(45) scale(1.3)" d="M0,-31.75 A48 48 0 0 1 12,0 L12,4 L24,16 L24,28 L12,22 L-12,22 L-24,28 L-24,16 L-12,4 L-12,0 A48 48 0 0 1 0,-31.75 Z M-7,27 L7,27 L0,42 Z" fill="#000"/><circle transform="translate(134 106) rotate(45) scale(1.3)" cx="0" cy="-8" r="6.5" fill="#fff"/><circle cx="81.7" cy="158.3" r="5" fill="#000"/><circle cx="80" cy="96" r="10" fill="#000"/></mask></defs><circle cx="124" cy="116" r="82" fill="currentColor" mask="url(#sc-mark)"/><circle cx="62.0" cy="178.0" r="5" fill="currentColor"/><circle cx="49.3" cy="190.7" r="5" fill="currentColor"/></svg><span>Space<b>Corps</b></span></a>
+      <nav class="nav-links" aria-label="Main"><a href="/#products">Products</a><a href="/#open-source">Open source</a><a href="/#design-system">Design system</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+      <a class="btn sm cta-sm" href="https://play.spacecorps.tech/">Play free</a>
+      <button class="icon-btn theme-btn" type="button" aria-label="Toggle dark mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <details class="menu"><summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="panel" aria-label="Main (mobile)"><a href="/#products">Products</a><a href="/#open-source">Open source</a><a href="/#design-system">Design system</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://play.spacecorps.tech/">Play SpaceCorps 2027</a></nav></details>
+    </div></header>
+    <main id="main">
+      <article class="post"><a href="/blog/" class="back">&larr; SpaceCorps Blog</a><h1>Notify CLI: Slack, Gmail and Desktop Alerts in Rust</h1><p class="meta">SpaceCorps · <time datetime="2026-12-17">17 December 2026</time> · CLI</p>
+<figure class="figure"><img src="media/2026-12-17-notify-cli.webp" width="1200" height="630" alt="A card for Notify-Cli: a Rust CLI that sends a desktop notification, a blocking message box, a Slack webhook post or a Gmail email on macOS, Linux and Windows, v1.0.0, MIT" fetchpriority="high" /><figcaption>A card for Notify-Cli: a Rust CLI that sends a desktop notification, a blocking message box, a Slack webhook post or a Gmail email on macOS, Linux and Windows, v1.0.0, MIT</figcaption></figure>
+<p>The Notify CLI tells you, or your team, that a job is done. One native Rust binary named <code>notify</code> sends a desktop notification, a blocking message box, a Slack webhook message or a Gmail email, which makes it a handy last line for a long build, a deploy script or an AI agent. According to its <a href="https://github.com/SpaceCorps/Notify-Cli/blob/main/README.md">README</a> it runs on macOS, Linux and Windows. The first stable release is <a href="https://github.com/SpaceCorps/Notify-Cli/releases/tag/v1.0.0">v1.0.0</a>, the code is at <a href="https://github.com/SpaceCorps/Notify-Cli">SpaceCorps/Notify-Cli</a> and the licence is MIT.</p>
+<p><img src="media/notify-cli-rust-slack-webhook-gmail-desktop-alerts-2.webp" alt="The project card for the Notify CLI, taken from the repository&#39;s docs folder"></p>
+<p>The picture is the <code>og-image.png</code> from the repository&#39;s <code>docs</code> folder, the card of the <a href="https://spacecorps.github.io/Notify-Cli/">project site</a>. For the Slack side, this short third-party video shows how an incoming webhook is set up:</p>
+<figure class="figure">
+<iframe src="https://www.youtube-nocookie.com/embed/QbX1wlPxDG4" title="Slack Webhook integration in 2 mins, by Shivesh Abhishek" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<figcaption>Slack Webhook integration in 2 mins, by Shivesh Abhishek. A third-party video, not part of this project.</figcaption>
+</figure><h2>What can the Notify CLI send?</h2>
+<p>Four kinds of message, each a subcommand. <code>notify system</code> shows a non-blocking desktop notification. <code>notify message-box</code> opens a modal dialog and blocks until the user clicks OK. <code>notify slack</code> posts to a Slack <a href="https://api.slack.com/messaging/webhooks">incoming webhook</a>. <code>notify email</code> sends mail through the <a href="https://developers.google.com/gmail/api">Gmail API</a>. The README adds <code>notify accounts</code> for saved profiles and <code>notify agent-readme</code>, an embedded manual for agents. The tool began as <code>Notify.Console</code> by Niels Bosma, and the <a href="https://spacecorps.github.io/Notify-Cli/about.html">about page</a> and the <a href="https://github.com/nielsbosma/Notify.Console">original repository</a> describe that lineage; SpaceCorps rebuilt it in Rust 2024.</p>
+<p><img src="media/notify-cli-rust-slack-webhook-gmail-desktop-alerts-3.webp" alt="A diagram of the four notify subcommands and where each one sends its message, drawn for this article"></p>
+<p>This is a diagram of the README, not a screenshot. The platform engines in the first two boxes are the ones the README lists.</p>
+<h2>How do I install it?</h2>
+<p>The README gives a Cargo command:</p>
+<pre><code class="language-bash">cargo install --git https://github.com/SpaceCorps/Notify-Cli --locked
+</code></pre>
+<p>The README also tabulates standalone archives for macOS (Apple Silicon and Intel), Linux x86_64 (static musl) and Windows x64. At the time of writing, the v1.0.0 release page lists no attached files, so building from source with Cargo is the route that is certain to work today. The README&#39;s cold-start figure of 1 to 3 ms with no runtime dependencies is the project&#39;s own claim and was not measured for this post.</p>
+<h2>How do I get a desktop notification when a command finishes?</h2>
+<pre><code class="language-bash">notify system --title &quot;Build Finished&quot; --description &quot;All tests passed in 3.4s&quot;
+</code></pre>
+<p>The README says this uses <code>osascript</code> on macOS, <code>notify-send</code> on Linux and a PowerShell <code>NotifyIcon</code> on Windows, so those tools must be present on the machine. Because it is an ordinary command, you can chain it: <code>make test &amp;&amp; notify system --title &quot;Tests&quot; --description &quot;passed&quot;</code>. When you need a decision rather than a nudge, the blocking form waits for the user:</p>
+<pre><code class="language-bash">notify message-box --title &quot;Deploy Ready&quot; --message &quot;Review complete. Proceed with deployment?&quot;
+</code></pre>
+<p>It uses <code>display dialog</code> on macOS, <code>zenity --info</code> on Linux and a Windows <code>MessageBox</code>, and it blocks the calling process until the dialog is dismissed. The README describes it as a way to get critical user confirmation.</p>
+<h2>How do I post to Slack from the terminal?</h2>
+<p>Slack needs a webhook URL, which you create in Slack following the <a href="https://api.slack.com/messaging/webhooks">webhook guide</a>. Then:</p>
+<pre><code class="language-bash">notify slack --webhook-url &quot;https://hooks.slack.com/services/...&quot; --message &quot;Production deploy completed&quot;
+notify slack alerts --message &quot;High CPU alert on worker node 3&quot;
+cat alert.json | notify slack alerts
+</code></pre>
+<p>The first form passes the URL directly, the second uses a saved profile called <code>alerts</code>, and the third pipes a payload from stdin. For rich messages, <code>--json-payload</code> accepts custom JSON including <a href="https://api.slack.com/block-kit">Block Kit</a> blocks, and the README mentions channel and username overrides. Saving a profile is one command, per the <a href="https://spacecorps.github.io/Notify-Cli/auth.md">authentication guide</a>:</p>
+<pre><code class="language-bash">notify accounts add alerts --type slack --webhook-url &quot;https://hooks.slack.com/services/...&quot; --channel &quot;#alerts&quot;
+</code></pre>
+<h2>How do I send email, with attachments or as a draft?</h2>
+<pre><code class="language-bash">notify email work --to &quot;team@company.com&quot; --subject &quot;Status&quot; --body &quot;All checks green&quot;
+notify email work --to &quot;client@company.com&quot; --subject &quot;Invoices&quot; --body &quot;Attached&quot; --attach invoice.pdf
+notify email work --to &quot;client@company.com&quot; --subject &quot;Draft Proposal&quot; --body &quot;Draft...&quot; --draft
+</code></pre>
+<p>The README lists To, CC and BCC recipients, attachments up to 25 MB, HTML bodies piped through stdin with an automatic plain-text fallback, and <code>--draft</code> to create a Gmail draft without sending. Credentials are OAuth 2.0 access tokens or bearer tokens, according to the authentication guide, set with <code>notify accounts add work --type email --from &quot;me@company.com&quot;</code> or the <code>GMAIL_TOKEN</code> and <code>NOTIFY_EMAIL_TOKEN</code> environment variables. The guide does not describe obtaining or refreshing a token for you, so plan for that step. If you want to read and search mail as well, the <a href="/blog/gmail-cli-rust-search-drafts-ai-agents.html">Gmail CLI</a> is the companion tool.</p>
+<h2>Where are my secrets stored?</h2>
+<p>In the operating system&#39;s keystore: the macOS Keychain, the Linux Secret Service through <code>secret-tool</code>, or Windows DPAPI. Per the guide, plaintext storage is opt-in only, through <code>NOTIFY_ALLOW_PLAINTEXT_STORE=1</code> for headless runners with no keystore, which writes a <code>chmod 0600</code> file. <code>NOTIFY_CONFIG_DIR</code> moves the configuration directory. To avoid leaking a webhook into shell history, pipe it: <code>printf &#39;%s&#39; &quot;$SLACK_WEBHOOK_URL&quot; | notify accounts add alerts --type slack --api-key-stdin</code>.</p>
+<h2>How does it work with AI agents?</h2>
+<p>Output is YAML by default and JSON with <code>--json</code>. Errors come back as a structured envelope with an error message, a code, detail and a remediation line, for example <code>no_account</code> with the command that adds the missing profile. The README names the categories <code>auth_required</code>, <code>not_found</code>, <code>rate_limited</code>, <code>invalid_input</code> and <code>no_account</code>, and <code>notify agent-readme --json</code> prints the full manual offline. The site also publishes <a href="https://spacecorps.github.io/Notify-Cli/llms.txt">llms.txt</a> and the <a href="https://spacecorps.github.io/Notify-Cli/pricing.md">pricing and licensing page</a>. The same conventions appear in the <a href="/blog/bugsink-cli-self-hosted-error-tracking-rust.html">Bugsink CLI</a> and the <a href="/blog/namecheap-cli-domain-availability-dns-records-api-sandbox-rust.html">Namecheap CLI</a>.</p>
+<h2>Questions people ask</h2>
+<h3>Does the message box work on every Linux desktop?</h3>
+<p>The README says it uses <code>zenity</code>, so it needs that program. It does not claim more.</p>
+<h3>Can an agent use it to ask for approval?</h3>
+<p><code>notify message-box</code> blocks until a person responds, which fits a confirmation step. The README gives no further protocol for it.</p>
+<h3>Does it cost anything?</h3>
+<p>No. The tool is MIT-licensed. Slack and Gmail have their own terms.</p>
+<h2>Try it</h2>
+<p>Install with Cargo, run <code>notify system --title &quot;Hello&quot; --description &quot;It works&quot;</code>, then save a Slack profile. Start from the <a href="https://github.com/SpaceCorps/Notify-Cli">repository</a> and the <a href="https://github.com/SpaceCorps/Notify-Cli/blob/main/docs/index.md">docs index</a>. More from SpaceCorps: the <a href="https://play.spacecorps.tech/blog/">game blog</a> and the <a href="https://space3d.dev/blog/">engine blog</a>.</p>
+
+      <aside class="related"><h2>More from the blog</h2><ul><li><a href="/blog/storage-cli-azure-blob-sas-link-share-folder-rust.html">Storage CLI: Share a Folder as an Azure SAS Link</a></li><li><a href="/blog/namecheap-cli-domain-availability-dns-records-api-sandbox-rust.html">namecheap-cli: Namecheap Domains and DNS in Rust</a></li><li><a href="/blog/github-issue-importer-bulk-import-issues-yaml-json-rust-cli.html">gh-issue-import: Bulk-Import GitHub Issues Safely</a></li><li><a href="/blog/brainwares-markdown-memory-vault-outdated-code-rust-cli.html">brainwares: Agent Memory That Flags Stale Code</a></li></ul></aside>
+      <nav class="post-nav" aria-label="Newer and older posts"><a href="/blog/youtube-cli-search-scrape-youtube-subtitles-rust.html" rel="prev"><small>Older</small>Youtube CLI: Search and Scrape YouTube in Rust</a><a href="/blog/samsung-artmode-cli-rust-control-frame-tv-art-mode.html" rel="next"><small>Newer</small>Samsung Art Mode CLI: Control The Frame TV in Rust</a></nav>
+      </article>
+    </main>
+    <footer class="site"><div class="wrap">
+      <nav class="foot-sites" aria-label="SpaceCorps sites"><div><p class="fh">The game</p><ul><li><a href="https://play.spacecorps.tech/">SpaceCorps 2027: free space MMO</a></li><li><a href="https://play.spacecorps.tech/blog/">SpaceCorps 2027 game blog</a></li><li><a href="https://play.spacecorps.tech/wiki.html">SpaceCorps 2027 wiki</a></li></ul></div><div><p class="fh">The engine</p><ul><li><a href="https://space3d.dev/">Space3d: Rust game engine</a></li><li><a href="https://space3d.dev/blog/">Space3d engine blog</a></li></ul></div><div><p class="fh">The business platform</p><ul><li><a href="https://obop.dev/">obop: AI-first business platform</a></li><li><a href="https://obop.dev/blog/">obop blog</a></li><li><a href="https://obop.dev/docs/">obop documentation</a></li></ul></div></nav>
+      <div class="foot">
+        <div class="about"><a class="brand" href="/" aria-label="SpaceCorps home"><svg viewBox="18 18 204 204" aria-hidden="true"><defs><mask id="sc-mark" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240"><rect width="240" height="240" fill="#fff"/><path transform="translate(134 106) rotate(45) scale(1.3)" d="M0,-31.75 A48 48 0 0 1 12,0 L12,4 L24,16 L24,28 L12,22 L-12,22 L-24,28 L-24,16 L-12,4 L-12,0 A48 48 0 0 1 0,-31.75 Z M-7,27 L7,27 L0,42 Z" fill="#000"/><circle transform="translate(134 106) rotate(45) scale(1.3)" cx="0" cy="-8" r="6.5" fill="#fff"/><circle cx="81.7" cy="158.3" r="5" fill="#000"/><circle cx="80" cy="96" r="10" fill="#000"/></mask></defs><circle cx="124" cy="116" r="82" fill="currentColor" mask="url(#sc-mark)"/><circle cx="62.0" cy="178.0" r="5" fill="currentColor"/><circle cx="49.3" cy="190.7" r="5" fill="currentColor"/></svg><span>Space<b>Corps</b></span></a><p>SpaceCorps Technology AB. A small Swedish studio building games, a game engine, business software and developer tools in Rust.</p></div>
+        <div><p class="fh">Build</p><ul><li><a href="/#open-source">Rust CLI tools</a></li><li><a href="https://storybook.spacecorps.tech">Design system</a></li><li><a href="/developers.html">Developers and API</a></li><li><a href="https://github.com/SpaceCorps">GitHub</a></li><li><a href="/blog/">SpaceCorps company blog</a></li><li><a href="https://github.com/SpaceCorps/swindle-releases/releases">Swindle releases</a></li></ul></div>
+        <div><p class="fh">Company</p><ul><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul></div>
+        <div><p class="fh">Reach us</p><ul><li><a href="mailto:hello@spacecorpstechnology.com">hello@spacecorpstechnology.com</a></li><li><a href="mailto:security@spacecorpstechnology.com">security@spacecorpstechnology.com</a></li><li><a href="https://discord.gg/VjW67tkrTb">Discord</a></li></ul></div>
+      </div>
+      <div class="legal"><span>&copy; 2026 SpaceCorps Technology AB, Sweden</span><span>No cookies. No trackers. No third-party requests.</span></div>
+    </div></footer>
+  </body>
+</html>
