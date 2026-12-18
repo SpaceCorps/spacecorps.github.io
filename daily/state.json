@@ -5,6 +5,7 @@
   "claude-sessions-cli": "2026-12-05",
   "cloudflare-cli": "2026-12-06",
   "deploy-workflow-cloudflare-sliplane-spaceship": "2026-12-14",
+  "disklens": "2026-12-18",
   "github-issue-importer": "2026-12-13",
   "gmail-cli": "2026-12-05",
   "loopia-cli": "2026-12-05",
@@ -33,6 +34,7 @@
   "storybook": "2026-12-05",
   "swindle": "2026-12-09",
   "tiktok-cli": "2026-12-09",
+  "web-demo-generator": "2026-12-18",
   "web-research-firecrawl-exa": "2026-12-15",
   "youtube-cli": "2026-12-16"
  }

@@ -97,10 +97,10 @@ Read the [design notes](https://github.com/SpaceCorps/open-android-models/blob/m
 
 ## More from the blog
 
+-   [Web Demo Generator: Patchnote Demo Videos (Archived)](https://spacecorps.tech/blog/web-demo-generator-playwright-patchnote-demo-videos.html)
+-   [DiskLens: Disk Usage Gauges in Rust, CLI and GUI](https://spacecorps.tech/blog/disklens-rust-disk-usage-gauges-cli-gui.html)
 -   [open-certify: Verifiable Certificates for LinkedIn](https://spacecorps.tech/blog/open-certify-open-badges-linkedin-certificates-rust.html)
 -   [open-glass: Apple Glass UI for the Web in React and Rust](https://spacecorps.tech/blog/open-glass-apple-glass-ui-react-rust-webgl2.html)
--   [Open-Source Bookkeeping for Swedish Companies (AB)](https://spacecorps.tech/blog/open-source-bookkeeping-sweden-self-hosted-rust.html)
--   [Samsung Art Mode CLI: Control The Frame TV in Rust](https://spacecorps.tech/blog/samsung-artmode-cli-rust-control-frame-tv-art-mode.html)
 
 - [oam: Real Tool Calls from Apple's On-Device Model](https://spacecorps.tech/blog/oam-tool-calling-apple-foundation-models-swift-cli-server.html)
 - [spacemd: Molecular Dynamics in Rust, Viewed Live](https://spacecorps.tech/blog/spacemd-molecular-dynamics-rust-nanotip-molviewer.html)

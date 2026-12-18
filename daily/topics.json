@@ -677,7 +677,7 @@
     "TypeScript"
    ],
    "angle": "Turn a patchnote or a real component into a short demo video: Claude or a component harness, Playwright recording, optional ffmpeg MP4",
-   "card": "Generate animated demo videos of UI changes for patchnotes and PR reviews: Claude or your real components, recorded with Playwright to WebM or MP4.",
+   "card": "Archived and deprecated: generated animated demo videos of UI changes for patchnotes and PR reviews, using Claude or real components, recorded with Playwright.",
    "sources": [
     "https://github.com/SpaceCorps/web-demo-generator",
     "https://github.com/SpaceCorps/web-demo-generator/blob/main/README.md",

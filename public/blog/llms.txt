@@ -4,6 +4,8 @@
 
 ## Posts
 
+- [Web Demo Generator: Patchnote Demo Videos (Archived)](https://spacecorps.tech/blog/web-demo-generator-playwright-patchnote-demo-videos.md): Web Demo Generator turned a patchnote or real components into a Playwright-recorded demo video, WebM or MP4. The repo is now archived; here is what it did. (2026-12-18)
+- [DiskLens: Disk Usage Gauges in Rust, CLI and GUI](https://spacecorps.tech/blog/disklens-rust-disk-usage-gauges-cli-gui.md): DiskLens is a Rust disk space visualizer that shows each folder as a percentage of the whole disk, in a fast terminal CLI with JSON output or a desktop GUI. (2026-12-18)
 - [Samsung Art Mode CLI: Control The Frame TV in Rust](https://spacecorps.tech/blog/samsung-artmode-cli-rust-control-frame-tv-art-mode.md): A native Rust CLI for Samsung The Frame Art Mode: pair over your local network, upload photos, set mattes and brightness, and run a shuffled slideshow. (2026-12-17)
 - [Notify CLI: Slack, Gmail and Desktop Alerts in Rust](https://spacecorps.tech/blog/notify-cli-rust-slack-webhook-gmail-desktop-alerts.md): A native Rust CLI that sends desktop notifications, blocking dialogs, Slack webhook posts and Gmail emails from one command, with JSON output for AI agents. (2026-12-17)
 - [Youtube CLI: Search and Scrape YouTube in Rust](https://spacecorps.tech/blog/youtube-cli-search-scrape-youtube-subtitles-rust.md): A native Rust CLI that searches YouTube and scrapes videos, Shorts, channels and playlists through Apify, with SRT, VTT and plain-text subtitle download. (2026-12-16)

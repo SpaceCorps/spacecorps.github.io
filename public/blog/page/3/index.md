@@ -1,14 +1,26 @@
 ---
 title: "SpaceCorps Blog, page 3 of 4"
-description: "Page 3 of 4 of the SpaceCorps blog: posts from 16 Oct 2026 to 5 Dec 2026 on our games, engine and Rust tools."
+description: "Page 3 of 4 of the SpaceCorps blog: posts from 5 Dec 2026 to 6 Dec 2026 on our games, engine and Rust tools."
 canonical: "https://spacecorps.tech/blog/page/3/"
-updated: "2026-12-17"
+updated: "2026-12-18"
 ---
 
 # Notes from the build, page 3.
 
 Games, engines and the Rust that holds them together.
 
+-   CLI6 Dec 2026
+    
+    ## [Sliplane CLI: Deploy Services and Postgres in Rust](https://spacecorps.tech/blog/sliplane-cli-deploy-services-postgres-rust.html)
+    
+    A native Rust CLI for the Sliplane API: deploy Docker services, read logs, manage Postgres and S3 buckets, open SSH tunnels, with JSON output and guardrails for agents.
+    
+-   CLI6 Dec 2026
+    
+    ## [Cloudflare CLI: DNS, Zones and Cache Purge in Rust](https://spacecorps.tech/blog/cloudflare-cli-dns-zones-cache-purge-rust.html)
+    
+    A native Rust command line for the Cloudflare v4 API: manage zones and DNS records, migrate with BIND files, check SSL and purge the cache, with JSON output for agents.
+    
 -   Design system5 Dec 2026
     
     ## [SpaceCorps Design System: React Components and Storybook](https://spacecorps.tech/blog/spacecorps-design-system-react-component-library.html)
@@ -68,18 +80,6 @@ Games, engines and the Rust that holds them together.
     ## [Bugsink CLI: Triage Self-Hosted Errors from the Terminal](https://spacecorps.tech/blog/bugsink-cli-self-hosted-error-tracking-rust.html)
     
     A native Rust CLI for the self-hosted Bugsink error tracker: list issues, read stack traces, resolve or mute them, with JSON output and an agent manual built in.
-    
--   Game16 Oct 2026
-    
-    ## [SpaceCorps 2027 is out: a free space MMO built on our own engine](https://spacecorps.tech/blog/spacecorps-2027.html)
-    
-    Three companies, 16 sectors, clans, crafting and 30-day seasons. Free on macOS, Windows and Linux.
-    
--   Engine16 Oct 2026
-    
-    ## [Space3d: a Rust 3D engine built for AI agents](https://spacecorps.tech/blog/space3d-engine.html)
-    
-    A million instances at ~1,780 fps, async that never blocks a frame, and a headless harness agents can drive.
     
 
 [← Newer posts](https://spacecorps.tech/blog/page/2/)[1](https://spacecorps.tech/blog/)[2](https://spacecorps.tech/blog/page/2/)[3](https://spacecorps.tech/blog/page/3/)[4](https://spacecorps.tech/blog/page/4/)[Older posts →](https://spacecorps.tech/blog/page/4/)
