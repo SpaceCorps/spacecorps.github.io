@@ -2,35 +2,35 @@
   "items": [
     {
       "site": "Game",
-      "title": "SpaceCorps Season Store: permanent buffs",
-      "link": "https://play.spacecorps.tech/blog/2026-12-17-season-store/",
-      "description": "The SpaceCorps Season Store sells nine permanent buffs for Wipe Points: what each costs, how far it goes, and why they survive every season wipe.",
-      "date": "2026-12-17",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-17-season-store-og.jpg"
+      "title": "SpaceCorps ship speed: how engines add up",
+      "link": "https://play.spacecorps.tech/blog/2026-12-18-speed/",
+      "description": "How ship speed is calculated in SpaceCorps 2027: engines, thrusters, slot bands, diminishing returns, shield penalties and the Afterburner, with the formula.",
+      "date": "2026-12-18",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-18-speed-og.jpg"
     },
     {
       "site": "Game",
-      "title": "SpaceCorps Danger Sectors: the PvP core",
-      "link": "https://play.spacecorps.tech/blog/2026-12-17-danger-sectors/",
-      "description": "The SpaceCorps Danger Sectors DS-1 to DS-4 are the central PvP sectors: pulsars, giant excavators, the Dormant Swamp, and how to stay alive in them.",
-      "date": "2026-12-17",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-17-danger-sectors-og.jpg"
+      "title": "SpaceCorps Hangar inventory and equipment slots",
+      "link": "https://play.spacecorps.tech/blog/2026-12-18-inventory/",
+      "description": "How the SpaceCorps Hangar inventory works: core, support and auxiliary slots, sub-sockets, category chips and selecting many items to equip at once.",
+      "date": "2026-12-18",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-18-inventory-og.jpg"
     },
     {
       "site": "Engine",
-      "title": "Bloom in a Rust Game Engine: HDR Glow in Space3d",
-      "link": "https://space3d.dev/blog/bloom-rust-game-engine-hdr-glow/",
-      "description": "How bloom works in Space3d: the Bloom threshold, intensity and scatter, the prefilter and mip chain, and a before and after crop of lasers and engine glow.",
-      "date": "2026-12-17",
-      "image": "https://space3d.dev/img/blog/2026-12-17-bloom-hdr-glow.webp"
+      "title": "Auto Exposure in Rust: Eye Adaptation in Space3d",
+      "link": "https://space3d.dev/blog/auto-exposure-eye-adaptation-in-space3d/",
+      "description": "How auto exposure works in Space3d: AutoExposure::on(), EV limits, metering, adaptation rates and a histogram pass, with a before and after frame of a space scene.",
+      "date": "2026-12-18",
+      "image": "https://space3d.dev/img/blog/2026-12-18-auto-exposure-eye-adaptation.webp"
     },
     {
       "site": "Engine",
-      "title": "Vignette, Chromatic Aberration and Film Grain in Rust",
-      "link": "https://space3d.dev/blog/vignette-chromatic-aberration-film-grain-rust/",
-      "description": "Vignette, chromatic aberration and film grain in Space3d: the PostProcess builder calls, the settings the engine documents and crops of what each pass does to the pixels.",
-      "date": "2026-12-17",
-      "image": "https://space3d.dev/img/blog/2026-12-17-lens-effects-vignette-grain.webp"
+      "title": "Dithering in Rust: Fixing Color Banding in Space3d",
+      "link": "https://space3d.dev/blog/dither-banding-in-space3d/",
+      "description": "How PostProcess::dither removes color banding from dark gradients in Space3d: triangular dither, the last pass, FXAA, and a stretched before and after crop of a nebula.",
+      "date": "2026-12-18",
+      "image": "https://space3d.dev/img/blog/2026-12-18-dither-banding.webp"
     }
   ]
 }
