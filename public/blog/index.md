@@ -2,13 +2,25 @@
 title: "SpaceCorps Blog: games, Rust engine and tools"
 description: "Notes from the build: the SpaceCorps 2027 game, the Space3d Rust engine, obop, open-source command-line tools and custom physics software."
 canonical: "https://spacecorps.tech/blog/"
-updated: "2026-12-17"
+updated: "2026-12-18"
 ---
 
 # Notes from the build.
 
 Games, engines and the Rust that holds them together.
 
+-   Open source18 Dec 2026
+    
+    ## [Web Demo Generator: Patchnote Demo Videos (Archived)](https://spacecorps.tech/blog/web-demo-generator-playwright-patchnote-demo-videos.html)
+    
+    Web Demo Generator turned a patchnote or real components into a Playwright-recorded demo video, WebM or MP4. The repo is now archived; here is what it did.
+    
+-   Open source18 Dec 2026
+    
+    ## [DiskLens: Disk Usage Gauges in Rust, CLI and GUI](https://spacecorps.tech/blog/disklens-rust-disk-usage-gauges-cli-gui.html)
+    
+    DiskLens is a Rust disk space visualizer that shows each folder as a percentage of the whole disk, in a fast terminal CLI with JSON output or a desktop GUI.
+    
 -   CLI17 Dec 2026
     
     ## [Samsung Art Mode CLI: Control The Frame TV in Rust](https://spacecorps.tech/blog/samsung-artmode-cli-rust-control-frame-tv-art-mode.html)
@@ -68,18 +80,6 @@ Games, engines and the Rust that holds them together.
     ## [brainwares: Agent Memory That Flags Stale Code](https://spacecorps.tech/blog/brainwares-markdown-memory-vault-outdated-code-rust-cli.html)
     
     brainwares (bw) keeps wiki-linked markdown memory for coding agents and marks a note OUTDATED when the code it references changes. Rust CLI, MIT, early.
-    
--   CLI12 Dec 2026
-    
-    ## [open-browser: Give AI Agents a Real Logged-in Chrome](https://spacecorps.tech/blog/open-browser-agentic-browser-automation-chrome-rust-cli.html)
-    
-    open-browser gives an agent a persistent Chrome profile and one shell command per browser action, with fleets, automations and a web UI. Rust, early.
-    
--   CLI12 Dec 2026
-    
-    ## [open-agents: One CLI for Claude, Codex and Gemini](https://spacecorps.tech/blog/open-agents-cli-promptware-memory-claude-codex-gemini.html)
-    
-    open-agents is a Rust CLI that drives claude, codex, gemini and four more agent CLIs with one set of flags, plus promptware memory the agent writes itself.
     
 
 [1](https://spacecorps.tech/blog/)[2](https://spacecorps.tech/blog/page/2/)[3](https://spacecorps.tech/blog/page/3/)[4](https://spacecorps.tech/blog/page/4/)[Older posts →](https://spacecorps.tech/blog/page/2/)

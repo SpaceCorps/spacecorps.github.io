@@ -6,7 +6,23 @@
     <description>Notes from the build: the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software.</description>
     <language>en</language>
     <atom:link href="https://spacecorps.tech/blog/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Thu, 17 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Web Demo Generator: Patchnote Demo Videos (Archived)</title>
+      <link>https://spacecorps.tech/blog/web-demo-generator-playwright-patchnote-demo-videos.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/web-demo-generator-playwright-patchnote-demo-videos.html</guid>
+      <pubDate>Fri, 18 Dec 2026 08:00:00 GMT</pubDate>
+      <category>Open source</category>
+      <description>Web Demo Generator turned a patchnote or real components into a Playwright-recorded demo video, WebM or MP4. The repo is now archived; here is what it did.</description>
+    </item>
+    <item>
+      <title>DiskLens: Disk Usage Gauges in Rust, CLI and GUI</title>
+      <link>https://spacecorps.tech/blog/disklens-rust-disk-usage-gauges-cli-gui.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/disklens-rust-disk-usage-gauges-cli-gui.html</guid>
+      <pubDate>Fri, 18 Dec 2026 08:00:00 GMT</pubDate>
+      <category>Open source</category>
+      <description>DiskLens is a Rust disk space visualizer that shows each folder as a percentage of the whole disk, in a fast terminal CLI with JSON output or a desktop GUI.</description>
+    </item>
     <item>
       <title>Samsung Art Mode CLI: Control The Frame TV in Rust</title>
       <link>https://spacecorps.tech/blog/samsung-artmode-cli-rust-control-frame-tv-art-mode.html</link>
