@@ -6,7 +6,23 @@
     <description>Notes from the build: the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software.</description>
     <language>en</language>
     <atom:link href="https://spacecorps.tech/blog/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Fri, 18 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Accessible React Forms: Field, Password, Time Input</title>
+      <link>https://spacecorps.tech/blog/react-accessible-forms-field-password-time-input-spacecorps.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/react-accessible-forms-field-password-time-input-spacecorps.html</guid>
+      <pubDate>Sat, 19 Dec 2026 08:00:00 GMT</pubDate>
+      <category>Design system</category>
+      <description>How @spacecorps/components wires accessible React forms: Field passes aria attributes to inputs, plus a password toggle, 24-hour TimeInput and one spacing rule.</description>
+    </item>
+    <item>
+      <title>React Chart Components: SpaceCorps Design System</title>
+      <link>https://spacecorps.tech/blog/react-charts-area-bar-sankey-gauge-spacecorps-components.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/react-charts-area-bar-sankey-gauge-spacecorps-components.html</guid>
+      <pubDate>Sat, 19 Dec 2026 08:00:00 GMT</pubDate>
+      <category>Design system</category>
+      <description>Ten React chart components in @spacecorps/components/charts: area, bar, chord, funnel, gauge, line, pie, radar, Sankey and scatter, tested as visual snapshots.</description>
+    </item>
     <item>
       <title>Web Demo Generator: Patchnote Demo Videos (Archived)</title>
       <link>https://spacecorps.tech/blog/web-demo-generator-playwright-patchnote-demo-videos.html</link>

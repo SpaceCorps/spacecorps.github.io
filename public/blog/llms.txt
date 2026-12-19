@@ -4,6 +4,8 @@
 
 ## Posts
 
+- [Accessible React Forms: Field, Password, Time Input](https://spacecorps.tech/blog/react-accessible-forms-field-password-time-input-spacecorps.md): How @spacecorps/components wires accessible React forms: Field passes aria attributes to inputs, plus a password toggle, 24-hour TimeInput and one spacing rule. (2026-12-19)
+- [React Chart Components: SpaceCorps Design System](https://spacecorps.tech/blog/react-charts-area-bar-sankey-gauge-spacecorps-components.md): Ten React chart components in @spacecorps/components/charts: area, bar, chord, funnel, gauge, line, pie, radar, Sankey and scatter, tested as visual snapshots. (2026-12-19)
 - [Web Demo Generator: Patchnote Demo Videos (Archived)](https://spacecorps.tech/blog/web-demo-generator-playwright-patchnote-demo-videos.md): Web Demo Generator turned a patchnote or real components into a Playwright-recorded demo video, WebM or MP4. The repo is now archived; here is what it did. (2026-12-18)
 - [DiskLens: Disk Usage Gauges in Rust, CLI and GUI](https://spacecorps.tech/blog/disklens-rust-disk-usage-gauges-cli-gui.md): DiskLens is a Rust disk space visualizer that shows each folder as a percentage of the whole disk, in a fast terminal CLI with JSON output or a desktop GUI. (2026-12-18)
 - [Samsung Art Mode CLI: Control The Frame TV in Rust](https://spacecorps.tech/blog/samsung-artmode-cli-rust-control-frame-tv-art-mode.md): A native Rust CLI for Samsung The Frame Art Mode: pair over your local network, upload photos, set mattes and brightness, and run a shuffled slideshow. (2026-12-17)

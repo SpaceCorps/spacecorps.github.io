@@ -1,14 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://spacecorps.tech/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://spacecorps.tech/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://spacecorps.tech/about.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://spacecorps.tech/contact.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://spacecorps.tech/privacy.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://spacecorps.tech/developers.html</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://spacecorps.tech/blog/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://spacecorps.tech/blog/page/2/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://spacecorps.tech/blog/page/3/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://spacecorps.tech/blog/page/4/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://spacecorps.tech/blog/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://spacecorps.tech/blog/page/2/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://spacecorps.tech/blog/page/3/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://spacecorps.tech/blog/page/4/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://spacecorps.tech/blog/react-accessible-forms-field-password-time-input-spacecorps.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://spacecorps.tech/blog/react-charts-area-bar-sankey-gauge-spacecorps-components.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://spacecorps.tech/blog/web-demo-generator-playwright-patchnote-demo-videos.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://spacecorps.tech/blog/disklens-rust-disk-usage-gauges-cli-gui.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://spacecorps.tech/blog/samsung-artmode-cli-rust-control-frame-tv-art-mode.html</loc><lastmod>2026-12-17</lastmod></url>
