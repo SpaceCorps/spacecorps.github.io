@@ -2,35 +2,35 @@
   "items": [
     {
       "site": "Game",
-      "title": "SpaceCorps ship speed: how engines add up",
-      "link": "https://play.spacecorps.tech/blog/2026-12-18-speed/",
-      "description": "How ship speed is calculated in SpaceCorps 2027: engines, thrusters, slot bands, diminishing returns, shield penalties and the Afterburner, with the formula.",
-      "date": "2026-12-18",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-18-speed-og.jpg"
+      "title": "SpaceCorps shields: absorbance, recharge, limits",
+      "link": "https://play.spacecorps.tech/blog/2026-12-19-shields/",
+      "description": "How SpaceCorps shields work: absorbance, capacity, recharge, slot ranking, shield penetration and the Season Store, Forge and research that push it past 100%.",
+      "date": "2026-12-19",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-19-shields-og.jpg"
     },
     {
       "site": "Game",
-      "title": "SpaceCorps Hangar inventory and equipment slots",
-      "link": "https://play.spacecorps.tech/blog/2026-12-18-inventory/",
-      "description": "How the SpaceCorps Hangar inventory works: core, support and auxiliary slots, sub-sockets, category chips and selecting many items to equip at once.",
-      "date": "2026-12-18",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-18-inventory-og.jpg"
+      "title": "SpaceCorps lasers and ammo: how a shot is built",
+      "link": "https://play.spacecorps.tech/blog/2026-12-19-lasers/",
+      "description": "SpaceCorps lasers explained: the five lasers, amp families, ammo multipliers, range and shield penetration, and how a Quantum Laser becomes a Helios Beam.",
+      "date": "2026-12-19",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-19-lasers-og.jpg"
     },
     {
       "site": "Engine",
-      "title": "Auto Exposure in Rust: Eye Adaptation in Space3d",
-      "link": "https://space3d.dev/blog/auto-exposure-eye-adaptation-in-space3d/",
-      "description": "How auto exposure works in Space3d: AutoExposure::on(), EV limits, metering, adaptation rates and a histogram pass, with a before and after frame of a space scene.",
-      "date": "2026-12-18",
-      "image": "https://space3d.dev/img/blog/2026-12-18-auto-exposure-eye-adaptation.webp"
+      "title": "Particle ribbons and beams in Rust: trails and lasers",
+      "link": "https://space3d.dev/blog/particle-ribbons-beams-in-space3d/",
+      "description": "How Space3d draws trails and lasers: RibbonLayer history strips, BeamLayer beams, and the held laser, repair beam and missile smoke of the particles example.",
+      "date": "2026-12-19",
+      "image": "https://space3d.dev/img/blog/2026-12-19-particle-ribbons-beams.webp"
     },
     {
       "site": "Engine",
-      "title": "Dithering in Rust: Fixing Color Banding in Space3d",
-      "link": "https://space3d.dev/blog/dither-banding-in-space3d/",
-      "description": "How PostProcess::dither removes color banding from dark gradients in Space3d: triangular dither, the last pass, FXAA, and a stretched before and after crop of a nebula.",
-      "date": "2026-12-18",
-      "image": "https://space3d.dev/img/blog/2026-12-18-dither-banding.webp"
+      "title": "Procedural game audio in Rust: synthesize every sound",
+      "link": "https://space3d.dev/blog/procedural-game-audio-in-space3d/",
+      "description": "How the Space3d jungle_shooter example synthesizes every sound at start-up: 32 kHz cues, a seamless 12 s ambience, kira buses, pitch variation and distance panning.",
+      "date": "2026-12-19",
+      "image": "https://space3d.dev/img/blog/2026-12-19-procedural-game-audio.webp"
     }
   ]
 }
