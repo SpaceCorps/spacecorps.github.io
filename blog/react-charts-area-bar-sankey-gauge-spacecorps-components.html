@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React Chart Components: SpaceCorps Design System</title>
+    <meta name="description" content="Ten React chart components in @spacecorps/components/charts: area, bar, chord, funnel, gauge, line, pie, radar, Sankey and scatter, tested as visual snapshots." />
+    <link rel="canonical" href="https://spacecorps.tech/blog/react-charts-area-bar-sankey-gauge-spacecorps-components.html" />
+    <meta name="theme-color" content="#04070a" />
+    <meta property="og:site_name" content="SpaceCorps" />
+    <meta property="og:title" content="React Chart Components: SpaceCorps Design System" />
+    <meta property="og:description" content="Ten React chart components in @spacecorps/components/charts: area, bar, chord, funnel, gauge, line, pie, radar, Sankey and scatter, tested as visual snapshots." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://spacecorps.tech/blog/react-charts-area-bar-sankey-gauge-spacecorps-components.html" />
+    <meta property="og:image" content="https://spacecorps.tech/blog/media/2026-12-19-storybook-charts.webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="article:published_time" content="2026-12-19" />
+    <meta property="article:author" content="SpaceCorps" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="React Chart Components: SpaceCorps Design System" />
+    <meta name="twitter:description" content="Ten React chart components in @spacecorps/components/charts: area, bar, chord, funnel, gauge, line, pie, radar, Sankey and scatter, tested as visual snapshots." />
+    <meta name="twitter:image" content="https://spacecorps.tech/blog/media/2026-12-19-storybook-charts.webp" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="text/markdown" href="/blog/react-charts-area-bar-sankey-gauge-spacecorps-components.md" />
+    <link rel="alternate" type="application/rss+xml" title="SpaceCorps Blog" href="/blog/feed.xml" />
+    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>try{var t=localStorage.getItem("sc-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}</script>
+    <script type="module" src="/src/main.js"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://spacecorps.tech/#org","name":"SpaceCorps Technology AB","alternateName":"SpaceCorps","legalName":"SpaceCorps Technology AB","url":"https://spacecorps.tech/","logo":{"@type":"ImageObject","url":"https://spacecorps.tech/apple-touch-icon.png","width":180,"height":180},"image":"https://spacecorps.tech/og-image.png","description":"Swedish software company building the SpaceCorps 2027 space MMO, the Space3d game engine in Rust, the obop open-source business platform and open-source Rust command-line tools.","email":"hello@spacecorpstechnology.com","address":{"@type":"PostalAddress","streetAddress":"Mandelgatan 6","postalCode":"194 37","addressLocality":"Upplands Väsby","addressCountry":"SE"},"vatID":"SE559608617201","identifier":{"@type":"PropertyValue","propertyID":"Swedish organisation number","value":"559608-6172"},"contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"hello@spacecorpstechnology.com","url":"https://spacecorps.tech/contact.html","availableLanguage":["English","Swedish"]},{"@type":"ContactPoint","contactType":"security","email":"security@spacecorpstechnology.com","url":"https://spacecorps.tech/.well-known/security.txt"}],"knowsAbout":["Space MMO games","Game engines","Rust programming","Command-line tools","Business software","Electron emission simulation"],"sameAs":["https://github.com/SpaceCorps","https://discord.gg/VjW67tkrTb","https://play.spacecorps.tech/","https://space3d.dev/","https://obop.dev/"]},{"@type":"BlogPosting","@id":"https://spacecorps.tech/blog/react-charts-area-bar-sankey-gauge-spacecorps-components.html#post","url":"https://spacecorps.tech/blog/react-charts-area-bar-sankey-gauge-spacecorps-components.html","headline":"React Chart Components: SpaceCorps Design System","description":"Ten React chart components in @spacecorps/components/charts: area, bar, chord, funnel, gauge, line, pie, radar, Sankey and scatter, tested as visual snapshots.","datePublished":"2026-12-19","dateModified":"2026-12-19","inLanguage":"en","keywords":"React chart components, ECharts React, Sankey chart React, gauge chart React, Storybook visual regression, design system charts, @spacecorps/components, TypeScript charts","image":"https://spacecorps.tech/blog/media/2026-12-19-storybook-charts.webp","author":{"@id":"https://spacecorps.tech/#org"},"publisher":{"@id":"https://spacecorps.tech/#org"},"mainEntityOfPage":"https://spacecorps.tech/blog/react-charts-area-bar-sankey-gauge-spacecorps-components.html","isPartOf":{"@id":"https://spacecorps.tech/blog/#blog"},"articleSection":"Design system"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://spacecorps.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://spacecorps.tech/blog/"},{"@type":"ListItem","position":3,"name":"React Chart Components: SpaceCorps Design System","item":"https://spacecorps.tech/blog/react-charts-area-bar-sankey-gauge-spacecorps-components.html"}]}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav"><div class="wrap">
+      <a class="brand" href="/" aria-label="SpaceCorps home"><svg viewBox="18 18 204 204" aria-hidden="true"><defs><mask id="sc-mark" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240"><rect width="240" height="240" fill="#fff"/><path transform="translate(134 106) rotate(45) scale(1.3)" d="M0,-31.75 A48 48 0 0 1 12,0 L12,4 L24,16 L24,28 L12,22 L-12,22 L-24,28 L-24,16 L-12,4 L-12,0 A48 48 0 0 1 0,-31.75 Z M-7,27 L7,27 L0,42 Z" fill="#000"/><circle transform="translate(134 106) rotate(45) scale(1.3)" cx="0" cy="-8" r="6.5" fill="#fff"/><circle cx="81.7" cy="158.3" r="5" fill="#000"/><circle cx="80" cy="96" r="10" fill="#000"/></mask></defs><circle cx="124" cy="116" r="82" fill="currentColor" mask="url(#sc-mark)"/><circle cx="62.0" cy="178.0" r="5" fill="currentColor"/><circle cx="49.3" cy="190.7" r="5" fill="currentColor"/></svg><span>Space<b>Corps</b></span></a>
+      <nav class="nav-links" aria-label="Main"><a href="/#products">Products</a><a href="/#open-source">Open source</a><a href="/#design-system">Design system</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+      <a class="btn sm cta-sm" href="https://play.spacecorps.tech/">Play free</a>
+      <button class="icon-btn theme-btn" type="button" aria-label="Toggle dark mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <details class="menu"><summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="panel" aria-label="Main (mobile)"><a href="/#products">Products</a><a href="/#open-source">Open source</a><a href="/#design-system">Design system</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://play.spacecorps.tech/">Play SpaceCorps 2027</a></nav></details>
+    </div></header>
+    <main id="main">
+      <article class="post"><a href="/blog/" class="back">&larr; SpaceCorps Blog</a><h1>React Chart Components: SpaceCorps Design System</h1><p class="meta">SpaceCorps · <time datetime="2026-12-19">19 December 2026</time> · Design system</p>
+<figure class="figure"><img src="media/2026-12-19-storybook-charts.webp" width="1200" height="630" alt="A card for storybook: area, bar, chord, funnel, gauge, line, pie, radar, Sankey and scatter charts as React components in @spacecorps/components, tested as visual snapshots" fetchpriority="high" /><figcaption>A card for storybook: area, bar, chord, funnel, gauge, line, pie, radar, Sankey and scatter charts as React components in @spacecorps/components, tested as visual snapshots</figcaption></figure>
+<p>If you need React chart components that share one theme and one set of props, the SpaceCorps design system ships ten of them on a separate <code>@spacecorps/components/charts</code> entry: area, bar, chord, funnel, gauge, line, pie, radar, Sankey and scatter. This post covers what the chart set contains, how a chart is called, and how the repository checks every one of them with visual-regression snapshots. For the library as a whole, read our <a href="/blog/spacecorps-design-system-react-component-library.html">earlier design system post</a>.</p>
+<p>One caveat first. The <a href="https://github.com/SpaceCorps/storybook/blob/development/README.md">README</a> says very little about charts: its overview sentence names them and its build notes list a <code>charts</code> entry. Everything below that is not in the README comes from the repository&#39;s source, stories and tests, which are linked as we go.</p>
+<h2>What chart types are in @spacecorps/components?</h2>
+<p>The <a href="https://github.com/SpaceCorps/storybook/blob/development/src/charts.ts">charts entry file</a> exports <code>AreaChart</code>, <code>BarChart</code>, <code>ChordChart</code>, <code>FunnelChart</code>, <code>GaugeChart</code>, <code>LineChart</code>, <code>PieChart</code>, <code>RadarChart</code>, <code>SankeyChart</code> and <code>ScatterChart</code>, plus their prop types and helpers such as <code>getChartColors</code> and <code>getChartThemeColors</code>. Its header comment explains why they sit on their own subpath: <a href="https://echarts.apache.org/">Apache ECharts</a> is around a megabyte, so importing a button must not pull a charting engine into the entry chunk. The diagram renderers follow the same rule.</p>
+<p>The <code>package.json</code> on the default branch, <code>development</code>, maps <code>./charts</code> to <code>dist/charts.mjs</code>. That branch reports version 0.3.0 while the latest GitHub release is v0.2.3, so check that the version you install has the entry before you build on it.</p>
+<h2>How do you draw a chart?</h2>
+<p>Charts take a <code>data</code> array of plain rows and optional config entries that name the columns. The repository&#39;s own stories are the best reference. The <code>Default</code> gauge story is two props, and the thresholds story shows the colour bands:</p>
+<pre><code class="language-tsx">import { GaugeChart } from &quot;@spacecorps/components/charts&quot;;
+
+&lt;GaugeChart
+  value={82}
+  label=&quot;Utilisation&quot;
+  thresholds={[
+    { value: 50, color: &quot;#047857&quot; },
+    { value: 80, color: &quot;#b45309&quot; },
+    { value: 100, color: &quot;#b91c1c&quot; },
+  ]}
+/&gt;
+</code></pre>
+<p>That is the <code>WithThresholds</code> story from <a href="https://github.com/SpaceCorps/storybook/blob/development/src/stories/GaugeChart.stories.tsx">GaugeChart.stories.tsx</a>, with the import path of the published package. <code>min</code> and <code>max</code> default to 0 and 100 in the <a href="https://github.com/SpaceCorps/storybook/blob/development/src/components/charts/GaugeChart.tsx">component source</a>, and a <code>CustomRange</code> story sets them to 0 and 500 for a requests-per-second reading.</p>
+<p><img src="media/react-charts-area-bar-sankey-gauge-spacecorps-components-2.webp" alt="The default SpaceCorps Sankey chart snapshot: Search and Social flow into Landing, which splits into Signup and Churn"></p>
+<p>The image is the repository&#39;s committed <code>charts-sankeychart--default</code> baseline, cropped. The node names are sample data from the story, not real traffic.</p>
+<h2>What can each chart do?</h2>
+<p>The stories show the variations that the maintainers chose to pin down:</p>
+<ul>
+<li><strong>Line and area</strong>: default, single series with a natural curve, a legend and tooltip, a rainbow colour scheme, and stacked and smooth area variants.</li>
+<li><strong>Bar</strong>: default, horizontal, rounded and stacked.</li>
+<li><strong>Pie</strong>: default, donut, a centre total (<code>total: { label: &quot;Sessions&quot;, formattedValue: &quot;11,800&quot; }</code>), and custom column names through <code>dataKey</code> and <code>nameKey</code>.</li>
+<li><strong>Funnel</strong>: default, ascending, custom keys and a legend.</li>
+<li><strong>Scatter</strong>: default, diamond symbols and a fitted trend line with <code>line: true, lineType: &quot;Fitting&quot;</code>.</li>
+<li><strong>Radar, chord, Sankey, gauge</strong>: default and rainbow or filled variants, a circular radar shape, sorted chords, and Sankey layout options <code>nodeAlign</code>, <code>nodeWidth</code> and <code>nodeGap</code>.</li>
+</ul>
+<p>Every chart accepts <code>colorScheme</code>, either <code>&quot;Default&quot;</code> or <code>&quot;Rainbow&quot;</code>. The types, such as <code>SankeyChartProps</code> and <code>GaugeChartProps</code>, are in <a href="https://github.com/SpaceCorps/storybook/blob/development/src/components/charts/chartTypes.ts">chartTypes.ts</a>.</p>
+<h2>How are the charts themed and sized?</h2>
+<p>Charts read their colours through the theme provider, so they follow light and dark mode with the rest of the library, and the stories wrap each chart in one. The <a href="https://github.com/SpaceCorps/storybook/blob/development/src/stories/chart-harness.tsx">story harness</a> records two practical lessons. Charts default to <code>height=&quot;Full&quot;</code> and ECharts measures its container, so a parent with automatic height renders a zero-pixel canvas; give the chart a sized box. And <code>PieChart</code> and <code>FunnelChart</code> fall back to columns named <code>dimension</code> and <code>measure</code>. Hand them differently named columns with no <code>pies</code> or <code>funnels</code> entry and every slice resolves to <code>undefined</code>, an empty canvas rather than an error, which is why a <code>CustomKeys</code> story exists.</p>
+<p><img src="media/react-charts-area-bar-sankey-gauge-spacecorps-components-3.webp" alt="The default SpaceCorps gauge chart snapshot, a semicircular dial reading 68 labelled Coverage"></p>
+<p>This is another committed baseline, <code>charts-gaugechart--default</code>, cropped. The value 68 is the story&#39;s sample input.</p>
+<h2>How are the charts tested?</h2>
+<p>Per the README&#39;s testing section, every story is screenshotted and compared with a committed PNG baseline in <code>.storybook/__image_snapshots__/</code>, named <code>&lt;story-id&gt;-&lt;theme&gt;-&lt;density&gt;.png</code>. A story passes when at most 1% of pixels differ. The <a href="https://github.com/SpaceCorps/storybook/tree/development/.storybook/__image_snapshots__">snapshot folder</a> holds directories for all ten chart types. ECharts paints asynchronously, so chart stories wait for a <code>data-chart-rendered=&quot;true&quot;</code> marker instead of a guessed delay.</p>
+<p>The baselines are rendered inside the <code>mcr.microsoft.com/playwright:v1.63.0-noble-amd64</code> container on purpose, because text rasterisation differs between Windows, macOS and Linux by more than the 1% threshold. The method is described in Storybook&#39;s <a href="https://storybook.js.org/docs/writing-tests/visual-testing">visual testing docs</a>, and the runner is <a href="https://playwright.dev/">Playwright</a>. The video below is a third-party walkthrough of visual tests in Storybook.</p>
+<figure class="figure">
+<iframe src="https://www.youtube-nocookie.com/embed/lYCrn4XzBxY" title="Storybook Test Bootcamp week 7: Visual tests" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<figcaption>Storybook Test Bootcamp week 7: Visual tests, by Chromatic. A third-party introduction, not a SpaceCorps video.</figcaption>
+</figure><h2>Where do you see the charts running?</h2>
+<p>The hosted catalog at <a href="https://storybook.spacecorps.tech">storybook.spacecorps.tech</a> lets you open the chart stories and change props with Storybook&#39;s controls, with no install. For the dashboard-style widgets that sit next to the charts, see the design system post, and for another SpaceCorps UI experiment built in React, the <a href="/blog/open-glass-apple-glass-ui-react-rust-webgl2.html">open-glass post</a>. Our business platform <a href="/blog/obop-open-source-business-platform-rust.html">obop</a> uses the same component library.</p>
+<h2>Questions people ask</h2>
+<h3>Do I need ECharts installed myself?</h3>
+<p>The repository&#39;s <code>package.json</code> lists <code>echarts</code> 6.1.0 and <code>echarts-for-react</code> 3.0.6 as dependencies, and the charts are built on them. Check the published package&#39;s metadata for how your install resolves them.</p>
+<h3>Can I install it from npm?</h3>
+<p>No. The package is published to GitHub Packages and marked <code>restricted</code>, so you need a token with <code>read:packages</code> and access to the repository. The install steps are in the design system post.</p>
+<h3>Are the charts stable?</h3>
+<p>Treat them as moving. The latest release is v0.2.3, the development branch is at 0.3.0, and the README does not document the chart props. Read the stories and <code>chartTypes.ts</code> for the current shape.</p>
+<h2>Try it</h2>
+<p>Open the <a href="https://storybook.spacecorps.tech">hosted Storybook</a>, read the <a href="https://github.com/SpaceCorps/storybook">repository</a> and the <a href="https://github.com/SpaceCorps/storybook/blob/development/README.md">README</a>, and read about <a href="/blog/react-accessible-forms-field-password-time-input-spacecorps.html">accessible forms in the same library</a>. For the game and the engine, see the <a href="https://play.spacecorps.tech/blog/">SpaceCorps 2027 blog</a> and the <a href="https://space3d.dev/blog/">Space3d blog</a>.</p>
+
+      <aside class="related"><h2>More from the blog</h2><ul><li><a href="/blog/spacecorps-design-system-react-component-library.html">SpaceCorps Design System: React Components and Storybook</a></li><li><a href="/blog/disklens-rust-disk-usage-gauges-cli-gui.html">DiskLens: Disk Usage Gauges in Rust, CLI and GUI</a></li><li><a href="/blog/samsung-artmode-cli-rust-control-frame-tv-art-mode.html">Samsung Art Mode CLI: Control The Frame TV in Rust</a></li><li><a href="/blog/notify-cli-rust-slack-webhook-gmail-desktop-alerts.html">Notify CLI: Slack, Gmail and Desktop Alerts in Rust</a></li></ul></aside>
+      <nav class="post-nav" aria-label="Newer and older posts"><a href="/blog/web-demo-generator-playwright-patchnote-demo-videos.html" rel="prev"><small>Older</small>Web Demo Generator: Patchnote Demo Videos (Archived)</a><a href="/blog/react-accessible-forms-field-password-time-input-spacecorps.html" rel="next"><small>Newer</small>Accessible React Forms: Field, Password, Time Input</a></nav>
+      </article>
+    </main>
+    <footer class="site"><div class="wrap">
+      <nav class="foot-sites" aria-label="SpaceCorps sites"><div><p class="fh">The game</p><ul><li><a href="https://play.spacecorps.tech/">SpaceCorps 2027: free space MMO</a></li><li><a href="https://play.spacecorps.tech/blog/">SpaceCorps 2027 game blog</a></li><li><a href="https://play.spacecorps.tech/wiki.html">SpaceCorps 2027 wiki</a></li></ul></div><div><p class="fh">The engine</p><ul><li><a href="https://space3d.dev/">Space3d: Rust game engine</a></li><li><a href="https://space3d.dev/blog/">Space3d engine blog</a></li></ul></div><div><p class="fh">The business platform</p><ul><li><a href="https://obop.dev/">obop: AI-first business platform</a></li><li><a href="https://obop.dev/blog/">obop blog</a></li><li><a href="https://obop.dev/docs/">obop documentation</a></li></ul></div></nav>
+      <div class="foot">
+        <div class="about"><a class="brand" href="/" aria-label="SpaceCorps home"><svg viewBox="18 18 204 204" aria-hidden="true"><defs><mask id="sc-mark" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240"><rect width="240" height="240" fill="#fff"/><path transform="translate(134 106) rotate(45) scale(1.3)" d="M0,-31.75 A48 48 0 0 1 12,0 L12,4 L24,16 L24,28 L12,22 L-12,22 L-24,28 L-24,16 L-12,4 L-12,0 A48 48 0 0 1 0,-31.75 Z M-7,27 L7,27 L0,42 Z" fill="#000"/><circle transform="translate(134 106) rotate(45) scale(1.3)" cx="0" cy="-8" r="6.5" fill="#fff"/><circle cx="81.7" cy="158.3" r="5" fill="#000"/><circle cx="80" cy="96" r="10" fill="#000"/></mask></defs><circle cx="124" cy="116" r="82" fill="currentColor" mask="url(#sc-mark)"/><circle cx="62.0" cy="178.0" r="5" fill="currentColor"/><circle cx="49.3" cy="190.7" r="5" fill="currentColor"/></svg><span>Space<b>Corps</b></span></a><p>SpaceCorps Technology AB. A small Swedish studio building games, a game engine, business software and developer tools in Rust.</p></div>
+        <div><p class="fh">Build</p><ul><li><a href="/#open-source">Rust CLI tools</a></li><li><a href="https://storybook.spacecorps.tech">Design system</a></li><li><a href="/developers.html">Developers and API</a></li><li><a href="https://github.com/SpaceCorps">GitHub</a></li><li><a href="/blog/">SpaceCorps company blog</a></li><li><a href="https://github.com/SpaceCorps/swindle-releases/releases">Swindle releases</a></li></ul></div>
+        <div><p class="fh">Company</p><ul><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul></div>
+        <div><p class="fh">Reach us</p><ul><li><a href="mailto:hello@spacecorpstechnology.com">hello@spacecorpstechnology.com</a></li><li><a href="mailto:security@spacecorpstechnology.com">security@spacecorpstechnology.com</a></li><li><a href="https://discord.gg/VjW67tkrTb">Discord</a></li></ul></div>
+      </div>
+      <div class="legal"><span>&copy; 2026 SpaceCorps Technology AB, Sweden</span><span>No cookies. No trackers. No third-party requests.</span></div>
+    </div></footer>
+  </body>
+</html>
