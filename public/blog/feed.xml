@@ -6,7 +6,23 @@
     <description>Notes from the build: the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software.</description>
     <language>en</language>
     <atom:link href="https://spacecorps.tech/blog/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Sat, 19 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Tic CLI: Swedish Company Lookup from the Terminal</title>
+      <link>https://spacecorps.tech/blog/tic-cli-swedish-company-lookup-beneficial-owners-rust-ai-agents.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/tic-cli-swedish-company-lookup-beneficial-owners-rust-ai-agents.html</guid>
+      <pubDate>Sun, 20 Dec 2026 08:00:00 GMT</pubDate>
+      <category>CLI</category>
+      <description>Tic CLI is a Rust command-line tool for Swedish company, beneficial owner, debtor, vehicle and bankruptcy lookups via the TIC API, with JSON output for AI agents.</description>
+    </item>
+    <item>
+      <title>Gilect: React WebGL Glass UI, Mirror Pattern</title>
+      <link>https://spacecorps.tech/blog/gilect-react-webgl-glass-ui-mirror-pattern-three-fiber.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/gilect-react-webgl-glass-ui-mirror-pattern-three-fiber.html</guid>
+      <pubDate>Sun, 20 Dec 2026 08:00:00 GMT</pubDate>
+      <category>Open source</category>
+      <description>Gilect is an archived React library for Apple-style glass with WebGL. How its Mirror Pattern, GilectRoot and GlassPane work, and what to use instead today.</description>
+    </item>
     <item>
       <title>Accessible React Forms: Field, Password, Time Input</title>
       <link>https://spacecorps.tech/blog/react-accessible-forms-field-password-time-input-spacecorps.html</link>

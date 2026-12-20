@@ -772,7 +772,7 @@
     "shaders"
    ],
    "angle": "Gilect: Apple-style glass on the web through a Mirror Pattern that syncs real DOM elements with a shared WebGL overlay, and how it differs from open-glass",
-   "card": "A React library for Apple-style glass effects with WebGL: refraction, blur and chromatic aberration over normal HTML and CSS via a shared canvas. MIT.",
+   "card": "Deprecated and archived: a React library for Apple-style glass effects with WebGL, using a shared canvas over normal HTML and CSS. MIT.",
    "sources": [
     "https://github.com/SpaceCorps/gilect",
     "https://github.com/SpaceCorps/gilect/blob/main/README.md",
@@ -788,6 +788,13 @@
    "video_title": "Apple Liquid Glass using WebGL Threejs React Three Fiber, Anderson Mancini",
    "facts": "npm install gilect three @react-three/fiber; GilectRoot provider initialises the shared canvas; GlassPane component; Mirror Pattern; 8 releases v0.0.2 to v0.0.11 all on 2026-01-04. README is short (278 words): read the repo source and releases before writing and keep the post modest. Contrast with open-glass (Rust/WebGPU/WebGL2 core) by linking the existing post, no comparative performance claims.",
    "repos": []
+  },
+  {
+   "id": "tic-cli",
+   "repo": "Tic-Cli",
+   "tag": "CLI",
+   "angle": "Tic CLI: Swedish company, beneficial-owner, debtor, vehicle and bankruptcy lookups from the terminal and for AI agents, via the TIC API",
+   "card": "A native Rust CLI and agent interface for the TIC API: Swedish company, person, vehicle and bankruptcy lookup, with --json output and stable exit codes. MIT."
   }
  ]
 }
