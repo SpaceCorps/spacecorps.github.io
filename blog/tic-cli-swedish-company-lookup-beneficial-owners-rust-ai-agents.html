@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tic CLI: Swedish Company Lookup from the Terminal</title>
+    <meta name="description" content="Tic CLI is a Rust command-line tool for Swedish company, beneficial owner, debtor, vehicle and bankruptcy lookups via the TIC API, with JSON output for AI agents." />
+    <link rel="canonical" href="https://spacecorps.tech/blog/tic-cli-swedish-company-lookup-beneficial-owners-rust-ai-agents.html" />
+    <meta name="theme-color" content="#04070a" />
+    <meta property="og:site_name" content="SpaceCorps" />
+    <meta property="og:title" content="Tic CLI: Swedish Company Lookup from the Terminal" />
+    <meta property="og:description" content="Tic CLI is a Rust command-line tool for Swedish company, beneficial owner, debtor, vehicle and bankruptcy lookups via the TIC API, with JSON output for AI agents." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://spacecorps.tech/blog/tic-cli-swedish-company-lookup-beneficial-owners-rust-ai-agents.html" />
+    <meta property="og:image" content="https://spacecorps.tech/blog/media/2026-12-20-tic-cli.webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="article:published_time" content="2026-12-20" />
+    <meta property="article:author" content="SpaceCorps" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tic CLI: Swedish Company Lookup from the Terminal" />
+    <meta name="twitter:description" content="Tic CLI is a Rust command-line tool for Swedish company, beneficial owner, debtor, vehicle and bankruptcy lookups via the TIC API, with JSON output for AI agents." />
+    <meta name="twitter:image" content="https://spacecorps.tech/blog/media/2026-12-20-tic-cli.webp" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="text/markdown" href="/blog/tic-cli-swedish-company-lookup-beneficial-owners-rust-ai-agents.md" />
+    <link rel="alternate" type="application/rss+xml" title="SpaceCorps Blog" href="/blog/feed.xml" />
+    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>try{var t=localStorage.getItem("sc-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}</script>
+    <script type="module" src="/src/main.js"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://spacecorps.tech/#org","name":"SpaceCorps Technology AB","alternateName":"SpaceCorps","legalName":"SpaceCorps Technology AB","url":"https://spacecorps.tech/","logo":{"@type":"ImageObject","url":"https://spacecorps.tech/apple-touch-icon.png","width":180,"height":180},"image":"https://spacecorps.tech/og-image.png","description":"Swedish software company building the SpaceCorps 2027 space MMO, the Space3d game engine in Rust, the obop open-source business platform and open-source Rust command-line tools.","email":"hello@spacecorpstechnology.com","address":{"@type":"PostalAddress","streetAddress":"Mandelgatan 6","postalCode":"194 37","addressLocality":"Upplands Väsby","addressCountry":"SE"},"vatID":"SE559608617201","identifier":{"@type":"PropertyValue","propertyID":"Swedish organisation number","value":"559608-6172"},"contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"hello@spacecorpstechnology.com","url":"https://spacecorps.tech/contact.html","availableLanguage":["English","Swedish"]},{"@type":"ContactPoint","contactType":"security","email":"security@spacecorpstechnology.com","url":"https://spacecorps.tech/.well-known/security.txt"}],"knowsAbout":["Space MMO games","Game engines","Rust programming","Command-line tools","Business software","Electron emission simulation"],"sameAs":["https://github.com/SpaceCorps","https://discord.gg/VjW67tkrTb","https://play.spacecorps.tech/","https://space3d.dev/","https://obop.dev/"]},{"@type":"BlogPosting","@id":"https://spacecorps.tech/blog/tic-cli-swedish-company-lookup-beneficial-owners-rust-ai-agents.html#post","url":"https://spacecorps.tech/blog/tic-cli-swedish-company-lookup-beneficial-owners-rust-ai-agents.html","headline":"Tic CLI: Swedish Company Lookup from the Terminal","description":"Tic CLI is a Rust command-line tool for Swedish company, beneficial owner, debtor, vehicle and bankruptcy lookups via the TIC API, with JSON output for AI agents.","datePublished":"2026-12-20","dateModified":"2026-12-20","inLanguage":"en","keywords":"Swedish company lookup CLI, TIC API, beneficial owners, Kronofogden debtor summary, bankruptcy search Sweden, Rust CLI, AI agent tools, company due diligence","image":"https://spacecorps.tech/blog/media/2026-12-20-tic-cli.webp","author":{"@id":"https://spacecorps.tech/#org"},"publisher":{"@id":"https://spacecorps.tech/#org"},"mainEntityOfPage":"https://spacecorps.tech/blog/tic-cli-swedish-company-lookup-beneficial-owners-rust-ai-agents.html","isPartOf":{"@id":"https://spacecorps.tech/blog/#blog"},"articleSection":"CLI"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://spacecorps.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://spacecorps.tech/blog/"},{"@type":"ListItem","position":3,"name":"Tic CLI: Swedish Company Lookup from the Terminal","item":"https://spacecorps.tech/blog/tic-cli-swedish-company-lookup-beneficial-owners-rust-ai-agents.html"}]}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav"><div class="wrap">
+      <a class="brand" href="/" aria-label="SpaceCorps home"><svg viewBox="18 18 204 204" aria-hidden="true"><defs><mask id="sc-mark" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240"><rect width="240" height="240" fill="#fff"/><path transform="translate(134 106) rotate(45) scale(1.3)" d="M0,-31.75 A48 48 0 0 1 12,0 L12,4 L24,16 L24,28 L12,22 L-12,22 L-24,28 L-24,16 L-12,4 L-12,0 A48 48 0 0 1 0,-31.75 Z M-7,27 L7,27 L0,42 Z" fill="#000"/><circle transform="translate(134 106) rotate(45) scale(1.3)" cx="0" cy="-8" r="6.5" fill="#fff"/><circle cx="81.7" cy="158.3" r="5" fill="#000"/><circle cx="80" cy="96" r="10" fill="#000"/></mask></defs><circle cx="124" cy="116" r="82" fill="currentColor" mask="url(#sc-mark)"/><circle cx="62.0" cy="178.0" r="5" fill="currentColor"/><circle cx="49.3" cy="190.7" r="5" fill="currentColor"/></svg><span>Space<b>Corps</b></span></a>
+      <nav class="nav-links" aria-label="Main"><a href="/#products">Products</a><a href="/#open-source">Open source</a><a href="/#design-system">Design system</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+      <a class="btn sm cta-sm" href="https://play.spacecorps.tech/">Play free</a>
+      <button class="icon-btn theme-btn" type="button" aria-label="Toggle dark mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <details class="menu"><summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="panel" aria-label="Main (mobile)"><a href="/#products">Products</a><a href="/#open-source">Open source</a><a href="/#design-system">Design system</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://play.spacecorps.tech/">Play SpaceCorps 2027</a></nav></details>
+    </div></header>
+    <main id="main">
+      <article class="post"><a href="/blog/" class="back">&larr; SpaceCorps Blog</a><h1>Tic CLI: Swedish Company Lookup from the Terminal</h1><p class="meta">SpaceCorps · <time datetime="2026-12-20">20 December 2026</time> · CLI</p>
+<figure class="figure"><img src="media/2026-12-20-tic-cli.webp" width="1200" height="630" alt="A card for Tic-Cli: A native Rust CLI and agent interface for the TIC API: Swedish company, person, vehicle and bankruptcy lookup, with --json output and stable exit codes. MIT." fetchpriority="high" /><figcaption>A card for Tic-Cli: A native Rust CLI and agent interface for the TIC API: Swedish company, person, vehicle and bankruptcy lookup, with --json output and stable exit codes. MIT.</figcaption></figure>
+<p>A Swedish company lookup CLI saves you from clicking through a web portal when you want an organisation number, an owner or a debtor record. Tic CLI, written in Rust by SpaceCorps, is a command-line tool and agent interface for the <a href="https://tic.io">TIC</a> search and business intelligence API. This post covers what the <a href="https://github.com/SpaceCorps/Tic-Cli/blob/main/README.md">README</a> says it does, how to authenticate and what you need to bring: a TIC API key, because the data belongs to TIC, not to us.</p>
+<h2>What does Tic CLI do?</h2>
+<p>The README describes company, person, vehicle and bankruptcy lookup through one binary named <code>tic</code>. For companies it lists search, get, beneficial owners, an ownership graph, a tree hierarchy, board parties, a Kronofogden debtor summary, registered vehicles and property holdings. Output is YAML by default and JSON with <code>--json</code>. The code is MIT-licensed and the README credits an original .NET prototype by Niels Bosma. The latest release is v1.0.0, tagged on the <a href="https://github.com/SpaceCorps/Tic-Cli/releases/latest">releases page</a>, and the <a href="https://spacecorps.github.io/Tic-Cli/">docs site</a> mirrors the README.</p>
+<p><img src="media/tic-cli-swedish-company-lookup-beneficial-owners-rust-ai-agents-2.webp" alt="The Tic CLI social card from its docs site: the tic name, a terminal showing tic --help with the command list and tic 1.0.0"></p>
+<p>This is the project&#39;s own card image from its docs site (<code>og-image.png</code>), a rendering of the help output rather than a live session.</p>
+<h2>How do you install it?</h2>
+<p>The README gives a Cargo route and pre-built archives:</p>
+<pre><code class="language-bash">cargo install --git https://github.com/SpaceCorps/Tic-Cli --locked
+</code></pre>
+<p>Standalone binaries for v1.0.0 are listed for macOS on Apple Silicon and Intel, Linux x86_64 (musl static) and Windows x64 (MSVC). The README says the binary has no runtime dependencies and claims cold starts of about 1 to 3 ms; we have not measured that, so treat it as the project&#39;s figure. Source code is in the <code>src/commands</code> folder, for example <a href="https://github.com/SpaceCorps/Tic-Cli/blob/main/src/commands/company.rs">company.rs</a>.</p>
+<h2>How does authentication work?</h2>
+<p>You need a TIC account and API key from <a href="https://tic.io">tic.io</a>. The <a href="https://github.com/SpaceCorps/Tic-Cli/blob/main/docs/auth.md">authentication guide</a> lists four ways to supply it:</p>
+<ul>
+<li><code>tic login [name]</code> opens the TIC portal, prompts for your token, verifies it and stores it in the OS keystore (macOS Keychain, Windows DPAPI, Linux Secret Service).</li>
+<li><code>tic accounts add prod --api-key &quot;$TIC_API_KEY&quot;</code>, or <code>--api-key-stdin</code> for scripts and CI.</li>
+<li>The <code>TIC_API_KEY</code> environment variable.</li>
+<li>A per-command <code>--api-key</code> flag.</li>
+</ul>
+<p>Several accounts can live side by side and you pick one with <code>-a, --account &lt;name&gt;</code>. <code>tic accounts test &lt;name&gt;</code> checks credentials. Pricing is separate: the <a href="https://github.com/SpaceCorps/Tic-Cli/blob/main/docs/pricing.md">pricing page</a> says the CLI is free and the data plans, quotas and tiers are set by TIC.</p>
+<h2>What can you look up?</h2>
+<p>The README&#39;s quickstart is the best map. Companies take a registration number, with or without hyphens:</p>
+<pre><code class="language-bash">tic company get 556792-6687
+tic company search &quot;Bosma Interactive&quot;
+tic company beneficial-owners 3325421
+tic company debtor-summary 3325421
+</code></pre>
+<p>The numeric argument to the deeper commands is TIC&#39;s internal company ID, which <code>tic company get-by-id</code> also accepts. A beneficial owner (UBO) is a person who ultimately owns or controls a company, so the owner, graph and tree commands answer who is behind it. <code>tic company parties</code> returns board members, the CEO, auditors and signatories, and <code>tic company intelligence</code> returns anomalies and warnings. People, vehicles and bankruptcies have their own groups: <code>tic person search</code>, <code>tic vehicle search &quot;ABC123&quot;</code> and <code>tic bankruptcy search</code>, which supports <code>--filter-by</code> and <code>--sort-by</code>. Person lookups take a personal identity number, which is sensitive data; handle results with care and follow the rules that apply to you.</p>
+<p><img src="media/tic-cli-swedish-company-lookup-beneficial-owners-rust-ai-agents-3.webp" alt="Diagram of the tic command groups: company, person and others such as vehicle, bankruptcy, search, login, accounts and agent-readme"></p>
+<p>This is a diagram made for this post from the README&#39;s command table, not a screenshot.</p>
+<h2>How is it built for AI agents?</h2>
+<p>Three things stand out in the README. <code>--json</code> prints structured JSON for <code>jq</code> and tool-calling loops. Errors use stable exit codes: 0 ok, 2 network (retry once), 3 auth_required, 4 not_found, 5 rate_limited (back off), 6 invalid_input and 7 no_account. And <code>tic agent-readme</code> prints a self-describing manual. The docs site also publishes <a href="https://spacecorps.github.io/Tic-Cli/llms.txt">llms.txt</a> and a <a href="https://spacecorps.github.io/Tic-Cli/llms-full.txt">full agent manual</a>. The same pattern runs through our other tools, such as the <a href="/blog/gmail-cli-rust-search-drafts-ai-agents.html">Gmail CLI</a>, the <a href="/blog/web-research-cli-exa-search-firecrawl-scrape-ai-agents.html">web research CLIs</a> and <a href="/blog/notify-cli-rust-slack-webhook-gmail-desktop-alerts.html">notify-cli</a>. Bookkeeping fans can also look at <a href="/blog/open-source-bookkeeping-sweden-self-hosted-rust.html">open-accounting-sweden</a>.</p>
+<h2>Why check beneficial owners at all?</h2>
+<p>Ownership chains can hide who is in control, which is why due diligence looks through shells to the person behind them. The README lists &quot;automating corporate due diligence&quot; among its uses; it makes no compliance claims, so do not read the tool as a legal check. The video below is a third-party explainer on shell companies and ultimate beneficial owners, not about Tic CLI.</p>
+<figure class="figure">
+<iframe src="https://www.youtube-nocookie.com/embed/CfuiUG61jxI" title="Shell Companies and The Ultimate Beneficial Owner" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<figcaption>Shell Companies and The Ultimate Beneficial Owner, by The KYB. A third-party video, not a SpaceCorps video.</figcaption>
+</figure><h2>Questions people ask</h2>
+<h3>Is Tic CLI free?</h3>
+<p>The CLI is, under the MIT licence. The data is not necessarily: you need a TIC API key, and the pricing page says data subscriptions and quotas are managed by TIC.</p>
+<h3>Does it work outside Sweden?</h3>
+<p>The README describes Swedish companies, vehicles and bankruptcy records, and nothing else. We make no claim about other countries.</p>
+<h3>Where is the API key stored?</h3>
+<p>If you use <code>tic login</code>, in your operating system keystore. You can instead use an environment variable, a stored account or a flag, per the authentication guide.</p>
+<h2>Try it</h2>
+<p>Install with Cargo, run <code>tic login</code>, then <code>tic company get 556792-6687</code>. Start from the <a href="https://github.com/SpaceCorps/Tic-Cli">repository</a> and the <a href="https://spacecorps.github.io/Tic-Cli/">docs site</a>. For the game and the engine, see the <a href="https://play.spacecorps.tech/blog/">SpaceCorps 2027 blog</a> and the <a href="https://space3d.dev/blog/">Space3d blog</a>.</p>
+
+      <aside class="related"><h2>More from the blog</h2><ul><li><a href="/blog/samsung-artmode-cli-rust-control-frame-tv-art-mode.html">Samsung Art Mode CLI: Control The Frame TV in Rust</a></li><li><a href="/blog/notify-cli-rust-slack-webhook-gmail-desktop-alerts.html">Notify CLI: Slack, Gmail and Desktop Alerts in Rust</a></li><li><a href="/blog/youtube-cli-search-scrape-youtube-subtitles-rust.html">Youtube CLI: Search and Scrape YouTube in Rust</a></li><li><a href="/blog/storage-cli-azure-blob-sas-link-share-folder-rust.html">Storage CLI: Share a Folder as an Azure SAS Link</a></li></ul></aside>
+      <nav class="post-nav" aria-label="Newer and older posts"><a href="/blog/gilect-react-webgl-glass-ui-mirror-pattern-three-fiber.html" rel="prev"><small>Older</small>Gilect: React WebGL Glass UI, Mirror Pattern</a></nav>
+      </article>
+    </main>
+    <footer class="site"><div class="wrap">
+      <nav class="foot-sites" aria-label="SpaceCorps sites"><div><p class="fh">The game</p><ul><li><a href="https://play.spacecorps.tech/">SpaceCorps 2027: free space MMO</a></li><li><a href="https://play.spacecorps.tech/blog/">SpaceCorps 2027 game blog</a></li><li><a href="https://play.spacecorps.tech/wiki.html">SpaceCorps 2027 wiki</a></li></ul></div><div><p class="fh">The engine</p><ul><li><a href="https://space3d.dev/">Space3d: Rust game engine</a></li><li><a href="https://space3d.dev/blog/">Space3d engine blog</a></li></ul></div><div><p class="fh">The business platform</p><ul><li><a href="https://obop.dev/">obop: AI-first business platform</a></li><li><a href="https://obop.dev/blog/">obop blog</a></li><li><a href="https://obop.dev/docs/">obop documentation</a></li></ul></div></nav>
+      <div class="foot">
+        <div class="about"><a class="brand" href="/" aria-label="SpaceCorps home"><svg viewBox="18 18 204 204" aria-hidden="true"><defs><mask id="sc-mark" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240"><rect width="240" height="240" fill="#fff"/><path transform="translate(134 106) rotate(45) scale(1.3)" d="M0,-31.75 A48 48 0 0 1 12,0 L12,4 L24,16 L24,28 L12,22 L-12,22 L-24,28 L-24,16 L-12,4 L-12,0 A48 48 0 0 1 0,-31.75 Z M-7,27 L7,27 L0,42 Z" fill="#000"/><circle transform="translate(134 106) rotate(45) scale(1.3)" cx="0" cy="-8" r="6.5" fill="#fff"/><circle cx="81.7" cy="158.3" r="5" fill="#000"/><circle cx="80" cy="96" r="10" fill="#000"/></mask></defs><circle cx="124" cy="116" r="82" fill="currentColor" mask="url(#sc-mark)"/><circle cx="62.0" cy="178.0" r="5" fill="currentColor"/><circle cx="49.3" cy="190.7" r="5" fill="currentColor"/></svg><span>Space<b>Corps</b></span></a><p>SpaceCorps Technology AB. A small Swedish studio building games, a game engine, business software and developer tools in Rust.</p></div>
+        <div><p class="fh">Build</p><ul><li><a href="/#open-source">Rust CLI tools</a></li><li><a href="https://storybook.spacecorps.tech">Design system</a></li><li><a href="/developers.html">Developers and API</a></li><li><a href="https://github.com/SpaceCorps">GitHub</a></li><li><a href="/blog/">SpaceCorps company blog</a></li><li><a href="https://github.com/SpaceCorps/swindle-releases/releases">Swindle releases</a></li></ul></div>
+        <div><p class="fh">Company</p><ul><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul></div>
+        <div><p class="fh">Reach us</p><ul><li><a href="mailto:hello@spacecorpstechnology.com">hello@spacecorpstechnology.com</a></li><li><a href="mailto:security@spacecorpstechnology.com">security@spacecorpstechnology.com</a></li><li><a href="https://discord.gg/VjW67tkrTb">Discord</a></li></ul></div>
+      </div>
+      <div class="legal"><span>&copy; 2026 SpaceCorps Technology AB, Sweden</span><span>No cookies. No trackers. No third-party requests.</span></div>
+    </div></footer>
+  </body>
+</html>
