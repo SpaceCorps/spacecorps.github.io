@@ -12,9 +12,9 @@ SpaceCorps · 16 October 2026 · Game
 
 Fly for one of three companies, hunt aliens, fight rival pilots across 16 sectors, build up your ships and your base, and try to get through the wipe that ends every 30-day season. It is free, it runs on macOS, Windows and Linux, and the servers are live now.
 
-[Video](https://spacecorps.tech/blog/media/spacecorps-2027.mp4)
+[SpaceCorps 2027 Trailer | Free Space MMO (Early Alpha)](https://www.youtube-nocookie.com/embed/Mbr-jYsxyNI)
 
-*Footage and screenshots are the real game (v0.4.22), captured on 16 October 2026.*
+*The official trailer on [YouTube](https://www.youtube.com/watch?v=Mbr-jYsxyNI).*
 
 ## What you do
 
