@@ -2,35 +2,35 @@
   "items": [
     {
       "site": "Game",
-      "title": "SpaceCorps shields: absorbance, recharge, limits",
-      "link": "https://play.spacecorps.tech/blog/2026-12-19-shields/",
-      "description": "How SpaceCorps shields work: absorbance, capacity, recharge, slot ranking, shield penetration and the Season Store, Forge and research that push it past 100%.",
-      "date": "2026-12-19",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-19-shields-og.jpg"
+      "title": "SpaceCorps hull plating: armour that adds hull",
+      "link": "https://play.spacecorps.tech/blog/2026-12-20-hull-plating/",
+      "description": "How SpaceCorps hull plating works: the three plates, 8,000 to 25,000 hull each, hull plate slots, Skylab research, Forge buffs and the Booster it is not.",
+      "date": "2026-12-20",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-20-hull-plating-og.jpg"
     },
     {
       "site": "Game",
-      "title": "SpaceCorps lasers and ammo: how a shot is built",
-      "link": "https://play.spacecorps.tech/blog/2026-12-19-lasers/",
-      "description": "SpaceCorps lasers explained: the five lasers, amp families, ammo multipliers, range and shield penetration, and how a Quantum Laser becomes a Helios Beam.",
-      "date": "2026-12-19",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-19-lasers-og.jpg"
+      "title": "SpaceCorps drone formations: 16 shapes, 16 trade-offs",
+      "link": "https://play.spacecorps.tech/blog/2026-12-20-formations/",
+      "description": "How SpaceCorps drone formations work: 16 shapes that trade shield, speed, lasers and rockets, how to research and craft one, and which to wear when.",
+      "date": "2026-12-20",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-20-formations-og.jpg"
     },
     {
       "site": "Engine",
-      "title": "Particle ribbons and beams in Rust: trails and lasers",
-      "link": "https://space3d.dev/blog/particle-ribbons-beams-in-space3d/",
-      "description": "How Space3d draws trails and lasers: RibbonLayer history strips, BeamLayer beams, and the held laser, repair beam and missile smoke of the particles example.",
-      "date": "2026-12-19",
-      "image": "https://space3d.dev/img/blog/2026-12-19-particle-ribbons-beams.webp"
+      "title": "Particle quality, LOD and budgets in a Rust engine",
+      "link": "https://space3d.dev/blog/particle-quality-lod-budgets-in-space3d/",
+      "description": "How Space3d scales particles with quality tiers, distance LOD and a pool budget, and how the particles example switches High, Medium and Low in one Rust call.",
+      "date": "2026-12-20",
+      "image": "https://space3d.dev/img/blog/2026-12-20-particle-quality-lod-budgets.webp"
     },
     {
       "site": "Engine",
-      "title": "Procedural game audio in Rust: synthesize every sound",
-      "link": "https://space3d.dev/blog/procedural-game-audio-in-space3d/",
-      "description": "How the Space3d jungle_shooter example synthesizes every sound at start-up: 32 kHz cues, a seamless 12 s ambience, kira buses, pitch variation and distance panning.",
-      "date": "2026-12-19",
-      "image": "https://space3d.dev/img/blog/2026-12-19-procedural-game-audio.webp"
+      "title": "Soft particles and sorting in a Rust engine",
+      "link": "https://space3d.dev/blog/particle-soft-depth-sorting-in-space3d/",
+      "description": "How Space3d fades particles against scene depth and sorts smoke per particle, with the RON render line of the explosion and the particles example in Rust.",
+      "date": "2026-12-20",
+      "image": "https://space3d.dev/img/blog/2026-12-20-particle-soft-depth-sorting.webp"
     }
   ]
 }
