@@ -1,5 +1,33 @@
 import "./styles/site.css";
 import "./wave.js";
+import "./trailer.js";
+import { fetchGameRelease, gameWeeks, formatDate } from "./game-release.js";
+
+// The generated page remains usable offline or when the release feed is unavailable.
+const current = document.querySelector("[data-game-version]");
+if (current) {
+  fetchGameRelease(current.textContent).then((game) => {
+    const fields = {
+      version: game.latest,
+      date: formatDate(game.latestDate),
+      releases: game.releases,
+      weeks: gameWeeks(game),
+    };
+    for (const [field, value] of Object.entries(fields)) {
+      for (const node of document.querySelectorAll(`[data-game-${field}]`)) {
+        node.textContent = value;
+      }
+    }
+    const script = document.querySelector('script[type="application/ld+json"]');
+    if (!script) return;
+    const schema = JSON.parse(script.textContent);
+    const product = schema["@graph"].find((item) => item["@type"] === "VideoGame");
+    if (product && product.softwareVersion !== game.latest) {
+      product.softwareVersion = game.latest;
+      script.textContent = JSON.stringify(schema).replaceAll("<", "\\u003c");
+    }
+  }).catch((error) => console.warn("Using the saved game release", error));
+}
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 

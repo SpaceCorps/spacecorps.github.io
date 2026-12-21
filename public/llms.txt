@@ -13,7 +13,7 @@
 
 ## Products
 
-- [SpaceCorps 2027](https://play.spacecorps.tech/): free-to-play space MMO. Desktop clients for macOS, Windows and Linux, an Android build, and a browser build at https://web.spacecorps.xyz/. Latest release 0.5.9. Machine-readable release feed: https://play.spacecorps.tech/release.json. Agent docs for the game: https://play.spacecorps.tech/llms.txt
+- [SpaceCorps 2027](https://play.spacecorps.tech/): free-to-play space MMO. Desktop clients for macOS, Windows and Linux, an Android build, and a browser build at https://web.spacecorps.xyz/. Latest release and downloads: https://play.spacecorps.tech/release.json. Agent docs for the game: https://play.spacecorps.tech/llms.txt
 - [Space3d](https://space3d.dev/): cross-platform game engine in Rust (native, web, mobile), Apache-2.0. Agent docs: https://space3d.dev/llms.txt. Source: https://github.com/SpaceCorps/Space3d
 - [obop](https://obop.dev/): open-source business OS in Rust and Vite+ (accounting, invoicing, sales, CRM, stock as modules on one data model), Apache-2.0, early code. Source: https://github.com/SpaceCorps/obop
 - [Space3d-Molecular](https://github.com/SpaceCorps/Space3d-Molecular): molecular dynamics (spacemd) and thermal-field electron emission (spaceemit). Hosted spaceemit REST API, described by https://spacecorps.tech/openapi.json (server https://spaceemit-api.sliplane.app).
