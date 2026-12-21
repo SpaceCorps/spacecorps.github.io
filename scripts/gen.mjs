@@ -2,6 +2,7 @@
 // Run: pnpm run gen   (the build runs it first). The generated .html files are committed so Vite+ can use
 // them as entry points and reviewers can read them. Edit this file, never the generated pages.
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from "node:fs";
+import { gameWeeks, formatDate as fmtDate } from "../src/game-release.js";
 import { marked } from "marked";
 import { createHash } from "node:crypto";
 import TurndownService from "turndown";
@@ -13,8 +14,10 @@ const SITE = "https://spacecorps.tech";
 const SITE_IMAGE = "/og-image.png?v=0517";
 const GH = "https://github.com/SpaceCorps";
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const fmtDate = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-const weeks = Math.max(1, Math.round((new Date(stats.game.latestDate) - new Date(stats.game.first)) / (7 * 864e5)));
+const version = `<span data-game-version>${stats.game.latest}</span>`;
+const releaseDate = `<span data-game-date>${fmtDate(stats.game.latestDate)}</span>`;
+const releases = `<span data-game-releases>${stats.game.releases}</span>`;
+const weeks = `<span data-game-weeks>${gameWeeks(stats.game)}</span>`;
 const arrow = `<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>`;
 
 const MARK = `<svg viewBox="18 18 204 204" aria-hidden="true"><defs><mask id="sc-mark" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240"><rect width="240" height="240" fill="#fff"/><path transform="translate(134 106) rotate(45) scale(1.3)" d="M0,-31.75 A48 48 0 0 1 12,0 L12,4 L24,16 L24,28 L12,22 L-12,22 L-24,28 L-24,16 L-12,4 L-12,0 A48 48 0 0 1 0,-31.75 Z M-7,27 L7,27 L0,42 Z" fill="#000"/><circle transform="translate(134 106) rotate(45) scale(1.3)" cx="0" cy="-8" r="6.5" fill="#fff"/><circle cx="81.7" cy="158.3" r="5" fill="#000"/><circle cx="80" cy="96" r="10" fill="#000"/></mask></defs><circle cx="124" cy="116" r="82" fill="currentColor" mask="url(#sc-mark)"/><circle cx="62.0" cy="178.0" r="5" fill="currentColor"/><circle cx="49.3" cy="190.7" r="5" fill="currentColor"/></svg>`;
@@ -186,8 +189,8 @@ const home = `
             <div class="cta"><a class="btn" href="https://play.spacecorps.tech/">Play SpaceCorps 2027 ${arrow}</a><a class="btn o" href="#products">Explore the products</a></div>
           </div>
           <dl class="telemetry">
-            <div><dt>Latest build</dt><dd>${stats.game.latest}<small>${fmtDate(stats.game.latestDate)}</small></dd></div>
-            <div><dt>Game releases</dt><dd>${stats.game.releases}<small>in ${weeks} weeks</small></dd></div>
+            <div><dt>Latest build</dt><dd>${version}<small>${releaseDate}</small></dd></div>
+            <div><dt>Game releases</dt><dd>${releases}<small>in ${weeks} weeks</small></dd></div>
             <div><dt>Platforms</dt><dd>macOS &middot; Win &middot; Linux<small>Android, web</small></dd></div>
             <div><dt>Engine</dt><dd>Space3d<small>Rust &middot; Apache-2.0</small></dd></div>
           </dl>
@@ -198,16 +201,17 @@ const home = `
         ${SECTION("01", "products", "Products", "One studio. Four things you can use today.", "Each card says plainly where the product stands.")}
         <div class="bento">
           <article class="card hud span-7 flagship">
-            <a class="trailer" href="https://www.youtube.com/watch?v=Mbr-jYsxyNI" target="_blank" rel="noopener noreferrer">
-              <img src="/img/2026-12-14-trailer.webp" srcset="/img/2026-12-14-trailer-thumb.webp 640w, /img/2026-12-14-trailer.webp 1280w" sizes="(max-width: 980px) 100vw, 700px" width="1280" height="720" loading="lazy" decoding="async" alt="SpaceCorps 2027">
-              <span class="trailer-cta">
-                <svg aria-hidden="true" width="30" height="22" viewBox="0 0 30 22"><rect y="1" width="30" height="20" rx="6" fill="#f03"/><path d="M12 6.5 20 11l-8 4.5Z" fill="#fff"/></svg>
-                <span>Watch trailer</span>
+            <div class="trailer">
+              <video controls muted playsinline preload="none" width="1280" height="720" aria-label="SpaceCorps 2027 trailer"
+                poster="/img/2026-12-14-trailer.webp" src="https://play.spacecorps.tech/media/spacecorps-2027-trailer-20261214.mp4"></video>
+              <a class="trailer-cta" href="https://www.youtube.com/watch?v=Mbr-jYsxyNI" target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true" width="24" height="18" viewBox="0 0 30 22"><rect y="1" width="30" height="20" rx="6" fill="#f03"/><path d="M12 6.5 20 11l-8 4.5Z" fill="#fff"/></svg>
+                <span>Watch on YouTube ↗</span>
                 <time datetime="PT1M42S">1:42</time>
-              </span>
-            </a>
+              </a>
+            </div>
             <div class="card-body">
-              <div class="card-top"><span class="tag live"><span class="dot"></span>Live</span><span class="tag">Game</span><span class="meta">v${stats.game.latest.replace(/^v/, "")} &middot; ${fmtDate(stats.game.latestDate)}</span></div>
+              <div class="card-top"><span class="tag live"><span class="dot"></span>Live</span><span class="tag">Game</span><span class="meta">${version} &middot; ${releaseDate}</span></div>
               <h3><a href="https://play.spacecorps.tech/">SpaceCorps 2027</a></h3>
               <p>A free-to-play space MMO: fly for a corporation, hunt aliens with your clan and climb the season ranking. Desktop clients for macOS, Windows and Linux, an Android build and a browser build, all on our own engine.</p>
               <div class="links"><a class="primary" href="https://play.spacecorps.tech/">Download</a><a href="https://web.spacecorps.xyz/">Play in browser</a><a href="${GAME}/blog/">SpaceCorps game blog</a><a href="${GAME}/wiki.html">SpaceCorps wiki</a><a href="https://play.spacecorps.tech/patchnotes.html">Patch notes</a><a href="/blog/spacecorps-2027.html">Read the launch post</a></div>
@@ -264,9 +268,9 @@ const home = `
           <div><div class="n">${stats.org.publicRepos}</div><div class="l">active public repositories under github.com/SpaceCorps</div></div>
           <div><div class="n">${stats.org.rustRepos}</div><div class="l">of them written in Rust</div></div>
           <div><div class="n">${stats.org.openLicensed}</div><div class="l">under the MIT or Apache-2.0 licence</div></div>
-          <div><div class="n">${stats.game.releases}</div><div class="l">game releases in ${weeks} weeks, latest ${stats.game.latest}</div></div>
+          <div><div class="n">${releases}</div><div class="l">game releases in ${weeks} weeks, latest ${version}</div></div>
         </div>
-        <p class="proof-note">Source: GitHub API, fetched ${fmtDate(stats.generatedAt)} and committed in data/stats.json. Archived repositories and forks are not counted.</p>
+        <p class="proof-note">Game releases come from the <a href="${GAME}/game-release.json">game release feed</a>. GitHub figures as of ${fmtDate(stats.generatedAt)} exclude forks and archived repositories.</p>
       </div></section>
 
       <section class="sec" id="open-source" aria-labelledby="oss-h"><div class="wrap">

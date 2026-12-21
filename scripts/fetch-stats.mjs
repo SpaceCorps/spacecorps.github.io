@@ -1,6 +1,7 @@
 // Pulls real public numbers from the GitHub API (via the `gh` CLI) into data/stats.json.
 // The site is static: run `pnpm run stats` when you want fresh numbers, review the diff, commit.
 // Nothing here is estimated; a value that cannot be fetched is left out, never guessed.
+import { fetchGameRelease } from "../src/game-release.js";
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
@@ -15,8 +16,6 @@ for (const name of cliRepos) {
   const rel = ghOne(`repos/SpaceCorps/${name}/releases/latest`);
   cli[name] = { pushed: r?.pushed_at ?? null, license: r?.license?.spdx_id ?? null, release: rel?.tag_name ?? null, released: rel?.published_at ?? null };
 }
-const releases = (name) => gh(`repos/SpaceCorps/${name}/releases?per_page=100`).filter((r) => !r.draft && !r.prerelease);
-const play = releases("play");
 const storybook = ghOne("repos/SpaceCorps/storybook/releases/latest");
 const stats = {
   generatedAt: new Date().toISOString(),
@@ -25,7 +24,7 @@ const stats = {
     rustRepos: repos.filter((r) => r.language === "Rust").length,
     openLicensed: repos.filter((r) => ["MIT", "Apache-2.0"].includes(r.license?.spdx_id)).length,
   },
-  game: { releases: play.length, latest: play[0]?.tag_name ?? null, latestDate: play[0]?.published_at ?? null, first: play.at(-1)?.published_at ?? null },
+  game: await fetchGameRelease(JSON.parse(readFileSync("data/stats.json", "utf8")).game.latest),
   designSystem: { latest: storybook?.tag_name ?? null },
   cli,
 };

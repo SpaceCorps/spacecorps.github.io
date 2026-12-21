@@ -12,7 +12,7 @@ SpaceCorps Technology AB builds a space MMO, the Space3d engine it runs on, an o
 
 | Product | What it is | Status | Links |
 | --- | --- | --- | --- |
-| SpaceCorps 2027 | Free-to-play space MMO for macOS, Windows, Linux, Android and the browser | Released, version 0.5.9 | [Download](https://play.spacecorps.tech/), [browser](https://web.spacecorps.xyz/) |
+| SpaceCorps 2027 | Free-to-play space MMO for macOS, Windows, Linux, Android and the browser | [Latest release](https://play.spacecorps.tech/release.json) | [Download](https://play.spacecorps.tech/), [browser](https://web.spacecorps.xyz/) |
 | Space3d | Cross-platform game engine in Rust (native, web, mobile), Apache-2.0 | Public repository | [space3d.dev](https://space3d.dev/), [source](https://github.com/SpaceCorps/Space3d) |
 | obop | Open-source business OS in Rust and Vite+, Apache-2.0 | Early code | [obop.dev](https://obop.dev/), [source](https://github.com/SpaceCorps/obop) |
 | Space3d-Molecular | Molecular dynamics (spacemd) and electron emission (spaceemit) | Docs repository, hosted API | [docs](https://github.com/SpaceCorps/Space3d-Molecular), [case study](https://spacecorps.tech/blog/getelec-spaceemit.html) |

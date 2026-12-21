@@ -8,7 +8,7 @@ The company site of SpaceCorps Technology AB: <https://spacecorps.tech>. Static 
 | --- | --- |
 | `index.html`, `about.html`, `contact.html`, `privacy.html`, `developers.html`, `404.html`, `blog/*.html`, `blog/page/*/index.html` | The pages. **Generated** by `scripts/gen.mjs` (shell, home sections, inner pages) from `data/` and `content/blog/`; edit those, run `pnpm run gen`, commit both. Vite+ builds them as entry points. |
 | `src/` | `main.js` (theme switch, CLI search, starfield, click wave) and `styles/` (`site.css`, vendored `tokens.css`). Bundled, minified and hashed by Vite+. |
-| `data/` | `clis.json` (the 24 CLI directory entries) and `stats.json` (real GitHub numbers; refresh with `pnpm run stats`, needs the `gh` CLI). |
+| `data/` | The homepage checks `https://play.spacecorps.tech/game-release.json` on load. The daily workflow runs `node scripts/sync-game.mjs` to refresh the static fallback. `clis.json` (the 24 CLI directory entries) and `stats.json` (real GitHub numbers; refresh with `pnpm run stats`, needs the `gh` CLI). |
 | `public/` | Copied to the site root as is: `img/` (game art as webp), `blog/media`, icons, og-image, and the **agent-facing files** below. `public/fonts/` is generated at build (Geist, from `@fontsource-variable`) and git-ignored. |
 | `status/` | The recorder and read API behind the players-online chart on <https://play.spacecorps.tech/status/>: a Rust service with one SQLite file, its own `Dockerfile`. The chart page itself lives in the `SpaceCorps/play` repository; `/status.html` here is a 301 to it. See [status/README.md](status/README.md). |
 | `deploy/Caddyfile` | Caddy config: `/healthz`, `/api/status/*` proxied to the status service (`STATUS_UPSTREAM`; the play site reads it cross-origin), `/status.html` 301 to the play site, text/markdown content types, caching, 404 page. |
@@ -40,7 +40,7 @@ There is deliberately no MCP server card, sandbox or API-key service: none of th
 pnpm install
 pnpm run dev            # vp dev
 pnpm run build          # fonts + gen + vp build -> dist/
-pnpm run stats          # refresh data/stats.json from GitHub, then regenerate pages
+pnpm run stats          # refresh GitHub stats and game release, then regenerate pages
 docker build -t spacecorps-tech .
 docker run --rm -p 8080:80 spacecorps-tech   # http://localhost:8080, health at /healthz
 ```
