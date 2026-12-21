@@ -10,6 +10,7 @@ import { gfm } from "turndown-plugin-gfm";
 const stats = JSON.parse(readFileSync("data/stats.json", "utf8"));
 const clis = JSON.parse(readFileSync("data/clis.json", "utf8"));
 const SITE = "https://spacecorps.tech";
+const SITE_IMAGE = "/og-image.png?v=0517";
 const GH = "https://github.com/SpaceCorps";
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const fmtDate = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
@@ -40,7 +41,7 @@ const NAV = [
 
 // md: the page's Markdown twin (served at that path, and to Accept: text/markdown, see deploy/Caddyfile).
 // ogType "article" adds the article:* tags (published must be YYYY-MM-DD). og: a 1200x630 image unless ogSize says otherwise.
-function shell({ title, desc, path, body, cur, og = "/og-image.png", ogSize = [1200, 630], ogType = "website", published = "", md = "/index.md", jsonld = "", robots = "", bodyClass = "" }) {
+function shell({ title, desc, path, body, cur, og = SITE_IMAGE, ogSize = [1200, 630], ogType = "website", published = "", md = "/index.md", jsonld = "", robots = "", bodyClass = "" }) {
   const links = (cls) => NAV.map(([t, h]) => `<a href="${h}"${cur === h ? ' aria-current="page"' : ""}>${t}</a>`).join("");
   return `<!doctype html>
 <html lang="en">
@@ -106,7 +107,7 @@ const out = (file, html) => { mkdirSync(file.includes("/") ? file.slice(0, file.
 
 /* ---------------- Home ---------------- */
 const picture = (name, w, alt, sizes, extra = "") =>
-  `<img src="/img/${name}-${w[0]}.webp" srcset="${w.map((x) => `/img/${name}-${x}.webp ${x}w`).join(", ")}" sizes="${sizes}" alt="${alt}" ${extra} />`;
+  `<img src="/img/${name}-${w[0]}.webp?v=0517" srcset="${w.map((x) => `/img/${name}-${x}.webp?v=0517 ${x}w`).join(", ")}" sizes="${sizes}" alt="${alt}" ${extra} />`;
 
 const catOrder = [...new Set(clis.map((c) => c.cat))];
 const cliItems = clis.map((c) => {
@@ -160,7 +161,7 @@ const dailyPosts = !existsSync("content/daily") ? [] : readdirSync("content/dail
 }).filter(Boolean);
 const posts = [
   ...dailyPosts,
-  { slug: "spacecorps-2027", tag: "Game", d: "Three companies, 16 sectors, clans, crafting and 30-day seasons. Free on macOS, Windows and Linux.", t: "SpaceCorps 2027 is out: a free space MMO built on our own engine" },
+  { slug: "spacecorps-2027", image: "spacecorps-2027-poster.jpg?v=0517", tag: "Game", d: "Three companies, 16 sectors, clans, crafting and 30-day seasons. Free on macOS, Windows and Linux.", t: "SpaceCorps 2027 is out: a free space MMO built on our own engine" },
   { slug: "space3d-engine", tag: "Engine", d: "A million instances at ~1,780 fps, async that never blocks a frame, and a headless harness agents can drive.", t: "Space3d: a Rust 3D engine built for AI agents" },
   { slug: "obop", tag: "Product", d: "An open-source business platform built for people and AI agents.", t: "obop: one business, one platform" },
   { slug: "getelec-spaceemit", tag: "Case study", d: "Custom Rust physics software for a client: 17 µs per point instead of 650 ms, with matching results.", t: "47,000× faster electron emission: spaceemit vs GETELEC" },
@@ -177,7 +178,7 @@ const home = `
       <section class="hero space" aria-labelledby="hero-h">
         <div class="hero-panel">
           <div class="hero-bg"></div><div class="hero-grid"></div><canvas id="stars" aria-hidden="true"></canvas>
-          <div class="hero-ship" aria-hidden="true"><img src="/img/hero-ship-1190.webp" srcset="/img/hero-ship-640.webp 640w, /img/hero-ship-1190.webp 1190w" sizes="(max-width:900px) 100vw, 62vw" width="1190" height="800" alt="" fetchpriority="high" decoding="async" /></div>
+          <div class="hero-ship" aria-hidden="true"><img src="/img/hero-ship-1190.webp?v=0517" srcset="/img/hero-ship-640.webp?v=0517 640w, /img/hero-ship-1190.webp?v=0517 1190w" sizes="(max-width:900px) 100vw, 62vw" width="1190" height="800" alt="" fetchpriority="high" decoding="async" /></div>
           <div class="hero-copy">
             <p class="eyebrow"><span class="dot"></span>SpaceCorps Technology AB &middot; Sweden</p>
             <h1 id="hero-h">Space games, engines and tools. <span class="grad">Built in Rust.</span></h1>
@@ -197,7 +198,7 @@ const home = `
         ${SECTION("01", "products", "Products", "One studio. Four things you can use today.", "Each card says plainly where the product stands.")}
         <div class="bento">
           <article class="card hud span-7 flagship">
-            <div class="shot">${picture("combat", [800, 1600], "A SpaceCorps 2027 fleet battle: ships trading fire against aliens in deep space", "(max-width:980px) 100vw, 700px", 'width="1600" height="900" loading="lazy" decoding="async"')}</div>
+            <div class="shot">${picture("combat", [800, 1600], "A Wraith trading fire with a Bulwark in sector T-3 of SpaceCorps 2027", "(max-width:980px) 100vw, 700px", 'width="1600" height="900" loading="lazy" decoding="async"')}</div>
             <div class="card-body">
               <div class="card-top"><span class="tag live"><span class="dot"></span>Live</span><span class="tag">Game</span><span class="meta">v${stats.game.latest.replace(/^v/, "")} &middot; ${fmtDate(stats.game.latestDate)}</span></div>
               <h3><a href="https://play.spacecorps.tech/">SpaceCorps 2027</a></h3>
@@ -216,7 +217,7 @@ const home = `
 <span class="p">$</span> space3d run</pre>
               <div class="links"><a href="${ENGINE}/">Space3d Rust game engine</a><a href="${ENGINE}/blog/">Space3d engine blog</a><a href="${GH}/Space3d">Source</a><a href="/blog/space3d-engine.html">How it works</a></div>
             </div>
-            <div class="shot wide">${picture("station", [800, 1600], "A space station in SpaceCorps 2027, rendered by Space3d", "(max-width:980px) 100vw, 500px", 'width="1600" height="900" loading="lazy" decoding="async"')}</div>
+            <div class="shot wide">${picture("station", [800, 1600], "Mission Control in SpaceCorps 2027, rendered by Space3d", "(max-width:980px) 100vw, 500px", 'width="1600" height="900" loading="lazy" decoding="async"')}</div>
           </article>
           <article class="card hud span-4">
             <div class="card-body">
@@ -229,7 +230,7 @@ const home = `
             </div>
           </article>
           <article class="card hud span-4">
-            <div class="shot">${picture("molecular", [640, 1200], "Illustration of electron field emission from a nanotip between anode and cathode", "(max-width:980px) 100vw, 400px", 'width="1080" height="1080" loading="lazy" decoding="async"').replace("<img", '<img style="object-position:50% 38%"')}</div>
+            <div class="shot">${picture("molecular", [640, 1200], "A copper crystal in molviewer, with live energy and temperature readings from spacemd", "(max-width:980px) 100vw, 400px", 'width="1200" height="675" loading="lazy" decoding="async"')}</div>
             <div class="card-body">
               <div class="card-top"><span class="tag">Simulation</span><span class="tag">Client work</span></div>
               <h3><a href="/blog/getelec-spaceemit.html">Space3d-Molecular</a></h3>
@@ -342,7 +343,7 @@ const ORG = {
   "@type": "Organization", "@id": ORG_ID,
   name: "SpaceCorps Technology AB", alternateName: "SpaceCorps", legalName: "SpaceCorps Technology AB",
   url: `${SITE}/`, logo: { "@type": "ImageObject", url: `${SITE}/apple-touch-icon.png`, width: 180, height: 180 },
-  image: `${SITE}/og-image.png`,
+  image: `${SITE}${SITE_IMAGE}`,
   description: "Swedish software company building the SpaceCorps 2027 space MMO, the Space3d game engine in Rust, the obop open-source business platform and open-source Rust command-line tools.",
   email: "hello@spacecorpstechnology.com",
   address: { "@type": "PostalAddress", streetAddress: "Mandelgatan 6", postalCode: "194 37", addressLocality: "Upplands Väsby", addressCountry: "SE" },
@@ -644,7 +645,7 @@ for (const pg of pages) {
 
 /* ---------------- Sitemap, feed, blog llms.txt ---------------- */
 // The home page changes with the newest post and the daily strip, not only when its own text does.
-const HOME_UPDATED = "2026-12-14";
+const HOME_UPDATED = "2026-12-21";
 const homeUpdated = [HOME_UPDATED, newestPost, ...dailyItems.map((d) => d.date)].filter(Boolean).sort().at(-1);
 const indexed = [{ path: "/", updated: homeUpdated }, ...pages.filter((pg) => !pg.noindex)];
 out("public/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>

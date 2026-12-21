@@ -6,7 +6,7 @@
     <description>Notes from the build: the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software.</description>
     <language>en</language>
     <atom:link href="https://spacecorps.tech/blog/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Sun, 20 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 08:00:00 GMT</lastBuildDate>
     <item>
       <title>Tic CLI: Swedish Company Lookup from the Terminal</title>
       <link>https://spacecorps.tech/blog/tic-cli-swedish-company-lookup-beneficial-owners-rust-ai-agents.html</link>

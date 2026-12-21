@@ -3,7 +3,7 @@ title: "SpaceCorps 2027 is out: a free space MMO | SpaceCorps Blog"
 description: "SpaceCorps 2027 is a free-to-play space MMO for macOS, Windows and Linux, built on the Space3d engine: three companies, 16 sectors, clans, crafting and 30-day seasons."
 canonical: "https://spacecorps.tech/blog/spacecorps-2027.html"
 date: "2026-10-16"
-updated: "2026-12-14"
+updated: "2026-12-21"
 ---
 
 # SpaceCorps 2027 is out: a free space MMO built on our own engine
@@ -24,13 +24,13 @@ Fly for one of three companies, hunt aliens, fight rival pilots across 16 sector
 -   **Team up:** clans with ranks, a shared bank, alliances and wars; company squads patrol the home sectors.
 -   **Seasons:** 30 days each, opening with three days of peace. At the wipe your active ship and everything fitted on it carry over.
 
-![A fight in sector T-3](https://spacecorps.tech/blog/media/sc-combat.jpg)
+![A Wraith fighting a Bulwark in sector T-3](https://spacecorps.tech/blog/media/sc-combat.jpg?v=0517)
 
-![A home station](https://spacecorps.tech/blog/media/sc-station.jpg)
+![The Wraith approaches the landing pads of Mission Control in sector M-1.](https://spacecorps.tech/blog/media/sc-station.jpg?v=0517)
 
-![The hangar with a fitted Wraith](https://spacecorps.tech/blog/media/sc-hangar.jpg)
+![The hangar with a fitted Wraith](https://spacecorps.tech/blog/media/sc-hangar.jpg?v=0517)
 
-![The galaxy map](https://spacecorps.tech/blog/media/sc-galaxy.jpg)
+![The galaxy map](https://spacecorps.tech/blog/media/sc-galaxy.jpg?v=0517)
 
 ## Built on Space3d
 
