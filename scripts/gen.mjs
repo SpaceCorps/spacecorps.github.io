@@ -198,7 +198,14 @@ const home = `
         ${SECTION("01", "products", "Products", "One studio. Four things you can use today.", "Each card says plainly where the product stands.")}
         <div class="bento">
           <article class="card hud span-7 flagship">
-            <div class="shot">${picture("combat", [800, 1600], "A Wraith trading fire with a Bulwark in sector T-3 of SpaceCorps 2027", "(max-width:980px) 100vw, 700px", 'width="1600" height="900" loading="lazy" decoding="async"')}</div>
+            <a class="trailer" href="https://www.youtube.com/watch?v=Mbr-jYsxyNI" target="_blank" rel="noopener noreferrer">
+              <img src="/img/2026-12-14-trailer.webp" srcset="/img/2026-12-14-trailer-thumb.webp 640w, /img/2026-12-14-trailer.webp 1280w" sizes="(max-width: 980px) 100vw, 700px" width="1280" height="720" loading="lazy" decoding="async" alt="SpaceCorps 2027">
+              <span class="trailer-cta">
+                <svg aria-hidden="true" width="30" height="22" viewBox="0 0 30 22"><rect y="1" width="30" height="20" rx="6" fill="#f03"/><path d="M12 6.5 20 11l-8 4.5Z" fill="#fff"/></svg>
+                <span>Watch trailer</span>
+                <time datetime="PT1M42S">1:42</time>
+              </span>
+            </a>
             <div class="card-body">
               <div class="card-top"><span class="tag live"><span class="dot"></span>Live</span><span class="tag">Game</span><span class="meta">v${stats.game.latest.replace(/^v/, "")} &middot; ${fmtDate(stats.game.latestDate)}</span></div>
               <h3><a href="https://play.spacecorps.tech/">SpaceCorps 2027</a></h3>

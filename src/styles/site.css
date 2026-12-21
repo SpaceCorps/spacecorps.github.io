@@ -152,7 +152,14 @@ code,kbd,.mono{font-family:var(--font-mono)}
 .card:hover .shot img{transform:scale(1.035)}
 .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,var(--card) 100%)}
 .shot.tall{aspect-ratio:auto;flex:1;min-height:260px}
-.flagship .shot{aspect-ratio:16/8}
+/* Above the full-card link on the product heading. */
+.trailer{display:block;position:relative;z-index:3;overflow:hidden;text-decoration:none;background:#100a18;}
+.trailer img{display:block;width:100%;height:auto;}
+.trailer-cta{position:absolute;top:37%;left:55%;transform:translate(-50%, -50%);display:flex;align-items:center;gap:.65em;color:white;background:rgb(10 9 15 / 90%);padding:.8em 1.15em;border:1px solid rgb(255 255 255 / 40%);border-radius:999px;box-shadow:0 4px 20px #0006;font-size:clamp(13px, 1.5vw, 18px);font-weight:600;line-height:1.2;white-space:nowrap;}
+.trailer-cta time{font-size:.85em;font-weight:500;border-left:1px solid #ffffff50;padding-left:.8em;}
+.trailer:is(:hover,:focus-visible) .trailer-cta{background:white;color:#141216;}
+.trailer:is(:hover,:focus-visible) time{border-color:#0004;}
+.trailer:focus-visible{outline-offset:-4px}
 .shot.wide{aspect-ratio:16/7;margin-top:auto}
 .shot-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 clamp(20px,2.4vw,30px) 4px}
 .shot-strip img{aspect-ratio:16/10;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
