@@ -9,6 +9,18 @@ updated: "2026-12-21"
 
 Games, engines and the Rust that holds them together.
 
+-   CLI21 Dec 2026
+    
+    ## [Twitter CLI: Search and Scrape X Tweets in Rust](https://spacecorps.tech/blog/twitter-cli-search-scrape-tweets-profiles-threads-rust.html)
+    
+    A native Rust CLI that searches and scrapes Twitter/X tweets, profiles and threads through Apify, with YAML or JSON output and exit codes built for AI agents.
+    
+-   CLI21 Dec 2026
+    
+    ## [HeyReach CLI: LinkedIn Outreach from the Terminal](https://spacecorps.tech/blog/heyreach-cli-linkedin-outreach-campaigns-leads-rust.html)
+    
+    A native Rust CLI for the HeyReach LinkedIn outreach API: campaigns, lead lists, senders, conversations, stats and webhooks, with JSON output for AI agents.
+    
 -   CLI20 Dec 2026
     
     ## [Tic CLI: Swedish Company Lookup from the Terminal](https://spacecorps.tech/blog/tic-cli-swedish-company-lookup-beneficial-owners-rust-ai-agents.html)
@@ -68,18 +80,6 @@ Games, engines and the Rust that holds them together.
     ## [Storage CLI: Share a Folder as an Azure SAS Link](https://spacecorps.tech/blog/storage-cli-azure-blob-sas-link-share-folder-rust.html)
     
     A native Rust CLI that zips a folder, uploads it to Azure Blob Storage and prints a time-limited, read-only SAS URL in one command, with an agent-ready JSON mode.
-    
--   How-to15 Dec 2026
-    
-    ## [Web Research from the Shell with exa and firecrawl](https://spacecorps.tech/blog/web-research-cli-exa-search-firecrawl-scrape-ai-agents.html)
-    
-    A terminal research workflow for people and AI agents: search and answer with the exa CLI, then scrape, map and crawl pages with the firecrawl CLI, both in Rust.
-    
--   Release notes15 Dec 2026
-    
-    ## [Sliplane CLI Changelog: v1.0.0 to v1.4.0](https://spacecorps.tech/blog/sliplane-cli-changelog-v1-0-to-v1-4-autoscaling-ssh.html)
-    
-    Version-by-version Sliplane CLI changelog: 65 to 78 API operations, presets, SSH tunnels, read-only SQL, autoscaling and what each release says is unverified.
     
 
 [1](https://spacecorps.tech/blog/)[2](https://spacecorps.tech/blog/page/2/)[3](https://spacecorps.tech/blog/page/3/)[4](https://spacecorps.tech/blog/page/4/)[Older posts →](https://spacecorps.tech/blog/page/2/)

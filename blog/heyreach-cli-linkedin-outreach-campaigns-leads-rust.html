@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HeyReach CLI: LinkedIn Outreach from the Terminal</title>
+    <meta name="description" content="A native Rust CLI for the HeyReach LinkedIn outreach API: campaigns, lead lists, senders, conversations, stats and webhooks, with JSON output for AI agents." />
+    <link rel="canonical" href="https://spacecorps.tech/blog/heyreach-cli-linkedin-outreach-campaigns-leads-rust.html" />
+    <meta name="theme-color" content="#04070a" />
+    <meta property="og:site_name" content="SpaceCorps" />
+    <meta property="og:title" content="HeyReach CLI: LinkedIn Outreach from the Terminal" />
+    <meta property="og:description" content="A native Rust CLI for the HeyReach LinkedIn outreach API: campaigns, lead lists, senders, conversations, stats and webhooks, with JSON output for AI agents." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://spacecorps.tech/blog/heyreach-cli-linkedin-outreach-campaigns-leads-rust.html" />
+    <meta property="og:image" content="https://spacecorps.tech/blog/media/2026-12-21-heyreach-cli.webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="article:published_time" content="2026-12-21" />
+    <meta property="article:author" content="SpaceCorps" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="HeyReach CLI: LinkedIn Outreach from the Terminal" />
+    <meta name="twitter:description" content="A native Rust CLI for the HeyReach LinkedIn outreach API: campaigns, lead lists, senders, conversations, stats and webhooks, with JSON output for AI agents." />
+    <meta name="twitter:image" content="https://spacecorps.tech/blog/media/2026-12-21-heyreach-cli.webp" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="text/markdown" href="/blog/heyreach-cli-linkedin-outreach-campaigns-leads-rust.md" />
+    <link rel="alternate" type="application/rss+xml" title="SpaceCorps Blog" href="/blog/feed.xml" />
+    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>try{var t=localStorage.getItem("sc-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}</script>
+    <script type="module" src="/src/main.js"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://spacecorps.tech/#org","name":"SpaceCorps Technology AB","alternateName":"SpaceCorps","legalName":"SpaceCorps Technology AB","url":"https://spacecorps.tech/","logo":{"@type":"ImageObject","url":"https://spacecorps.tech/apple-touch-icon.png","width":180,"height":180},"image":"https://spacecorps.tech/og-image.png?v=0517","description":"Swedish software company building the SpaceCorps 2027 space MMO, the Space3d game engine in Rust, the obop open-source business platform and open-source Rust command-line tools.","email":"hello@spacecorpstechnology.com","address":{"@type":"PostalAddress","streetAddress":"Mandelgatan 6","postalCode":"194 37","addressLocality":"Upplands Väsby","addressCountry":"SE"},"vatID":"SE559608617201","identifier":{"@type":"PropertyValue","propertyID":"Swedish organisation number","value":"559608-6172"},"contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"hello@spacecorpstechnology.com","url":"https://spacecorps.tech/contact.html","availableLanguage":["English","Swedish"]},{"@type":"ContactPoint","contactType":"security","email":"security@spacecorpstechnology.com","url":"https://spacecorps.tech/.well-known/security.txt"}],"knowsAbout":["Space MMO games","Game engines","Rust programming","Command-line tools","Business software","Electron emission simulation"],"sameAs":["https://github.com/SpaceCorps","https://discord.gg/VjW67tkrTb","https://play.spacecorps.tech/","https://space3d.dev/","https://obop.dev/"]},{"@type":"BlogPosting","@id":"https://spacecorps.tech/blog/heyreach-cli-linkedin-outreach-campaigns-leads-rust.html#post","url":"https://spacecorps.tech/blog/heyreach-cli-linkedin-outreach-campaigns-leads-rust.html","headline":"HeyReach CLI: LinkedIn Outreach from the Terminal","description":"A native Rust CLI for the HeyReach LinkedIn outreach API: campaigns, lead lists, senders, conversations, stats and webhooks, with JSON output for AI agents.","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","keywords":"HeyReach CLI, LinkedIn outreach automation, HeyReach API, campaign management CLI, lead list import, LinkedIn lead generation, Rust CLI, AI agent outreach, SpaceCorps","image":"https://spacecorps.tech/blog/media/2026-12-21-heyreach-cli.webp","author":{"@id":"https://spacecorps.tech/#org"},"publisher":{"@id":"https://spacecorps.tech/#org"},"mainEntityOfPage":"https://spacecorps.tech/blog/heyreach-cli-linkedin-outreach-campaigns-leads-rust.html","isPartOf":{"@id":"https://spacecorps.tech/blog/#blog"},"articleSection":"CLI"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://spacecorps.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://spacecorps.tech/blog/"},{"@type":"ListItem","position":3,"name":"HeyReach CLI: LinkedIn Outreach from the Terminal","item":"https://spacecorps.tech/blog/heyreach-cli-linkedin-outreach-campaigns-leads-rust.html"}]}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav"><div class="wrap">
+      <a class="brand" href="/" aria-label="SpaceCorps home"><svg viewBox="18 18 204 204" aria-hidden="true"><defs><mask id="sc-mark" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240"><rect width="240" height="240" fill="#fff"/><path transform="translate(134 106) rotate(45) scale(1.3)" d="M0,-31.75 A48 48 0 0 1 12,0 L12,4 L24,16 L24,28 L12,22 L-12,22 L-24,28 L-24,16 L-12,4 L-12,0 A48 48 0 0 1 0,-31.75 Z M-7,27 L7,27 L0,42 Z" fill="#000"/><circle transform="translate(134 106) rotate(45) scale(1.3)" cx="0" cy="-8" r="6.5" fill="#fff"/><circle cx="81.7" cy="158.3" r="5" fill="#000"/><circle cx="80" cy="96" r="10" fill="#000"/></mask></defs><circle cx="124" cy="116" r="82" fill="currentColor" mask="url(#sc-mark)"/><circle cx="62.0" cy="178.0" r="5" fill="currentColor"/><circle cx="49.3" cy="190.7" r="5" fill="currentColor"/></svg><span>Space<b>Corps</b></span></a>
+      <nav class="nav-links" aria-label="Main"><a href="/#products">Products</a><a href="/#open-source">Open source</a><a href="/#design-system">Design system</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+      <a class="btn sm cta-sm" href="https://play.spacecorps.tech/">Play free</a>
+      <button class="icon-btn theme-btn" type="button" aria-label="Toggle dark mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <details class="menu"><summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="panel" aria-label="Main (mobile)"><a href="/#products">Products</a><a href="/#open-source">Open source</a><a href="/#design-system">Design system</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://play.spacecorps.tech/">Play SpaceCorps 2027</a></nav></details>
+    </div></header>
+    <main id="main">
+      <article class="post"><a href="/blog/" class="back">&larr; SpaceCorps Blog</a><h1>HeyReach CLI: LinkedIn Outreach from the Terminal</h1><p class="meta">SpaceCorps · <time datetime="2026-12-21">21 December 2026</time> · CLI</p>
+<figure class="figure"><img src="media/2026-12-21-heyreach-cli.webp" width="1200" height="630" alt="A card for Heyreach-Cli: a native Rust CLI and agent interface for the HeyReach LinkedIn outreach API covering campaigns, lead lists, senders, conversations, stats and webhooks, MIT licensed" fetchpriority="high" /><figcaption>A card for Heyreach-Cli: a native Rust CLI and agent interface for the HeyReach LinkedIn outreach API covering campaigns, lead lists, senders, conversations, stats and webhooks, MIT licensed</figcaption></figure>
+<p>The HeyReach CLI manages LinkedIn outreach campaigns, lead lists, sender accounts, conversations, stats and webhooks from a terminal or an AI agent. It is a native Rust binary named <code>heyreach</code> and a client for the public API of <a href="https://heyreach.io">HeyReach</a>, the LinkedIn outreach platform, according to the <a href="https://github.com/SpaceCorps/Heyreach-Cli/blob/main/README.md">README</a>. The first stable release is <a href="https://github.com/SpaceCorps/Heyreach-Cli/releases/tag/v1.0.0">v1.0.0</a> from 24 September 2026, and the code is at <a href="https://github.com/SpaceCorps/Heyreach-Cli">SpaceCorps/Heyreach-Cli</a> under the MIT licence.</p>
+<p><img src="media/heyreach-cli-linkedin-outreach-campaigns-leads-rust-2.webp" alt="The project card for the HeyReach CLI from the repository&#39;s docs folder"></p>
+<p>The picture is the <code>og-image.png</code> from the repository&#39;s <code>docs</code> folder, the card of the <a href="https://spacecorps.github.io/Heyreach-Cli/">project site</a>. It is the project&#39;s own image, not a screenshot of a campaign.</p>
+<h2>What can the HeyReach CLI do?</h2>
+<p>The README lists the API surface it covers: campaigns, lead lists, leads, sender accounts, conversations, stats, webhooks and tags. In commands:</p>
+<ul>
+<li><code>heyreach campaigns</code> lists, gets, pauses and resumes campaigns, adds leads in bulk and stops a single lead.</li>
+<li><code>heyreach lists</code> and <code>heyreach leads</code> create lead lists (user or company), add or remove leads by LinkedIn URL, look a lead up and update its status.</li>
+<li><code>heyreach senders</code> shows connected LinkedIn sender accounts and their network connections.</li>
+<li><code>heyreach conversations</code> queries conversations and sends a message to a lead.</li>
+<li><code>heyreach stats get</code> returns outreach analytics for a date range, campaign or sender.</li>
+<li><code>heyreach webhooks</code> and <code>heyreach tags</code> manage webhook subscribers and workspace tags.</li>
+</ul>
+<p>The <a href="https://spacecorps.github.io/Heyreach-Cli/llms.txt">agent guide</a> also says what it is not: it is not a graphical sequence builder, which stays in the HeyReach web app, and it does not talk to other outreach or email tools.</p>
+<p>HeyReach&#39;s own product demo shows the platform the CLI controls:</p>
+<figure class="figure">
+<iframe src="https://www.youtube-nocookie.com/embed/3o3gecljGlE" title="10x Your LinkedIn Outbound With HeyReach, demo video, by HeyReach" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<figcaption>10x Your LinkedIn Outbound With HeyReach, by HeyReach. A third-party video about the platform, not part of this project.</figcaption>
+</figure><h2>How do I install it?</h2>
+<p>With a Rust toolchain, the README gives one command:</p>
+<pre><code class="language-bash">cargo install --git https://github.com/SpaceCorps/Heyreach-Cli --locked
+</code></pre>
+<p>Pre-built archives are on the <a href="https://github.com/SpaceCorps/Heyreach-Cli/releases/latest">releases page</a> for Apple Silicon and Intel macOS, x86_64 and ARM64 Linux (static musl) and x64 Windows. The README says the binary has no runtime dependencies and cold-starts in 1 to 3 ms. That figure is the README&#39;s own; this post did not measure it.</p>
+<h2>How does authentication work?</h2>
+<p>You need a HeyReach account and an API key. The <a href="https://spacecorps.github.io/Heyreach-Cli/auth.md">authentication guide</a> says the CLI sends it in the <code>X-API-KEY</code> header, and the README shows the main ways to supply it:</p>
+<pre><code class="language-bash"># Interactive login: opens the HeyReach API settings, prompts for the key, saves it to the OS keystore
+heyreach login
+
+# Headless login for CI, key read from stdin
+echo &quot;$HEYREACH_API_KEY&quot; | heyreach login ci --api-key-stdin
+
+# Or use the environment, then check the key
+export HEYREACH_API_KEY=&quot;your-api-key&quot;
+heyreach auth check
+</code></pre>
+<p>The login validates the key with <code>GET /auth/CheckApiKey</code> and stores it in the macOS Keychain, Windows DPAPI or the Linux Secret Service under the account name <code>default</code>. <code>-a, --account &lt;name&gt;</code> picks a stored account, which the README presents as protection for agencies running several clients, and <code>heyreach accounts list --check</code> verifies every stored key. Plaintext storage is a fallback only when you set <code>HEYREACH_ALLOW_PLAINTEXT_STORE=1</code>.</p>
+<h2>How do I run campaigns and import leads?</h2>
+<p>These are the README&#39;s own examples:</p>
+<pre><code class="language-bash">heyreach campaigns list --status active
+heyreach campaigns pause 12345
+heyreach campaigns resume 12345
+cat leads.json | heyreach campaigns add-leads 12345
+heyreach lists create --name &quot;Q1 Prospects&quot; --type user
+heyreach lists add-lead 12345 --linkedin-url &quot;https://linkedin.com/in/target&quot;
+heyreach leads get --linkedin-url &quot;https://linkedin.com/in/target&quot;
+</code></pre>
+<p>Output is YAML by default and <code>--json</code> gives JSON for <a href="https://jqlang.github.io/jq/">jq</a> or an agent loop. List commands take <code>--limit</code> and <code>--offset</code>. The README gives the HeyReach rate limit as 300 requests per minute, and the CLI reports it as a <code>rate_limited</code> error. Note that <code>conversations send</code> and <code>add-leads</code> act on real prospects, so test with a small list first.</p>
+<p><img src="media/heyreach-cli-linkedin-outreach-campaigns-leads-rust-3.webp" alt="A diagram of how a heyreach command reaches your campaigns through the CLI and the HeyReach API, drawn for this article"></p>
+<p>This is a diagram of the README&#39;s description, not a screenshot. Every command group follows the same path.</p>
+<h2>How does it work with AI agents?</h2>
+<p>The README describes native discovery for agents: <code>heyreach agent-readme [--json]</code> prints an embedded manual, and the site publishes <a href="https://spacecorps.github.io/Heyreach-Cli/llms.txt">llms.txt</a>, <a href="https://spacecorps.github.io/Heyreach-Cli/llms-full.txt">llms-full.txt</a>, an <a href="https://spacecorps.github.io/Heyreach-Cli/.well-known/agent-card.json">A2A agent card</a> and an AgentSkills manifest. Errors go to <code>stderr</code> as an envelope with <code>error</code>, <code>code</code>, <code>detail</code> and <code>remediation</code>, and the exit code is stable:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Exit code</th>
+<th align="left">Code</th>
+<th align="left">Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">0</td>
+<td align="left">ok</td>
+<td align="left">Success</td>
+</tr>
+<tr>
+<td align="left">1</td>
+<td align="left">error</td>
+<td align="left">General error</td>
+</tr>
+<tr>
+<td align="left">2</td>
+<td align="left">network</td>
+<td align="left">Connection failure or upstream 5xx</td>
+</tr>
+<tr>
+<td align="left">3</td>
+<td align="left">auth_required</td>
+<td align="left">Invalid or missing key</td>
+</tr>
+<tr>
+<td align="left">4</td>
+<td align="left">not_found</td>
+<td align="left">ID not found</td>
+</tr>
+<tr>
+<td align="left">5</td>
+<td align="left">rate_limited</td>
+<td align="left">HeyReach limit reached</td>
+</tr>
+<tr>
+<td align="left">6</td>
+<td align="left">invalid_input</td>
+<td align="left">Malformed JSON or argument</td>
+</tr>
+<tr>
+<td align="left">7</td>
+<td align="left">no_account</td>
+<td align="left">No account chosen when several exist</td>
+</tr>
+</tbody></table>
+<p>Contributor notes are in <a href="https://github.com/SpaceCorps/Heyreach-Cli/blob/main/AGENTS.md">AGENTS.md</a>. The same conventions run through the <a href="/blog/gmail-cli-rust-search-drafts-ai-agents.html">Gmail CLI</a> and the <a href="/blog/ai-agent-job-search-cli-open-apply.html">Open Apply job-search CLI</a>, so an agent that knows one knows the others.</p>
+<h2>What does it cost, and where are the limits?</h2>
+<p>The CLI is free under the MIT licence. The <a href="https://spacecorps.github.io/Heyreach-Cli/pricing.md">pricing page</a> says the platform is a separate subscription managed by HeyReach: a free trial exists, plans are monthly or annual, and API access is included with supported tiers. It gives no prices, so see <a href="https://heyreach.io">heyreach.io</a> and the <a href="https://docs.heyreach.io">API documentation</a>. LinkedIn has its own rules for automation, so read the <a href="https://www.linkedin.com/legal/user-agreement">LinkedIn User Agreement</a> too. The project is a Rust port of an earlier C# prototype, <a href="https://github.com/nielsbosma/Heyreach.Console">Heyreach.Console</a> by Niels Bosma.</p>
+<h2>Questions people ask</h2>
+<h3>Do I need a HeyReach account?</h3>
+<p>Yes. The CLI is only a client for the HeyReach API, and a key comes from your HeyReach account.</p>
+<h3>Can it build outreach sequences?</h3>
+<p>No. The agent guide points sequence design to the HeyReach web app. The CLI manages campaigns, leads, messages, stats and webhooks.</p>
+<h3>Can it send messages?</h3>
+<p>Yes. <code>heyreach conversations send</code> takes <code>--lead</code>, <code>--message</code> and <code>--sender-id</code>. Treat it as a live action.</p>
+<h2>Try it</h2>
+<p>Read the <a href="https://github.com/SpaceCorps/Heyreach-Cli">repository</a>, start from the <a href="https://spacecorps.github.io/Heyreach-Cli/">project site</a>, and run <code>heyreach agent-readme</code> after installing. More from SpaceCorps: the <a href="https://play.spacecorps.tech/blog/">game blog</a>, the <a href="https://space3d.dev/blog/">engine blog</a> and the other <a href="https://spacecorps.tech/#open-source">command-line tools</a>.</p>
+
+      <aside class="related"><h2>More from the blog</h2><ul><li><a href="/blog/samsung-artmode-cli-rust-control-frame-tv-art-mode.html">Samsung Art Mode CLI: Control The Frame TV in Rust</a></li><li><a href="/blog/notify-cli-rust-slack-webhook-gmail-desktop-alerts.html">Notify CLI: Slack, Gmail and Desktop Alerts in Rust</a></li><li><a href="/blog/youtube-cli-search-scrape-youtube-subtitles-rust.html">Youtube CLI: Search and Scrape YouTube in Rust</a></li><li><a href="/blog/storage-cli-azure-blob-sas-link-share-folder-rust.html">Storage CLI: Share a Folder as an Azure SAS Link</a></li></ul></aside>
+      <nav class="post-nav" aria-label="Newer and older posts"><a href="/blog/tic-cli-swedish-company-lookup-beneficial-owners-rust-ai-agents.html" rel="prev"><small>Older</small>Tic CLI: Swedish Company Lookup from the Terminal</a><a href="/blog/twitter-cli-search-scrape-tweets-profiles-threads-rust.html" rel="next"><small>Newer</small>Twitter CLI: Search and Scrape X Tweets in Rust</a></nav>
+      </article>
+    </main>
+    <footer class="site"><div class="wrap">
+      <nav class="foot-sites" aria-label="SpaceCorps sites"><div><p class="fh">The game</p><ul><li><a href="https://play.spacecorps.tech/">SpaceCorps 2027: free space MMO</a></li><li><a href="https://play.spacecorps.tech/blog/">SpaceCorps 2027 game blog</a></li><li><a href="https://play.spacecorps.tech/wiki.html">SpaceCorps 2027 wiki</a></li></ul></div><div><p class="fh">The engine</p><ul><li><a href="https://space3d.dev/">Space3d: Rust game engine</a></li><li><a href="https://space3d.dev/blog/">Space3d engine blog</a></li></ul></div><div><p class="fh">The business platform</p><ul><li><a href="https://obop.dev/">obop: AI-first business platform</a></li><li><a href="https://obop.dev/blog/">obop blog</a></li><li><a href="https://obop.dev/docs/">obop documentation</a></li></ul></div></nav>
+      <div class="foot">
+        <div class="about"><a class="brand" href="/" aria-label="SpaceCorps home"><svg viewBox="18 18 204 204" aria-hidden="true"><defs><mask id="sc-mark" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240"><rect width="240" height="240" fill="#fff"/><path transform="translate(134 106) rotate(45) scale(1.3)" d="M0,-31.75 A48 48 0 0 1 12,0 L12,4 L24,16 L24,28 L12,22 L-12,22 L-24,28 L-24,16 L-12,4 L-12,0 A48 48 0 0 1 0,-31.75 Z M-7,27 L7,27 L0,42 Z" fill="#000"/><circle transform="translate(134 106) rotate(45) scale(1.3)" cx="0" cy="-8" r="6.5" fill="#fff"/><circle cx="81.7" cy="158.3" r="5" fill="#000"/><circle cx="80" cy="96" r="10" fill="#000"/></mask></defs><circle cx="124" cy="116" r="82" fill="currentColor" mask="url(#sc-mark)"/><circle cx="62.0" cy="178.0" r="5" fill="currentColor"/><circle cx="49.3" cy="190.7" r="5" fill="currentColor"/></svg><span>Space<b>Corps</b></span></a><p>SpaceCorps Technology AB. A small Swedish studio building games, a game engine, business software and developer tools in Rust.</p></div>
+        <div><p class="fh">Build</p><ul><li><a href="/#open-source">Rust CLI tools</a></li><li><a href="https://storybook.spacecorps.tech">Design system</a></li><li><a href="/developers.html">Developers and API</a></li><li><a href="https://github.com/SpaceCorps">GitHub</a></li><li><a href="/blog/">SpaceCorps company blog</a></li><li><a href="https://github.com/SpaceCorps/swindle-releases/releases">Swindle releases</a></li></ul></div>
+        <div><p class="fh">Company</p><ul><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul></div>
+        <div><p class="fh">Reach us</p><ul><li><a href="mailto:hello@spacecorpstechnology.com">hello@spacecorpstechnology.com</a></li><li><a href="mailto:security@spacecorpstechnology.com">security@spacecorpstechnology.com</a></li><li><a href="https://discord.gg/VjW67tkrTb">Discord</a></li></ul></div>
+      </div>
+      <div class="legal"><span>&copy; 2026 SpaceCorps Technology AB, Sweden</span><span>No cookies. No trackers. No third-party requests.</span></div>
+    </div></footer>
+  </body>
+</html>

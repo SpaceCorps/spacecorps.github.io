@@ -795,6 +795,34 @@
    "tag": "CLI",
    "angle": "Tic CLI: Swedish company, beneficial-owner, debtor, vehicle and bankruptcy lookups from the terminal and for AI agents, via the TIC API",
    "card": "A native Rust CLI and agent interface for the TIC API: Swedish company, person, vehicle and bankruptcy lookup, with --json output and stable exit codes. MIT."
+  },
+  {
+   "id": "twitter-cli",
+   "repo": "Twitter-Cli",
+   "tag": "CLI",
+   "angle": "Twitter CLI: search and scrape Twitter/X tweets, profiles and threads from the terminal and for AI agents, via Apify",
+   "card": "A native Rust CLI and agent interface for searching and scraping Twitter/X tweets, profiles and threads via Apify, with --json output and stable exit codes. MIT."
+  },
+  {
+   "id": "heyreach-cli",
+   "repo": "Heyreach-Cli",
+   "tag": "CLI",
+   "angle": "HeyReach CLI: manage LinkedIn outreach campaigns, lead lists and webhooks from the terminal and for AI agents",
+   "card": "A native Rust CLI and agent interface for the HeyReach LinkedIn outreach API: campaigns, lead lists, senders, conversations, stats and webhooks. MIT."
+  },
+  {
+   "id": "producthunt-cli",
+   "repo": "Producthunt-Cli",
+   "tag": "CLI",
+   "angle": "Product Hunt CLI: search and scrape launches, products and topics from the terminal via Apify",
+   "card": "A native Rust CLI and agent interface for searching and scraping Product Hunt launches, products and topics via Apify, with --json output. MIT."
+  },
+  {
+   "id": "linkedin-cli",
+   "repo": "Linkedin-Cli",
+   "tag": "CLI",
+   "angle": "LinkedIn CLI: fetch profiles and extract posts from the terminal via Apify",
+   "card": "A native Rust CLI and agent interface for fetching LinkedIn profiles and extracting posts via Apify, with --json output and stable exit codes. MIT."
   }
  ]
 }

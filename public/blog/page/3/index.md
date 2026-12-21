@@ -1,6 +1,6 @@
 ---
 title: "SpaceCorps Blog, page 3 of 4"
-description: "Page 3 of 4 of the SpaceCorps blog: posts from 5 Dec 2026 to 8 Dec 2026 on our games, engine and Rust tools."
+description: "Page 3 of 4 of the SpaceCorps blog: posts from 5 Dec 2026 to 9 Dec 2026 on our games, engine and Rust tools."
 canonical: "https://spacecorps.tech/blog/page/3/"
 updated: "2026-12-21"
 ---
@@ -9,6 +9,18 @@ updated: "2026-12-21"
 
 Games, engines and the Rust that holds them together.
 
+-   CLI9 Dec 2026
+    
+    ## [TikTok CLI: Scrape TikTok Profiles and Hashtags in Rust](https://spacecorps.tech/blog/tiktok-cli-scrape-tiktok-profiles-hashtags-rust.html)
+    
+    A native Rust CLI that scrapes TikTok profiles, hashtags, search results and single videos through Apify, with YAML or JSON output and exit codes built for AI agents.
+    
+-   Game9 Dec 2026
+    
+    ## [Swindle: A Mac Trading Game with On-Device AI Vendors](https://spacecorps.tech/blog/swindle-on-device-ai-trading-game-mac.html)
+    
+    Swindle is a top-down pixel-art trading game for Mac with vendors played by Apple on-device Foundation Models. What 0.1.0 needs, how to install it and what is missing.
+    
 -   CLI8 Dec 2026
     
     ## [Stack Overflow CLI: Search and Scrape in Rust](https://spacecorps.tech/blog/stackoverflow-cli-search-scrape-questions-answers-rust.html)
@@ -68,18 +80,6 @@ Games, engines and the Rust that holds them together.
     ## [AI Agent Job Search CLI: open-apply for Claude Code](https://spacecorps.tech/blog/ai-agent-job-search-cli-open-apply.html)
     
     open-apply is a Rust CLI that lets an AI agent run a job search: find postings, prepare materials, record applications, triage replies. Pre-1.0, MIT licensed.
-    
--   Open source5 Dec 2026
-    
-    ## [Open-Source Bookkeeping for Swedish Companies (AB)](https://spacecorps.tech/blog/open-source-bookkeeping-sweden-self-hosted-rust.html)
-    
-    open-accounting-sweden is a pre-alpha, MIT-licensed, self-hosted bookkeeping system in Rust for Swedish small companies: what works, what is unbuilt.
-    
--   Product5 Dec 2026
-    
-    ## [obop: An Open-Source Business Platform in Rust](https://spacecorps.tech/blog/obop-open-source-business-platform-rust.html)
-    
-    obop is a free, Apache-2.0 business platform in Rust. What exists today (invoicing, CRM, sales), what is only planned, and how to run it yourself.
     
 
 [← Newer posts](https://spacecorps.tech/blog/page/2/)[1](https://spacecorps.tech/blog/)[2](https://spacecorps.tech/blog/page/2/)[3](https://spacecorps.tech/blog/page/3/)[4](https://spacecorps.tech/blog/page/4/)[Older posts →](https://spacecorps.tech/blog/page/4/)
