@@ -2,35 +2,35 @@
   "items": [
     {
       "site": "Game",
-      "title": "SpaceCorps hull plating: armour that adds hull",
-      "link": "https://play.spacecorps.tech/blog/2026-12-20-hull-plating/",
-      "description": "How SpaceCorps hull plating works: the three plates, 8,000 to 25,000 hull each, hull plate slots, Skylab research, Forge buffs and the Booster it is not.",
-      "date": "2026-12-20",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-20-hull-plating-og.jpg"
+      "title": "SpaceCorps extra slots: cloaks, repair and CPUs",
+      "link": "https://play.spacecorps.tech/blog/2026-12-21-extras/",
+      "description": "How SpaceCorps extra slots work: Repair Drones, Cloaking CPUs, Laser Optics, Jump and Base CPUs, Auto-Rocket, what each costs and how to get more slots.",
+      "date": "2026-12-21",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-21-extras-og.jpg"
     },
     {
       "site": "Game",
-      "title": "SpaceCorps drone formations: 16 shapes, 16 trade-offs",
-      "link": "https://play.spacecorps.tech/blog/2026-12-20-formations/",
-      "description": "How SpaceCorps drone formations work: 16 shapes that trade shield, speed, lasers and rockets, how to research and craft one, and which to wear when.",
-      "date": "2026-12-20",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-20-formations-og.jpg"
+      "title": "SpaceCorps ship abilities: Surge, Afterburner, Repair",
+      "link": "https://play.spacecorps.tech/blog/2026-12-21-abilities/",
+      "description": "How SpaceCorps ship abilities work: Shield Surge, Afterburner and Emergency Repair, which items make them, their cooldowns, and the design abilities.",
+      "date": "2026-12-21",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-21-abilities-og.jpg"
     },
     {
       "site": "Engine",
-      "title": "Particle quality, LOD and budgets in a Rust engine",
-      "link": "https://space3d.dev/blog/particle-quality-lod-budgets-in-space3d/",
-      "description": "How Space3d scales particles with quality tiers, distance LOD and a pool budget, and how the particles example switches High, Medium and Low in one Rust call.",
-      "date": "2026-12-20",
-      "image": "https://space3d.dev/img/blog/2026-12-20-particle-quality-lod-budgets.webp"
+      "title": "Engine exhaust and throttle in a Rust particle system",
+      "link": "https://space3d.dev/blog/engine-exhaust-throttle-in-space3d/",
+      "description": "How Space3d drives an engine flame with ParticleEmitter::rate_scale and ThrottleResponse, with the real exhaust RON, the afterburner and the particles example.",
+      "date": "2026-12-21",
+      "image": "https://space3d.dev/img/blog/2026-12-21-engine-exhaust-throttle.webp"
     },
     {
       "site": "Engine",
-      "title": "Soft particles and sorting in a Rust engine",
-      "link": "https://space3d.dev/blog/particle-soft-depth-sorting-in-space3d/",
-      "description": "How Space3d fades particles against scene depth and sorts smoke per particle, with the RON render line of the explosion and the particles example in Rust.",
-      "date": "2026-12-20",
-      "image": "https://space3d.dev/img/blog/2026-12-20-particle-soft-depth-sorting.webp"
+      "title": "Author particle effects as RON data in Rust",
+      "link": "https://space3d.dev/blog/particle-effects-ron-authoring-in-space3d/",
+      "description": "How Space3d defines a particle effect as RON data: layers, shapes, curves, .pfx.ron hot reload and the Rust builder, with the real hit_spark effect file.",
+      "date": "2026-12-21",
+      "image": "https://space3d.dev/img/blog/2026-12-21-particle-effects-ron-authoring.webp"
     }
   ]
 }
