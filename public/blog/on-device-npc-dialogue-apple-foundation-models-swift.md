@@ -101,8 +101,8 @@ Read [docs/GAMES.md](https://github.com/SpaceCorps/open-apple-models/blob/main/d
 
 -   [Swindle: A Mac Trading Game with On-Device AI Vendors](https://spacecorps.tech/blog/swindle-on-device-ai-trading-game-mac.html)
 -   [SpaceCorps 2027 is out: a free space MMO built on our own engine](https://spacecorps.tech/blog/spacecorps-2027.html)
--   [Tic CLI: Swedish Company Lookup from the Terminal](https://spacecorps.tech/blog/tic-cli-swedish-company-lookup-beneficial-owners-rust-ai-agents.html)
--   [Gilect: React WebGL Glass UI, Mirror Pattern](https://spacecorps.tech/blog/gilect-react-webgl-glass-ui-mirror-pattern-three-fiber.html)
+-   [Twitter CLI: Search and Scrape X Tweets in Rust](https://spacecorps.tech/blog/twitter-cli-search-scrape-tweets-profiles-threads-rust.html)
+-   [HeyReach CLI: LinkedIn Outreach from the Terminal](https://spacecorps.tech/blog/heyreach-cli-linkedin-outreach-campaigns-leads-rust.html)
 
 - [TikTok CLI: Scrape TikTok Profiles and Hashtags in Rust](https://spacecorps.tech/blog/tiktok-cli-scrape-tiktok-profiles-hashtags-rust.html)
 - [oam: Real Tool Calls from Apple's On-Device Model](https://spacecorps.tech/blog/oam-tool-calling-apple-foundation-models-swift-cli-server.html)

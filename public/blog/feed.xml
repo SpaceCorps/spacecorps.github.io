@@ -8,6 +8,22 @@
     <atom:link href="https://spacecorps.tech/blog/feed.xml" rel="self" type="application/rss+xml" />
     <lastBuildDate>Mon, 21 Dec 2026 08:00:00 GMT</lastBuildDate>
     <item>
+      <title>Twitter CLI: Search and Scrape X Tweets in Rust</title>
+      <link>https://spacecorps.tech/blog/twitter-cli-search-scrape-tweets-profiles-threads-rust.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/twitter-cli-search-scrape-tweets-profiles-threads-rust.html</guid>
+      <pubDate>Mon, 21 Dec 2026 08:00:00 GMT</pubDate>
+      <category>CLI</category>
+      <description>A native Rust CLI that searches and scrapes Twitter/X tweets, profiles and threads through Apify, with YAML or JSON output and exit codes built for AI agents.</description>
+    </item>
+    <item>
+      <title>HeyReach CLI: LinkedIn Outreach from the Terminal</title>
+      <link>https://spacecorps.tech/blog/heyreach-cli-linkedin-outreach-campaigns-leads-rust.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/heyreach-cli-linkedin-outreach-campaigns-leads-rust.html</guid>
+      <pubDate>Mon, 21 Dec 2026 08:00:00 GMT</pubDate>
+      <category>CLI</category>
+      <description>A native Rust CLI for the HeyReach LinkedIn outreach API: campaigns, lead lists, senders, conversations, stats and webhooks, with JSON output for AI agents.</description>
+    </item>
+    <item>
       <title>Tic CLI: Swedish Company Lookup from the Terminal</title>
       <link>https://spacecorps.tech/blog/tic-cli-swedish-company-lookup-beneficial-owners-rust-ai-agents.html</link>
       <guid isPermaLink="true">https://spacecorps.tech/blog/tic-cli-swedish-company-lookup-beneficial-owners-rust-ai-agents.html</guid>

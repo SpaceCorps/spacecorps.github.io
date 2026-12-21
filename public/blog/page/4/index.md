@@ -9,6 +9,18 @@ updated: "2026-12-21"
 
 Games, engines and the Rust that holds them together.
 
+-   Open source5 Dec 2026
+    
+    ## [Open-Source Bookkeeping for Swedish Companies (AB)](https://spacecorps.tech/blog/open-source-bookkeeping-sweden-self-hosted-rust.html)
+    
+    open-accounting-sweden is a pre-alpha, MIT-licensed, self-hosted bookkeeping system in Rust for Swedish small companies: what works, what is unbuilt.
+    
+-   Product5 Dec 2026
+    
+    ## [obop: An Open-Source Business Platform in Rust](https://spacecorps.tech/blog/obop-open-source-business-platform-rust.html)
+    
+    obop is a free, Apache-2.0 business platform in Rust. What exists today (invoicing, CRM, sales), what is only planned, and how to run it yourself.
+    
 -   CLI5 Dec 2026
     
     ## [Loopia CLI: Manage Domains and DNS Records in Rust](https://spacecorps.tech/blog/loopia-cli-dns-records-rust.html)
