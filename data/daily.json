@@ -18,19 +18,19 @@
     },
     {
       "site": "Engine",
-      "title": "Engine exhaust and throttle in a Rust particle system",
-      "link": "https://space3d.dev/blog/engine-exhaust-throttle-in-space3d/",
-      "description": "How Space3d drives an engine flame with ParticleEmitter::rate_scale and ThrottleResponse, with the real exhaust RON, the afterburner and the particles example.",
-      "date": "2026-12-21",
-      "image": "https://space3d.dev/img/blog/2026-12-21-engine-exhaust-throttle.webp"
+      "title": "Point lights in Rust: a city lit by the 16 nearest",
+      "link": "https://space3d.dev/blog/point-lights-in-space3d/",
+      "description": "Point lights in Rust with Space3d: how the renderer picks the 16 nearest, how they fall off, and how city_demo lights a whole street from a small pool.",
+      "date": "2026-12-22",
+      "image": "https://space3d.dev/img/blog/2026-12-22-point-lights.webp"
     },
     {
       "site": "Engine",
-      "title": "Author particle effects as RON data in Rust",
-      "link": "https://space3d.dev/blog/particle-effects-ron-authoring-in-space3d/",
-      "description": "How Space3d defines a particle effect as RON data: layers, shapes, curves, .pfx.ron hot reload and the Rust builder, with the real hit_spark effect file.",
-      "date": "2026-12-21",
-      "image": "https://space3d.dev/img/blog/2026-12-21-particle-effects-ron-authoring.webp"
+      "title": "Render to texture in Rust: a second camera as a HUD inset",
+      "link": "https://space3d.dev/blog/render-to-texture-in-space3d/",
+      "description": "Render to texture in Rust with Space3d: a second camera draws a ship into a render target and a HUD camera shows it as an inset over the battle.",
+      "date": "2026-12-22",
+      "image": "https://space3d.dev/img/blog/2026-12-22-render-to-texture.webp"
     }
   ]
 }
