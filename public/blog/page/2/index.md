@@ -1,14 +1,26 @@
 ---
 title: "SpaceCorps Blog, page 2 of 4"
-description: "Page 2 of 4 of the SpaceCorps blog: posts from 10 Dec 2026 to 15 Dec 2026 on our games, engine and Rust tools."
+description: "Page 2 of 4 of the SpaceCorps blog: posts from 11 Dec 2026 to 16 Dec 2026 on our games, engine and Rust tools."
 canonical: "https://spacecorps.tech/blog/page/2/"
-updated: "2026-12-21"
+updated: "2026-12-22"
 ---
 
 # Notes from the build, page 2.
 
 Games, engines and the Rust that holds them together.
 
+-   CLI16 Dec 2026
+    
+    ## [Youtube CLI: Search and Scrape YouTube in Rust](https://spacecorps.tech/blog/youtube-cli-search-scrape-youtube-subtitles-rust.html)
+    
+    A native Rust CLI that searches YouTube and scrapes videos, Shorts, channels and playlists through Apify, with SRT, VTT and plain-text subtitle download.
+    
+-   CLI16 Dec 2026
+    
+    ## [Storage CLI: Share a Folder as an Azure SAS Link](https://spacecorps.tech/blog/storage-cli-azure-blob-sas-link-share-folder-rust.html)
+    
+    A native Rust CLI that zips a folder, uploads it to Azure Blob Storage and prints a time-limited, read-only SAS URL in one command, with an agent-ready JSON mode.
+    
 -   How-to15 Dec 2026
     
     ## [Web Research from the Shell with exa and firecrawl](https://spacecorps.tech/blog/web-research-cli-exa-search-firecrawl-scrape-ai-agents.html)
@@ -68,18 +80,6 @@ Games, engines and the Rust that holds them together.
     ## [Tool Calling on Android's Gemini Nano with Kotlin](https://spacecorps.tech/blog/oam-android-gemini-nano-tool-calling-kotlin.html)
     
     open-android-models adds tool calling, NPCs and decisions to Gemini Nano through ML Kit GenAI. A Kotlin library, pre-release and not yet run on a Gemini Nano device.
-    
--   Open source10 Dec 2026
-    
-    ## [oam: Real Tool Calls from Apple's On-Device Model](https://spacecorps.tech/blog/oam-tool-calling-apple-foundation-models-swift-cli-server.html)
-    
-    open-apple-models gives Apple's on-device Foundation Models real tool calls: a Swift package, the oam CLI and an OpenAI-compatible server. Pre-release, macOS 27.
-    
--   Game10 Dec 2026
-    
-    ## [On-Device NPC Dialogue with Apple Foundation Models](https://spacecorps.tech/blog/on-device-npc-dialogue-apple-foundation-models-swift.html)
-    
-    Game AI on Apple's on-device model: grounded NPC dialogue, a DecisionEngine and ContentGenerator in Swift, with measured latency and guardrail fallbacks.
     
 
 [← Newer posts](https://spacecorps.tech/blog/)[1](https://spacecorps.tech/blog/)[2](https://spacecorps.tech/blog/page/2/)[3](https://spacecorps.tech/blog/page/3/)[4](https://spacecorps.tech/blog/page/4/)[Older posts →](https://spacecorps.tech/blog/page/3/)

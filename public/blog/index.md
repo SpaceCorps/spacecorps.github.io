@@ -2,13 +2,25 @@
 title: "SpaceCorps Blog: games, Rust engine and tools"
 description: "Notes from the build: the SpaceCorps 2027 game, the Space3d Rust engine, obop, open-source command-line tools and custom physics software."
 canonical: "https://spacecorps.tech/blog/"
-updated: "2026-12-21"
+updated: "2026-12-22"
 ---
 
 # Notes from the build.
 
 Games, engines and the Rust that holds them together.
 
+-   CLI22 Dec 2026
+    
+    ## [Product Hunt CLI: Search and Scrape Launches in Rust](https://spacecorps.tech/blog/producthunt-cli-search-scrape-launches-topics-rust.html)
+    
+    A Rust Product Hunt CLI that searches launches and scrapes topics through Apify, with YAML or JSON output and stable exit codes for AI agents.
+    
+-   CLI22 Dec 2026
+    
+    ## [LinkedIn CLI: Fetch Profiles and Posts in Rust](https://spacecorps.tech/blog/linkedin-cli-scrape-profiles-posts-rust.html)
+    
+    A native Rust LinkedIn CLI that fetches profiles and extracts posts through Apify, with section filtering, JSON output and exit codes for agents.
+    
 -   CLI21 Dec 2026
     
     ## [Twitter CLI: Search and Scrape X Tweets in Rust](https://spacecorps.tech/blog/twitter-cli-search-scrape-tweets-profiles-threads-rust.html)
@@ -68,18 +80,6 @@ Games, engines and the Rust that holds them together.
     ## [Notify CLI: Slack, Gmail and Desktop Alerts in Rust](https://spacecorps.tech/blog/notify-cli-rust-slack-webhook-gmail-desktop-alerts.html)
     
     A native Rust CLI that sends desktop notifications, blocking dialogs, Slack webhook posts and Gmail emails from one command, with JSON output for AI agents.
-    
--   CLI16 Dec 2026
-    
-    ## [Youtube CLI: Search and Scrape YouTube in Rust](https://spacecorps.tech/blog/youtube-cli-search-scrape-youtube-subtitles-rust.html)
-    
-    A native Rust CLI that searches YouTube and scrapes videos, Shorts, channels and playlists through Apify, with SRT, VTT and plain-text subtitle download.
-    
--   CLI16 Dec 2026
-    
-    ## [Storage CLI: Share a Folder as an Azure SAS Link](https://spacecorps.tech/blog/storage-cli-azure-blob-sas-link-share-folder-rust.html)
-    
-    A native Rust CLI that zips a folder, uploads it to Azure Blob Storage and prints a time-limited, read-only SAS URL in one command, with an agent-ready JSON mode.
     
 
 [1](https://spacecorps.tech/blog/)[2](https://spacecorps.tech/blog/page/2/)[3](https://spacecorps.tech/blog/page/3/)[4](https://spacecorps.tech/blog/page/4/)[Older posts →](https://spacecorps.tech/blog/page/2/)

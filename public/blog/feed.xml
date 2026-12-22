@@ -6,7 +6,23 @@
     <description>Notes from the build: the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software.</description>
     <language>en</language>
     <atom:link href="https://spacecorps.tech/blog/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Mon, 21 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Product Hunt CLI: Search and Scrape Launches in Rust</title>
+      <link>https://spacecorps.tech/blog/producthunt-cli-search-scrape-launches-topics-rust.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/producthunt-cli-search-scrape-launches-topics-rust.html</guid>
+      <pubDate>Tue, 22 Dec 2026 08:00:00 GMT</pubDate>
+      <category>CLI</category>
+      <description>A Rust Product Hunt CLI that searches launches and scrapes topics through Apify, with YAML or JSON output and stable exit codes for AI agents.</description>
+    </item>
+    <item>
+      <title>LinkedIn CLI: Fetch Profiles and Posts in Rust</title>
+      <link>https://spacecorps.tech/blog/linkedin-cli-scrape-profiles-posts-rust.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/linkedin-cli-scrape-profiles-posts-rust.html</guid>
+      <pubDate>Tue, 22 Dec 2026 08:00:00 GMT</pubDate>
+      <category>CLI</category>
+      <description>A native Rust LinkedIn CLI that fetches profiles and extracts posts through Apify, with section filtering, JSON output and exit codes for agents.</description>
+    </item>
     <item>
       <title>Twitter CLI: Search and Scrape X Tweets in Rust</title>
       <link>https://spacecorps.tech/blog/twitter-cli-search-scrape-tweets-profiles-threads-rust.html</link>
