@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rutsa: A Mileage Log With Trips Kept on Your Phone</title>
+    <meta name="description" content="Rutsa is a prototype mileage log for Android and iOS that keeps trips encrypted on the phone. What works, what leaves the device and what is planned." />
+    <link rel="canonical" href="https://spacecorps.tech/blog/rutsa-mileage-log-app-encrypted-trips-on-phone.html" />
+    <meta name="theme-color" content="#04070a" />
+    <meta property="og:site_name" content="SpaceCorps" />
+    <meta property="og:title" content="Rutsa: A Mileage Log With Trips Kept on Your Phone" />
+    <meta property="og:description" content="Rutsa is a prototype mileage log for Android and iOS that keeps trips encrypted on the phone. What works, what leaves the device and what is planned." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://spacecorps.tech/blog/rutsa-mileage-log-app-encrypted-trips-on-phone.html" />
+    <meta property="og:image" content="https://spacecorps.tech/blog/media/2026-12-23-rutsa.webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="article:published_time" content="2026-12-23" />
+    <meta property="article:author" content="SpaceCorps" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Rutsa: A Mileage Log With Trips Kept on Your Phone" />
+    <meta name="twitter:description" content="Rutsa is a prototype mileage log for Android and iOS that keeps trips encrypted on the phone. What works, what leaves the device and what is planned." />
+    <meta name="twitter:image" content="https://spacecorps.tech/blog/media/2026-12-23-rutsa.webp" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="text/markdown" href="/blog/rutsa-mileage-log-app-encrypted-trips-on-phone.md" />
+    <link rel="alternate" type="application/rss+xml" title="SpaceCorps Blog" href="/blog/feed.xml" />
+    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>try{var t=localStorage.getItem("sc-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}</script>
+    <script type="module" src="/src/main.js"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://spacecorps.tech/#org","name":"SpaceCorps Technology AB","alternateName":"SpaceCorps","legalName":"SpaceCorps Technology AB","url":"https://spacecorps.tech/","logo":{"@type":"ImageObject","url":"https://spacecorps.tech/apple-touch-icon.png","width":180,"height":180},"image":"https://spacecorps.tech/og-image.png?v=0517","description":"Swedish software company building the SpaceCorps 2027 space MMO, the Space3d game engine in Rust, the obop open-source business platform and open-source Rust command-line tools.","email":"hello@spacecorpstechnology.com","address":{"@type":"PostalAddress","streetAddress":"Mandelgatan 6","postalCode":"194 37","addressLocality":"Upplands Väsby","addressCountry":"SE"},"vatID":"SE559608617201","identifier":{"@type":"PropertyValue","propertyID":"Swedish organisation number","value":"559608-6172"},"contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"hello@spacecorpstechnology.com","url":"https://spacecorps.tech/contact.html","availableLanguage":["English","Swedish"]},{"@type":"ContactPoint","contactType":"security","email":"security@spacecorpstechnology.com","url":"https://spacecorps.tech/.well-known/security.txt"}],"knowsAbout":["Space MMO games","Game engines","Rust programming","Command-line tools","Business software","Electron emission simulation"],"sameAs":["https://github.com/SpaceCorps","https://discord.gg/VjW67tkrTb","https://play.spacecorps.tech/","https://space3d.dev/","https://obop.dev/"]},{"@type":"BlogPosting","@id":"https://spacecorps.tech/blog/rutsa-mileage-log-app-encrypted-trips-on-phone.html#post","url":"https://spacecorps.tech/blog/rutsa-mileage-log-app-encrypted-trips-on-phone.html","headline":"Rutsa: A Mileage Log With Trips Kept on Your Phone","description":"Rutsa is a prototype mileage log for Android and iOS that keeps trips encrypted on the phone. What works, what leaves the device and what is planned.","datePublished":"2026-12-23","dateModified":"2026-12-23","inLanguage":"en","keywords":"mileage log app, mileage tracker privacy, körjournal, trip logbook, React Native, Expo, SQLCipher, open source mileage tracker","image":"https://spacecorps.tech/blog/media/2026-12-23-rutsa.webp","author":{"@id":"https://spacecorps.tech/#org"},"publisher":{"@id":"https://spacecorps.tech/#org"},"mainEntityOfPage":"https://spacecorps.tech/blog/rutsa-mileage-log-app-encrypted-trips-on-phone.html","isPartOf":{"@id":"https://spacecorps.tech/blog/#blog"},"articleSection":"Open source"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://spacecorps.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://spacecorps.tech/blog/"},{"@type":"ListItem","position":3,"name":"Rutsa: A Mileage Log With Trips Kept on Your Phone","item":"https://spacecorps.tech/blog/rutsa-mileage-log-app-encrypted-trips-on-phone.html"}]}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav"><div class="wrap">
+      <a class="brand" href="/" aria-label="SpaceCorps home"><svg viewBox="18 18 204 204" aria-hidden="true"><defs><mask id="sc-mark" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240"><rect width="240" height="240" fill="#fff"/><path transform="translate(134 106) rotate(45) scale(1.3)" d="M0,-31.75 A48 48 0 0 1 12,0 L12,4 L24,16 L24,28 L12,22 L-12,22 L-24,28 L-24,16 L-12,4 L-12,0 A48 48 0 0 1 0,-31.75 Z M-7,27 L7,27 L0,42 Z" fill="#000"/><circle transform="translate(134 106) rotate(45) scale(1.3)" cx="0" cy="-8" r="6.5" fill="#fff"/><circle cx="81.7" cy="158.3" r="5" fill="#000"/><circle cx="80" cy="96" r="10" fill="#000"/></mask></defs><circle cx="124" cy="116" r="82" fill="currentColor" mask="url(#sc-mark)"/><circle cx="62.0" cy="178.0" r="5" fill="currentColor"/><circle cx="49.3" cy="190.7" r="5" fill="currentColor"/></svg><span>Space<b>Corps</b></span></a>
+      <nav class="nav-links" aria-label="Main"><a href="/#products">Products</a><a href="/#open-source">Open source</a><a href="/#design-system">Design system</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+      <a class="btn sm cta-sm" href="https://play.spacecorps.tech/">Play free</a>
+      <button class="icon-btn theme-btn" type="button" aria-label="Toggle dark mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <details class="menu"><summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="panel" aria-label="Main (mobile)"><a href="/#products">Products</a><a href="/#open-source">Open source</a><a href="/#design-system">Design system</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://play.spacecorps.tech/">Play SpaceCorps 2027</a></nav></details>
+    </div></header>
+    <main id="main">
+      <article class="post"><a href="/blog/" class="back">&larr; SpaceCorps Blog</a><h1>Rutsa: A Mileage Log With Trips Kept on Your Phone</h1><p class="meta">SpaceCorps · <time datetime="2026-12-23">23 December 2026</time> · Open source</p>
+<figure class="figure"><img src="media/2026-12-23-rutsa.webp" width="1200" height="630" alt="A card for rutsa: A mileage log that runs on the phone alone, with trips kept encrypted. Android and iOS code, a prototype run on the Android emulator." fetchpriority="high" /><figcaption>A card for rutsa: A mileage log that runs on the phone alone, with trips kept encrypted. Android and iOS code, a prototype run on the Android emulator.</figcaption></figure>
+<p>Rutsa is a mileage log that runs on the phone alone. You start, pause and stop a trip by hand, or add one afterwards, and the trips are kept encrypted on the phone with no account and no server. It is a prototype written in <a href="https://reactnative.dev">React Native</a> on <a href="https://docs.expo.dev">Expo</a> SDK 58, published at <a href="https://github.com/SpaceCorps/rutsa">SpaceCorps/rutsa</a> under <a href="https://github.com/SpaceCorps/rutsa/blob/main/LICENSE">Apache-2.0</a>.</p>
+<p>Read the status first. According to the <a href="https://github.com/SpaceCorps/rutsa/blob/main/README.md">README</a>, the app has been built and run on the Android emulator. It has not yet run in the iOS Simulator or on a real phone, it is not signed for a store, and it is in English only. There is nothing to download from an app store.</p>
+<h2>What can the mileage log do today?</h2>
+<p>Phase 1 is manual recording. One round button starts, pauses, resumes and stops a trip, and Restart begins the open trip again from now. While a trip records, the app shows its time without pauses and its kilometres so far. A trip can also be added by hand, with its route marked on a map so the length of the line becomes its kilometres.</p>
+<p>The first parts of phase 2 are built too. The <a href="https://github.com/SpaceCorps/rutsa/blob/main/docs/spec.md">product spec</a>, section 15.4, describes:</p>
+<ul>
+<li>a map as the home screen, and the route of each recorded trip on its screen</li>
+<li>saved places such as Home or Office, used to fill From and To when a trip stops near them</li>
+<li>a search for places and addresses</li>
+<li>a PDF of one trip, made on the phone and sent through the system share sheet</li>
+</ul>
+<p>The spec marks itself as proposed, so treat the design choices in it as open to change.</p>
+<h2>What leaves the phone?</h2>
+<p>Trips, positions and saved places are not sent. A map still needs the network, and the app says so on its first start, before the map loads anything.</p>
+<p><img src="media/rutsa-mileage-log-app-encrypted-trips-on-phone-2.webp" alt="A diagram of the data kept on the phone and the two outside services that receive map and search requests"></p>
+<p>This is a diagram drawn for this article, not a screenshot.</p>
+<p>Map tiles come from <a href="https://openfreemap.org">OpenFreeMap</a>, built on <a href="https://www.openstreetmap.org">OpenStreetMap</a> data. Its server sees the phone&#39;s IP address and the areas shown. While the map follows a recording or shows a route, those areas lie along the trip, so the tile server can tell roughly where it went. Shown tiles are also cached in the app&#39;s folder, unencrypted.</p>
+<p>Search goes to <a href="https://github.com/komoot/photon">Photon</a>, the geocoder run by komoot. It receives what you type, the middle of the map rounded to about 1 km and the language. A pin you drop sends its point to look up an address. A PDF of a trip leaves the phone only if you choose to share it, and it is not encrypted.</p>
+<p>The map is drawn with <a href="https://maplibre.org">MapLibre</a>.</p>
+<h2>How is the data protected?</h2>
+<p>The database is SQLite with <a href="https://www.zetetic.net/sqlcipher/">SQLCipher</a>. The key is 32 random bytes made at first start and kept in the Android Keystore or the iOS Keychain, never next to the file. Android&#39;s backup of the app is turned off.</p>
+<p>There are trade-offs. On iOS the key may move with the database into an encrypted iPhone backup or to a new iPhone, because the phone holds the only copy of your trips. On Android the key never leaves the phone, so a new Android phone starts with no trips until an export is built.</p>
+<p>Location is read while a trip records, through <code>expo-location</code>, and the map also shows where you are while it is on screen. On Android a notification says that a trip is recording. On iOS the app asks only for &quot;While Using&quot;.</p>
+<p>A third-party tutorial on the same Expo building blocks, background location and task manager, is below. It is not about Rutsa&#39;s code.</p>
+<figure class="figure">
+<iframe src="https://www.youtube-nocookie.com/embed/LLggE7Fegdg" title="Background Location Tracking in React Native with Expo, by Coding 4 Dev" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<figcaption>Background Location Tracking in React Native with Expo, by Coding 4 Dev. A third-party video, not about this app.</figcaption>
+</figure><h2>Where does it fit with obop?</h2>
+<p>Rutsa began as an app inside <a href="https://github.com/SpaceCorps/obop">obop</a>, the open-source business system, and still uses two of its packages unchanged: <code>@obop/trip-core</code> for the distance rules and <code>@obop/ui-native</code> for the theme and components. The <a href="/blog/obop-open-source-business-platform-rust.html">obop post</a> covers the wider project.</p>
+<p>The spec describes two shapes. The local app is the one in this repository. A version for companies would be the obop phone app with a <code>mileage</code> module, where business trips go to the company&#39;s own instance for approval and payment. The backend for that module is built in obop, while the spec marks the product shape as proposed.</p>
+<p><img src="media/rutsa-mileage-log-app-encrypted-trips-on-phone-3.webp" alt="A diagram of Rutsa&#39;s phases, showing what is built, built in part and planned"></p>
+<p>This diagram summarises the spec. It is not a screenshot.</p>
+<p>Planned and not built in the local app: sorting trips into business and private, reports for a month or year, a Swedish logbook export, rates and expense claims, and recording that starts and stops by itself. If you need a körjournal that <a href="https://skatteverket.se">Skatteverket</a> will accept today, do not rely on this prototype.</p>
+<h2>How do I run it?</h2>
+<p>You need Node, <a href="https://viteplus.dev">Vite+</a> (<code>vp</code>) and pnpm 12.6.0, plus the Android SDK with an emulator, or Xcode on a Mac.</p>
+<pre><code class="language-sh">vp install            # the dependencies (pnpm)
+vp check              # format, lint and type-check
+vp test               # the unit tests
+</code></pre>
+<p>On an Android emulator named <code>rutsa</code>:</p>
+<pre><code class="language-sh">vp run android:prebuild     # generates android/ (never checked in)
+vp run emulator:ship        # check, test, build the release APK, install and open it
+</code></pre>
+<p>On a Mac, the README gives <code>vp run ios:prebuild &amp;&amp; vp run ios:pods &amp;&amp; vp run ios:build:simulator</code>, with the caveat above that the iOS build has not been run. The <a href="https://github.com/SpaceCorps/rutsa/blob/main/.github/workflows/ci.yml">CI workflow</a> is in the repository if you want to see what is checked.</p>
+<h2>Questions people ask</h2>
+<h3>Does Rutsa start recording automatically?</h3>
+<p>No. You press Start and Stop, or add the trip afterwards. Automatic detection from motion and Bluetooth is a later, proposed phase.</p>
+<h3>Can my employer see my trips?</h3>
+<p>Not through the local app: it has no sign-in and no server code. You decide whether to share a PDF. The company version with obop is a separate, proposed product.</p>
+<h3>Can I use it for tax reporting?</h3>
+<p>Not yet. It records distance and can make a PDF of one trip, but the Swedish logbook export is planned. The spec also says nothing in it is legal or tax advice.</p>
+<h2>Try it</h2>
+<p>Read the <a href="https://github.com/SpaceCorps/rutsa">repository</a> and <a href="https://github.com/SpaceCorps/rutsa/blob/main/docs/spec.md">the spec</a>, and run it on an emulator. Related posts: <a href="/blog/open-source-bookkeeping-sweden-self-hosted-rust.html">self-hosted bookkeeping for Sweden</a> and <a href="/blog/oam-tool-calling-apple-foundation-models-swift-cli-server.html">on-device AI with Apple Foundation Models</a>, which the spec names as an optional later way to handle unclear trips. More from SpaceCorps: the <a href="https://space3d.dev/blog/">engine blog</a> and the <a href="https://play.spacecorps.tech/blog/">game blog</a>.</p>
+
+      <aside class="related"><h2>More from the blog</h2><ul><li><a href="/blog/gilect-react-webgl-glass-ui-mirror-pattern-three-fiber.html">Gilect: React WebGL Glass UI, Mirror Pattern</a></li><li><a href="/blog/web-demo-generator-playwright-patchnote-demo-videos.html">Web Demo Generator: Patchnote Demo Videos (Archived)</a></li><li><a href="/blog/disklens-rust-disk-usage-gauges-cli-gui.html">DiskLens: Disk Usage Gauges in Rust, CLI and GUI</a></li><li><a href="/blog/spacemd-molecular-dynamics-rust-nanotip-molviewer.html">spacemd: Molecular Dynamics in Rust, Viewed Live</a></li></ul></aside>
+      <nav class="post-nav" aria-label="Newer and older posts"><a href="/blog/producthunt-cli-search-scrape-launches-topics-rust.html" rel="prev"><small>Older</small>Product Hunt CLI: Search and Scrape Launches in Rust</a><a href="/blog/rux-rust-toolchain-manager-shared-build-store-cli.html" rel="next"><small>Newer</small>rux: Rust Toolchain Manager With a Shared Build Cache</a></nav>
+      </article>
+    </main>
+    <footer class="site"><div class="wrap">
+      <nav class="foot-sites" aria-label="SpaceCorps sites"><div><p class="fh">The game</p><ul><li><a href="https://play.spacecorps.tech/">SpaceCorps 2027: free space MMO</a></li><li><a href="https://play.spacecorps.tech/blog/">SpaceCorps 2027 game blog</a></li><li><a href="https://play.spacecorps.tech/wiki.html">SpaceCorps 2027 wiki</a></li></ul></div><div><p class="fh">The engine</p><ul><li><a href="https://space3d.dev/">Space3d: Rust game engine</a></li><li><a href="https://space3d.dev/blog/">Space3d engine blog</a></li></ul></div><div><p class="fh">The business platform</p><ul><li><a href="https://obop.dev/">obop: AI-first business platform</a></li><li><a href="https://obop.dev/blog/">obop blog</a></li><li><a href="https://obop.dev/docs/">obop documentation</a></li></ul></div></nav>
+      <div class="foot">
+        <div class="about"><a class="brand" href="/" aria-label="SpaceCorps home"><svg viewBox="18 18 204 204" aria-hidden="true"><defs><mask id="sc-mark" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240"><rect width="240" height="240" fill="#fff"/><path transform="translate(134 106) rotate(45) scale(1.3)" d="M0,-31.75 A48 48 0 0 1 12,0 L12,4 L24,16 L24,28 L12,22 L-12,22 L-24,28 L-24,16 L-12,4 L-12,0 A48 48 0 0 1 0,-31.75 Z M-7,27 L7,27 L0,42 Z" fill="#000"/><circle transform="translate(134 106) rotate(45) scale(1.3)" cx="0" cy="-8" r="6.5" fill="#fff"/><circle cx="81.7" cy="158.3" r="5" fill="#000"/><circle cx="80" cy="96" r="10" fill="#000"/></mask></defs><circle cx="124" cy="116" r="82" fill="currentColor" mask="url(#sc-mark)"/><circle cx="62.0" cy="178.0" r="5" fill="currentColor"/><circle cx="49.3" cy="190.7" r="5" fill="currentColor"/></svg><span>Space<b>Corps</b></span></a><p>SpaceCorps Technology AB. A small Swedish studio building games, a game engine, business software and developer tools in Rust.</p></div>
+        <div><p class="fh">Build</p><ul><li><a href="/#open-source">Rust CLI tools</a></li><li><a href="https://storybook.spacecorps.tech">Design system</a></li><li><a href="/developers.html">Developers and API</a></li><li><a href="https://github.com/SpaceCorps">GitHub</a></li><li><a href="/blog/">SpaceCorps company blog</a></li><li><a href="https://github.com/SpaceCorps/swindle-releases/releases">Swindle releases</a></li></ul></div>
+        <div><p class="fh">Company</p><ul><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul></div>
+        <div><p class="fh">Reach us</p><ul><li><a href="mailto:hello@spacecorpstechnology.com">hello@spacecorpstechnology.com</a></li><li><a href="mailto:security@spacecorpstechnology.com">security@spacecorpstechnology.com</a></li><li><a href="https://discord.gg/VjW67tkrTb">Discord</a></li></ul></div>
+      </div>
+      <div class="legal"><span>&copy; 2026 SpaceCorps Technology AB, Sweden</span><span>No cookies. No trackers. No third-party requests.</span></div>
+    </div></footer>
+  </body>
+</html>
