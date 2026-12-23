@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>rux: Rust Toolchain Manager With a Shared Build Cache</title>
+    <meta name="description" content="rux is an early Rust CLI that installs toolchains, shares a size-capped build store across git worktrees and returns JSON diagnostics to AI agents." />
+    <link rel="canonical" href="https://spacecorps.tech/blog/rux-rust-toolchain-manager-shared-build-store-cli.html" />
+    <meta name="theme-color" content="#04070a" />
+    <meta property="og:site_name" content="SpaceCorps" />
+    <meta property="og:title" content="rux: Rust Toolchain Manager With a Shared Build Cache" />
+    <meta property="og:description" content="rux is an early Rust CLI that installs toolchains, shares a size-capped build store across git worktrees and returns JSON diagnostics to AI agents." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://spacecorps.tech/blog/rux-rust-toolchain-manager-shared-build-store-cli.html" />
+    <meta property="og:image" content="https://spacecorps.tech/blog/media/2026-12-23-rux.webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="article:published_time" content="2026-12-23" />
+    <meta property="article:author" content="SpaceCorps" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="rux: Rust Toolchain Manager With a Shared Build Cache" />
+    <meta name="twitter:description" content="rux is an early Rust CLI that installs toolchains, shares a size-capped build store across git worktrees and returns JSON diagnostics to AI agents." />
+    <meta name="twitter:image" content="https://spacecorps.tech/blog/media/2026-12-23-rux.webp" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="text/markdown" href="/blog/rux-rust-toolchain-manager-shared-build-store-cli.md" />
+    <link rel="alternate" type="application/rss+xml" title="SpaceCorps Blog" href="/blog/feed.xml" />
+    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>try{var t=localStorage.getItem("sc-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}</script>
+    <script type="module" src="/src/main.js"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://spacecorps.tech/#org","name":"SpaceCorps Technology AB","alternateName":"SpaceCorps","legalName":"SpaceCorps Technology AB","url":"https://spacecorps.tech/","logo":{"@type":"ImageObject","url":"https://spacecorps.tech/apple-touch-icon.png","width":180,"height":180},"image":"https://spacecorps.tech/og-image.png?v=0517","description":"Swedish software company building the SpaceCorps 2027 space MMO, the Space3d game engine in Rust, the obop open-source business platform and open-source Rust command-line tools.","email":"hello@spacecorpstechnology.com","address":{"@type":"PostalAddress","streetAddress":"Mandelgatan 6","postalCode":"194 37","addressLocality":"Upplands Väsby","addressCountry":"SE"},"vatID":"SE559608617201","identifier":{"@type":"PropertyValue","propertyID":"Swedish organisation number","value":"559608-6172"},"contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"hello@spacecorpstechnology.com","url":"https://spacecorps.tech/contact.html","availableLanguage":["English","Swedish"]},{"@type":"ContactPoint","contactType":"security","email":"security@spacecorpstechnology.com","url":"https://spacecorps.tech/.well-known/security.txt"}],"knowsAbout":["Space MMO games","Game engines","Rust programming","Command-line tools","Business software","Electron emission simulation"],"sameAs":["https://github.com/SpaceCorps","https://discord.gg/VjW67tkrTb","https://play.spacecorps.tech/","https://space3d.dev/","https://obop.dev/"]},{"@type":"BlogPosting","@id":"https://spacecorps.tech/blog/rux-rust-toolchain-manager-shared-build-store-cli.html#post","url":"https://spacecorps.tech/blog/rux-rust-toolchain-manager-shared-build-store-cli.html","headline":"rux: Rust Toolchain Manager With a Shared Build Cache","description":"rux is an early Rust CLI that installs toolchains, shares a size-capped build store across git worktrees and returns JSON diagnostics to AI agents.","datePublished":"2026-12-23","dateModified":"2026-12-23","inLanguage":"en","keywords":"Rust toolchain manager, Cargo target directory size, shared build cache, git worktrees, Rust CLI, MCP server, rustup alternative, AI coding agents","image":"https://spacecorps.tech/blog/media/2026-12-23-rux.webp","author":{"@id":"https://spacecorps.tech/#org"},"publisher":{"@id":"https://spacecorps.tech/#org"},"mainEntityOfPage":"https://spacecorps.tech/blog/rux-rust-toolchain-manager-shared-build-store-cli.html","isPartOf":{"@id":"https://spacecorps.tech/blog/#blog"},"articleSection":"CLI"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://spacecorps.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://spacecorps.tech/blog/"},{"@type":"ListItem","position":3,"name":"rux: Rust Toolchain Manager With a Shared Build Cache","item":"https://spacecorps.tech/blog/rux-rust-toolchain-manager-shared-build-store-cli.html"}]}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav"><div class="wrap">
+      <a class="brand" href="/" aria-label="SpaceCorps home"><svg viewBox="18 18 204 204" aria-hidden="true"><defs><mask id="sc-mark" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240"><rect width="240" height="240" fill="#fff"/><path transform="translate(134 106) rotate(45) scale(1.3)" d="M0,-31.75 A48 48 0 0 1 12,0 L12,4 L24,16 L24,28 L12,22 L-12,22 L-24,28 L-24,16 L-12,4 L-12,0 A48 48 0 0 1 0,-31.75 Z M-7,27 L7,27 L0,42 Z" fill="#000"/><circle transform="translate(134 106) rotate(45) scale(1.3)" cx="0" cy="-8" r="6.5" fill="#fff"/><circle cx="81.7" cy="158.3" r="5" fill="#000"/><circle cx="80" cy="96" r="10" fill="#000"/></mask></defs><circle cx="124" cy="116" r="82" fill="currentColor" mask="url(#sc-mark)"/><circle cx="62.0" cy="178.0" r="5" fill="currentColor"/><circle cx="49.3" cy="190.7" r="5" fill="currentColor"/></svg><span>Space<b>Corps</b></span></a>
+      <nav class="nav-links" aria-label="Main"><a href="/#products">Products</a><a href="/#open-source">Open source</a><a href="/#design-system">Design system</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+      <a class="btn sm cta-sm" href="https://play.spacecorps.tech/">Play free</a>
+      <button class="icon-btn theme-btn" type="button" aria-label="Toggle dark mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <details class="menu"><summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="panel" aria-label="Main (mobile)"><a href="/#products">Products</a><a href="/#open-source">Open source</a><a href="/#design-system">Design system</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://play.spacecorps.tech/">Play SpaceCorps 2027</a></nav></details>
+    </div></header>
+    <main id="main">
+      <article class="post"><a href="/blog/" class="back">&larr; SpaceCorps Blog</a><h1>rux: Rust Toolchain Manager With a Shared Build Cache</h1><p class="meta">SpaceCorps · <time datetime="2026-12-23">23 December 2026</time> · CLI</p>
+<figure class="figure"><img src="media/2026-12-23-rux.webp" width="1200" height="630" alt="A card for rux: Rust toolchains, a shared, size-capped build store and agent-friendly commands in one CLI with an MCP server. Early 0.1, MIT." fetchpriority="high" /><figcaption>A card for rux: Rust toolchains, a shared, size-capped build store and agent-friendly commands in one CLI with an MCP server. Early 0.1, MIT.</figcaption></figure>
+<p>rux is a Rust toolchain manager, a size-capped build store and a set of everyday commands in one command-line tool. It targets a familiar problem: Cargo <code>target/</code> directories that keep growing, especially when coding agents build the same project in many git worktrees. The code is at <a href="https://github.com/SpaceCorps/rux">SpaceCorps/rux</a> under the <a href="https://github.com/SpaceCorps/rux/blob/main/LICENSE">MIT licence</a>, and the <a href="https://github.com/SpaceCorps/rux/blob/main/README.md">README</a> calls it early, version 0.1.</p>
+<p><img src="media/rux-rust-toolchain-manager-shared-build-store-cli-2.webp" alt="A screenshot of the rux project site, showing the headline, the early access label and the install tabs"></p>
+<p>This is the front page of the <a href="https://spacecorps.github.io/rux/">project site</a> on the day of writing.</p>
+<h2>Why do Cargo target directories get so big?</h2>
+<p><a href="https://doc.rust-lang.org/cargo/">Cargo</a> writes build output to a <code>target/</code> directory inside each project by default, as its <a href="https://doc.rust-lang.org/cargo/reference/build-cache.html">build cache documentation</a> explains. Each new checkout gets its own copy. With <a href="https://git-scm.com/docs/git-worktree">git worktrees</a>, one repository can have several checkouts at once, which is how many people run agents in parallel, and each one starts from an empty build directory.</p>
+<p>The project site says its author found 130 GB of target directories across their own projects, mostly left behind by AI agents. That is one person&#39;s machine, not a benchmark, but it is the problem rux was written for.</p>
+<p>The fix in rux is to move build output out of the projects. It goes into one managed store, <code>~/.rux/targets</code>, and by default all worktrees of a git repository share one directory. The store has a size budget, 40 GB unless you change it, and least recently used entries are evicted to stay under it.</p>
+<p><img src="media/rux-rust-toolchain-manager-shared-build-store-cli-3.webp" alt="A diagram of several worktrees building into one shared store with least recently used eviction"></p>
+<p>This is a diagram drawn for this article, not a screenshot.</p>
+<h2>How do I install rux?</h2>
+<p>Build it from source with Cargo, which means you need a Rust toolchain already for this first step:</p>
+<pre><code class="language-sh">cargo install --git https://github.com/spacecorps/rux
+rux doctor
+</code></pre>
+<p>The README also shows a <code>curl | sh</code> line that runs <a href="https://github.com/SpaceCorps/rux/blob/main/install.sh">install.sh</a>. That script downloads a prebuilt binary from GitHub Releases, and at the time of writing the repository has <a href="https://github.com/SpaceCorps/rux/releases">no published release</a>, so there is nothing for it to download. Use the source build until a release appears. The <a href="https://github.com/SpaceCorps/rux/blob/main/.github/workflows/release.yml">release workflow</a> is set up to build for macOS and Linux on x86_64 and arm64. The README lists Windows testing as not done.</p>
+<p>Once installed, rux does not need <a href="https://rustup.rs">rustup</a>. It downloads toolchains from <code>static.rust-lang.org</code> and verifies each archive against the SHA-256 in the official channel manifest before unpacking it. Installs are lock-guarded, so two agents asking for the same toolchain do not race.</p>
+<h2>Which commands does it have?</h2>
+<p>The everyday set, from the <a href="https://spacecorps.github.io/rux/docs/commands.html">commands page</a>:</p>
+<pre><code class="language-sh">rux use stable       # pin the toolchain in rust-toolchain.toml
+rux dev              # watch mode: re-run cargo check on change
+rux check            # cargo fmt --check + cargo clippy --all-targets
+rux test             # uses cargo-nextest if installed
+rux build --release
+</code></pre>
+<p><code>rux install</code> accepts <code>stable</code>, <code>beta</code>, <code>nightly</code>, an exact version such as <code>1.85.0</code>, or a dated nightly. Toolchain choice follows a fixed order: the <code>RUX_TOOLCHAIN</code> variable, then a <a href="https://rust-lang.github.io/rustup/overrides.html">rust-toolchain file</a> found by walking up from the current directory, then your <code>rux default</code>, then stable.</p>
+<p>rux does not replace the compiler. It runs cargo, rustc, <a href="https://doc.rust-lang.org/clippy/">clippy</a> and rustfmt, and uses <a href="https://nexte.st">nextest</a> and <a href="https://github.com/mozilla/sccache">sccache</a> when they are installed. Trailing arguments pass through to cargo, and <code>rux cargo</code> and <code>rux exec</code> cover anything without its own verb.</p>
+<h2>How do I control the disk space?</h2>
+<p>Start by looking. <code>rux scan</code> is read-only unless you add both <code>--delete</code> and <code>--yes</code>, so you can point it at your code folder to see what is already there:</p>
+<pre><code class="language-sh">rux scan ~/git          # list every cargo target/ dir and its size
+rux status              # what is stored against the budget
+rux gc --dry-run        # preview what would be evicted
+</code></pre>
+<p>Automatic garbage collection runs in the background after <code>build</code>, <code>check</code>, <code>test</code> and <code>run</code>. According to <a href="https://spacecorps.github.io/rux/docs/how-it-works.html">how it works</a>, it runs at most once per 10 minutes and never evicts an entry used in the last 30 minutes.</p>
+<p>Settings live in <code>~/.rux/config.toml</code>, described on the <a href="https://spacecorps.github.io/rux/docs/config.html">configuration page</a>. <code>max_cache</code> sets the budget, and <code>target_mode</code> chooses between <code>shared</code> (one directory per repository), <code>project</code> (one per workspace path) and <code>local</code> (the usual <code>./target</code>).</p>
+<p>The limit matters: rux 0.1 has no per-crate artifact cache of its own. It relies on Cargo&#39;s fingerprinting inside the shared directory, plus sccache if you have it. A content-addressed cache and a build daemon are listed as planned, not built.</p>
+<p>For background, this third-party video is about the size of Rust&#39;s <code>target/</code> folder and work in Cargo itself. It is not about rux.</p>
+<figure class="figure">
+<iframe src="https://www.youtube-nocookie.com/embed/VMpTvkGXwjQ" title="Rust's target/ Folder Is Too Big: Cargo Is Finally Fixing It, by Aarambh Dev Hub" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<figcaption>Rust's target/ Folder Is Too Big, by Aarambh Dev Hub. A third-party video, not about this tool.</figcaption>
+</figure><h2>How does it work with AI agents?</h2>
+<p>Report commands take <code>--json</code>: <code>check</code>, <code>build</code>, <code>lint</code>, <code>fmt</code>, <code>test</code>, <code>status</code>, <code>gc</code>, <code>scan</code> and <code>list</code>. Diagnostics carry level, code, message, file, line and column, are deduplicated and are capped at 50 per step, so a noisy build does not flood an agent&#39;s context. Exit codes are <code>0</code> for success, <code>1</code> when the check, build or test failed, and <code>2</code> when rux itself failed.</p>
+<p><code>rux mcp</code> serves the same reports over the <a href="https://modelcontextprotocol.io">Model Context Protocol</a> on stdio. In <a href="https://claude.com/claude-code">Claude Code</a> it is one line:</p>
+<pre><code class="language-sh">claude mcp add rux -- rux mcp
+</code></pre>
+<p>The <a href="https://spacecorps.github.io/rux/docs/mcp.html">MCP page</a> lists the tools: <code>rux_check</code>, <code>rux_build</code>, <code>rux_test</code>, <code>rux_lint</code>, <code>rux_status</code> and <code>rux_gc</code>. If you run several agents on one codebase, the related posts on <a href="/blog/open-agents-cli-promptware-memory-claude-codex-gemini.html">open-agents</a> and <a href="/blog/brainwares-markdown-memory-vault-outdated-code-rust-cli.html">brainwares memory vaults</a> cover other parts of that setup, and <a href="/blog/disklens-rust-disk-usage-gauges-cli-gui.html">DiskLens</a> helps find what else is filling the disk.</p>
+<h2>Questions people ask</h2>
+<h3>Does rux replace Cargo?</h3>
+<p>No. It orchestrates Cargo and the toolchain. Your <code>Cargo.toml</code> stays as it is, and Cargo still decides what needs rebuilding.</p>
+<h3>Is it ready for daily use?</h3>
+<p>It is version 0.1. The README lists toolchain install and pinning, the shared store with eviction, structured reports, the MCP server and watch mode as working and tested. The site warns that commands and output formats may still change.</p>
+<h3>Can I keep a normal target folder for one setup?</h3>
+<p>Yes. Set <code>target_mode = &quot;local&quot;</code>, or the <code>RUX_TARGET_MODE</code> variable, and builds go to <code>./target</code> as with plain Cargo.</p>
+<h2>Try it</h2>
+<p>Read the <a href="https://github.com/SpaceCorps/rux">repository</a> and the <a href="https://spacecorps.github.io/rux/docs/">getting started guide</a>, build it with Cargo and run <code>rux scan</code> on your code folder first. More from SpaceCorps: the <a href="/blog/space3d-engine.html">Space3d engine</a>, which is written in Rust, the <a href="https://space3d.dev/blog/">engine blog</a> and the <a href="https://play.spacecorps.tech/blog/">game blog</a>.</p>
+
+      <aside class="related"><h2>More from the blog</h2><ul><li><a href="/blog/producthunt-cli-search-scrape-launches-topics-rust.html">Product Hunt CLI: Search and Scrape Launches in Rust</a></li><li><a href="/blog/linkedin-cli-scrape-profiles-posts-rust.html">LinkedIn CLI: Fetch Profiles and Posts in Rust</a></li><li><a href="/blog/twitter-cli-search-scrape-tweets-profiles-threads-rust.html">Twitter CLI: Search and Scrape X Tweets in Rust</a></li><li><a href="/blog/heyreach-cli-linkedin-outreach-campaigns-leads-rust.html">HeyReach CLI: LinkedIn Outreach from the Terminal</a></li></ul></aside>
+      <nav class="post-nav" aria-label="Newer and older posts"><a href="/blog/rutsa-mileage-log-app-encrypted-trips-on-phone.html" rel="prev"><small>Older</small>Rutsa: A Mileage Log With Trips Kept on Your Phone</a></nav>
+      </article>
+    </main>
+    <footer class="site"><div class="wrap">
+      <nav class="foot-sites" aria-label="SpaceCorps sites"><div><p class="fh">The game</p><ul><li><a href="https://play.spacecorps.tech/">SpaceCorps 2027: free space MMO</a></li><li><a href="https://play.spacecorps.tech/blog/">SpaceCorps 2027 game blog</a></li><li><a href="https://play.spacecorps.tech/wiki.html">SpaceCorps 2027 wiki</a></li></ul></div><div><p class="fh">The engine</p><ul><li><a href="https://space3d.dev/">Space3d: Rust game engine</a></li><li><a href="https://space3d.dev/blog/">Space3d engine blog</a></li></ul></div><div><p class="fh">The business platform</p><ul><li><a href="https://obop.dev/">obop: AI-first business platform</a></li><li><a href="https://obop.dev/blog/">obop blog</a></li><li><a href="https://obop.dev/docs/">obop documentation</a></li></ul></div></nav>
+      <div class="foot">
+        <div class="about"><a class="brand" href="/" aria-label="SpaceCorps home"><svg viewBox="18 18 204 204" aria-hidden="true"><defs><mask id="sc-mark" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240"><rect width="240" height="240" fill="#fff"/><path transform="translate(134 106) rotate(45) scale(1.3)" d="M0,-31.75 A48 48 0 0 1 12,0 L12,4 L24,16 L24,28 L12,22 L-12,22 L-24,28 L-24,16 L-12,4 L-12,0 A48 48 0 0 1 0,-31.75 Z M-7,27 L7,27 L0,42 Z" fill="#000"/><circle transform="translate(134 106) rotate(45) scale(1.3)" cx="0" cy="-8" r="6.5" fill="#fff"/><circle cx="81.7" cy="158.3" r="5" fill="#000"/><circle cx="80" cy="96" r="10" fill="#000"/></mask></defs><circle cx="124" cy="116" r="82" fill="currentColor" mask="url(#sc-mark)"/><circle cx="62.0" cy="178.0" r="5" fill="currentColor"/><circle cx="49.3" cy="190.7" r="5" fill="currentColor"/></svg><span>Space<b>Corps</b></span></a><p>SpaceCorps Technology AB. A small Swedish studio building games, a game engine, business software and developer tools in Rust.</p></div>
+        <div><p class="fh">Build</p><ul><li><a href="/#open-source">Rust CLI tools</a></li><li><a href="https://storybook.spacecorps.tech">Design system</a></li><li><a href="/developers.html">Developers and API</a></li><li><a href="https://github.com/SpaceCorps">GitHub</a></li><li><a href="/blog/">SpaceCorps company blog</a></li><li><a href="https://github.com/SpaceCorps/swindle-releases/releases">Swindle releases</a></li></ul></div>
+        <div><p class="fh">Company</p><ul><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul></div>
+        <div><p class="fh">Reach us</p><ul><li><a href="mailto:hello@spacecorpstechnology.com">hello@spacecorpstechnology.com</a></li><li><a href="mailto:security@spacecorpstechnology.com">security@spacecorpstechnology.com</a></li><li><a href="https://discord.gg/VjW67tkrTb">Discord</a></li></ul></div>
+      </div>
+      <div class="legal"><span>&copy; 2026 SpaceCorps Technology AB, Sweden</span><span>No cookies. No trackers. No third-party requests.</span></div>
+    </div></footer>
+  </body>
+</html>

@@ -2,13 +2,25 @@
 title: "SpaceCorps Blog: games, Rust engine and tools"
 description: "Notes from the build: the SpaceCorps 2027 game, the Space3d Rust engine, obop, open-source command-line tools and custom physics software."
 canonical: "https://spacecorps.tech/blog/"
-updated: "2026-12-22"
+updated: "2026-12-23"
 ---
 
 # Notes from the build.
 
 Games, engines and the Rust that holds them together.
 
+-   CLI23 Dec 2026
+    
+    ## [rux: Rust Toolchain Manager With a Shared Build Cache](https://spacecorps.tech/blog/rux-rust-toolchain-manager-shared-build-store-cli.html)
+    
+    rux is an early Rust CLI that installs toolchains, shares a size-capped build store across git worktrees and returns JSON diagnostics to AI agents.
+    
+-   Open source23 Dec 2026
+    
+    ## [Rutsa: A Mileage Log With Trips Kept on Your Phone](https://spacecorps.tech/blog/rutsa-mileage-log-app-encrypted-trips-on-phone.html)
+    
+    Rutsa is a prototype mileage log for Android and iOS that keeps trips encrypted on the phone. What works, what leaves the device and what is planned.
+    
 -   CLI22 Dec 2026
     
     ## [Product Hunt CLI: Search and Scrape Launches in Rust](https://spacecorps.tech/blog/producthunt-cli-search-scrape-launches-topics-rust.html)
@@ -69,20 +81,8 @@ Games, engines and the Rust that holds them together.
     
     DiskLens is a Rust disk space visualizer that shows each folder as a percentage of the whole disk, in a fast terminal CLI with JSON output or a desktop GUI.
     
--   CLI17 Dec 2026
-    
-    ## [Samsung Art Mode CLI: Control The Frame TV in Rust](https://spacecorps.tech/blog/samsung-artmode-cli-rust-control-frame-tv-art-mode.html)
-    
-    A native Rust CLI for Samsung The Frame Art Mode: pair over your local network, upload photos, set mattes and brightness, and run a shuffled slideshow.
-    
--   CLI17 Dec 2026
-    
-    ## [Notify CLI: Slack, Gmail and Desktop Alerts in Rust](https://spacecorps.tech/blog/notify-cli-rust-slack-webhook-gmail-desktop-alerts.html)
-    
-    A native Rust CLI that sends desktop notifications, blocking dialogs, Slack webhook posts and Gmail emails from one command, with JSON output for AI agents.
-    
 
-[1](https://spacecorps.tech/blog/)[2](https://spacecorps.tech/blog/page/2/)[3](https://spacecorps.tech/blog/page/3/)[4](https://spacecorps.tech/blog/page/4/)[Older posts →](https://spacecorps.tech/blog/page/2/)
+[1](https://spacecorps.tech/blog/)[2](https://spacecorps.tech/blog/page/2/)[3](https://spacecorps.tech/blog/page/3/)[4](https://spacecorps.tech/blog/page/4/)[5](https://spacecorps.tech/blog/page/5/)[Older posts →](https://spacecorps.tech/blog/page/2/)
 
 ## Blogs and docs of our products
 

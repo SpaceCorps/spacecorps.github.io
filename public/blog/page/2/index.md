@@ -1,14 +1,26 @@
 ---
-title: "SpaceCorps Blog, page 2 of 4"
-description: "Page 2 of 4 of the SpaceCorps blog: posts from 11 Dec 2026 to 16 Dec 2026 on our games, engine and Rust tools."
+title: "SpaceCorps Blog, page 2 of 5"
+description: "Page 2 of 5 of the SpaceCorps blog: posts from 12 Dec 2026 to 17 Dec 2026 on our games, engine and Rust tools."
 canonical: "https://spacecorps.tech/blog/page/2/"
-updated: "2026-12-22"
+updated: "2026-12-23"
 ---
 
 # Notes from the build, page 2.
 
 Games, engines and the Rust that holds them together.
 
+-   CLI17 Dec 2026
+    
+    ## [Samsung Art Mode CLI: Control The Frame TV in Rust](https://spacecorps.tech/blog/samsung-artmode-cli-rust-control-frame-tv-art-mode.html)
+    
+    A native Rust CLI for Samsung The Frame Art Mode: pair over your local network, upload photos, set mattes and brightness, and run a shuffled slideshow.
+    
+-   CLI17 Dec 2026
+    
+    ## [Notify CLI: Slack, Gmail and Desktop Alerts in Rust](https://spacecorps.tech/blog/notify-cli-rust-slack-webhook-gmail-desktop-alerts.html)
+    
+    A native Rust CLI that sends desktop notifications, blocking dialogs, Slack webhook posts and Gmail emails from one command, with JSON output for AI agents.
+    
 -   CLI16 Dec 2026
     
     ## [Youtube CLI: Search and Scrape YouTube in Rust](https://spacecorps.tech/blog/youtube-cli-search-scrape-youtube-subtitles-rust.html)
@@ -69,20 +81,8 @@ Games, engines and the Rust that holds them together.
     
     open-agents is a Rust CLI that drives claude, codex, gemini and four more agent CLIs with one set of flags, plus promptware memory the agent writes itself.
     
--   Open source11 Dec 2026
-    
-    ## [spacemd: Molecular Dynamics in Rust, Viewed Live](https://spacecorps.tech/blog/spacemd-molecular-dynamics-rust-nanotip-molviewer.html)
-    
-    spacemd runs molecular dynamics for crystals, liquids and metals from one JSON file, spacetip heats a nanotip with its own emission, and molviewer shows it live.
-    
--   Open source11 Dec 2026
-    
-    ## [Tool Calling on Android's Gemini Nano with Kotlin](https://spacecorps.tech/blog/oam-android-gemini-nano-tool-calling-kotlin.html)
-    
-    open-android-models adds tool calling, NPCs and decisions to Gemini Nano through ML Kit GenAI. A Kotlin library, pre-release and not yet run on a Gemini Nano device.
-    
 
-[← Newer posts](https://spacecorps.tech/blog/)[1](https://spacecorps.tech/blog/)[2](https://spacecorps.tech/blog/page/2/)[3](https://spacecorps.tech/blog/page/3/)[4](https://spacecorps.tech/blog/page/4/)[Older posts →](https://spacecorps.tech/blog/page/3/)
+[← Newer posts](https://spacecorps.tech/blog/)[1](https://spacecorps.tech/blog/)[2](https://spacecorps.tech/blog/page/2/)[3](https://spacecorps.tech/blog/page/3/)[4](https://spacecorps.tech/blog/page/4/)[5](https://spacecorps.tech/blog/page/5/)[Older posts →](https://spacecorps.tech/blog/page/3/)
 
 ## Blogs and docs of our products
 

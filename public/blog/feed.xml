@@ -6,7 +6,23 @@
     <description>Notes from the build: the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software.</description>
     <language>en</language>
     <atom:link href="https://spacecorps.tech/blog/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Tue, 22 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>rux: Rust Toolchain Manager With a Shared Build Cache</title>
+      <link>https://spacecorps.tech/blog/rux-rust-toolchain-manager-shared-build-store-cli.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/rux-rust-toolchain-manager-shared-build-store-cli.html</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:00 GMT</pubDate>
+      <category>CLI</category>
+      <description>rux is an early Rust CLI that installs toolchains, shares a size-capped build store across git worktrees and returns JSON diagnostics to AI agents.</description>
+    </item>
+    <item>
+      <title>Rutsa: A Mileage Log With Trips Kept on Your Phone</title>
+      <link>https://spacecorps.tech/blog/rutsa-mileage-log-app-encrypted-trips-on-phone.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/rutsa-mileage-log-app-encrypted-trips-on-phone.html</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:00 GMT</pubDate>
+      <category>Open source</category>
+      <description>Rutsa is a prototype mileage log for Android and iOS that keeps trips encrypted on the phone. What works, what leaves the device and what is planned.</description>
+    </item>
     <item>
       <title>Product Hunt CLI: Search and Scrape Launches in Rust</title>
       <link>https://spacecorps.tech/blog/producthunt-cli-search-scrape-launches-topics-rust.html</link>
