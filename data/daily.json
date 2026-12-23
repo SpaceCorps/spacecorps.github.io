@@ -2,19 +2,19 @@
   "items": [
     {
       "site": "Game",
-      "title": "SpaceCorps extra slots: cloaks, repair and CPUs",
-      "link": "https://play.spacecorps.tech/blog/2026-12-21-extras/",
-      "description": "How SpaceCorps extra slots work: Repair Drones, Cloaking CPUs, Laser Optics, Jump and Base CPUs, Auto-Rocket, what each costs and how to get more slots.",
-      "date": "2026-12-21",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-21-extras-og.jpg"
+      "title": "SpaceCorps engines and thrusters: how speed works",
+      "link": "https://play.spacecorps.tech/blog/2026-12-23-propulsion/",
+      "description": "SpaceCorps engines and thrusters explained: Engine I to IV, Impulse and Momentum thrusters, what they cost, which goes where and how speed is counted.",
+      "date": "2026-12-23",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-23-propulsion-og.jpg"
     },
     {
       "site": "Game",
-      "title": "SpaceCorps ship abilities: Surge, Afterburner, Repair",
-      "link": "https://play.spacecorps.tech/blog/2026-12-21-abilities/",
-      "description": "How SpaceCorps ship abilities work: Shield Surge, Afterburner and Emergency Repair, which items make them, their cooldowns, and the design abilities.",
-      "date": "2026-12-21",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-21-abilities-og.jpg"
+      "title": "SpaceCorps boosters: prices, effects, stacking",
+      "link": "https://play.spacecorps.tech/blog/2026-12-23-boosters/",
+      "description": "All 11 SpaceCorps boosters: what each one raises, its Thulium price, which three you craft, how timers and bonuses stack and where to see what is active.",
+      "date": "2026-12-23",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-23-boosters-og.jpg"
     },
     {
       "site": "Engine",
