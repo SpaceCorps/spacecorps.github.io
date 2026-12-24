@@ -2,35 +2,35 @@
   "items": [
     {
       "site": "Game",
-      "title": "SpaceCorps engines and thrusters: how speed works",
-      "link": "https://play.spacecorps.tech/blog/2026-12-23-propulsion/",
-      "description": "SpaceCorps engines and thrusters explained: Engine I to IV, Impulse and Momentum thrusters, what they cost, which goes where and how speed is counted.",
-      "date": "2026-12-23",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-23-propulsion-og.jpg"
+      "title": "SpaceCorps Phantasm: the alien that attacks first",
+      "link": "https://play.spacecorps.tech/blog/2026-12-24-phantasm/",
+      "description": "The SpaceCorps Phantasm explained: its hull, shield and damage, where it lives, how its chase ends, what it pays and drops, and how tiers change it.",
+      "date": "2026-12-24",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-24-phantasm-og.jpg"
     },
     {
       "site": "Game",
-      "title": "SpaceCorps boosters: prices, effects, stacking",
-      "link": "https://play.spacecorps.tech/blog/2026-12-23-boosters/",
-      "description": "All 11 SpaceCorps boosters: what each one raises, its Thulium price, which three you craft, how timers and bonuses stack and where to see what is active.",
-      "date": "2026-12-23",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-23-boosters-og.jpg"
+      "title": "SpaceCorps Crystalys: the hardest ordinary alien",
+      "link": "https://play.spacecorps.tech/blog/2026-12-24-crystalys/",
+      "description": "SpaceCorps Crystalys guide: its hull, shield and damage, where it lives, how its chase works, what a kill pays and drops, and how to survive one.",
+      "date": "2026-12-24",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-24-crystalys-og.jpg"
     },
     {
       "site": "Engine",
-      "title": "Point lights in Rust: a city lit by the 16 nearest",
-      "link": "https://space3d.dev/blog/point-lights-in-space3d/",
-      "description": "Point lights in Rust with Space3d: how the renderer picks the 16 nearest, how they fall off, and how city_demo lights a whole street from a small pool.",
-      "date": "2026-12-22",
-      "image": "https://space3d.dev/img/blog/2026-12-22-point-lights.webp"
+      "title": "Crowd animation in Rust: 3D pedestrians without skinning",
+      "link": "https://space3d.dev/blog/crowd-animation-in-space3d/",
+      "description": "Crowd animation in Rust with Space3d: a baked walk cycle, mesh swapping by distance walked, outfit palette textures and crosswalk timing.",
+      "date": "2026-12-24",
+      "image": "https://space3d.dev/img/blog/2026-12-24-crowd-animation.webp"
     },
     {
       "site": "Engine",
-      "title": "Render to texture in Rust: a second camera as a HUD inset",
-      "link": "https://space3d.dev/blog/render-to-texture-in-space3d/",
-      "description": "Render to texture in Rust with Space3d: a second camera draws a ship into a render target and a HUD camera shows it as an inset over the battle.",
-      "date": "2026-12-22",
-      "image": "https://space3d.dev/img/blog/2026-12-22-render-to-texture.webp"
+      "title": "Procedural city generation in Rust: blocks to meshes",
+      "link": "https://space3d.dev/blog/procedural-city-generation-in-space3d/",
+      "description": "Procedural city generation in Rust with Space3d: a seeded block grid, lot splitting, building massing and merged meshes built off the main thread.",
+      "date": "2026-12-24",
+      "image": "https://space3d.dev/img/blog/2026-12-24-procedural-city-generation.webp"
     }
   ]
 }
