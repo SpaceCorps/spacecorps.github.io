@@ -1,6 +1,10 @@
-# spacecorps.tech
+# spacecorps.tech: the SpaceCorps company website
 
-The company site of SpaceCorps Technology AB: <https://spacecorps.tech>. Static HTML built with Vite+ (`vp`) and pnpm, served by Caddy in a Docker container (Sliplane).
+[![SpaceCorps: space games, engines and tools, built in Rust](public/og-image.png)](https://spacecorps.tech)
+
+The source of <https://spacecorps.tech>, the company site of SpaceCorps Technology AB: space games, a Rust game engine and open-source developer tools. Static HTML built with Vite+ (`vp`) and pnpm, served by Caddy in a Docker container (Sliplane).
+
+[Website](https://spacecorps.tech) · [Blog](https://spacecorps.tech/blog/) · [SpaceCorps 2027](https://play.spacecorps.tech/) · [Space3d](https://space3d.dev) · [obop](https://obop.dev)
 
 ## Layout
 
