@@ -825,18 +825,32 @@
    "card": "A native Rust CLI and agent interface for fetching LinkedIn profiles and extracting posts via Apify, with --json output and stable exit codes. MIT."
   },
   {
-    "id": "rux",
-    "repo": "rux",
-    "tag": "CLI",
-    "angle": "rux: one CLI for Rust toolchains, a size-capped build store shared across git worktrees and structured diagnostics for agents",
-    "card": "Rust toolchains, a shared, size-capped build store and agent-friendly commands in one CLI with an MCP server. Early 0.1, MIT."
+   "id": "rux",
+   "repo": "rux",
+   "tag": "CLI",
+   "angle": "rux: one CLI for Rust toolchains, a size-capped build store shared across git worktrees and structured diagnostics for agents",
+   "card": "Rust toolchains, a shared, size-capped build store and agent-friendly commands in one CLI with an MCP server. Early 0.1, MIT."
   },
   {
-    "id": "rutsa",
-    "repo": "rutsa",
-    "tag": "Open source",
-    "angle": "Rutsa: a mileage log that keeps trips encrypted on the phone, what the prototype does and what leaves the phone",
-    "card": "A mileage log that runs on the phone alone, with trips kept encrypted. Android and iOS code, a prototype run on the Android emulator."
+   "id": "rutsa",
+   "repo": "rutsa",
+   "tag": "Open source",
+   "angle": "Rutsa: a mileage log that keeps trips encrypted on the phone, what the prototype does and what leaves the phone",
+   "card": "A mileage log that runs on the phone alone, with trips kept encrypted. Android and iOS code, a prototype run on the Android emulator."
+  },
+  {
+   "id": "mostactivedevs",
+   "repo": "commit-rankings",
+   "tag": "Open source",
+   "angle": "Ranking GitHub developers by country by real commits and features shipped",
+   "card": "Top GitHub developers by country, ranked by real commits and features shipped over the last year. No commit cap."
+  },
+  {
+   "id": "spacecorps-mods",
+   "repo": "play",
+   "tag": "Game",
+   "angle": "Making HUD, screen and audio mods for SpaceCorps 2027",
+   "card": "Make HUD, screen and audio mods for SpaceCorps 2027: JSON packages, a small canvas scripting language and a Python CLI."
   }
  ]
 }

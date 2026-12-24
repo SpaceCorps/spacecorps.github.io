@@ -4,6 +4,8 @@
 
 ## Posts
 
+- [SpaceCorps 2027 Mods: Code Your Own HUD and Screens](https://spacecorps.tech/blog/spacecorps-2027-mods-hud-scripting-python-cli.md): How to make SpaceCorps 2027 mods: JSON presets, screen layouts, a small canvas scripting language and a Python CLI to pack, check and upload them. (2026-12-24)
+- [Most Active GitHub Developers by Country, Without a Cap](https://spacecorps.tech/blog/most-active-github-developers-by-country-real-commits.md): Most Active Devs ranks GitHub developers by country by real commits and features shipped. Open source in Rust, MIT, with a JSON API and rank badges. (2026-12-24)
 - [rux: Rust Toolchain Manager With a Shared Build Cache](https://spacecorps.tech/blog/rux-rust-toolchain-manager-shared-build-store-cli.md): rux is an early Rust CLI that installs toolchains, shares a size-capped build store across git worktrees and returns JSON diagnostics to AI agents. (2026-12-23)
 - [Rutsa: A Mileage Log With Trips Kept on Your Phone](https://spacecorps.tech/blog/rutsa-mileage-log-app-encrypted-trips-on-phone.md): Rutsa is a prototype mileage log for Android and iOS that keeps trips encrypted on the phone. What works, what leaves the device and what is planned. (2026-12-23)
 - [Product Hunt CLI: Search and Scrape Launches in Rust](https://spacecorps.tech/blog/producthunt-cli-search-scrape-launches-topics-rust.md): A Rust Product Hunt CLI that searches launches and scrapes topics through Apify, with YAML or JSON output and stable exit codes for AI agents. (2026-12-22)

@@ -6,7 +6,23 @@
     <description>Notes from the build: the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software.</description>
     <language>en</language>
     <atom:link href="https://spacecorps.tech/blog/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Wed, 23 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>SpaceCorps 2027 Mods: Code Your Own HUD and Screens</title>
+      <link>https://spacecorps.tech/blog/spacecorps-2027-mods-hud-scripting-python-cli.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/spacecorps-2027-mods-hud-scripting-python-cli.html</guid>
+      <pubDate>Thu, 24 Dec 2026 08:00:00 GMT</pubDate>
+      <category>Game</category>
+      <description>How to make SpaceCorps 2027 mods: JSON presets, screen layouts, a small canvas scripting language and a Python CLI to pack, check and upload them.</description>
+    </item>
+    <item>
+      <title>Most Active GitHub Developers by Country, Without a Cap</title>
+      <link>https://spacecorps.tech/blog/most-active-github-developers-by-country-real-commits.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/most-active-github-developers-by-country-real-commits.html</guid>
+      <pubDate>Thu, 24 Dec 2026 08:00:00 GMT</pubDate>
+      <category>Open source</category>
+      <description>Most Active Devs ranks GitHub developers by country by real commits and features shipped. Open source in Rust, MIT, with a JSON API and rank badges.</description>
+    </item>
     <item>
       <title>rux: Rust Toolchain Manager With a Shared Build Cache</title>
       <link>https://spacecorps.tech/blog/rux-rust-toolchain-manager-shared-build-store-cli.html</link>

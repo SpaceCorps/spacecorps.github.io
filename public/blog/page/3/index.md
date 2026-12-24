@@ -1,14 +1,26 @@
 ---
 title: "SpaceCorps Blog, page 3 of 5"
-description: "Page 3 of 5 of the SpaceCorps blog: posts from 6 Dec 2026 to 11 Dec 2026 on our games, engine and Rust tools."
+description: "Page 3 of 5 of the SpaceCorps blog: posts from 7 Dec 2026 to 12 Dec 2026 on our games, engine and Rust tools."
 canonical: "https://spacecorps.tech/blog/page/3/"
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
 # Notes from the build, page 3.
 
 Games, engines and the Rust that holds them together.
 
+-   CLI12 Dec 2026
+    
+    ## [open-browser: Give AI Agents a Real Logged-in Chrome](https://spacecorps.tech/blog/open-browser-agentic-browser-automation-chrome-rust-cli.html)
+    
+    open-browser gives an agent a persistent Chrome profile and one shell command per browser action, with fleets, automations and a web UI. Rust, early.
+    
+-   CLI12 Dec 2026
+    
+    ## [open-agents: One CLI for Claude, Codex and Gemini](https://spacecorps.tech/blog/open-agents-cli-promptware-memory-claude-codex-gemini.html)
+    
+    open-agents is a Rust CLI that drives claude, codex, gemini and four more agent CLIs with one set of flags, plus promptware memory the agent writes itself.
+    
 -   Open source11 Dec 2026
     
     ## [spacemd: Molecular Dynamics in Rust, Viewed Live](https://spacecorps.tech/blog/spacemd-molecular-dynamics-rust-nanotip-molviewer.html)
@@ -68,18 +80,6 @@ Games, engines and the Rust that holds them together.
     ## [obop Certified Package Developer: How to Earn It](https://spacecorps.tech/blog/obop-certified-package-developer.html)
     
     What the obop Certified Package Developer certificate proves, the five things your obop package must do to earn it, and how anyone can verify it.
-    
--   CLI6 Dec 2026
-    
-    ## [Sliplane CLI: Deploy Services and Postgres in Rust](https://spacecorps.tech/blog/sliplane-cli-deploy-services-postgres-rust.html)
-    
-    A native Rust CLI for the Sliplane API: deploy Docker services, read logs, manage Postgres and S3 buckets, open SSH tunnels, with JSON output and guardrails for agents.
-    
--   CLI6 Dec 2026
-    
-    ## [Cloudflare CLI: DNS, Zones and Cache Purge in Rust](https://spacecorps.tech/blog/cloudflare-cli-dns-zones-cache-purge-rust.html)
-    
-    A native Rust command line for the Cloudflare v4 API: manage zones and DNS records, migrate with BIND files, check SSL and purge the cache, with JSON output for agents.
     
 
 [← Newer posts](https://spacecorps.tech/blog/page/2/)[1](https://spacecorps.tech/blog/)[2](https://spacecorps.tech/blog/page/2/)[3](https://spacecorps.tech/blog/page/3/)[4](https://spacecorps.tech/blog/page/4/)[5](https://spacecorps.tech/blog/page/5/)[Older posts →](https://spacecorps.tech/blog/page/4/)
