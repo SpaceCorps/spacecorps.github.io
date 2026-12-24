@@ -2,13 +2,25 @@
 title: "SpaceCorps Blog, page 5 of 5"
 description: "Page 5 of 5 of the SpaceCorps blog: posts from 16 Oct 2026 to 16 Oct 2026 on our games, engine and Rust tools."
 canonical: "https://spacecorps.tech/blog/page/5/"
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
 # Notes from the build, page 5.
 
 Games, engines and the Rust that holds them together.
 
+-   Game16 Oct 2026
+    
+    ## [SpaceCorps 2027 is out: a free space MMO built on our own engine](https://spacecorps.tech/blog/spacecorps-2027.html)
+    
+    Three companies, 16 sectors, clans, crafting and 30-day seasons. Free on macOS, Windows and Linux.
+    
+-   Engine16 Oct 2026
+    
+    ## [Space3d: a Rust 3D engine built for AI agents](https://spacecorps.tech/blog/space3d-engine.html)
+    
+    A million instances at ~1,780 fps, async that never blocks a frame, and a headless harness agents can drive.
+    
 -   Product16 Oct 2026
     
     ## [obop: one business, one platform](https://spacecorps.tech/blog/obop.html)
