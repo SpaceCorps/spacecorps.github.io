@@ -2,35 +2,35 @@
   "items": [
     {
       "site": "Game",
-      "title": "SpaceCorps Phantasm: the alien that attacks first",
-      "link": "https://play.spacecorps.tech/blog/2026-12-24-phantasm/",
-      "description": "The SpaceCorps Phantasm explained: its hull, shield and damage, where it lives, how its chase ends, what it pays and drops, and how tiers change it.",
-      "date": "2026-12-24",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-24-phantasm-og.jpg"
+      "title": "SpaceCorps ship skins, auras and exhaust looks",
+      "link": "https://play.spacecorps.tech/blog/2026-12-25-cosmetics/",
+      "description": "SpaceCorps ship skins explained: what a look changes, the skin collections, 24 colours, aura and exhaust effects, the Wardrobe and how to get new looks.",
+      "date": "2026-12-25",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-25-cosmetics-og.jpg"
     },
     {
       "site": "Game",
-      "title": "SpaceCorps Crystalys: the hardest ordinary alien",
-      "link": "https://play.spacecorps.tech/blog/2026-12-24-crystalys/",
-      "description": "SpaceCorps Crystalys guide: its hull, shield and damage, where it lives, how its chase works, what a kill pays and drops, and how to survive one.",
-      "date": "2026-12-24",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-24-crystalys-og.jpg"
+      "title": "SpaceCorps asteroid mining: rockets, chunks, pay",
+      "link": "https://play.spacecorps.tech/blog/2026-12-25-asteroid-mining/",
+      "description": "SpaceCorps asteroid mining explained: which rockets break which rocks, what the chunks pay, where the asteroids are, who gets the loot and the Mole P.E.T.",
+      "date": "2026-12-25",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-25-asteroid-mining-og.jpg"
     },
     {
       "site": "Engine",
-      "title": "Crowd animation in Rust: 3D pedestrians without skinning",
-      "link": "https://space3d.dev/blog/crowd-animation-in-space3d/",
-      "description": "Crowd animation in Rust with Space3d: a baked walk cycle, mesh swapping by distance walked, outfit palette textures and crosswalk timing.",
-      "date": "2026-12-24",
-      "image": "https://space3d.dev/img/blog/2026-12-24-crowd-animation.webp"
+      "title": "Custom WGSL shaders in Rust: material hooks",
+      "link": "https://space3d.dev/blog/custom-wgsl-shaders-in-space3d/",
+      "description": "Custom WGSL shaders in Rust with Space3d: add vertex_hook or fragment_hook to the built-in forward shader, with city windows, roads and kerbs as examples.",
+      "date": "2026-12-25",
+      "image": "https://space3d.dev/img/blog/2026-12-25-custom-wgsl-shaders.webp"
     },
     {
       "site": "Engine",
-      "title": "Procedural city generation in Rust: blocks to meshes",
-      "link": "https://space3d.dev/blog/procedural-city-generation-in-space3d/",
-      "description": "Procedural city generation in Rust with Space3d: a seeded block grid, lot splitting, building massing and merged meshes built off the main thread.",
-      "date": "2026-12-24",
-      "image": "https://space3d.dev/img/blog/2026-12-24-procedural-city-generation.webp"
+      "title": "Volumetric light shafts in Rust: a WGSL ray march",
+      "link": "https://space3d.dev/blog/volumetric-light-shafts-in-space3d/",
+      "description": "Volumetric light shafts in Rust and WGSL: a render node marches each pixel ray against the sun shadow map, with a canopy fallback and a quality-tier step count.",
+      "date": "2026-12-25",
+      "image": "https://space3d.dev/img/blog/2026-12-25-volumetric-light-shafts.webp"
     }
   ]
 }

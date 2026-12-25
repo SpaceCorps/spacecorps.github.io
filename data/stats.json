@@ -6,9 +6,9 @@
     "openLicensed": 38
   },
   "game": {
-    "releases": 59,
-    "latest": "v0.5.20",
-    "latestDate": "2026-12-23",
+    "releases": 60,
+    "latest": "v0.5.21",
+    "latestDate": "2026-12-25",
     "first": "2026-09-25"
   },
   "designSystem": {
