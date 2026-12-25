@@ -1,14 +1,26 @@
 ---
 title: "SpaceCorps Blog, page 5 of 5"
-description: "Page 5 of 5 of the SpaceCorps blog: posts from 16 Oct 2026 to 16 Oct 2026 on our games, engine and Rust tools."
+description: "Page 5 of 5 of the SpaceCorps blog: posts from 16 Oct 2026 to 5 Dec 2026 on our games, engine and Rust tools."
 canonical: "https://spacecorps.tech/blog/page/5/"
-updated: "2026-12-24"
+updated: "2026-12-25"
 ---
 
 # Notes from the build, page 5.
 
 Games, engines and the Rust that holds them together.
 
+-   CLI5 Dec 2026
+    
+    ## [Transfer Claude Code Sessions Between Accounts (CLI)](https://spacecorps.tech/blog/transfer-claude-code-sessions-between-accounts.html)
+    
+    Lost your Claude desktop Code-tab sessions after switching account or organization? claude-sessions, a Rust CLI, copies them to the profile the app shows.
+    
+-   CLI5 Dec 2026
+    
+    ## [Bugsink CLI: Triage Self-Hosted Errors from the Terminal](https://spacecorps.tech/blog/bugsink-cli-self-hosted-error-tracking-rust.html)
+    
+    A native Rust CLI for the self-hosted Bugsink error tracker: list issues, read stack traces, resolve or mute them, with JSON output and an agent manual built in.
+    
 -   Game16 Oct 2026
     
     ## [SpaceCorps 2027 is out: a free space MMO built on our own engine](https://spacecorps.tech/blog/spacecorps-2027.html)

@@ -2,13 +2,25 @@
 title: "SpaceCorps Blog: games, Rust engine and tools"
 description: "Notes from the build: the SpaceCorps 2027 game, the Space3d Rust engine, obop, open-source command-line tools and custom physics software."
 canonical: "https://spacecorps.tech/blog/"
-updated: "2026-12-24"
+updated: "2026-12-25"
 ---
 
 # Notes from the build.
 
 Games, engines and the Rust that holds them together.
 
+-   Game tools25 Dec 2026
+    
+    ## [Game Promo Videos in Code: Reels, Clocks, RSS](https://spacecorps.tech/blog/game-promo-videos-reel-editor-rss-feeds.html)
+    
+    How SpaceCorps 2027 promo videos are made with code: a JSON reel editor, a slowed clock for filming without a GPU, and RSS feeds that drive posting.
+    
+-   Rust25 Dec 2026
+    
+    ## [Rust and SQLite Players Online Chart Service](https://spacecorps.tech/blog/rust-sqlite-players-online-chart-status-service.html)
+    
+    A small Rust service and one SQLite file record players online every minute for SpaceCorps 2027. Storage tiers, the read API and how to run it.
+    
 -   Game24 Dec 2026
     
     ## [SpaceCorps 2027 Mods: Code Your Own HUD and Screens](https://spacecorps.tech/blog/spacecorps-2027-mods-hud-scripting-python-cli.html)
@@ -68,18 +80,6 @@ Games, engines and the Rust that holds them together.
     ## [Gilect: React WebGL Glass UI, Mirror Pattern](https://spacecorps.tech/blog/gilect-react-webgl-glass-ui-mirror-pattern-three-fiber.html)
     
     Gilect is an archived React library for Apple-style glass with WebGL. How its Mirror Pattern, GilectRoot and GlassPane work, and what to use instead today.
-    
--   Design system19 Dec 2026
-    
-    ## [Accessible React Forms: Field, Password, Time Input](https://spacecorps.tech/blog/react-accessible-forms-field-password-time-input-spacecorps.html)
-    
-    How @spacecorps/components wires accessible React forms: Field passes aria attributes to inputs, plus a password toggle, 24-hour TimeInput and one spacing rule.
-    
--   Design system19 Dec 2026
-    
-    ## [React Chart Components: SpaceCorps Design System](https://spacecorps.tech/blog/react-charts-area-bar-sankey-gauge-spacecorps-components.html)
-    
-    Ten React chart components in @spacecorps/components/charts: area, bar, chord, funnel, gauge, line, pie, radar, Sankey and scatter, tested as visual snapshots.
     
 
 [1](https://spacecorps.tech/blog/)[2](https://spacecorps.tech/blog/page/2/)[3](https://spacecorps.tech/blog/page/3/)[4](https://spacecorps.tech/blog/page/4/)[5](https://spacecorps.tech/blog/page/5/)[Older posts →](https://spacecorps.tech/blog/page/2/)

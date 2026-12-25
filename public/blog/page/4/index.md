@@ -1,14 +1,26 @@
 ---
 title: "SpaceCorps Blog, page 4 of 5"
-description: "Page 4 of 5 of the SpaceCorps blog: posts from 5 Dec 2026 to 6 Dec 2026 on our games, engine and Rust tools."
+description: "Page 4 of 5 of the SpaceCorps blog: posts from 5 Dec 2026 to 7 Dec 2026 on our games, engine and Rust tools."
 canonical: "https://spacecorps.tech/blog/page/4/"
-updated: "2026-12-24"
+updated: "2026-12-25"
 ---
 
 # Notes from the build, page 4.
 
 Games, engines and the Rust that holds them together.
 
+-   Open source7 Dec 2026
+    
+    ## [open-certify: Verifiable Certificates for LinkedIn](https://spacecorps.tech/blog/open-certify-open-badges-linkedin-certificates-rust.html)
+    
+    A self-hosted Rust service that issues signed Open Badges 3.0 certificates with a public verification page and a one-click Add to LinkedIn button.
+    
+-   Certification7 Dec 2026
+    
+    ## [obop Certified Package Developer: How to Earn It](https://spacecorps.tech/blog/obop-certified-package-developer.html)
+    
+    What the obop Certified Package Developer certificate proves, the five things your obop package must do to earn it, and how anyone can verify it.
+    
 -   CLI6 Dec 2026
     
     ## [Sliplane CLI: Deploy Services and Postgres in Rust](https://spacecorps.tech/blog/sliplane-cli-deploy-services-postgres-rust.html)
@@ -68,18 +80,6 @@ Games, engines and the Rust that holds them together.
     ## [Gmail CLI: Search, Threads and Drafts for AI Agents](https://spacecorps.tech/blog/gmail-cli-rust-search-drafts-ai-agents.html)
     
     A native Rust command line for the Gmail API: search mail, read threads, fetch attachments and write drafts that are never sent. Made for developers and AI agents.
-    
--   CLI5 Dec 2026
-    
-    ## [Transfer Claude Code Sessions Between Accounts (CLI)](https://spacecorps.tech/blog/transfer-claude-code-sessions-between-accounts.html)
-    
-    Lost your Claude desktop Code-tab sessions after switching account or organization? claude-sessions, a Rust CLI, copies them to the profile the app shows.
-    
--   CLI5 Dec 2026
-    
-    ## [Bugsink CLI: Triage Self-Hosted Errors from the Terminal](https://spacecorps.tech/blog/bugsink-cli-self-hosted-error-tracking-rust.html)
-    
-    A native Rust CLI for the self-hosted Bugsink error tracker: list issues, read stack traces, resolve or mute them, with JSON output and an agent manual built in.
     
 
 [← Newer posts](https://spacecorps.tech/blog/page/3/)[1](https://spacecorps.tech/blog/)[2](https://spacecorps.tech/blog/page/2/)[3](https://spacecorps.tech/blog/page/3/)[4](https://spacecorps.tech/blog/page/4/)[5](https://spacecorps.tech/blog/page/5/)[Older posts →](https://spacecorps.tech/blog/page/5/)
