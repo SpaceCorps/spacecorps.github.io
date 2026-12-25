@@ -6,7 +6,23 @@
     <description>Notes from the build: the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software.</description>
     <language>en</language>
     <atom:link href="https://spacecorps.tech/blog/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Thu, 24 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Game Promo Videos in Code: Reels, Clocks, RSS</title>
+      <link>https://spacecorps.tech/blog/game-promo-videos-reel-editor-rss-feeds.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/game-promo-videos-reel-editor-rss-feeds.html</guid>
+      <pubDate>Fri, 25 Dec 2026 08:00:00 GMT</pubDate>
+      <category>Game tools</category>
+      <description>How SpaceCorps 2027 promo videos are made with code: a JSON reel editor, a slowed clock for filming without a GPU, and RSS feeds that drive posting.</description>
+    </item>
+    <item>
+      <title>Rust and SQLite Players Online Chart Service</title>
+      <link>https://spacecorps.tech/blog/rust-sqlite-players-online-chart-status-service.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/rust-sqlite-players-online-chart-status-service.html</guid>
+      <pubDate>Fri, 25 Dec 2026 08:00:00 GMT</pubDate>
+      <category>Rust</category>
+      <description>A small Rust service and one SQLite file record players online every minute for SpaceCorps 2027. Storage tiers, the read API and how to run it.</description>
+    </item>
     <item>
       <title>SpaceCorps 2027 Mods: Code Your Own HUD and Screens</title>
       <link>https://spacecorps.tech/blog/spacecorps-2027-mods-hud-scripting-python-cli.html</link>

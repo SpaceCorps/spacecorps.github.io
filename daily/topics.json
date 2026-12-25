@@ -851,6 +851,20 @@
    "tag": "Game",
    "angle": "Making HUD, screen and audio mods for SpaceCorps 2027",
    "card": "Make HUD, screen and audio mods for SpaceCorps 2027: JSON packages, a small canvas scripting language and a Python CLI."
+  },
+  {
+   "id": "promo-media",
+   "repo": "promo-media",
+   "tag": "Game tools",
+   "angle": "How promo videos for SpaceCorps 2027 are filmed, cut and posted with code",
+   "card": "SpaceCorps 2027 promo media: a reel editor, a tool that slows a program's clock for filming, and RSS posting feeds."
+  },
+  {
+   "id": "player-status",
+   "repo": "spacecorps.github.io",
+   "tag": "Rust",
+   "angle": "The Rust and SQLite service that records players online over time",
+   "card": "The company website repository, with a small Rust and SQLite service that records players online over time."
   }
  ]
 }
