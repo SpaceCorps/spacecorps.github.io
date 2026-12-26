@@ -1,14 +1,26 @@
 ---
 title: "SpaceCorps Blog, page 4 of 5"
-description: "Page 4 of 5 of the SpaceCorps blog: posts from 5 Dec 2026 to 7 Dec 2026 on our games, engine and Rust tools."
+description: "Page 4 of 5 of the SpaceCorps blog: posts from 5 Dec 2026 to 8 Dec 2026 on our games, engine and Rust tools."
 canonical: "https://spacecorps.tech/blog/page/4/"
-updated: "2026-12-25"
+updated: "2026-12-26"
 ---
 
 # Notes from the build, page 4.
 
 Games, engines and the Rust that holds them together.
 
+-   CLI8 Dec 2026
+    
+    ## [Stack Overflow CLI: Search and Scrape in Rust](https://spacecorps.tech/blog/stackoverflow-cli-search-scrape-questions-answers-rust.html)
+    
+    A native Rust CLI that searches Stack Overflow questions by tag, scrapes tag pages and question URLs with answers via Apify, and prints YAML or JSON for agents.
+    
+-   CLI8 Dec 2026
+    
+    ## [Reddit CLI: Search and Scrape Reddit from Rust](https://spacecorps.tech/blog/reddit-cli-search-scrape-reddit-from-terminal.html)
+    
+    A native Rust CLI that searches Reddit posts, comments, communities and users and scrapes threads through Apify, with JSON output and exit codes for AI agents.
+    
 -   Open source7 Dec 2026
     
     ## [open-certify: Verifiable Certificates for LinkedIn](https://spacecorps.tech/blog/open-certify-open-badges-linkedin-certificates-rust.html)
@@ -68,18 +80,6 @@ Games, engines and the Rust that holds them together.
     ## [obop: An Open-Source Business Platform in Rust](https://spacecorps.tech/blog/obop-open-source-business-platform-rust.html)
     
     obop is a free, Apache-2.0 business platform in Rust. What exists today (invoicing, CRM, sales), what is only planned, and how to run it yourself.
-    
--   CLI5 Dec 2026
-    
-    ## [Loopia CLI: Manage Domains and DNS Records in Rust](https://spacecorps.tech/blog/loopia-cli-dns-records-rust.html)
-    
-    A native Rust command line for the Loopia XML-RPC API: list domains, add subdomains, edit DNS records and read invoices, with JSON output for scripts and agents.
-    
--   CLI5 Dec 2026
-    
-    ## [Gmail CLI: Search, Threads and Drafts for AI Agents](https://spacecorps.tech/blog/gmail-cli-rust-search-drafts-ai-agents.html)
-    
-    A native Rust command line for the Gmail API: search mail, read threads, fetch attachments and write drafts that are never sent. Made for developers and AI agents.
     
 
 [← Newer posts](https://spacecorps.tech/blog/page/3/)[1](https://spacecorps.tech/blog/)[2](https://spacecorps.tech/blog/page/2/)[3](https://spacecorps.tech/blog/page/3/)[4](https://spacecorps.tech/blog/page/4/)[5](https://spacecorps.tech/blog/page/5/)[Older posts →](https://spacecorps.tech/blog/page/5/)

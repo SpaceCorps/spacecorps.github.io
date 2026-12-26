@@ -2,13 +2,25 @@
 title: "SpaceCorps Blog: games, Rust engine and tools"
 description: "Notes from the build: the SpaceCorps 2027 game, the Space3d Rust engine, obop, open-source command-line tools and custom physics software."
 canonical: "https://spacecorps.tech/blog/"
-updated: "2026-12-25"
+updated: "2026-12-26"
 ---
 
 # Notes from the build.
 
 Games, engines and the Rust that holds them together.
 
+-   Rust26 Dec 2026
+    
+    ## [Rust Task Manager for Windows, macOS and Linux](https://spacecorps.tech/blog/rust-task-manager-windows-macos-linux.html)
+    
+    RustTaskManager is a native, open-source task manager with a desktop app, the rtm command line and an hour of history. No releases yet: build it from source.
+    
+-   Web26 Dec 2026
+    
+    ## [Serve Markdown to AI Agents with Caddy](https://spacecorps.tech/blog/serve-markdown-to-ai-agents-caddy.html)
+    
+    How play.spacecorps.tech serves Markdown to AI agents from a static Caddy site: Accept header, ?mode=agent, .md addresses, a Markdown 404 and tests in CI.
+    
 -   Game tools25 Dec 2026
     
     ## [Game Promo Videos in Code: Reels, Clocks, RSS](https://spacecorps.tech/blog/game-promo-videos-reel-editor-rss-feeds.html)
@@ -68,18 +80,6 @@ Games, engines and the Rust that holds them together.
     ## [HeyReach CLI: LinkedIn Outreach from the Terminal](https://spacecorps.tech/blog/heyreach-cli-linkedin-outreach-campaigns-leads-rust.html)
     
     A native Rust CLI for the HeyReach LinkedIn outreach API: campaigns, lead lists, senders, conversations, stats and webhooks, with JSON output for AI agents.
-    
--   CLI20 Dec 2026
-    
-    ## [Tic CLI: Swedish Company Lookup from the Terminal](https://spacecorps.tech/blog/tic-cli-swedish-company-lookup-beneficial-owners-rust-ai-agents.html)
-    
-    Tic CLI is a Rust command-line tool for Swedish company, beneficial owner, debtor, vehicle and bankruptcy lookups via the TIC API, with JSON output for AI agents.
-    
--   Open source20 Dec 2026
-    
-    ## [Gilect: React WebGL Glass UI, Mirror Pattern](https://spacecorps.tech/blog/gilect-react-webgl-glass-ui-mirror-pattern-three-fiber.html)
-    
-    Gilect is an archived React library for Apple-style glass with WebGL. How its Mirror Pattern, GilectRoot and GlassPane work, and what to use instead today.
     
 
 [1](https://spacecorps.tech/blog/)[2](https://spacecorps.tech/blog/page/2/)[3](https://spacecorps.tech/blog/page/3/)[4](https://spacecorps.tech/blog/page/4/)[5](https://spacecorps.tech/blog/page/5/)[Older posts →](https://spacecorps.tech/blog/page/2/)

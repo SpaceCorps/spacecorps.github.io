@@ -865,6 +865,20 @@
    "tag": "Rust",
    "angle": "The Rust and SQLite service that records players online over time",
    "card": "The company website repository, with a small Rust and SQLite service that records players online over time."
+  },
+  {
+   "id": "rust-task-manager",
+   "repo": "RustTaskManager",
+   "tag": "Rust",
+   "angle": "A native task manager for Windows, macOS and Linux with an hour of history and an rtm command line",
+   "card": "A native task manager for Windows, macOS and Linux, with a desktop app, a command line and an hour of history."
+  },
+  {
+   "id": "markdown-for-agents-caddy",
+   "repo": "play",
+   "tag": "Web",
+   "angle": "How play.spacecorps.tech serves Markdown to AI agents with Caddy",
+   "card": "The SpaceCorps 2027 download site: a static site on Caddy that also answers AI agents with Markdown."
   }
  ]
 }

@@ -1,14 +1,26 @@
 ---
 title: "SpaceCorps Blog, page 2 of 5"
-description: "Page 2 of 5 of the SpaceCorps blog: posts from 14 Dec 2026 to 19 Dec 2026 on our games, engine and Rust tools."
+description: "Page 2 of 5 of the SpaceCorps blog: posts from 15 Dec 2026 to 20 Dec 2026 on our games, engine and Rust tools."
 canonical: "https://spacecorps.tech/blog/page/2/"
-updated: "2026-12-25"
+updated: "2026-12-26"
 ---
 
 # Notes from the build, page 2.
 
 Games, engines and the Rust that holds them together.
 
+-   CLI20 Dec 2026
+    
+    ## [Tic CLI: Swedish Company Lookup from the Terminal](https://spacecorps.tech/blog/tic-cli-swedish-company-lookup-beneficial-owners-rust-ai-agents.html)
+    
+    Tic CLI is a Rust command-line tool for Swedish company, beneficial owner, debtor, vehicle and bankruptcy lookups via the TIC API, with JSON output for AI agents.
+    
+-   Open source20 Dec 2026
+    
+    ## [Gilect: React WebGL Glass UI, Mirror Pattern](https://spacecorps.tech/blog/gilect-react-webgl-glass-ui-mirror-pattern-three-fiber.html)
+    
+    Gilect is an archived React library for Apple-style glass with WebGL. How its Mirror Pattern, GilectRoot and GlassPane work, and what to use instead today.
+    
 -   Design system19 Dec 2026
     
     ## [Accessible React Forms: Field, Password, Time Input](https://spacecorps.tech/blog/react-accessible-forms-field-password-time-input-spacecorps.html)
@@ -68,18 +80,6 @@ Games, engines and the Rust that holds them together.
     ## [Sliplane CLI Changelog: v1.0.0 to v1.4.0](https://spacecorps.tech/blog/sliplane-cli-changelog-v1-0-to-v1-4-autoscaling-ssh.html)
     
     Version-by-version Sliplane CLI changelog: 65 to 78 API operations, presets, SSH tunnels, read-only SQL, autoscaling and what each release says is unverified.
-    
--   CLI14 Dec 2026
-    
-    ## [namecheap-cli: Namecheap Domains and DNS in Rust](https://spacecorps.tech/blog/namecheap-cli-domain-availability-dns-records-api-sandbox-rust.html)
-    
-    namecheap-cli checks Namecheap domain availability and manages DNS host records and nameservers from a Rust CLI, with JSON output and a sandbox mode.
-    
--   How-to14 Dec 2026
-    
-    ## [Deploy from the Terminal: Spaceship, Cloudflare, Sliplane](https://spacecorps.tech/blog/deploy-workflow-cloudflare-sliplane-spaceship.html)
-    
-    Ship a service from the terminal: register a domain with the Spaceship CLI, set up DNS with Cloudflare-Cli, deploy with the Sliplane CLI. Agent-friendly.
     
 
 [← Newer posts](https://spacecorps.tech/blog/)[1](https://spacecorps.tech/blog/)[2](https://spacecorps.tech/blog/page/2/)[3](https://spacecorps.tech/blog/page/3/)[4](https://spacecorps.tech/blog/page/4/)[5](https://spacecorps.tech/blog/page/5/)[Older posts →](https://spacecorps.tech/blog/page/3/)
