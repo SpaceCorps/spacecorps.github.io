@@ -2,19 +2,19 @@
   "items": [
     {
       "site": "Game",
-      "title": "SpaceCorps ship skins, auras and exhaust looks",
-      "link": "https://play.spacecorps.tech/blog/2026-12-25-cosmetics/",
-      "description": "SpaceCorps ship skins explained: what a look changes, the skin collections, 24 colours, aura and exhaust effects, the Wardrobe and how to get new looks.",
-      "date": "2026-12-25",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-25-cosmetics-og.jpg"
+      "title": "SpaceCorps Seeker: the passive alien scout",
+      "link": "https://play.spacecorps.tech/blog/2026-12-26-seeker/",
+      "description": "The SpaceCorps Seeker is a passive alien scout. How it fights, when it gives up, what alien tiers and abilities change, and how its swarm works.",
+      "date": "2026-12-26",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-26-seeker-og.jpg"
     },
     {
       "site": "Game",
-      "title": "SpaceCorps asteroid mining: rockets, chunks, pay",
-      "link": "https://play.spacecorps.tech/blog/2026-12-25-asteroid-mining/",
-      "description": "SpaceCorps asteroid mining explained: which rockets break which rocks, what the chunks pay, where the asteroids are, who gets the loot and the Mole P.E.T.",
-      "date": "2026-12-25",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-25-asteroid-mining-og.jpg"
+      "title": "SpaceCorps safe zones: where you cannot be hit",
+      "link": "https://play.spacecorps.tech/blog/2026-12-26-safe-zones/",
+      "description": "SpaceCorps safe zones explained: which stations and jump gates protect you, how long after a fight it starts, and what you can and cannot do inside.",
+      "date": "2026-12-26",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-26-safe-zones-og.jpg"
     },
     {
       "site": "Engine",
