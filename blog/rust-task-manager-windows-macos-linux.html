@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rust Task Manager for Windows, macOS and Linux | SpaceCorps Blog</title>
+    <meta name="description" content="RustTaskManager is a native, open-source task manager with a desktop app, the rtm command line and an hour of history. No releases yet: build it from source." />
+    <link rel="canonical" href="https://spacecorps.tech/blog/rust-task-manager-windows-macos-linux.html" />
+    <meta name="theme-color" content="#04070a" />
+    <meta property="og:site_name" content="SpaceCorps" />
+    <meta property="og:title" content="Rust Task Manager for Windows, macOS and Linux | SpaceCorps Blog" />
+    <meta property="og:description" content="RustTaskManager is a native, open-source task manager with a desktop app, the rtm command line and an hour of history. No releases yet: build it from source." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://spacecorps.tech/blog/rust-task-manager-windows-macos-linux.html" />
+    <meta property="og:image" content="https://spacecorps.tech/blog/media/2026-12-26-rust-task-manager.webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="article:published_time" content="2026-12-26" />
+    <meta property="article:author" content="SpaceCorps" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Rust Task Manager for Windows, macOS and Linux | SpaceCorps Blog" />
+    <meta name="twitter:description" content="RustTaskManager is a native, open-source task manager with a desktop app, the rtm command line and an hour of history. No releases yet: build it from source." />
+    <meta name="twitter:image" content="https://spacecorps.tech/blog/media/2026-12-26-rust-task-manager.webp" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="text/markdown" href="/blog/rust-task-manager-windows-macos-linux.md" />
+    <link rel="alternate" type="application/rss+xml" title="SpaceCorps Blog" href="/blog/feed.xml" />
+    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>try{var t=localStorage.getItem("sc-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}</script>
+    <script type="module" src="/src/main.js"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://spacecorps.tech/#org","name":"SpaceCorps Technology AB","alternateName":"SpaceCorps","legalName":"SpaceCorps Technology AB","url":"https://spacecorps.tech/","logo":{"@type":"ImageObject","url":"https://spacecorps.tech/apple-touch-icon.png","width":180,"height":180},"image":"https://spacecorps.tech/og-image.png?v=0517","description":"Swedish software company building the SpaceCorps 2027 space MMO, the Space3d game engine in Rust, the obop open-source business platform and open-source Rust command-line tools.","email":"hello@spacecorpstechnology.com","address":{"@type":"PostalAddress","streetAddress":"Mandelgatan 6","postalCode":"194 37","addressLocality":"Upplands Väsby","addressCountry":"SE"},"vatID":"SE559608617201","identifier":{"@type":"PropertyValue","propertyID":"Swedish organisation number","value":"559608-6172"},"contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"hello@spacecorpstechnology.com","url":"https://spacecorps.tech/contact.html","availableLanguage":["English","Swedish"]},{"@type":"ContactPoint","contactType":"security","email":"security@spacecorpstechnology.com","url":"https://spacecorps.tech/.well-known/security.txt"}],"knowsAbout":["Space MMO games","Game engines","Rust programming","Command-line tools","Business software","Electron emission simulation"],"sameAs":["https://github.com/SpaceCorps","https://discord.gg/VjW67tkrTb","https://play.spacecorps.tech/","https://space3d.dev/","https://obop.dev/"]},{"@type":"BlogPosting","@id":"https://spacecorps.tech/blog/rust-task-manager-windows-macos-linux.html#post","url":"https://spacecorps.tech/blog/rust-task-manager-windows-macos-linux.html","headline":"Rust Task Manager for Windows, macOS and Linux","description":"RustTaskManager is a native, open-source task manager with a desktop app, the rtm command line and an hour of history. No releases yet: build it from source.","datePublished":"2026-12-26","dateModified":"2026-12-26","inLanguage":"en","keywords":"Rust task manager, cross-platform task manager, open source process monitor, Linux task manager, macOS process viewer, rtm command line, find process using port, egui desktop app","image":"https://spacecorps.tech/blog/media/2026-12-26-rust-task-manager.webp","author":{"@id":"https://spacecorps.tech/#org"},"publisher":{"@id":"https://spacecorps.tech/#org"},"mainEntityOfPage":"https://spacecorps.tech/blog/rust-task-manager-windows-macos-linux.html","isPartOf":{"@id":"https://spacecorps.tech/blog/#blog"},"articleSection":"Rust"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://spacecorps.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://spacecorps.tech/blog/"},{"@type":"ListItem","position":3,"name":"Rust Task Manager for Windows, macOS and Linux","item":"https://spacecorps.tech/blog/rust-task-manager-windows-macos-linux.html"}]}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav"><div class="wrap">
+      <a class="brand" href="/" aria-label="SpaceCorps home"><svg viewBox="18 18 204 204" aria-hidden="true"><defs><mask id="sc-mark" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240"><rect width="240" height="240" fill="#fff"/><path transform="translate(134 106) rotate(45) scale(1.3)" d="M0,-31.75 A48 48 0 0 1 12,0 L12,4 L24,16 L24,28 L12,22 L-12,22 L-24,28 L-24,16 L-12,4 L-12,0 A48 48 0 0 1 0,-31.75 Z M-7,27 L7,27 L0,42 Z" fill="#000"/><circle transform="translate(134 106) rotate(45) scale(1.3)" cx="0" cy="-8" r="6.5" fill="#fff"/><circle cx="81.7" cy="158.3" r="5" fill="#000"/><circle cx="80" cy="96" r="10" fill="#000"/></mask></defs><circle cx="124" cy="116" r="82" fill="currentColor" mask="url(#sc-mark)"/><circle cx="62.0" cy="178.0" r="5" fill="currentColor"/><circle cx="49.3" cy="190.7" r="5" fill="currentColor"/></svg><span>Space<b>Corps</b></span></a>
+      <nav class="nav-links" aria-label="Main"><a href="/#products">Products</a><a href="/#open-source">Open source</a><a href="/#design-system">Design system</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+      <a class="btn sm cta-sm" href="https://play.spacecorps.tech/">Play free</a>
+      <button class="icon-btn theme-btn" type="button" aria-label="Toggle dark mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <details class="menu"><summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="panel" aria-label="Main (mobile)"><a href="/#products">Products</a><a href="/#open-source">Open source</a><a href="/#design-system">Design system</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://play.spacecorps.tech/">Play SpaceCorps 2027</a></nav></details>
+    </div></header>
+    <main id="main">
+      <article class="post"><a href="/blog/" class="back">&larr; SpaceCorps Blog</a><h1>Rust Task Manager for Windows, macOS and Linux</h1><p class="meta">SpaceCorps · <time datetime="2026-12-26">26 December 2026</time> · Rust</p>
+<figure class="figure"><img src="media/2026-12-26-rust-task-manager.webp" width="1200" height="630" alt="A card for RustTaskManager: A native task manager for Windows, macOS and Linux, with a desktop app, a command line and an hour of history." fetchpriority="high" /><figcaption>A card for RustTaskManager: A native task manager for Windows, macOS and Linux, with a desktop app, a command line and an hour of history.</figcaption></figure>
+<p>RustTaskManager is a Rust task manager for Windows, macOS and Linux, with one desktop app and one command line tool called <code>rtm</code>. It shows what the computer is doing now, and what was running at any moment in the last hour. The <a href="https://github.com/SpaceCorps/RustTaskManager/blob/main/README.md">README</a> also says what it leaves out: no web view and no telemetry.</p>
+<p>The project is very new. It has no published release yet, so today you build it from source. It is under the <a href="https://github.com/SpaceCorps/RustTaskManager/blob/main/LICENSE">MIT licence</a>.</p>
+<h2>What can this task manager show?</h2>
+<p>The <a href="https://github.com/SpaceCorps/RustTaskManager">repository</a> lists these pages. Processes are grouped by app or shown as a tree, with icons, status, CPU, memory, disk use and command line, and the shade of a cell shows what is busy. Performance has a chart for the CPU, every logical processor, memory, each disk and each network adapter. Ports shows which process holds a port, and jumps to it. Users shows what each user runs, and Details is a flat list with PID, status, reads, writes and threads.</p>
+<p><img src="media/rust-task-manager-windows-macos-linux-2.webp" alt="Screenshot from the repository: the Processes page, with processes grouped by name and CPU, memory and disk columns shaded by use"></p>
+<p>The gaps are stated too. There is no GPU use, no network use per process, no startup programs, no services and no temperatures yet. If you need one of those, keep the tool your system ships with.</p>
+<h2>How does the one hour history work?</h2>
+<p>A task manager usually answers the question too late. The fan spins up, you open the window, and the busy process has already finished. Here you click a moment in the last hour and see the busiest and the largest processes at that moment.</p>
+<p>The <a href="https://github.com/SpaceCorps/RustTaskManager/blob/main/crates/rtm-engine/src/history.rs">history source</a> keeps 3,600 moments, which is one hour at the default speed of one sample per second. Each moment stores the eight busiest processes and the four largest. The history lives in memory, so it covers time during which the program was running, not the hour before you started it.</p>
+<p><img src="media/rust-task-manager-windows-macos-linux-3.webp" alt="Screenshot from the repository: the Performance page with a CPU chart for each of four logical processors, and a list of memory, disks and a network adapter"></p>
+<h2>Which commands does rtm have?</h2>
+<p>The command line has the same data as a live view, as tables and as JSON:</p>
+<pre><code class="language-console">$ rtm                          # live view
+$ rtm list firefox -s memory   # search and sort
+$ rtm ports 3000               # who uses port 3000?
+$ rtm kill 4242 --tree         # end a process and all of its children
+$ rtm status --json
+$ rtm bench                    # how fast is all this on my computer?
+</code></pre>
+<p>The argument parser is written with <a href="https://docs.rs/clap">clap</a>, and <a href="https://github.com/SpaceCorps/RustTaskManager/blob/main/crates/rtm-cli/src/main.rs">main.rs</a> shows the rest: <code>list</code>, <code>status</code> and <code>ports</code> accept <code>--json</code>, <code>ports</code> has <code>--listening</code>, and <code>kill</code> asks processes to exit unless you add <code>--force</code>.</p>
+<p>In the desktop app you can end, suspend, resume or reprioritize a process, an app or a whole branch of the tree. Processes the system needs are refused. The <a href="https://github.com/SpaceCorps/RustTaskManager/blob/main/crates/rtm-platform/src/lib.rs">platform crate</a> protects the first processes, kernel processes, the task manager itself, and named ones such as <code>launchd</code> and <code>WindowServer</code> on macOS or <code>lsass.exe</code> on Windows.</p>
+<h2>Why is it fast?</h2>
+<p>The README gives the design choices. On Windows one system call reads all processes. On Linux the <a href="https://man7.org/linux/man-pages/man5/proc.5.html">/proc files</a> stay open between samples. Sampling has its own thread, the window draws only when there is new data or input, and only visible rows are laid out. Text search and chart scaling have AVX-512, AVX2, SSE2 and NEON versions, picked with <a href="https://doc.rust-lang.org/std/arch/index.html">Rust&#39;s architecture features</a> when the program starts.</p>
+<p>The README also publishes <code>rtm bench</code> numbers from a 4-core cloud server with AVX-512: sampling a system with 87 processes took 176 µs, and searching 1,000 long command lines took 163 µs with scalar code and 11 µs with AVX-512. These come from one machine. Run <code>rtm bench</code> on yours.</p>
+<h2>How do you build it?</h2>
+<p>You need a current stable <a href="https://rustup.rs">Rust</a>; the <a href="https://github.com/SpaceCorps/RustTaskManager/blob/main/Cargo.toml">workspace file</a> names 1.95 as the minimum. Then:</p>
+<pre><code class="language-console">$ cargo run --release -p rtm-gui
+$ cargo run --release -p rtm-cli
+$ cargo test --workspace
+</code></pre>
+<p>The desktop app is built on <a href="https://github.com/emilk/egui">egui</a>. The code is split into small crates: one per operating system for reading and controlling processes, one that turns counters into rates and keeps history, and one for sorting and filtering without any UI toolkit.</p>
+<h2>Are there installers?</h2>
+<p>Not yet. <a href="https://github.com/SpaceCorps/RustTaskManager/blob/main/docs/releasing.md">docs/releasing.md</a> describes what a release is meant to contain: a setup file for Windows, DMG and PKG for macOS, DEB and tar.gz for Linux, and manifests for <a href="https://github.com/microsoft/winget-pkgs">winget</a> and a Homebrew tap. None of those commands work before a release is published. The same document says the Windows setup is not code-signed and the release workflow does not yet sign or <a href="https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution">notarize</a> the macOS build, so expect a warning from the system.</p>
+<p>The video below is not about this project. It is the author of the original Windows Task Manager explaining that program, which is useful background on what a task manager has to get right.</p>
+<figure class="figure">
+<iframe src="https://www.youtube-nocookie.com/embed/Ve95Nh690l0" title="Inside Task Manager with Dave Plummer, the Original Author" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<figcaption>Inside Task Manager with Dave Plummer, the Original Author, by Dave's Garage.</figcaption>
+</figure><h2>Questions people ask</h2>
+<h3>Does it need administrator or root rights?</h3>
+<p>Not to start. Some fields of other users&#39; processes stay empty without them: disk use and ports on Linux need root, CPU, memory and disk use on macOS need root, and user and command line on Windows need an administrator. The app never asks for more rights by itself.</p>
+<h3>Does it send data anywhere?</h3>
+<p>The README states there is no telemetry.</p>
+<h3>Can it run on another operating system?</h3>
+<p>Linux, macOS and Windows are supported. The README says a new system means implementing the <code>Backend</code> trait in a new crate and adding it to <code>rtm-platform</code>.</p>
+<h2>Try it</h2>
+<p>Clone <a href="https://github.com/SpaceCorps/RustTaskManager">RustTaskManager</a>, run the desktop app and then <code>rtm ports</code> to see who is listening. For disk space rather than processes, see <a href="/blog/disklens-rust-disk-usage-gauges-cli-gui.html">DiskLens</a>. For another Rust command line tool from the company, read about <a href="/blog/rux-rust-toolchain-manager-shared-build-store-cli.html">the rux toolchain manager</a>, or about the <a href="/blog/space3d-engine.html">Space3d engine</a>. More from SpaceCorps: the <a href="https://spacecorps.tech">company site</a>, the <a href="https://play.spacecorps.tech/blog/">game blog</a> and the <a href="https://space3d.dev/blog/">engine blog</a>.</p>
+
+      <aside class="related"><h2>More from the blog</h2><ul><li><a href="/blog/rust-sqlite-players-online-chart-status-service.html">Rust and SQLite Players Online Chart Service</a></li><li><a href="/blog/game-promo-videos-reel-editor-rss-feeds.html">Game Promo Videos in Code: Reels, Clocks, RSS</a></li><li><a href="/blog/spacecorps-2027-mods-hud-scripting-python-cli.html">SpaceCorps 2027 Mods: Code Your Own HUD and Screens</a></li><li><a href="/blog/most-active-github-developers-by-country-real-commits.html">Most Active GitHub Developers by Country, Without a Cap</a></li></ul></aside>
+      <nav class="post-nav" aria-label="Newer and older posts"><a href="/blog/serve-markdown-to-ai-agents-caddy.html" rel="prev"><small>Older</small>Serve Markdown to AI Agents with Caddy</a></nav>
+      </article>
+    </main>
+    <footer class="site"><div class="wrap">
+      <nav class="foot-sites" aria-label="SpaceCorps sites"><div><p class="fh">The game</p><ul><li><a href="https://play.spacecorps.tech/">SpaceCorps 2027: free space MMO</a></li><li><a href="https://play.spacecorps.tech/blog/">SpaceCorps 2027 game blog</a></li><li><a href="https://play.spacecorps.tech/wiki.html">SpaceCorps 2027 wiki</a></li></ul></div><div><p class="fh">The engine</p><ul><li><a href="https://space3d.dev/">Space3d: Rust game engine</a></li><li><a href="https://space3d.dev/blog/">Space3d engine blog</a></li></ul></div><div><p class="fh">The business platform</p><ul><li><a href="https://obop.dev/">obop: AI-first business platform</a></li><li><a href="https://obop.dev/blog/">obop blog</a></li><li><a href="https://obop.dev/docs/">obop documentation</a></li></ul></div></nav>
+      <div class="foot">
+        <div class="about"><a class="brand" href="/" aria-label="SpaceCorps home"><svg viewBox="18 18 204 204" aria-hidden="true"><defs><mask id="sc-mark" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240"><rect width="240" height="240" fill="#fff"/><path transform="translate(134 106) rotate(45) scale(1.3)" d="M0,-31.75 A48 48 0 0 1 12,0 L12,4 L24,16 L24,28 L12,22 L-12,22 L-24,28 L-24,16 L-12,4 L-12,0 A48 48 0 0 1 0,-31.75 Z M-7,27 L7,27 L0,42 Z" fill="#000"/><circle transform="translate(134 106) rotate(45) scale(1.3)" cx="0" cy="-8" r="6.5" fill="#fff"/><circle cx="81.7" cy="158.3" r="5" fill="#000"/><circle cx="80" cy="96" r="10" fill="#000"/></mask></defs><circle cx="124" cy="116" r="82" fill="currentColor" mask="url(#sc-mark)"/><circle cx="62.0" cy="178.0" r="5" fill="currentColor"/><circle cx="49.3" cy="190.7" r="5" fill="currentColor"/></svg><span>Space<b>Corps</b></span></a><p>SpaceCorps Technology AB. A small Swedish studio building games, a game engine, business software and developer tools in Rust.</p></div>
+        <div><p class="fh">Build</p><ul><li><a href="/#open-source">Rust CLI tools</a></li><li><a href="https://storybook.spacecorps.tech">Design system</a></li><li><a href="/developers.html">Developers and API</a></li><li><a href="https://github.com/SpaceCorps">GitHub</a></li><li><a href="/blog/">SpaceCorps company blog</a></li><li><a href="https://github.com/SpaceCorps/swindle-releases/releases">Swindle releases</a></li></ul></div>
+        <div><p class="fh">Company</p><ul><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul></div>
+        <div><p class="fh">Reach us</p><ul><li><a href="mailto:hello@spacecorpstechnology.com">hello@spacecorpstechnology.com</a></li><li><a href="mailto:security@spacecorpstechnology.com">security@spacecorpstechnology.com</a></li><li><a href="https://discord.gg/VjW67tkrTb">Discord</a></li></ul></div>
+      </div>
+      <div class="legal"><span>&copy; 2026 SpaceCorps Technology AB, Sweden</span><span>No cookies. No trackers. No third-party requests.</span></div>
+    </div></footer>
+  </body>
+</html>
