@@ -2,13 +2,25 @@
 title: "SpaceCorps Blog: games, Rust engine and tools"
 description: "Notes from the build: the SpaceCorps 2027 game, the Space3d Rust engine, obop, open-source command-line tools and custom physics software."
 canonical: "https://spacecorps.tech/blog/"
-updated: "2026-12-26"
+updated: "2026-12-27"
 ---
 
 # Notes from the build.
 
 Games, engines and the Rust that holds them together.
 
+-   Game tools27 Dec 2026
+    
+    ## [In-game news from a GitHub folder: SpaceCorps 2027](https://spacecorps.tech/blog/in-game-news-from-a-github-folder-game-announcements.html)
+    
+    In-game news without an admin panel: SpaceCorps 2027 reads Markdown-style posts from a GitHub folder. The file format, the limits and the failure reasons.
+    
+-   How-to27 Dec 2026
+    
+    ## [CLI tools for AI agents: exit codes and JSON errors](https://spacecorps.tech/blog/cli-tools-for-ai-agents-exit-codes-json-errors.html)
+    
+    How SpaceCorps CLI tools are built for AI agents: shared exit codes 0 to 7, error envelopes, JSON output, explicit accounts and a built-in manual.
+    
 -   Rust26 Dec 2026
     
     ## [Rust Task Manager for Windows, macOS and Linux](https://spacecorps.tech/blog/rust-task-manager-windows-macos-linux.html)
@@ -68,18 +80,6 @@ Games, engines and the Rust that holds them together.
     ## [LinkedIn CLI: Fetch Profiles and Posts in Rust](https://spacecorps.tech/blog/linkedin-cli-scrape-profiles-posts-rust.html)
     
     A native Rust LinkedIn CLI that fetches profiles and extracts posts through Apify, with section filtering, JSON output and exit codes for agents.
-    
--   CLI21 Dec 2026
-    
-    ## [Twitter CLI: Search and Scrape X Tweets in Rust](https://spacecorps.tech/blog/twitter-cli-search-scrape-tweets-profiles-threads-rust.html)
-    
-    A native Rust CLI that searches and scrapes Twitter/X tweets, profiles and threads through Apify, with YAML or JSON output and exit codes built for AI agents.
-    
--   CLI21 Dec 2026
-    
-    ## [HeyReach CLI: LinkedIn Outreach from the Terminal](https://spacecorps.tech/blog/heyreach-cli-linkedin-outreach-campaigns-leads-rust.html)
-    
-    A native Rust CLI for the HeyReach LinkedIn outreach API: campaigns, lead lists, senders, conversations, stats and webhooks, with JSON output for AI agents.
     
 
 [1](https://spacecorps.tech/blog/)[2](https://spacecorps.tech/blog/page/2/)[3](https://spacecorps.tech/blog/page/3/)[4](https://spacecorps.tech/blog/page/4/)[5](https://spacecorps.tech/blog/page/5/)[Older posts →](https://spacecorps.tech/blog/page/2/)
