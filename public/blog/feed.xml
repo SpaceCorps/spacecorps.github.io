@@ -6,7 +6,23 @@
     <description>Notes from the build: the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software.</description>
     <language>en</language>
     <atom:link href="https://spacecorps.tech/blog/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Sat, 26 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>In-game news from a GitHub folder: SpaceCorps 2027</title>
+      <link>https://spacecorps.tech/blog/in-game-news-from-a-github-folder-game-announcements.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/in-game-news-from-a-github-folder-game-announcements.html</guid>
+      <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
+      <category>Game tools</category>
+      <description>In-game news without an admin panel: SpaceCorps 2027 reads Markdown-style posts from a GitHub folder. The file format, the limits and the failure reasons.</description>
+    </item>
+    <item>
+      <title>CLI tools for AI agents: exit codes and JSON errors</title>
+      <link>https://spacecorps.tech/blog/cli-tools-for-ai-agents-exit-codes-json-errors.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/cli-tools-for-ai-agents-exit-codes-json-errors.html</guid>
+      <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
+      <category>How-to</category>
+      <description>How SpaceCorps CLI tools are built for AI agents: shared exit codes 0 to 7, error envelopes, JSON output, explicit accounts and a built-in manual.</description>
+    </item>
     <item>
       <title>Rust Task Manager for Windows, macOS and Linux</title>
       <link>https://spacecorps.tech/blog/rust-task-manager-windows-macos-linux.html</link>

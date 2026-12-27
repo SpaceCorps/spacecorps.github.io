@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CLI tools for AI agents: exit codes and JSON errors</title>
+    <meta name="description" content="How SpaceCorps CLI tools are built for AI agents: shared exit codes 0 to 7, error envelopes, JSON output, explicit accounts and a built-in manual." />
+    <link rel="canonical" href="https://spacecorps.tech/blog/cli-tools-for-ai-agents-exit-codes-json-errors.html" />
+    <meta name="theme-color" content="#04070a" />
+    <meta property="og:site_name" content="SpaceCorps" />
+    <meta property="og:title" content="CLI tools for AI agents: exit codes and JSON errors" />
+    <meta property="og:description" content="How SpaceCorps CLI tools are built for AI agents: shared exit codes 0 to 7, error envelopes, JSON output, explicit accounts and a built-in manual." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://spacecorps.tech/blog/cli-tools-for-ai-agents-exit-codes-json-errors.html" />
+    <meta property="og:image" content="https://spacecorps.tech/blog/media/2026-12-27-cli-agent-conventions.webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="article:published_time" content="2026-12-27" />
+    <meta property="article:author" content="SpaceCorps" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CLI tools for AI agents: exit codes and JSON errors" />
+    <meta name="twitter:description" content="How SpaceCorps CLI tools are built for AI agents: shared exit codes 0 to 7, error envelopes, JSON output, explicit accounts and a built-in manual." />
+    <meta name="twitter:image" content="https://spacecorps.tech/blog/media/2026-12-27-cli-agent-conventions.webp" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="text/markdown" href="/blog/cli-tools-for-ai-agents-exit-codes-json-errors.md" />
+    <link rel="alternate" type="application/rss+xml" title="SpaceCorps Blog" href="/blog/feed.xml" />
+    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>try{var t=localStorage.getItem("sc-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}</script>
+    <script type="module" src="/src/main.js"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://spacecorps.tech/#org","name":"SpaceCorps Technology AB","alternateName":"SpaceCorps","legalName":"SpaceCorps Technology AB","url":"https://spacecorps.tech/","logo":{"@type":"ImageObject","url":"https://spacecorps.tech/apple-touch-icon.png","width":180,"height":180},"image":"https://spacecorps.tech/og-image.png?v=0517","description":"Swedish software company building the SpaceCorps 2027 space MMO, the Space3d game engine in Rust, the obop open-source business platform and open-source Rust command-line tools.","email":"hello@spacecorpstechnology.com","address":{"@type":"PostalAddress","streetAddress":"Mandelgatan 6","postalCode":"194 37","addressLocality":"Upplands Väsby","addressCountry":"SE"},"vatID":"SE559608617201","identifier":{"@type":"PropertyValue","propertyID":"Swedish organisation number","value":"559608-6172"},"contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"hello@spacecorpstechnology.com","url":"https://spacecorps.tech/contact.html","availableLanguage":["English","Swedish"]},{"@type":"ContactPoint","contactType":"security","email":"security@spacecorpstechnology.com","url":"https://spacecorps.tech/.well-known/security.txt"}],"knowsAbout":["Space MMO games","Game engines","Rust programming","Command-line tools","Business software","Electron emission simulation"],"sameAs":["https://github.com/SpaceCorps","https://discord.gg/VjW67tkrTb","https://play.spacecorps.tech/","https://space3d.dev/","https://obop.dev/"]},{"@type":"BlogPosting","@id":"https://spacecorps.tech/blog/cli-tools-for-ai-agents-exit-codes-json-errors.html#post","url":"https://spacecorps.tech/blog/cli-tools-for-ai-agents-exit-codes-json-errors.html","headline":"CLI tools for AI agents: exit codes and JSON errors","description":"How SpaceCorps CLI tools are built for AI agents: shared exit codes 0 to 7, error envelopes, JSON output, explicit accounts and a built-in manual.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en","keywords":"CLI tools for AI agents, exit codes, JSON output, error envelope, agent-readme, Rust CLI, OS keystore, LLM tool calling","image":"https://spacecorps.tech/blog/media/2026-12-27-cli-agent-conventions.webp","author":{"@id":"https://spacecorps.tech/#org"},"publisher":{"@id":"https://spacecorps.tech/#org"},"mainEntityOfPage":"https://spacecorps.tech/blog/cli-tools-for-ai-agents-exit-codes-json-errors.html","isPartOf":{"@id":"https://spacecorps.tech/blog/#blog"},"articleSection":"How-to"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://spacecorps.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://spacecorps.tech/blog/"},{"@type":"ListItem","position":3,"name":"CLI tools for AI agents: exit codes and JSON errors","item":"https://spacecorps.tech/blog/cli-tools-for-ai-agents-exit-codes-json-errors.html"}]}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav"><div class="wrap">
+      <a class="brand" href="/" aria-label="SpaceCorps home"><svg viewBox="18 18 204 204" aria-hidden="true"><defs><mask id="sc-mark" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240"><rect width="240" height="240" fill="#fff"/><path transform="translate(134 106) rotate(45) scale(1.3)" d="M0,-31.75 A48 48 0 0 1 12,0 L12,4 L24,16 L24,28 L12,22 L-12,22 L-24,28 L-24,16 L-12,4 L-12,0 A48 48 0 0 1 0,-31.75 Z M-7,27 L7,27 L0,42 Z" fill="#000"/><circle transform="translate(134 106) rotate(45) scale(1.3)" cx="0" cy="-8" r="6.5" fill="#fff"/><circle cx="81.7" cy="158.3" r="5" fill="#000"/><circle cx="80" cy="96" r="10" fill="#000"/></mask></defs><circle cx="124" cy="116" r="82" fill="currentColor" mask="url(#sc-mark)"/><circle cx="62.0" cy="178.0" r="5" fill="currentColor"/><circle cx="49.3" cy="190.7" r="5" fill="currentColor"/></svg><span>Space<b>Corps</b></span></a>
+      <nav class="nav-links" aria-label="Main"><a href="/#products">Products</a><a href="/#open-source">Open source</a><a href="/#design-system">Design system</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+      <a class="btn sm cta-sm" href="https://play.spacecorps.tech/">Play free</a>
+      <button class="icon-btn theme-btn" type="button" aria-label="Toggle dark mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <details class="menu"><summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="panel" aria-label="Main (mobile)"><a href="/#products">Products</a><a href="/#open-source">Open source</a><a href="/#design-system">Design system</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://play.spacecorps.tech/">Play SpaceCorps 2027</a></nav></details>
+    </div></header>
+    <main id="main">
+      <article class="post"><a href="/blog/" class="back">&larr; SpaceCorps Blog</a><h1>CLI tools for AI agents: exit codes and JSON errors</h1><p class="meta">SpaceCorps · <time datetime="2026-12-27">27 December 2026</time> · How-to</p>
+<figure class="figure"><img src="media/2026-12-27-cli-agent-conventions.webp" width="1200" height="630" alt="A card for Gmail-Cli: Ten SpaceCorps command line tools publish the same exit codes, 0 to 7, plus structured error envelopes and JSON output." fetchpriority="high" /><figcaption>A card for Gmail-Cli: Ten SpaceCorps command line tools publish the same exit codes, 0 to 7, plus structured error envelopes and JSON output.</figcaption></figure>
+<p>CLI tools for AI agents need to say what happened in a form a program can act on. Ten SpaceCorps command line tools publish the same answer in their READMEs: exit codes from 0 to 7, a structured error envelope, a <code>--json</code> flag and a manual the agent can print. This post sets out that shared contract, and where the tools differ.</p>
+<p>The ten are the <a href="https://github.com/SpaceCorps/Gmail-Cli">Gmail</a>, <a href="https://github.com/SpaceCorps/Cloudflare-Cli">Cloudflare</a>, <a href="https://github.com/SpaceCorps/Sliplane-Cli">Sliplane</a>, <a href="https://github.com/SpaceCorps/Bugsink-Cli">Bugsink</a>, <a href="https://github.com/SpaceCorps/Spaceship-Cli">Spaceship</a>, <a href="https://github.com/SpaceCorps/Loopia-Cli">Loopia</a>, <a href="https://github.com/SpaceCorps/Tic-Cli">TIC</a>, <a href="https://github.com/SpaceCorps/Exa-Cli">Exa</a>, <a href="https://github.com/SpaceCorps/Firecrawl-Cli">Firecrawl</a> and <a href="https://github.com/SpaceCorps/Heyreach-Cli">HeyReach</a> CLIs.</p>
+<h2>What should an agent learn from an exit code?</h2>
+<p>A shell already gives every command an <a href="https://www.gnu.org/software/bash/manual/html_node/Exit-Status.html">exit status</a>. The problem is that many tools use 0 for success and 1 for everything else, so an agent has to guess from prose whether to retry, ask for help or give up. The shared table removes most of that guess.</p>
+<table>
+<thead>
+<tr>
+<th>Exit code</th>
+<th>Name</th>
+<th>What it tells the agent</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>ok</td>
+<td>The command worked</td>
+</tr>
+<tr>
+<td>1</td>
+<td>error</td>
+<td>Unclassified failure</td>
+</tr>
+<tr>
+<td>2</td>
+<td>network</td>
+<td>Connection or timeout trouble</td>
+</tr>
+<tr>
+<td>3</td>
+<td>auth_required</td>
+<td>The credential is missing or rejected</td>
+</tr>
+<tr>
+<td>4</td>
+<td>not_found</td>
+<td>The thing does not exist</td>
+</tr>
+<tr>
+<td>5</td>
+<td>rate_limited</td>
+<td>Slow down</td>
+</tr>
+<tr>
+<td>6</td>
+<td>invalid_input</td>
+<td>Fix the arguments</td>
+</tr>
+<tr>
+<td>7</td>
+<td>no_account</td>
+<td>No usable account was chosen</td>
+</tr>
+</tbody></table>
+<p><img src="media/cli-tools-for-ai-agents-exit-codes-json-errors-2.webp" alt="Diagram, not a screenshot: the eight shared exit codes from 0 to 7, each with the action an agent takes next"></p>
+<p>The handling advice is not word for word the same. The <a href="https://github.com/SpaceCorps/Cloudflare-Cli/blob/main/README.md">Cloudflare</a>, TIC, Sliplane, Exa and Spaceship READMEs say to retry a network error once. The <a href="https://github.com/SpaceCorps/Gmail-Cli/blob/main/README.md">Gmail</a> and Loopia READMEs say to retry with backoff. Check the README of the tool you are calling before you write a retry rule.</p>
+<h2>What does an error look like?</h2>
+<p>Failures come back as a small structured record. This is the example from the Cloudflare README, which writes it to <code>stderr</code>:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;auth_required&quot;,
+  &quot;error&quot;: &quot;Cloudflare API error: [10000] Authentication error&quot;,
+  &quot;detail&quot;: &quot;HTTP 403: [10000] Authentication error&quot;,
+  &quot;remediation&quot;: &quot;Check your API token and permissions: https://dash.cloudflare.com/profile/api-tokens&quot;
+}
+</code></pre>
+<p>The <code>code</code> field matches the exit code, so a script can branch on either one. The <code>remediation</code> field, where a tool sends it, is the useful part for an agent: it can show that sentence to a person instead of inventing a fix. The <a href="https://github.com/SpaceCorps/Spaceship-Cli/blob/main/README.md">Spaceship README</a> shows its envelope as YAML with <code>error</code>, <code>code</code> and <code>detail</code>, so do not assume every field is present.</p>
+<h2>How does the output stay parseable?</h2>
+<p>The <a href="https://github.com/SpaceCorps/Sliplane-Cli/blob/main/README.md">Sliplane</a>, Gmail, Bugsink and Exa CLIs print YAML by default, which is easy to read in a terminal, and switch to raw JSON with <code>--json</code>. The others offer the same flag. An agent or a script should pass it every time:</p>
+<pre><code class="language-bash">bugsink issues list --project my-project --status open --json | jq -r &#39;.[].friendly_id&#39;
+</code></pre>
+<p>That line is from the <a href="https://github.com/SpaceCorps/Bugsink-Cli/blob/main/README.md">Bugsink README</a>. The filter after the pipe is <a href="https://jqlang.org/">jq</a>. Because errors go to <code>stderr</code> in the tools that document it, a failed call does not put an error message into the data stream.</p>
+<h2>How do the tools avoid acting on the wrong account?</h2>
+<p>A person with a work mailbox and a private one notices which is open. An agent may not. The <a href="/blog/gmail-cli-rust-search-drafts-ai-agents.html">Gmail CLI</a> requires <code>--account</code> on every mailbox command and has no default account. The <a href="/blog/sliplane-cli-deploy-services-postgres-rust.html">Sliplane CLI</a> does the same for commands that talk to the API, so that no default can send a delete to the wrong team.</p>
+<p>Not every tool is that strict. The Loopia CLI lets you store a default account, and several READMEs let you pass a key by flag or environment variable. If strictness matters to you, name the account in every call your agent makes.</p>
+<p>Credentials go into the operating system&#39;s vault: macOS Keychain, Windows DPAPI or Linux Secret Service. A sensible habit, and the one the Sliplane README asks of agents, is that a person runs <code>login</code> in their own terminal and the key never passes through the chat.</p>
+<h2>How does an agent learn the tool?</h2>
+<p>Each of the ten has an <code>agent-readme</code> command that prints an operating manual from inside the binary, so the instructions match the version installed. The Cloudflare and TIC projects also publish an <a href="https://spacecorps.github.io/Cloudflare-Cli/llms.txt">llms.txt guide</a> on their documentation sites, following the <a href="https://llmstxt.org/">llms.txt</a> idea.</p>
+<p><img src="media/cli-tools-for-ai-agents-exit-codes-json-errors-3.webp" alt="Diagram, not a screenshot: read the agent-readme, call with an account and --json, check the exit code, then act on the error"></p>
+<p>The video below is a third-party lesson on exit codes in Bash. It is not about these tools.</p>
+<figure class="figure">
+<iframe src="https://www.youtube-nocookie.com/embed/6N4RNPRx0xs" title="How To Write Bash Scripts In Linux, Part 6, Exit Codes, by Learn Linux TV" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<figcaption>Part 6, Exit Codes, by Learn Linux TV. A third-party video, not a SpaceCorps video.</figcaption>
+</figure><h2>Where does the contract not apply?</h2>
+<p>This is a shared habit, not a company-wide standard. <a href="https://github.com/SpaceCorps/open-apply">open-apply</a>, the job search CLI <a href="/blog/ai-agent-job-search-cli-open-apply.html">covered earlier</a>, numbers its codes differently: 2 is a usage error, 3 is not found, 5 is network and 6 is a guardrail such as the daily application cap. A rule written for the table above would read those wrongly.</p>
+<p>Other SpaceCorps CLIs mention stable codes without printing the table, and some print none. An exit code also says nothing about whether an action was wise. A draft that was created correctly can still be the wrong draft, so keep a person in front of anything that sends, deletes or spends.</p>
+<h2>Questions people ask</h2>
+<h3>Which exit codes should a CLI for AI agents use?</h3>
+<p>There is no single standard. The useful part is that each code maps to one next action, is documented, and stays stable. The table above is one working choice, and open-apply shows another.</p>
+<h3>Why both exit codes and a JSON error?</h3>
+<p>The exit code is cheap to check in a shell or a tool loop. The envelope adds the message and, in most of these tools, a remediation hint. An agent can branch on the number and quote the text.</p>
+<h3>Do I need an MCP server to let an agent use these?</h3>
+<p>Not for these tools. An agent that can run shell commands can call them directly and read the <code>agent-readme</code> first. Deciding which commands it may run is still up to the program that runs the agent.</p>
+<h2>Try it</h2>
+<p>Pick the tool for a service you already use, install it from its README, log in yourself, then have your agent run <code>agent-readme</code>. Start with read-only commands. The <a href="/blog/cloudflare-cli-dns-zones-cache-purge-rust.html">Cloudflare</a>, <a href="/blog/bugsink-cli-self-hosted-error-tracking-rust.html">Bugsink</a> and <a href="/blog/web-research-cli-exa-search-firecrawl-scrape-ai-agents.html">research workflow</a> posts walk through real commands. More from SpaceCorps: the <a href="https://space3d.dev/blog/">engine blog</a> and the <a href="https://play.spacecorps.tech/blog/">game blog</a>.</p>
+
+      <aside class="related"><h2>More from the blog</h2><ul><li><a href="/blog/web-research-cli-exa-search-firecrawl-scrape-ai-agents.html">Web Research from the Shell with exa and firecrawl</a></li><li><a href="/blog/deploy-workflow-cloudflare-sliplane-spaceship.html">Deploy from the Terminal: Spaceship, Cloudflare, Sliplane</a></li><li><a href="/blog/serve-markdown-to-ai-agents-caddy.html">Serve Markdown to AI Agents with Caddy</a></li><li><a href="/blog/game-promo-videos-reel-editor-rss-feeds.html">Game Promo Videos in Code: Reels, Clocks, RSS</a></li></ul></aside>
+      <nav class="post-nav" aria-label="Newer and older posts"><a href="/blog/rust-task-manager-windows-macos-linux.html" rel="prev"><small>Older</small>Rust Task Manager for Windows, macOS and Linux</a><a href="/blog/in-game-news-from-a-github-folder-game-announcements.html" rel="next"><small>Newer</small>In-game news from a GitHub folder: SpaceCorps 2027</a></nav>
+      </article>
+    </main>
+    <footer class="site"><div class="wrap">
+      <nav class="foot-sites" aria-label="SpaceCorps sites"><div><p class="fh">The game</p><ul><li><a href="https://play.spacecorps.tech/">SpaceCorps 2027: free space MMO</a></li><li><a href="https://play.spacecorps.tech/blog/">SpaceCorps 2027 game blog</a></li><li><a href="https://play.spacecorps.tech/wiki.html">SpaceCorps 2027 wiki</a></li></ul></div><div><p class="fh">The engine</p><ul><li><a href="https://space3d.dev/">Space3d: Rust game engine</a></li><li><a href="https://space3d.dev/blog/">Space3d engine blog</a></li></ul></div><div><p class="fh">The business platform</p><ul><li><a href="https://obop.dev/">obop: AI-first business platform</a></li><li><a href="https://obop.dev/blog/">obop blog</a></li><li><a href="https://obop.dev/docs/">obop documentation</a></li></ul></div></nav>
+      <div class="foot">
+        <div class="about"><a class="brand" href="/" aria-label="SpaceCorps home"><svg viewBox="18 18 204 204" aria-hidden="true"><defs><mask id="sc-mark" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240"><rect width="240" height="240" fill="#fff"/><path transform="translate(134 106) rotate(45) scale(1.3)" d="M0,-31.75 A48 48 0 0 1 12,0 L12,4 L24,16 L24,28 L12,22 L-12,22 L-24,28 L-24,16 L-12,4 L-12,0 A48 48 0 0 1 0,-31.75 Z M-7,27 L7,27 L0,42 Z" fill="#000"/><circle transform="translate(134 106) rotate(45) scale(1.3)" cx="0" cy="-8" r="6.5" fill="#fff"/><circle cx="81.7" cy="158.3" r="5" fill="#000"/><circle cx="80" cy="96" r="10" fill="#000"/></mask></defs><circle cx="124" cy="116" r="82" fill="currentColor" mask="url(#sc-mark)"/><circle cx="62.0" cy="178.0" r="5" fill="currentColor"/><circle cx="49.3" cy="190.7" r="5" fill="currentColor"/></svg><span>Space<b>Corps</b></span></a><p>SpaceCorps Technology AB. A small Swedish studio building games, a game engine, business software and developer tools in Rust.</p></div>
+        <div><p class="fh">Build</p><ul><li><a href="/#open-source">Rust CLI tools</a></li><li><a href="https://storybook.spacecorps.tech">Design system</a></li><li><a href="/developers.html">Developers and API</a></li><li><a href="https://github.com/SpaceCorps">GitHub</a></li><li><a href="/blog/">SpaceCorps company blog</a></li><li><a href="https://github.com/SpaceCorps/swindle-releases/releases">Swindle releases</a></li></ul></div>
+        <div><p class="fh">Company</p><ul><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul></div>
+        <div><p class="fh">Reach us</p><ul><li><a href="mailto:hello@spacecorpstechnology.com">hello@spacecorpstechnology.com</a></li><li><a href="mailto:security@spacecorpstechnology.com">security@spacecorpstechnology.com</a></li><li><a href="https://discord.gg/VjW67tkrTb">Discord</a></li></ul></div>
+      </div>
+      <div class="legal"><span>&copy; 2026 SpaceCorps Technology AB, Sweden</span><span>No cookies. No trackers. No third-party requests.</span></div>
+    </div></footer>
+  </body>
+</html>

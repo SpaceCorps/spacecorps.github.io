@@ -879,6 +879,32 @@
    "tag": "Web",
    "angle": "How play.spacecorps.tech serves Markdown to AI agents with Caddy",
    "card": "The SpaceCorps 2027 download site: a static site on Caddy that also answers AI agents with Markdown."
+  },
+  {
+   "id": "cli-agent-conventions",
+   "repo": "Gmail-Cli",
+   "repos": [
+    "Tic-Cli",
+    "Cloudflare-Cli",
+    "Sliplane-Cli",
+    "Bugsink-Cli",
+    "Spaceship-Cli",
+    "Loopia-Cli",
+    "Exa-Cli",
+    "Firecrawl-Cli",
+    "Heyreach-Cli",
+    "open-apply"
+   ],
+   "tag": "How-to",
+   "angle": "What makes a CLI safe for an AI agent to call: the shared exit codes, error envelope, account flag and agent-readme in the SpaceCorps command line tools",
+   "card": "Ten SpaceCorps command line tools publish the same exit codes, 0 to 7, plus structured error envelopes and JSON output."
+  },
+  {
+   "id": "game-news-github-folder",
+   "repo": "news",
+   "tag": "Game tools",
+   "angle": "Publishing in-game news from a folder in a GitHub repository: file format, limits and what happens when a post does not show",
+   "card": "In-game news for SpaceCorps 2027: a post is a text file in a GitHub folder, and the game server reads the folder every 15 minutes."
   }
  ]
 }
