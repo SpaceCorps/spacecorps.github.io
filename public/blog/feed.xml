@@ -6,7 +6,23 @@
     <description>Notes from the build: the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software.</description>
     <language>en</language>
     <atom:link href="https://spacecorps.tech/blog/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Sun, 27 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Headless game testing in Rust with Space3d</title>
+      <link>https://spacecorps.tech/blog/headless-game-testing-rust-space3d.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/headless-game-testing-rust-space3d.html</guid>
+      <pubDate>Mon, 28 Dec 2026 08:00:00 GMT</pubDate>
+      <category>How-to</category>
+      <description>Test Rust game logic with cargo test in Space3d: fixed ticks, simulated input, golden screenshots and CI, with no window and no GPU for gameplay rules.</description>
+    </item>
+    <item>
+      <title>Time tracking to invoice: a self-hosted CLI</title>
+      <link>https://spacecorps.tech/blog/time-tracking-to-invoice-self-hosted-cli.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/time-tracking-to-invoice-self-hosted-cli.html</guid>
+      <pubDate>Mon, 28 Dec 2026 08:00:00 GMT</pubDate>
+      <category>How-to</category>
+      <description>Log hours from a terminal and turn them into an invoice with open-accounting-sweden, a pre-alpha self-hosted Rust CLI for Swedish companies and its limits.</description>
+    </item>
     <item>
       <title>In-game news from a GitHub folder: SpaceCorps 2027</title>
       <link>https://spacecorps.tech/blog/in-game-news-from-a-github-folder-game-announcements.html</link>

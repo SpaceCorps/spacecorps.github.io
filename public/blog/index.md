@@ -2,13 +2,25 @@
 title: "SpaceCorps Blog: games, Rust engine and tools"
 description: "Notes from the build: the SpaceCorps 2027 game, the Space3d Rust engine, obop, open-source command-line tools and custom physics software."
 canonical: "https://spacecorps.tech/blog/"
-updated: "2026-12-27"
+updated: "2026-12-28"
 ---
 
 # Notes from the build.
 
 Games, engines and the Rust that holds them together.
 
+-   How-to28 Dec 2026
+    
+    ## [Headless game testing in Rust with Space3d](https://spacecorps.tech/blog/headless-game-testing-rust-space3d.html)
+    
+    Test Rust game logic with cargo test in Space3d: fixed ticks, simulated input, golden screenshots and CI, with no window and no GPU for gameplay rules.
+    
+-   How-to28 Dec 2026
+    
+    ## [Time tracking to invoice: a self-hosted CLI](https://spacecorps.tech/blog/time-tracking-to-invoice-self-hosted-cli.html)
+    
+    Log hours from a terminal and turn them into an invoice with open-accounting-sweden, a pre-alpha self-hosted Rust CLI for Swedish companies and its limits.
+    
 -   Game tools27 Dec 2026
     
     ## [In-game news from a GitHub folder: SpaceCorps 2027](https://spacecorps.tech/blog/in-game-news-from-a-github-folder-game-announcements.html)
@@ -68,18 +80,6 @@ Games, engines and the Rust that holds them together.
     ## [Rutsa: A Mileage Log With Trips Kept on Your Phone](https://spacecorps.tech/blog/rutsa-mileage-log-app-encrypted-trips-on-phone.html)
     
     Rutsa is a prototype mileage log for Android and iOS that keeps trips encrypted on the phone. What works, what leaves the device and what is planned.
-    
--   CLI22 Dec 2026
-    
-    ## [Product Hunt CLI: Search and Scrape Launches in Rust](https://spacecorps.tech/blog/producthunt-cli-search-scrape-launches-topics-rust.html)
-    
-    A Rust Product Hunt CLI that searches launches and scrapes topics through Apify, with YAML or JSON output and stable exit codes for AI agents.
-    
--   CLI22 Dec 2026
-    
-    ## [LinkedIn CLI: Fetch Profiles and Posts in Rust](https://spacecorps.tech/blog/linkedin-cli-scrape-profiles-posts-rust.html)
-    
-    A native Rust LinkedIn CLI that fetches profiles and extracts posts through Apify, with section filtering, JSON output and exit codes for agents.
     
 
 [1](https://spacecorps.tech/blog/)[2](https://spacecorps.tech/blog/page/2/)[3](https://spacecorps.tech/blog/page/3/)[4](https://spacecorps.tech/blog/page/4/)[5](https://spacecorps.tech/blog/page/5/)[Older posts →](https://spacecorps.tech/blog/page/2/)

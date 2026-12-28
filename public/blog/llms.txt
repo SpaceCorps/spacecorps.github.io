@@ -4,6 +4,8 @@
 
 ## Posts
 
+- [Headless game testing in Rust with Space3d](https://spacecorps.tech/blog/headless-game-testing-rust-space3d.md): Test Rust game logic with cargo test in Space3d: fixed ticks, simulated input, golden screenshots and CI, with no window and no GPU for gameplay rules. (2026-12-28)
+- [Time tracking to invoice: a self-hosted CLI](https://spacecorps.tech/blog/time-tracking-to-invoice-self-hosted-cli.md): Log hours from a terminal and turn them into an invoice with open-accounting-sweden, a pre-alpha self-hosted Rust CLI for Swedish companies and its limits. (2026-12-28)
 - [In-game news from a GitHub folder: SpaceCorps 2027](https://spacecorps.tech/blog/in-game-news-from-a-github-folder-game-announcements.md): In-game news without an admin panel: SpaceCorps 2027 reads Markdown-style posts from a GitHub folder. The file format, the limits and the failure reasons. (2026-12-27)
 - [CLI tools for AI agents: exit codes and JSON errors](https://spacecorps.tech/blog/cli-tools-for-ai-agents-exit-codes-json-errors.md): How SpaceCorps CLI tools are built for AI agents: shared exit codes 0 to 7, error envelopes, JSON output, explicit accounts and a built-in manual. (2026-12-27)
 - [Rust Task Manager for Windows, macOS and Linux](https://spacecorps.tech/blog/rust-task-manager-windows-macos-linux.md): RustTaskManager is a native, open-source task manager with a desktop app, the rtm command line and an hour of history. No releases yet: build it from source. (2026-12-26)
