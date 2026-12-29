@@ -52,12 +52,12 @@
 <p>The image above is one of the engine&#39;s own golden screenshots, the <a href="https://github.com/SpaceCorps/Space3d/blob/main/src/crates/space3d-stories/tests/__screenshots__/Engine/Physics/Falling_Bodies.png">falling bodies story</a>, enlarged.</p>
 <h2>How do I start?</h2>
 <p>The README&#39;s quickstart needs <a href="https://rustup.rs/">Rust</a> 1.98 or newer and creates a game with tests already in it:</p>
-<pre><code class="language-sh">cargo install --locked --git https://github.com/SpaceCorps/Space3d --tag v0.3.0 space3d-cli
-space3d new my_game --rev v0.3.0
+<pre><code class="language-sh">cargo install --locked --git https://github.com/SpaceCorps/Space3d --tag v0.4.0 space3d-cli
+space3d new my_game --rev v0.4.0
 cd my_game
 cargo test --test input
 </code></pre>
-<p>The quickstart pins the <code>v0.3.0</code> tag. When this was written the <a href="https://github.com/SpaceCorps/Space3d/releases/latest">latest GitHub release</a> with prebuilt downloads was v0.2.0, so build from the tag if you want the versions to match the README. On Linux, install the <a href="https://github.com/SpaceCorps/Space3d/blob/main/src/docs/platforms.md">native development libraries</a> first. The <a href="https://github.com/SpaceCorps/Space3d/blob/main/src/docs/getting-started.md">getting started guide</a> explains the generated files.</p>
+<p>The quickstart pins the <code>v0.4.0</code> tag, the <a href="https://github.com/SpaceCorps/Space3d/releases/latest">latest GitHub release</a> when this was written, which also has prebuilt downloads. On Linux, install the <a href="https://github.com/SpaceCorps/Space3d/blob/main/src/docs/platforms.md">native development libraries</a> first. The <a href="https://github.com/SpaceCorps/Space3d/blob/main/src/docs/getting-started.md">getting started guide</a> explains the generated files.</p>
 <p>In an existing project, the guide says to enable the engine&#39;s <code>test</code> feature under <code>[dev-dependencies]</code>.</p>
 <h2>What does a gameplay test look like?</h2>
 <p>This is the example from the README, with its comment kept:</p>

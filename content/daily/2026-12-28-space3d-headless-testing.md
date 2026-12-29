@@ -28,13 +28,13 @@ The image above is one of the engine's own golden screenshots, the [falling bodi
 The README's quickstart needs [Rust](https://rustup.rs/) 1.98 or newer and creates a game with tests already in it:
 
 ```sh
-cargo install --locked --git https://github.com/SpaceCorps/Space3d --tag v0.3.0 space3d-cli
-space3d new my_game --rev v0.3.0
+cargo install --locked --git https://github.com/SpaceCorps/Space3d --tag v0.4.0 space3d-cli
+space3d new my_game --rev v0.4.0
 cd my_game
 cargo test --test input
 ```
 
-The quickstart pins the `v0.3.0` tag. When this was written the [latest GitHub release](https://github.com/SpaceCorps/Space3d/releases/latest) with prebuilt downloads was v0.2.0, so build from the tag if you want the versions to match the README. On Linux, install the [native development libraries](https://github.com/SpaceCorps/Space3d/blob/main/src/docs/platforms.md) first. The [getting started guide](https://github.com/SpaceCorps/Space3d/blob/main/src/docs/getting-started.md) explains the generated files.
+The quickstart pins the `v0.4.0` tag, the [latest GitHub release](https://github.com/SpaceCorps/Space3d/releases/latest) when this was written, which also has prebuilt downloads. On Linux, install the [native development libraries](https://github.com/SpaceCorps/Space3d/blob/main/src/docs/platforms.md) first. The [getting started guide](https://github.com/SpaceCorps/Space3d/blob/main/src/docs/getting-started.md) explains the generated files.
 
 In an existing project, the guide says to enable the engine's `test` feature under `[dev-dependencies]`.
 
