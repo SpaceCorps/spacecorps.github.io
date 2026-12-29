@@ -30,6 +30,7 @@
   "open-browser": "2026-12-12",
   "open-certify": "2026-12-07",
   "open-glass": "2026-12-05",
+  "open-search-crm": "2026-12-29",
   "player-status": "2026-12-25",
   "producthunt-cli": "2026-12-22",
   "promo-media": "2026-12-25",
@@ -56,6 +57,7 @@
   "twitter-cli": "2026-12-21",
   "web-demo-generator": "2026-12-18",
   "web-research-firecrawl-exa": "2026-12-15",
+  "windows-node-setup": "2026-12-29",
   "youtube-cli": "2026-12-16"
  }
 }
