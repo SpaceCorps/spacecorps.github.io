@@ -6,7 +6,23 @@
     <description>Notes from the build: the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software.</description>
     <language>en</language>
     <atom:link href="https://spacecorps.tech/blog/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Mon, 28 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Windows 11 build machine setup with PowerShell</title>
+      <link>https://spacecorps.tech/blog/windows-11-build-machine-setup-powershell.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/windows-11-build-machine-setup-powershell.html</guid>
+      <pubDate>Tue, 29 Dec 2026 08:00:00 GMT</pubDate>
+      <category>How-to</category>
+      <description>Set up a Windows 11 Pro PC as an always-on build machine: remove bundled apps, stop sleep and automatic updates with PowerShell, then verify.</description>
+    </item>
+    <item>
+      <title>Search visibility tracker: a Rust CLI for SEO checks</title>
+      <link>https://spacecorps.tech/blog/search-visibility-tracker-cli-rust-seo-audit.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/search-visibility-tracker-cli-rust-seo-audit.html</guid>
+      <pubDate>Tue, 29 Dec 2026 08:00:00 GMT</pubDate>
+      <category>CLI</category>
+      <description>A local-first search visibility tracker in Rust: a dated 100-query sample audit, 20 SEO tasks, agent briefs for rechecks and a private JSON CRM.</description>
+    </item>
     <item>
       <title>Headless game testing in Rust with Space3d</title>
       <link>https://spacecorps.tech/blog/headless-game-testing-rust-space3d.html</link>

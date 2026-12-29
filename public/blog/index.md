@@ -2,13 +2,25 @@
 title: "SpaceCorps Blog: games, Rust engine and tools"
 description: "Notes from the build: the SpaceCorps 2027 game, the Space3d Rust engine, obop, open-source command-line tools and custom physics software."
 canonical: "https://spacecorps.tech/blog/"
-updated: "2026-12-28"
+updated: "2026-12-29"
 ---
 
 # Notes from the build.
 
 Games, engines and the Rust that holds them together.
 
+-   How-to29 Dec 2026
+    
+    ## [Windows 11 build machine setup with PowerShell](https://spacecorps.tech/blog/windows-11-build-machine-setup-powershell.html)
+    
+    Set up a Windows 11 Pro PC as an always-on build machine: remove bundled apps, stop sleep and automatic updates with PowerShell, then verify.
+    
+-   CLI29 Dec 2026
+    
+    ## [Search visibility tracker: a Rust CLI for SEO checks](https://spacecorps.tech/blog/search-visibility-tracker-cli-rust-seo-audit.html)
+    
+    A local-first search visibility tracker in Rust: a dated 100-query sample audit, 20 SEO tasks, agent briefs for rechecks and a private JSON CRM.
+    
 -   How-to28 Dec 2026
     
     ## [Headless game testing in Rust with Space3d](https://spacecorps.tech/blog/headless-game-testing-rust-space3d.html)
@@ -69,20 +81,8 @@ Games, engines and the Rust that holds them together.
     
     Most Active Devs ranks GitHub developers by country by real commits and features shipped. Open source in Rust, MIT, with a JSON API and rank badges.
     
--   CLI23 Dec 2026
-    
-    ## [rux: Rust Toolchain Manager With a Shared Build Cache](https://spacecorps.tech/blog/rux-rust-toolchain-manager-shared-build-store-cli.html)
-    
-    rux is an early Rust CLI that installs toolchains, shares a size-capped build store across git worktrees and returns JSON diagnostics to AI agents.
-    
--   Open source23 Dec 2026
-    
-    ## [Rutsa: A Mileage Log With Trips Kept on Your Phone](https://spacecorps.tech/blog/rutsa-mileage-log-app-encrypted-trips-on-phone.html)
-    
-    Rutsa is a prototype mileage log for Android and iOS that keeps trips encrypted on the phone. What works, what leaves the device and what is planned.
-    
 
-[1](https://spacecorps.tech/blog/)[2](https://spacecorps.tech/blog/page/2/)[3](https://spacecorps.tech/blog/page/3/)[4](https://spacecorps.tech/blog/page/4/)[5](https://spacecorps.tech/blog/page/5/)[Older posts →](https://spacecorps.tech/blog/page/2/)
+[1](https://spacecorps.tech/blog/)[2](https://spacecorps.tech/blog/page/2/)[3](https://spacecorps.tech/blog/page/3/)[4](https://spacecorps.tech/blog/page/4/)[5](https://spacecorps.tech/blog/page/5/)[6](https://spacecorps.tech/blog/page/6/)[Older posts →](https://spacecorps.tech/blog/page/2/)
 
 ## Blogs and docs of our products
 

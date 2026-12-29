@@ -919,6 +919,20 @@
    "tag": "How-to",
    "angle": "Self-hosted time tracking that becomes invoices: the oas CLI commands, limits and approval step",
    "card": "Track hours from the command line and build an invoice from them. Self-hosted, pre-alpha, domestic Swedish VAT only."
+  },
+  {
+   "id": "open-search-crm",
+   "repo": "open-search-crm",
+   "tag": "CLI",
+   "angle": "Tracking whether your pages appear in search samples and turning the misses into tasks, from a Rust CLI",
+   "card": "A Rust command line that turns search results into changes you can test, with a 100-query sample audit and a local task list."
+  },
+  {
+   "id": "windows-node-setup",
+   "repo": "windows-node-setup",
+   "tag": "How-to",
+   "angle": "Turning a fresh Windows 11 Pro PC into an always-on build machine: what the scripts change, the update trade-off and the Ubuntu route",
+   "card": "PowerShell scripts that turn a fresh Windows 11 Pro PC into an always-on build machine. They turn off automatic updates."
   }
  ]
 }
