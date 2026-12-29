@@ -2,7 +2,7 @@
 title: "Developers: spaceemit API, Rust CLIs and docs | SpaceCorps"
 description: "For developers: the spaceemit electron emission REST API (no key needed), 24 open-source Rust CLIs, the Space3d engine docs and machine-readable files for agents."
 canonical: "https://spacecorps.tech/developers.html"
-updated: "2026-12-14"
+updated: "2026-12-29"
 ---
 
 # Developers: APIs, CLIs and docs.
@@ -44,6 +44,10 @@ Fields: `field` in V/nm, `workFunction` in eV, `radius` in nm (omit for a planar
 | POST | `/v1/jobs` | Submit long-running asynchronous simulation job |
 | GET | `/v1/jobs` | List recent simulation jobs |
 | GET | `/v1/jobs/{job_id}` | Poll asynchronous simulation job status |
+
+## Open Runner
+
+Run local changes on a Linux build server over SSH. The [MIT-licensed Rust CLI](https://github.com/SpaceCorps/open-runner) queues Docker jobs, streams logs and retrieves build artifacts. Start with [one remote job](https://spacecorps.tech/blog/open-runner-self-hosted-build-server.html) or [share a queue across multiple Linux workers](https://spacecorps.tech/blog/open-runner-linux-worker-pool.html).
 
 ## Rust command-line tools
 

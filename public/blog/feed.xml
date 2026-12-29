@@ -24,6 +24,22 @@
       <description>A local-first search visibility tracker in Rust: a dated 100-query sample audit, 20 SEO tasks, agent briefs for rechecks and a private JSON CRM.</description>
     </item>
     <item>
+      <title>Open Runner runs your local changes on a Linux build server</title>
+      <link>https://spacecorps.tech/blog/open-runner-self-hosted-build-server.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/open-runner-self-hosted-build-server.html</guid>
+      <pubDate>Tue, 29 Dec 2026 08:00:00 GMT</pubDate>
+      <category>Developer tools</category>
+      <description>Run uncommitted changes on your own Linux server with the Open Runner CLI. Send a folder over SSH, run a Docker job and bring the result back.</description>
+    </item>
+    <item>
+      <title>How to share one build queue across Linux workers</title>
+      <link>https://spacecorps.tech/blog/open-runner-linux-worker-pool.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/open-runner-linux-worker-pool.html</guid>
+      <pubDate>Tue, 29 Dec 2026 08:00:00 GMT</pubDate>
+      <category>How-to</category>
+      <description>Add an ARM64 worker to an x64 build server with Open Runner. Route Docker jobs by architecture, set a memory budget and recover from a lost SSH connection.</description>
+    </item>
+    <item>
       <title>Headless game testing in Rust with Space3d</title>
       <link>https://spacecorps.tech/blog/headless-game-testing-rust-space3d.html</link>
       <guid isPermaLink="true">https://spacecorps.tech/blog/headless-game-testing-rust-space3d.html</guid>
