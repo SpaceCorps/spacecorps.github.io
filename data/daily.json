@@ -18,19 +18,19 @@
     },
     {
       "site": "Engine",
-      "title": "Custom WGSL shaders in Rust: material hooks",
-      "link": "https://space3d.dev/blog/custom-wgsl-shaders-in-space3d/",
-      "description": "Custom WGSL shaders in Rust with Space3d: add vertex_hook or fragment_hook to the built-in forward shader, with city windows, roads and kerbs as examples.",
-      "date": "2026-12-25",
-      "image": "https://space3d.dev/img/blog/2026-12-25-custom-wgsl-shaders.webp"
+      "title": "Enemy AI in Rust: simple rules for FPS machines",
+      "link": "https://space3d.dev/blog/enemy-ai-in-space3d/",
+      "description": "Enemy AI in Rust without a navmesh: hovering and walking machines, line of sight, warned shots, target leading and waves from a shooter example.",
+      "date": "2026-12-28",
+      "image": "https://space3d.dev/img/blog/2026-12-28-enemy-ai.webp"
     },
     {
       "site": "Engine",
-      "title": "Volumetric light shafts in Rust: a WGSL ray march",
-      "link": "https://space3d.dev/blog/volumetric-light-shafts-in-space3d/",
-      "description": "Volumetric light shafts in Rust and WGSL: a render node marches each pixel ray against the sun shadow map, with a canopy fallback and a quality-tier step count.",
-      "date": "2026-12-25",
-      "image": "https://space3d.dev/img/blog/2026-12-25-volumetric-light-shafts.webp"
+      "title": "Procedural textures in Rust: PBR maps from code",
+      "link": "https://space3d.dev/blog/procedural-textures-in-space3d/",
+      "description": "Procedural textures in Rust: generate base colour, normal, ORM and emissive maps for lit windows and shop signs, from the Space3d city demo.",
+      "date": "2026-12-28",
+      "image": "https://space3d.dev/img/blog/2026-12-28-procedural-textures.webp"
     }
   ]
 }
