@@ -905,6 +905,20 @@
    "tag": "Game tools",
    "angle": "Publishing in-game news from a folder in a GitHub repository: file format, limits and what happens when a post does not show",
    "card": "In-game news for SpaceCorps 2027: a post is a text file in a GitHub folder, and the game server reads the folder every 15 minutes."
+  },
+  {
+   "id": "space3d-headless-testing",
+   "repo": "Space3d",
+   "tag": "How-to",
+   "angle": "Testing game logic without a window or GPU in Space3d: fixed ticks, simulated input, golden screenshots",
+   "card": "Test Rust game logic with cargo test: fixed ticks, simulated input and golden screenshots in the Space3d engine."
+  },
+  {
+   "id": "open-accounting-time-invoicing",
+   "repo": "open-accounting-sweden",
+   "tag": "How-to",
+   "angle": "Self-hosted time tracking that becomes invoices: the oas CLI commands, limits and approval step",
+   "card": "Track hours from the command line and build an invoice from them. Self-hosted, pre-alpha, domestic Swedish VAT only."
   }
  ]
 }
