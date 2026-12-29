@@ -21,6 +21,18 @@ Games, engines and the Rust that holds them together.
     
     A local-first search visibility tracker in Rust: a dated 100-query sample audit, 20 SEO tasks, agent briefs for rechecks and a private JSON CRM.
     
+-   Developer tools29 Dec 2026
+    
+    ## [Open Runner runs your local changes on a Linux build server](https://spacecorps.tech/blog/open-runner-self-hosted-build-server.html)
+    
+    Run uncommitted changes on your own Linux server with the Open Runner CLI. Send a folder over SSH, run a Docker job and bring the result back.
+    
+-   How-to29 Dec 2026
+    
+    ## [How to share one build queue across Linux workers](https://spacecorps.tech/blog/open-runner-linux-worker-pool.html)
+    
+    Add an ARM64 worker to an x64 build server with Open Runner. Route Docker jobs by architecture, set a memory budget and recover from a lost SSH connection.
+    
 -   How-to28 Dec 2026
     
     ## [Headless game testing in Rust with Space3d](https://spacecorps.tech/blog/headless-game-testing-rust-space3d.html)
@@ -68,18 +80,6 @@ Games, engines and the Rust that holds them together.
     ## [Rust and SQLite Players Online Chart Service](https://spacecorps.tech/blog/rust-sqlite-players-online-chart-status-service.html)
     
     A small Rust service and one SQLite file record players online every minute for SpaceCorps 2027. Storage tiers, the read API and how to run it.
-    
--   Game24 Dec 2026
-    
-    ## [SpaceCorps 2027 Mods: Code Your Own HUD and Screens](https://spacecorps.tech/blog/spacecorps-2027-mods-hud-scripting-python-cli.html)
-    
-    How to make SpaceCorps 2027 mods: JSON presets, screen layouts, a small canvas scripting language and a Python CLI to pack, check and upload them.
-    
--   Open source24 Dec 2026
-    
-    ## [Most Active GitHub Developers by Country, Without a Cap](https://spacecorps.tech/blog/most-active-github-developers-by-country-real-commits.html)
-    
-    Most Active Devs ranks GitHub developers by country by real commits and features shipped. Open source in Rust, MIT, with a JSON API and rank badges.
     
 
 [1](https://spacecorps.tech/blog/)[2](https://spacecorps.tech/blog/page/2/)[3](https://spacecorps.tech/blog/page/3/)[4](https://spacecorps.tech/blog/page/4/)[5](https://spacecorps.tech/blog/page/5/)[6](https://spacecorps.tech/blog/page/6/)[Older posts →](https://spacecorps.tech/blog/page/2/)

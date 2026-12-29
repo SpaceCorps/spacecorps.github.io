@@ -4,7 +4,7 @@
   <url><loc>https://spacecorps.tech/about.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://spacecorps.tech/contact.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://spacecorps.tech/privacy.html</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://spacecorps.tech/developers.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://spacecorps.tech/developers.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://spacecorps.tech/blog/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://spacecorps.tech/blog/page/2/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://spacecorps.tech/blog/page/3/</loc><lastmod>2026-12-29</lastmod></url>
@@ -13,6 +13,8 @@
   <url><loc>https://spacecorps.tech/blog/page/6/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://spacecorps.tech/blog/windows-11-build-machine-setup-powershell.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://spacecorps.tech/blog/search-visibility-tracker-cli-rust-seo-audit.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://spacecorps.tech/blog/open-runner-self-hosted-build-server.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://spacecorps.tech/blog/open-runner-linux-worker-pool.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://spacecorps.tech/blog/headless-game-testing-rust-space3d.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://spacecorps.tech/blog/time-tracking-to-invoice-self-hosted-cli.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://spacecorps.tech/blog/in-game-news-from-a-github-folder-game-announcements.html</loc><lastmod>2026-12-27</lastmod></url>

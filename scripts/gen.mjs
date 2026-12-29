@@ -198,7 +198,7 @@ const home = `
       </section>
 
       <section class="sec" id="products" aria-labelledby="products-h"><div class="wrap">
-        ${SECTION("01", "products", "Products", "One studio. Four things you can use today.", "Each card says plainly where the product stands.")}
+        ${SECTION("01", "products", "Products", "Games, engines and tools we build.", "Each card says plainly where the product stands.")}
         <div class="bento">
           <article class="card hud span-7 flagship">
             <div class="trailer">
@@ -259,6 +259,15 @@ const home = `
               <div class="links"><a href="${GH}/swindle-releases/releases">Releases</a><a href="${GH}/open-apple-models">open-apple-models</a></div>
             </div>
           </article>
+          <article class="card hud span-12" id="open-runner">
+            <div class="card-body">
+              <div class="card-top"><span class="tag">Developer tools</span><span class="meta">Rust &middot; MIT</span></div>
+              <h3><a href="/blog/open-runner-self-hosted-build-server.html">Open Runner</a></h3>
+              <p>Run a build on your own Linux server before you commit. Send a folder over SSH, queue tests in Docker and bring back the logs and files. One dashboard shows the jobs across all your workers.</p>
+              <pre class="term"><span class="p">$</span> open-runner run --image rust:1 -- cargo test</pre>
+              <div class="links"><a class="primary" href="${GH}/open-runner">Source on GitHub</a><a href="/blog/open-runner-self-hosted-build-server.html">Run your first job</a><a href="/blog/open-runner-linux-worker-pool.html">Set up a worker pool</a></div>
+            </div>
+          </article>
         </div>
       </div></section>
 
@@ -288,6 +297,7 @@ const home = `
           <h3>Libraries and apps</h3>
           <ul>
             <li><a href="${GH}/DiskLens">DiskLens</a>, a desktop disk-space explorer</li>
+            <li><a href="${GH}/open-runner">Open Runner</a>, a self-hosted build and test runner for Linux workers</li>
             <li><a href="${GH}/open-apple-models">open-apple-models</a>, on-device game AI for Apple</li>
             <li><a href="${GH}/open-android-models">open-android-models</a>, the same for Android</li>
             <li><a href="${GH}/open-accounting-sweden">open-accounting-sweden</a>, agentic bookkeeping</li>
@@ -514,7 +524,7 @@ const exampleReq = `curl -sS ${apiBase}/v1/emission \\
   -H 'Content-Type: application/json' \\
   -d '{"field": 5, "workFunction": 4.5, "radius": 50, "temperature": 300}'`;
 page("developers.html", {
-  title: "Developers: spaceemit API, Rust CLIs and docs | SpaceCorps", cur: "/developers.html", path: "/developers.html", md: "/developers.md", updated: "2026-12-14",
+  title: "Developers: spaceemit API, Rust CLIs and docs | SpaceCorps", cur: "/developers.html", path: "/developers.html", md: "/developers.md", updated: "2026-12-29",
   desc: "For developers: the spaceemit electron emission REST API (no key needed), 24 open-source Rust CLIs, the Space3d engine docs and machine-readable files for agents.",
   jsonld: ld(
     ORG,
@@ -539,6 +549,8 @@ page("developers.html", {
         <table><thead><tr><th>Method</th><th>Path</th><th>What it does</th></tr></thead><tbody>
 ${ops.map((o) => `          <tr><td>${o.m}</td><td><code>${esc(o.path)}</code></td><td>${esc(o.s)}</td></tr>`).join("\n")}
         </tbody></table>
+        <h2 id="open-runner">Open Runner</h2>
+        <p>Run local changes on a Linux build server over SSH. The <a href="${GH}/open-runner">MIT-licensed Rust CLI</a> queues Docker jobs, streams logs and retrieves build artifacts. Start with <a href="/blog/open-runner-self-hosted-build-server.html">one remote job</a> or <a href="/blog/open-runner-linux-worker-pool.html">share a queue across multiple Linux workers</a>.</p>
         <h2 id="cli">Rust command-line tools</h2>
         <p>${clis.length} MIT-licensed CLIs for services such as Sliplane, Cloudflare, Gmail and LinkedIn. Each prints YAML by default and JSON with <code>--json</code>, so agents can call them directly. Browse them on the <a href="/#open-source">home page</a> or at <a href="${GH}">github.com/SpaceCorps</a>; each repository's README has install steps.</p>
         <h2 id="engine">Space3d engine</h2>
@@ -656,7 +668,7 @@ for (const pg of pages) {
 
 /* ---------------- Sitemap, feed, blog llms.txt ---------------- */
 // The home page changes with the newest post and the daily strip, not only when its own text does.
-const HOME_UPDATED = "2026-12-21";
+const HOME_UPDATED = "2026-12-29";
 const homeUpdated = [HOME_UPDATED, newestPost, ...dailyItems.map((d) => d.date)].filter(Boolean).sort().at(-1);
 const indexed = [{ path: "/", updated: homeUpdated }, ...pages.filter((pg) => !pg.noindex)];
 out("public/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
