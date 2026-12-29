@@ -18,19 +18,19 @@
     },
     {
       "site": "Engine",
+      "title": "Procedural Dubai in Rust: a night city from code",
+      "link": "https://space3d.dev/blog/procedural-dubai-in-space3d/",
+      "description": "How the Space3d dubai_demo builds a procedural Dubai at night in Rust: a stepped Burj Khalifa, lit windows in WGSL, lake reflections and a fountain show.",
+      "date": "2026-12-29",
+      "image": "https://space3d.dev/img/blog/2026-12-29-procedural-dubai.webp"
+    },
+    {
+      "site": "Engine",
       "title": "Enemy AI in Rust: simple rules for FPS machines",
       "link": "https://space3d.dev/blog/enemy-ai-in-space3d/",
       "description": "Enemy AI in Rust without a navmesh: hovering and walking machines, line of sight, warned shots, target leading and waves from a shooter example.",
       "date": "2026-12-28",
       "image": "https://space3d.dev/img/blog/2026-12-28-enemy-ai.webp"
-    },
-    {
-      "site": "Engine",
-      "title": "Procedural textures in Rust: PBR maps from code",
-      "link": "https://space3d.dev/blog/procedural-textures-in-space3d/",
-      "description": "Procedural textures in Rust: generate base colour, normal, ORM and emissive maps for lit windows and shop signs, from the Space3d city demo.",
-      "date": "2026-12-28",
-      "image": "https://space3d.dev/img/blog/2026-12-28-procedural-textures.webp"
     }
   ]
 }
