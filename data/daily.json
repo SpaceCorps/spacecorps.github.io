@@ -18,19 +18,19 @@
     },
     {
       "site": "Engine",
-      "title": "Procedural Dubai in Rust: a night city from code",
-      "link": "https://space3d.dev/blog/procedural-dubai-in-space3d/",
-      "description": "How the Space3d dubai_demo builds a procedural Dubai at night in Rust: a stepped Burj Khalifa, lit windows in WGSL, lake reflections and a fountain show.",
-      "date": "2026-12-29",
-      "image": "https://space3d.dev/img/blog/2026-12-29-procedural-dubai.webp"
+      "title": "Clear coat and parallax mapping in Rust with Space3d",
+      "link": "https://space3d.dev/blog/clear-coat-parallax-mapping-in-space3d/",
+      "description": "Add clear coat paint and parallax mapping to Rust materials in Space3d, with real frames from the surface_study example and the code that drew them.",
+      "date": "2026-12-30",
+      "image": "https://space3d.dev/img/blog/2026-12-30-clear-coat-parallax-mapping.webp"
     },
     {
       "site": "Engine",
-      "title": "Enemy AI in Rust: simple rules for FPS machines",
-      "link": "https://space3d.dev/blog/enemy-ai-in-space3d/",
-      "description": "Enemy AI in Rust without a navmesh: hovering and walking machines, line of sight, warned shots, target leading and waves from a shooter example.",
-      "date": "2026-12-28",
-      "image": "https://space3d.dev/img/blog/2026-12-28-enemy-ai.webp"
+      "title": "Lightmap baking in Rust: one-bounce light with Space3d",
+      "link": "https://space3d.dev/blog/lightmap-baking-in-space3d/",
+      "description": "How lightmap baking works in Space3d: a Rust baker that computes one diffuse bounce from a coloured wall onto a floor, shown with real engine frames.",
+      "date": "2026-12-30",
+      "image": "https://space3d.dev/img/blog/2026-12-30-lightmap-baking.webp"
     }
   ]
 }
