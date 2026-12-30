@@ -15,7 +15,7 @@ SpaceCorps Monthly  /  December 2026
 
 ## [What we shipped in December 2026](https://spacecorps.tech/blog/spacecorps-monthly-december-2026.html)
 
-Space3d gets a shared runtime for Rust and C#, SpaceCorps 2027 opens a PvP arena, and obop adds equipment tracking. Plus two new tools for our team.
+Seven new public repositories, 12 SpaceCorps 2027 updates and a shared Rust and C# runtime. See what shipped across Space3d, obop and our developer tools.
 
 ## Articles and guides
 
@@ -73,7 +73,7 @@ Rust 26 Dec 2026
 
 ### [Rust Task Manager for Windows, macOS and Linux](https://spacecorps.tech/blog/rust-task-manager-windows-macos-linux.html)
 
-RustTaskManager is a native, open-source task manager with a desktop app, the rtm command line and an hour of history. No releases yet: build it from source.
+RustTaskManager is a native, open-source task manager with a desktop app, the rtm command line and an hour of history. Download it for Windows, Linux or macOS.
 
 Web 26 Dec 2026
 

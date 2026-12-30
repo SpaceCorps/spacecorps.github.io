@@ -319,6 +319,16 @@ footer.site{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);pad
 .post td.num,.post th.num{text-align:right;font-family:var(--font-mono);color:var(--foreground)}
 .post pre,.prose pre{background:#07090b;color:#d4d4d8;border-radius:12px;padding:16px;overflow:auto;font:.85rem/1.65 var(--font-mono);border:1px solid var(--line)}
 /* SpaceCorps Monthly and article collections */
+.issue-notice{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px var(--gutter);min-height:48px;color:var(--foreground);background:color-mix(in srgb,var(--sc-green) 9%,var(--background));font-size:.94rem;font-weight:550;line-height:1.35;text-decoration:none}
+.issue-notice span{color:var(--accent-text);font:600 .75rem/1.35 var(--font-mono);text-transform:uppercase;letter-spacing:.07em;padding-right:12px;border-right:1px solid var(--line-strong)}
+.issue-notice svg{color:var(--accent-text);flex-shrink:0}
+.issue-notice:hover{text-decoration:underline}
+@media(max-width:620px){.issue-notice{font-size:.88rem;gap:6px}.issue-notice span{display:none}}
+.post .issue-numbers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;list-style:none;padding:22px 0;margin:1.7em 0;border-block:1px solid var(--line)}
+.post .issue-numbers li{font-size:.9rem;line-height:1.4;margin:0}
+.post .issue-numbers strong{display:block;color:var(--accent-text);font-size:2rem;line-height:1.2;letter-spacing:-.04em}
+@media(max-width:580px){.post .issue-numbers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.post .issue-jump{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.95rem;margin-bottom:1.7em}
 .journal-head,.journal-head>div,.journal-head a,.read-issue,.archive-link,.topics{display:flex;align-items:center}
 .journal-head{justify-content:space-between;gap:14px;flex-wrap:wrap;margin:clamp(32px,5vw,64px) 0 28px}
 .journal-head h1{margin:0;font-size:clamp(2rem,4vw,3.35rem);font-weight:650;line-height:1.04;letter-spacing:-.045em}

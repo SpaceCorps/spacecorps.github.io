@@ -232,6 +232,7 @@ const card = (p, lazy = true) => {
 };
 
 const home = `
+      ${issues.length ? `<a class="issue-notice" href="/blog/${issues[0].slug}.html"><span>SpaceCorps Monthly</span> ${esc(issues[0].t)} ${arrow}</a>` : ""}
       <section class="hero space" aria-labelledby="hero-h">
         <div class="hero-panel">
           <div class="hero-bg"></div><div class="hero-grid"></div><canvas id="stars" aria-hidden="true"></canvas>
@@ -369,7 +370,7 @@ const home = `
           <div>
             ${SECTION("04", "ds", "Design system", "One system, every screen.", `Our sites and apps share <code>@spacecorps/components</code>: React components, renderers and widgets. The colours and type on this page come straight from its tokens: brand green, zinc neutrals, Geist. Browse every component in Storybook.`)}
             <div class="cta-row"><a class="btn" href="https://storybook.spacecorps.tech">Open Storybook ${arrow}</a><a class="btn o" href="${GH}/storybook">Source and install notes</a></div>
-            ${stats.designSystem.latest ? `<p class="proof-note">Latest release ${stats.designSystem.latest}, MIT.</p>` : ""}
+            ${stats.designSystem.latest ? `<p class="proof-note">Latest GitHub release ${stats.designSystem.latest}, MIT.</p>` : ""}
           </div>
           <div class="ds-stage" aria-label="Design token preview">
             <div class="swatches" role="img" aria-label="Colour tokens: brand green, foreground, muted foreground, muted, card, background">

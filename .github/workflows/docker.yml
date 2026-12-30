@@ -49,6 +49,9 @@ jobs:
           curl -fsS -H 'Accept: text/markdown' http://127.0.0.1:8080/blog/monthly/ | grep -q '^# SpaceCorps Monthly'
           curl -fsS -D - -o /dev/null http://127.0.0.1:8080/blog/monthly/feed.xml | grep -qi '^content-type: application/rss+xml'
           curl -fsS http://127.0.0.1:8080/blog/topic/games/ | grep -q 'https://spacecorps.tech/blog/topic/games/'
+          for u in / /blog/ /blog/monthly/ /blog/feed.xml /blog/obop.html /sitemap.xml; do
+            curl -fsS -D - -o /dev/null "http://127.0.0.1:8080$u" | grep -qi '^cache-control: no-cache'
+          done
           # no STATUS_UPSTREAM here: the status path answers 502 and the rest of the site is fine
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/api/status/series)" = "502"
           docker rm -f site
