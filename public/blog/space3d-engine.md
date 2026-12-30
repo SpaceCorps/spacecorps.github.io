@@ -61,10 +61,10 @@ Desktop, web (wasm), Android and iOS from one codebase, with a `space3d` CLI tha
 
 ## More from the blog
 
+-   [What we shipped in December 2026](https://spacecorps.tech/blog/spacecorps-monthly-december-2026.html)
 -   [Windows 11 build machine setup with PowerShell](https://spacecorps.tech/blog/windows-11-build-machine-setup-powershell.html)
 -   [Search visibility tracker: a Rust CLI for SEO checks](https://spacecorps.tech/blog/search-visibility-tracker-cli-rust-seo-audit.html)
 -   [Open Runner runs your local changes on a Linux build server](https://spacecorps.tech/blog/open-runner-self-hosted-build-server.html)
--   [How to share one build queue across Linux workers](https://spacecorps.tech/blog/open-runner-linux-worker-pool.html)
 
 - [obop: one business, one platform](https://spacecorps.tech/blog/obop.html)
 - [SpaceCorps 2027 is out: a free space MMO built on our own engine](https://spacecorps.tech/blog/spacecorps-2027.html)

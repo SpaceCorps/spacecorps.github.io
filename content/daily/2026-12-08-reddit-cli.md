@@ -5,6 +5,7 @@ date: 2026-12-08
 slug: reddit-cli-search-scrape-reddit-from-terminal
 tag: CLI
 keywords: Reddit CLI, scrape Reddit, search Reddit from terminal, Reddit scraper Apify, Rust CLI, Reddit comments JSON, AI agent Reddit, SpaceCorps
+preview: search Reddit
 image: 2026-12-08-reddit-cli.webp
 image_width: 1200
 image_height: 630

@@ -5,6 +5,7 @@ date: 2026-12-07
 slug: obop-certified-package-developer
 tag: Certification
 keywords: obop certification, obop Certified Package Developer, obop package, MCP, agent approvals, Rust developer certificate, LinkedIn certification, SpaceCorps
+preview: stack obop Certified
 image: 2026-12-07-obop-certification.webp
 image_width: 1200
 image_height: 630

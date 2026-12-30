@@ -5,6 +5,7 @@ date: 2026-12-21
 slug: twitter-cli-search-scrape-tweets-profiles-threads-rust
 tag: CLI
 keywords: Twitter CLI, scrape Twitter, X scraper command line, search tweets from terminal, Twitter thread scraper, Apify tweet scraper, Rust CLI, AI agent Twitter, SpaceCorps
+preview: search Twitter
 image: 2026-12-21-twitter-cli.webp
 image_width: 1200
 image_height: 630

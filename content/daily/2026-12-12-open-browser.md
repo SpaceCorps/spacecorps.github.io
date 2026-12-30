@@ -5,6 +5,7 @@ date: 2026-12-12
 slug: open-browser-agentic-browser-automation-chrome-rust-cli
 tag: CLI
 keywords: browser automation for AI agents, Chrome profile automation, open-browser, ob CLI, agent fleets, Rust CLI, open-agents, Tauri, SpaceCorps
+preview: search Open Browser
 image: 2026-12-12-open-browser.webp
 image_width: 1200
 image_height: 630

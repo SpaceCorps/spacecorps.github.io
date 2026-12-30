@@ -5,6 +5,7 @@ date: 2026-12-27
 slug: in-game-news-from-a-github-folder-game-announcements
 tag: Game tools
 keywords: in-game news, game announcements, GitHub as a CMS, game news system, front matter, SpaceCorps 2027, space MMO, live ops
+preview: /img/galaxy-800.webp
 image: 2026-12-27-game-news-github-folder.webp
 image_width: 1200
 image_height: 630

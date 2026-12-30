@@ -5,6 +5,7 @@ date: 2026-12-28
 slug: time-tracking-to-invoice-self-hosted-cli
 tag: How-to
 keywords: time tracking to invoice, self-hosted invoicing, command line time tracking, invoice from tracked hours, Swedish invoicing software, faktura, Rust CLI, SpaceCorps
+preview: plot Time tracking
 image: 2026-12-28-open-accounting-time-invoicing.webp
 image_width: 1200
 image_height: 630

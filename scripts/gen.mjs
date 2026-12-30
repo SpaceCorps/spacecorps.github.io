@@ -44,8 +44,8 @@ const NAV = [
 
 // md: the page's Markdown twin (served at that path, and to Accept: text/markdown, see deploy/Caddyfile).
 // ogType "article" adds the article:* tags (published must be YYYY-MM-DD). og: a 1200x630 image unless ogSize says otherwise.
-function shell({ title, desc, path, body, cur, og = SITE_IMAGE, ogSize = [1200, 630], ogType = "website", published = "", md = "/index.md", jsonld = "", robots = "", bodyClass = "" }) {
-  const links = (cls) => NAV.map(([t, h]) => `<a href="${h}"${cur === h ? ' aria-current="page"' : ""}>${t}</a>`).join("");
+function shell({ title, desc, path, body, cur, og = SITE_IMAGE, ogSize = [1200, 630], ogType = "website", ogAlt = "", published = "", md = "/index.md", jsonld = "", robots = '\n    <meta name="robots" content="max-image-preview:large" />', bodyClass = "" }) {
+  const links = () => NAV.map(([t, h]) => `<a href="${h}"${cur === h ? ' aria-current="page"' : ""}>${t}</a>`).join("");
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -62,7 +62,9 @@ function shell({ title, desc, path, body, cur, og = SITE_IMAGE, ogSize = [1200, 
     <meta property="og:url" content="${SITE}${path}" />
     <meta property="og:image" content="${SITE}${og}" />
     <meta property="og:image:width" content="${ogSize[0]}" />
-    <meta property="og:image:height" content="${ogSize[1]}" />
+    <meta property="og:image:height" content="${ogSize[1]}" />${ogAlt ? `
+    <meta property="og:image:alt" content="${esc(ogAlt)}" />
+    <meta name="twitter:image:alt" content="${esc(ogAlt)}" />` : ""}
     <meta property="og:locale" content="en_GB" />${ogType === "article" && published ? `
     <meta property="article:published_time" content="${published}" />
     <meta property="article:author" content="SpaceCorps" />` : ""}
@@ -75,6 +77,7 @@ function shell({ title, desc, path, body, cur, og = SITE_IMAGE, ogSize = [1200, 
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/markdown" href="${md}" />
     <link rel="alternate" type="application/rss+xml" title="SpaceCorps Blog" href="/blog/feed.xml" />
+    <link rel="alternate" type="application/rss+xml" title="SpaceCorps Monthly" href="/blog/monthly/feed.xml" />
     <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
     <script>try{var t=localStorage.getItem("sc-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}</script>
     <script type="module" src="/src/main.js"></script>${jsonld}
@@ -96,7 +99,7 @@ ${body}
       <div class="foot">
         <div class="about"><a class="brand" href="/" aria-label="SpaceCorps home">${MARK}<span>Space<b>Corps</b></span></a><p>SpaceCorps Technology AB. A small Swedish studio building games, a game engine, business software and developer tools in Rust.</p></div>
         <div><p class="fh">Build</p><ul><li><a href="/#open-source">Rust CLI tools</a></li><li><a href="https://storybook.spacecorps.tech">Design system</a></li><li><a href="/developers.html">Developers and API</a></li><li><a href="${GH}">GitHub</a></li><li><a href="/blog/">SpaceCorps company blog</a></li><li><a href="${GH}/swindle-releases/releases">Swindle releases</a></li></ul></div>
-        <div><p class="fh">Company</p><ul><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul></div>
+        <div><p class="fh">Company</p><ul><li><a href="/blog/monthly/">SpaceCorps Monthly</a></li><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul></div>
         <div><p class="fh">Reach us</p><ul><li><a href="mailto:hello@spacecorpstechnology.com">hello@spacecorpstechnology.com</a></li><li><a href="mailto:security@spacecorpstechnology.com">security@spacecorpstechnology.com</a></li><li><a href="https://discord.gg/VjW67tkrTb">Discord</a></li></ul></div>
       </div>
       <div class="legal"><span>&copy; 2026 SpaceCorps Technology AB, Sweden</span><span>No cookies. No trackers. No third-party requests.</span></div>
@@ -146,36 +149,87 @@ const isoDate = (meta) => {
 // image_height; the image is a file in public/blog/media). They are rendered into the same post pages as the hand-written ones.
 const frontMatter = (text) => {
   const m = text.replace(/\r\n/g, "\n").match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
-  if (!m) throw new Error("daily post without front matter");
+  if (!m) throw new Error("post without front matter");
   const data = {};
   for (const line of m[1].split("\n")) { const kv = line.match(/^([A-Za-z_][\w-]*):\s*(.*)$/); if (kv) data[kv[1]] = kv[2].trim().replace(/^["']|["']$/g, ""); }
   return { data, body: m[2] };
 };
-const dailyPosts = !existsSync("content/daily") ? [] : readdirSync("content/daily").filter((f) => f.endsWith(".md")).sort().reverse().map((f) => {
-  const { data: d, body } = frontMatter(readFileSync(`content/daily/${f}`, "utf8"));
+const readPosts = (dir, monthly = false) => readdirSync(dir).filter((f) => f.endsWith(".md")).sort().reverse().map((f) => {
+  const { data: d, body } = frontMatter(readFileSync(`${dir}/${f}`, "utf8"));
+  if ((monthly || d.status) && d.status !== "published") return null;
+  if (monthly && d.tag !== "SpaceCorps Monthly") throw new Error(`${f}: use the SpaceCorps Monthly tag`);
   for (const k of ["title", "description", "date", "slug", "tag"]) if (!d[k]) throw new Error(`${f}: front matter needs ${k}`);
-  if (d.status && d.status !== "published") return null;
   if (d.description.length > 170) throw new Error(`${f}: description over 170 characters`);
-  if (d.image) for (const k of ["alt", "image_width", "image_height"]) if (!d[k]) throw new Error(`${f}: an image needs ${k}`);
+  if (!/^[a-z0-9-]+$/.test(d.slug) || d.slug === "index") throw new Error(`${f}: invalid slug`);
+  if (!d.image || !existsSync(`public/blog/media/${d.image}`) || !d.alt || !(d.image_width > 0 && d.image_height > 0))
+    throw new Error(`${f}: provide a cover in public/blog/media, dimensions and alt text`);
+  if (monthly && !/^\d{4}-(0[1-9]|1[012])\.md$/.test(f)) throw new Error("Use YYYY-MM.md for monthly issues");
+  for (const value of [d.date, d.updated ?? d.date]) {
+    const date = new Date(value);
+    if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== value) throw new Error(`${f}: invalid date ${value}`);
+  }
   const [y, mo, da] = d.date.split("-").map(Number);
-  const hero = d.image ? `<figure class="figure"><img src="media/${esc(d.image)}" width="${d.image_width}" height="${d.image_height}" alt="${esc(d.alt)}" fetchpriority="high" /><figcaption>${esc(d.alt)}</figcaption></figure>\n` : "";
+  const hero = `<figure class="figure"><img src="media/${esc(d.image)}" width="${d.image_width}" height="${d.image_height}" alt="${esc(d.alt)}" fetchpriority="high" /><figcaption>${esc(d.alt)}</figcaption></figure>\n`;
   const src = `<!--title:${esc(d.title)}-->\n<!--meta:SpaceCorps · ${da} ${MONTHS[mo - 1]} ${y} · ${esc(d.tag)}-->\n<!--seo:${esc(d.title)} | SpaceCorps Blog-->\n<!--desc:${esc(d.description)}-->\n${hero}${marked.parse(body)}`;
-  return { slug: d.slug, tag: d.tag, d: d.description, t: d.title, src, date: d.date, updated: d.updated ?? d.date, image: d.image, imageSize: d.image ? [Number(d.image_width), Number(d.image_height)] : null, keywords: d.keywords, daily: true };
+  return { slug: d.slug, tag: d.tag, d: d.description, t: d.title, src, date: d.date, updated: d.updated ?? d.date, preview: d.preview, image: d.image, imageSize: [Number(d.image_width), Number(d.image_height)], alt: d.alt, keywords: d.keywords, issue: monthly ? f.slice(0, 7) : null };
 }).filter(Boolean);
-const posts = [
-  ...dailyPosts,
+const issues = readPosts("content/monthly", true);
+const articles = [
+  ...readPosts("content/daily"),
   { slug: "spacecorps-2027", image: "spacecorps-2027-poster.jpg?v=0517", tag: "Game", d: "Three companies, 16 sectors, clans, crafting and 30-day seasons. Free on macOS, Windows and Linux.", t: "SpaceCorps 2027 is out: a free space MMO built on our own engine" },
   { slug: "space3d-engine", tag: "Engine", d: "A million instances at ~1,780 fps, async that never blocks a frame, and a headless harness agents can drive.", t: "Space3d: a Rust 3D engine built for AI agents" },
   { slug: "obop", tag: "Product", d: "An open-source business platform built for people and AI agents.", t: "obop: one business, one platform" },
   { slug: "getelec-spaceemit", tag: "Case study", d: "Custom Rust physics software for a client: 17 µs per point instead of 650 ms, with matching results.", t: "47,000× faster electron emission: spaceemit vs GETELEC" },
 ].map((p) => {
-  if (p.daily) return p;
+  if (p.src) return p;
   const src = postSrc(p.slug);
   const date = isoDate(field(src, "meta"));
   return { ...p, src, date, updated: field(src, "updated") ?? date };
 });
 
+const posts = [...issues, ...articles].sort((a, b) => b.date.localeCompare(a.date));
 if (new Set(posts.map((p) => p.slug)).size !== posts.length) throw new Error("duplicate blog slug");
+
+const postImage = (p) => (p.image ? `/blog/media/${p.image}` : `/blog/media/${p.slug}-poster.jpg`);
+const postImageSize = { "spacecorps-2027": [1920, 1080], "space3d-engine": [1920, 1080], obop: [1080, 1080], "getelec-spaceemit": [1080, 1080] };
+const issueLabel = (p) => `${MONTHS[Number(p.issue.slice(5)) - 1]} ${p.issue.slice(0, 4)}`;
+const feature = (p, homePage = false) => `<article class="feature card hud">
+    <img src="${postImage(p)}" width="${p.imageSize[0]}" height="${p.imageSize[1]}" alt="${esc(p.alt)}" ${homePage ? 'loading="lazy"' : 'fetchpriority="high"'}>
+    <div class="feature-copy">
+      <div class="eyebrow"><span class="dot"></span>SpaceCorps Monthly &nbsp;/&nbsp; ${issueLabel(p)}</div>
+      <h2><a href="/blog/${p.slug}.html">${esc(p.t)}</a></h2>
+      <p>${esc(p.d)}</p>
+      <span class="read-issue" aria-hidden="true">Read the issue ${arrow}</span>
+    </div>
+  </article>`;
+
+// Full-size social cards contain text that is unreadable in a small grid.
+// Authors can use a short illustrated label or a local screenshot in the grid.
+function preview(p, lazy) {
+  const loading = lazy ? ' loading="lazy"' : "";
+  if (p.preview?.startsWith("/")) {
+    if (!existsSync(`public${p.preview}`)) throw new Error(`Missing preview for ${p.slug}`);
+    return `<img class="cover screenshot" src="${esc(p.preview)}" width="1200" height="630"${loading} decoding="async" alt="">`;
+  }
+  if (p.preview) {
+    const [art, ...words] = p.preview.split(" ");
+    if (!["processor", "plot", "search", "stack", "terminal"].includes(art) || !words.length)
+      throw new Error(`Invalid preview for ${p.slug}`);
+    const tone = [...p.slug].reduce((n, ch) => n + ch.charCodeAt(0), 0) % 6;
+    return `<div class="tile tone-${tone}" aria-hidden="true"><span>${esc(words.join(" "))}</span><img src="/img/blog/${art}.svg" width="180" height="180"${loading} alt=""></div>`;
+  }
+  const [width, height] = p.imageSize ?? postImageSize[p.slug];
+  return `<img class="cover" src="${postImage(p)}" width="${width}" height="${height}"${loading} decoding="async" alt="">`;
+}
+const card = (p, lazy = true) => {
+  return `<article class="card hud post-card">
+    ${preview(p, lazy)}
+    <div class="card-body">
+      <div class="card-top"><span class="tag">${esc(p.tag)}</span> <time class="meta" datetime="${p.date}">${fmtDate(p.date)}</time></div>
+      <h3><a href="/blog/${p.slug}.html">${esc(p.t)}</a></h3><p>${esc(p.d)}</p>
+    </div>
+  </article>`;
+};
 
 const home = `
       <section class="hero space" aria-labelledby="hero-h">
@@ -222,11 +276,11 @@ const home = `
               <div class="card-top"><span class="tag">Engine</span><span class="meta">Rust &middot; Apache-2.0</span></div>
               <h3><a href="https://space3d.dev/">Space3d</a></h3>
               <p>A cross-platform game engine in Rust for native, web and mobile. Deterministic simulation, headless rendering and golden-screenshot tests make it a loop an AI agent can verify. It runs SpaceCorps 2027.</p>
-              <pre class="term"><span class="c"># no binary releases yet: build from source</span>
+              <pre class="term"><span class="c"># build from source with Cargo</span>
 <span class="p">$</span> cargo install --git ${GH}/Space3d space3d-cli
 <span class="p">$</span> space3d new my_game
 <span class="p">$</span> space3d run</pre>
-              <div class="links"><a href="${ENGINE}/">Space3d Rust game engine</a><a href="${ENGINE}/blog/">Space3d engine blog</a><a href="${GH}/Space3d">Source</a><a href="/blog/space3d-engine.html">How it works</a></div>
+              <div class="links"><a href="${ENGINE}/">Space3d Rust game engine</a><a href="${ENGINE}/blog/">Space3d engine blog</a><a href="${ENGINE}/downloads/">Download SDKs</a><a href="${GH}/Space3d">Source</a><a href="/blog/space3d-engine.html">How it works</a></div>
             </div>
             <div class="shot wide">${picture("station", [800, 1600], "Mission Control in SpaceCorps 2027, rendered by Space3d", "(max-width:980px) 100vw, 500px", 'width="1600" height="900" loading="lazy" decoding="async"')}</div>
           </article>
@@ -337,14 +391,19 @@ const home = `
         </div>
       </div></section>
 
+      ${issues.length ? `<section class="sec monthly-home" aria-label="SpaceCorps Monthly"><div class="wrap">
+        ${feature(issues[0], true)}
+        <a class="archive-link" href="/blog/monthly/">All monthly updates ${arrow}</a>
+      </div></section>` : ""}
+
       <section class="sec" id="latest" aria-labelledby="latest-h"><div class="wrap">
         ${SECTION("•", "latest", "Daily", "Latest from our products.", "One real screenshot or render a day, with the story behind it: from the game and from the engine.")}
         <div class="posts latest" id="latest-grid">${latestCards}</div>
       </div></section>
 
       <section class="sec defer" aria-labelledby="blog-h"><div class="wrap">
-        ${SECTION("06", "blog", "Blog", "Notes from the build.")}
-        <div class="posts">${posts.slice(0, 4).map((p) => `<article class="card hud post-card"><div class="card-body"><div class="card-top"><span class="tag">${p.tag}</span><span class="meta"><time datetime="${p.date}">${fmtDate(p.date)}</time></span></div><h3><a href="/blog/${p.slug}.html">${esc(p.t)}</a></h3><p>${esc(p.d)}</p></div></article>`).join("")}</div>
+        ${SECTION("06", "blog", "Blog", "Articles and guides.")}
+        <div class="posts">${articles.slice(0, 4).map((p) => card(p)).join("")}</div>
         <div class="cta-row"><a class="btn o" href="/blog/">All ${posts.length} posts on the SpaceCorps blog</a></div>
       </div></section>
 
@@ -385,8 +444,7 @@ const crumbs = (...items) => ({
   itemListElement: [["Home", "/"], ...items].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${SITE}${path}` })),
 });
 const postUrl = (p) => `${SITE}/blog/${p.slug}.html`;
-const postImage = (p) => (p.image ? `/blog/media/${p.image}` : `/blog/media/${p.slug}-poster.jpg`);
-const postImageSize = { "spacecorps-2027": [1920, 1080], "space3d-engine": [1920, 1080], obop: [1080, 1080], "getelec-spaceemit": [1080, 1080] };
+
 // Self-hosted videos in a post get a VideoObject (seconds from ffprobe). Third-party YouTube embeds are not ours to describe.
 const VIDEO_SECONDS = { "spacecorps-2027.mp4": 37, "space3d-engine.mp4": 38, "obop-teaser.mp4": 25, "getelec-spaceemit.mp4": 34 };
 const videoObjects = (p, body) => [...body.matchAll(/<video[^>]*poster="media\/([^"]+)"[^>]*>\s*<source src="media\/([^"]+)"[^>]*>\s*<\/video>\s*(?:<figcaption>([\s\S]*?)<\/figcaption>)?/g)].map(([, poster, file, caption]) => ({
@@ -418,10 +476,10 @@ const jsonld = ld(
   },
   {
     "@type": "SoftwareSourceCode", name: "obop", url: "https://obop.dev/", codeRepository: `${GH}/obop`,
-    programmingLanguage: "Rust", license: "https://www.apache.org/licenses/LICENSE-2.0", description: "Open-source business OS: accounting, invoicing, sales, CRM and stock on one data model.", author: { "@id": ORG_ID },
+    programmingLanguage: "Rust", license: "https://github.com/SpaceCorps/obop/blob/v0.2.5/LICENSE", description: "Open-source business OS: accounting, invoicing, sales, CRM and stock on one data model.", author: { "@id": ORG_ID },
   },
   {
-    "@type": "ItemList", name: "Notes from the build.", url: `${SITE}/blog/`, numberOfItems: posts.length,
+    "@type": "ItemList", name: "SpaceCorps Blog", url: `${SITE}/blog/`, numberOfItems: posts.length,
     itemListElement: posts.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: postUrl(p), name: p.t })),
   },
 );
@@ -572,9 +630,10 @@ ${ops.map((o) => `          <tr><td>${o.m}</td><td><code>${esc(o.path)}</code></
 /* ---------------- Blog ---------------- */
 // Static, crawlable index: /blog/, then /blog/page/2/, ... (newest first, PAGE_SIZE posts each), every page linking to all others.
 const PAGE_SIZE = 12;
-const pageCount = Math.max(1, Math.ceil(posts.length / PAGE_SIZE));
+const pageCount = Math.max(1, Math.ceil(articles.length / PAGE_SIZE));
 const pageUrl = (n) => (n === 1 ? "/blog/" : `/blog/page/${n}/`);
 const newestPost = posts.map((p) => p.updated).sort().at(-1);
+const collectionUpdated = (list) => ["2026-12-30", ...list.map((p) => p.updated)].sort().at(-1);
 const pager = (n) => pageCount < 2 ? "" : `
       <nav class="pager" aria-label="Blog pages">${n > 1 ? `<a href="${pageUrl(n - 1)}" rel="prev">&larr; Newer posts</a>` : ""}${Array.from({ length: pageCount }, (_, i) => i + 1).map((i) => `<a href="${pageUrl(i)}" aria-label="Blog page ${i}"${i === n ? ' aria-current="page"' : ""}>${i}</a>`).join("")}${n < pageCount ? `<a href="${pageUrl(n + 1)}" rel="next">Older posts &rarr;</a>` : ""}</nav>`;
 const sitesStrip = `
@@ -582,17 +641,71 @@ const sitesStrip = `
 // Page numbers that no longer exist must not survive a rebuild.
 rmSync("blog/page", { recursive: true, force: true });
 rmSync("public/blog/page", { recursive: true, force: true });
-for (let n = 1; n <= pageCount; n++) {
-  const list = posts.slice((n - 1) * PAGE_SIZE, n * PAGE_SIZE);
-  const path = pageUrl(n);
-  const first = n === 1;
+// These are ordinary links so the whole archive works without JavaScript.
+const topics = [
+  ["games", "Games & engines", "SpaceCorps 2027, Space3d and Swindle. Explore game development, engine examples and the tools behind our games."],
+  ["business", "Business software", "Guides to obop, certification, time tracking and open-source accounting software for Sweden."],
+  ["cli", "CLI tools", "Rust command-line tools for hosting, research, publishing and automation, with practical examples for people and agents."],
+  ["open-source", "Open source", "Explore open-source projects from SpaceCorps, from on-device AI to desktop apps and browser automation."],
+  ["engineering", "Engineering", "How we build and test software, from remote Linux workers to accessible React components and computational physics."],
+];
+function topicOf({ tag, slug }) {
+  if (["Game", "Game tools", "Engine"].includes(tag) || /space3d|spacecorps-2027|players-online/.test(slug)) return "games";
+  if (/^(obop|open-source-bookkeeping|time-tracking|rutsa-)/.test(slug)) return "business";
+  if (tag === "CLI" || tag === "Release notes") return "cli";
+  return tag === "Open source" ? "open-source" : "engineering";
+}
+const topicPath = (id) => `/blog/topic/${id}/`;
+const topicsNav = (current = "") => `<nav class="topics" aria-label="Article topics">
+  ${[["", "All articles"], ...topics].map(([id, label]) => `<a href="${id ? topicPath(id) : "/blog/#articles"}"${id === current ? ' aria-current="true"' : ""}>${esc(label)}</a>`).join(" ")}
+</nav>`;
+const masthead = (heading, archive = false) => `<header class="journal-head"><h1>${esc(heading)}</h1>
+  <div>${archive ? '<a href="/blog/">All posts</a>' : '<a href="/blog/monthly/">Monthly archive</a>'}
+  <a href="/blog/${archive ? "monthly/" : ""}feed.xml" aria-label="${archive ? "SpaceCorps Monthly" : "SpaceCorps Blog"} RSS feed"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="5" cy="19" r="1.2"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg>RSS</a></div>
+</header>`;
+const grid = (list, belowFold = false) => `<div class="article-grid">${list.map((p, i) => card(p, belowFold || i >= 3)).join("")}</div>`;
+const archivePath = "/blog/monthly/";
+const archiveTitle = "SpaceCorps Monthly";
+const blogDesc = "Monthly releases from SpaceCorps Technology, plus practical guides to SpaceCorps 2027, the Space3d engine, obop and open-source Rust tools.";
+function collection({ path, title, heading, desc, list, body }) {
+  const first = path === "/blog/";
+  const cover = list[0];
   page(`${path.slice(1)}index.html`, {
-    md: `${path}index.md`, updated: newestPost, cur: "/blog/", path,
-    jsonld: ld(ORG, { "@type": first ? "Blog" : "CollectionPage", "@id": `${SITE}${path}#blog`, url: `${SITE}${path}`, name: first ? "SpaceCorps Blog" : `SpaceCorps Blog, page ${n}`, description: "Notes from the build: the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software.", inLanguage: "en", publisher: { "@id": ORG_ID }, ...(first ? { blogPost: list.map((p) => blogPosting(p)) } : { isPartOf: { "@id": `${SITE}/blog/#blog` }, hasPart: list.map((p) => blogPosting(p)) }) }, first ? crumbs(["Blog", "/blog/"]) : crumbs(["Blog", "/blog/"], [`Page ${n}`, path])),
-    title: first ? "SpaceCorps Blog: games, Rust engine and tools" : `SpaceCorps Blog, page ${n} of ${pageCount}`,
-    desc: first ? "Notes from the build: the SpaceCorps 2027 game, the Space3d Rust engine, obop, open-source command-line tools and custom physics software." : `Page ${n} of ${pageCount} of the SpaceCorps blog: posts from ${fmtDate(list.at(-1).date)} to ${fmtDate(list[0].date)} on our games, engine and Rust tools.`,
-    body: `${head(first ? "Notes from the build." : `Notes from the build, page ${n}.`, "Games, engines and the Rust that holds them together.")}
-      <ul class="post-list" style="margin-top:36px">${list.map((p) => `<li><article class="card hud"><div class="card-body"><div class="card-top"><span class="tag">${p.tag}</span><span class="meta"><time datetime="${p.date}">${fmtDate(p.date)}</time></span></div><h2><a href="/blog/${p.slug}.html">${esc(p.t)}</a></h2><p>${esc(p.d)}</p></div></article></li>`).join("")}</ul>${pager(n)}${sitesStrip}</div>`,
+    md: `${path}index.md`, updated: path.startsWith("/blog/page/") ? newestPost : collectionUpdated(list), cur: "/blog/", path, title, desc,
+    ...(cover ? { og: postImage(cover), ogAlt: cover.alt, ogSize: cover.imageSize ?? postImageSize[cover.slug] } : {}),
+    jsonld: ld(ORG, {
+      "@type": first ? "Blog" : "CollectionPage", "@id": `${SITE}${path}#blog`, url: `${SITE}${path}`,
+      name: heading, description: desc, inLanguage: "en", publisher: { "@id": ORG_ID },
+      ...(first ? {} : { isPartOf: { "@id": `${SITE}/blog/#blog` } }),
+      [first ? "blogPost" : "hasPart"]: list.map((p) => blogPosting(p)),
+    }, crumbs(["Blog", "/blog/"], ...(first ? [] : [[heading, path]]))),
+    body: `<div class="wrap journal">${masthead(heading, path === archivePath)}${body}${sitesStrip}</div>`,
+  });
+}
+for (let n = 1; n <= pageCount; n++) {
+  const list = articles.slice((n - 1) * PAGE_SIZE, n * PAGE_SIZE);
+  const featured = n === 1 ? issues.slice(0, 4) : [];
+  const heading = n === 1 ? "SpaceCorps Blog" : `SpaceCorps Blog, page ${n}`;
+  collection({
+    path: pageUrl(n), heading, list: [...featured, ...list],
+    title: n === 1 ? "SpaceCorps Blog | Monthly updates and technical guides" : `${heading} of ${pageCount}`,
+    desc: n === 1 ? blogDesc : `Page ${n} of ${pageCount} of the SpaceCorps blog. Articles from ${fmtDate(list.at(-1).date)} to ${fmtDate(list[0].date)} on our games, engine and Rust tools.`,
+    body: `${featured.length ? feature(featured[0]) : ""}${featured.length > 1 ? `<section class="library"><h2>Previous issues</h2>${grid(featured.slice(1), true)}</section>` : ""}
+      <section id="articles" class="library"><h2>Articles and guides</h2>${topicsNav()}${grid(list, !!featured.length)}${pager(n)}</section>`,
+  });
+}
+
+const monthlyDesc = "Monthly release reports from SpaceCorps Technology. See what changed in our games, Space3d, obop and developer tools, with screenshots and release notes.";
+collection({
+  path: archivePath, title: "SpaceCorps Monthly | Company updates and releases", heading: archiveTitle, desc: monthlyDesc, list: issues,
+  body: `<p class="journal-intro">${monthlyDesc}</p>
+    ${issues.map((p) => `<section class="edition"><h2><time datetime="${p.issue}">${issueLabel(p)}</time></h2>${card(p)}</section>`).join("")}`,
+});
+for (const [id, label, desc] of topics) {
+  const list = articles.filter((p) => topicOf(p) === id);
+  collection({
+    path: topicPath(id), title: `${label} | SpaceCorps Blog`, heading: label, desc, list,
+    body: `<p class="journal-intro">${desc}</p><section class="library"><h2 class="vh">Articles and guides</h2>${topicsNav(id)}${grid(list)}</section>`,
   });
 }
 
@@ -621,16 +734,19 @@ const neighbours = (i) => {
 };
 for (const [i, p] of posts.entries()) {
   const body = p.src.replace(/<!--[a-z]+:.*?-->\n?/gs, "");
-  const title = field(p.src, "title"), meta = field(p.src, "meta"), desc = field(p.src, "desc");
-  let seo = (field(p.src, "seo") ?? `${title} | SpaceCorps`).replace(/&amp;/g, "&");
+  const title = field(p.src, "title"), meta = field(p.src, "meta"), desc = p.alt ? p.d : field(p.src, "desc");
+  let seo = p.alt ? `${p.t} | SpaceCorps Blog` : (field(p.src, "seo") ?? `${title} | SpaceCorps`).replace(/&amp;/g, "&");
   // Search results cut titles at about 65 characters: drop the site suffix rather than the words.
   if (seo.length > 65) seo = seo.replace(/ \| SpaceCorps( Blog)?$/, "");
+  if (p.issue) seo = `${p.t} | ${archiveTitle}`;
+  const [id, label] = p.issue ? ["", archiveTitle] : topics.find(([key]) => key === topicOf(p));
+  const sectionPath = p.issue ? archivePath : topicPath(id);
   page(`blog/${p.slug}.html`, {
     title: seo, desc, path: `/blog/${p.slug}.html`, cur: "/blog/", md: `/blog/${p.slug}.md`,
-    og: postImage(p), ogSize: p.imageSize ?? postImageSize[p.slug], ogType: "article", published: p.date, updated: p.updated,
+    og: postImage(p), ogAlt: p.alt, ogSize: p.imageSize ?? postImageSize[p.slug], ogType: "article", published: p.date, updated: p.updated,
     heading: title.replace(/&amp;/g, "&"), date: p.date,
-    jsonld: ld(ORG, blogPosting(p, true), ...videoObjects(p, body), crumbs(["Blog", "/blog/"], [title.replace(/&amp;/g, "&"), `/blog/${p.slug}.html`])),
-    body: `      <article class="post"><a href="/blog/" class="back">&larr; SpaceCorps Blog</a><h1>${title}</h1><p class="meta">${meta.replace(/(\d{1,2} \w+ \d{4})/, `<time datetime="${p.date}">$1</time>`)}</p>
+    jsonld: ld(ORG, blogPosting(p, true), ...videoObjects(p, body), crumbs(["Blog", "/blog/"], [label, sectionPath], [title.replace(/&amp;/g, "&"), `/blog/${p.slug}.html`])),
+    body: `      <article class="post"><div class="back"><a href="/blog/">Blog</a> / <a href="${sectionPath}">${esc(label)}</a></div><h1>${title}</h1><p class="meta">${meta.replace(/(\d{1,2} \w+ \d{4})/, `<time datetime="${p.date}">$1</time>`)}</p>
 ${body}${elsewhere(p)}${related(p, [posts[i - 1], posts[i + 1]])}${neighbours(i)}
       </article>`,
   });
@@ -643,10 +759,11 @@ ${body}${elsewhere(p)}${related(p, [posts[i - 1], posts[i + 1]])}${neighbours(i)
 const HANDWRITTEN_MD = new Set(["/blog/getelec-spaceemit.md"]);
 const td = new TurndownService({ headingStyle: "atx", codeBlockStyle: "fenced", bulletListMarker: "-", emDelimiter: "*" });
 td.use(gfm);
+td.addRule("decorative", { filter: (n) => n.getAttribute("aria-hidden") === "true" || (n.nodeName === "IMG" && n.getAttribute("alt") === ""), replacement: () => "" });
 td.remove(["script", "style", "svg", "button", "canvas"]);
 td.addRule("eyebrow", { filter: (n) => n.nodeName === "P" && /\beyebrow\b/.test(n.getAttribute("class") ?? ""), replacement: () => "" });
 td.addRule("pager", { filter: (n) => n.nodeName === "NAV" && /\bpost-nav\b/.test(n.getAttribute("class") ?? ""), replacement: (_, n) => `\n\n${Array.from(n.querySelectorAll("a")).map((a) => `- [${a.lastChild.textContent}](${a.getAttribute("href")})`).join("\n")}\n\n` });
-td.addRule("back", { filter: (n) => n.nodeName === "A" && /\bback\b/.test(n.getAttribute("class") ?? ""), replacement: () => "" });
+td.addRule("back", { filter: (n) => /\bback\b/.test(n.getAttribute("class") ?? ""), replacement: () => "" });
 td.addRule("video", {
   filter: "video",
   replacement: (_, n) => { const src = n.querySelector("source")?.getAttribute("src") ?? n.getAttribute("src"); return src ? `\n\n[Video](${src})\n\n` : ""; },
@@ -668,27 +785,28 @@ for (const pg of pages) {
 
 /* ---------------- Sitemap, feed, blog llms.txt ---------------- */
 // The home page changes with the newest post and the daily strip, not only when its own text does.
-const HOME_UPDATED = "2026-12-29";
+const HOME_UPDATED = "2026-12-30";
 const homeUpdated = [HOME_UPDATED, newestPost, ...dailyItems.map((d) => d.date)].filter(Boolean).sort().at(-1);
 const indexed = [{ path: "/", updated: homeUpdated }, ...pages.filter((pg) => !pg.noindex)];
 out("public/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${indexed.map((pg) => `  <url><loc>${SITE}${pg.path}</loc><lastmod>${pg.updated}</lastmod></url>`).join("\n")}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${indexed.map((pg) => `  <url><loc>${SITE}${pg.path}</loc><lastmod>${pg.updated}</lastmod>${pg.og ? `<image:image><image:loc>${SITE}${pg.og.replace(/&/g, "&amp;")}</image:loc></image:image>` : ""}</url>`).join("\n")}
 </urlset>
 `);
 
 const rfc822 = (iso) => new Date(`${iso}T08:00:00Z`).toUTCString();
 const xml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-out("public/blog/feed.xml", `<?xml version="1.0" encoding="UTF-8"?>
+function feed(path, name, description, list) {
+  out(`public${path}feed.xml`, `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>SpaceCorps Blog</title>
-    <link>${SITE}/blog/</link>
-    <description>Notes from the build: the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software.</description>
+    <title>${name}</title>
+    <link>${SITE}${path}</link>
+    <description>${xml(description)}</description>
     <language>en</language>
-    <atom:link href="${SITE}/blog/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>${rfc822(newestPost)}</lastBuildDate>
-${[...posts].sort((a, b) => b.date.localeCompare(a.date)).map((p) => `    <item>
+    <atom:link href="${SITE}${path}feed.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>${rfc822(list.map((p) => p.updated).sort().at(-1) ?? HOME_UPDATED)}</lastBuildDate>
+${list.map((p) => `    <item>
       <title>${xml(p.t)}</title>
       <link>${postUrl(p)}</link>
       <guid isPermaLink="true">${postUrl(p)}</guid>
@@ -700,9 +818,16 @@ ${[...posts].sort((a, b) => b.date.localeCompare(a.date)).map((p) => `    <item>
 </rss>
 `);
 
+}
+feed("/blog/", "SpaceCorps Blog", blogDesc, posts);
+feed(archivePath, archiveTitle, monthlyDesc, issues);
+
 out("public/blog/llms.txt", `# SpaceCorps Blog
 
-> Posts from SpaceCorps Technology AB about the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software. Each post has a Markdown version at the same address ending in .md.
+> ${blogDesc} Each post has a Markdown version at the same address ending in .md.
+
+- [SpaceCorps Monthly](${SITE}/blog/monthly/index.md) · [Monthly RSS](${SITE}/blog/monthly/feed.xml)
+${topics.map(([id, label]) => `- [${label}](${SITE}${topicPath(id)}index.md)`).join("\n")}
 
 ## Posts
 

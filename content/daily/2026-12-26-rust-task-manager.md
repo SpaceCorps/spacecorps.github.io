@@ -5,6 +5,7 @@ date: 2026-12-26
 slug: rust-task-manager-windows-macos-linux
 tag: Rust
 keywords: Rust task manager, cross-platform task manager, open source process monitor, Linux task manager, macOS process viewer, rtm command line, find process using port, egui desktop app
+preview: plot Rust Task Manager
 image: 2026-12-26-rust-task-manager.webp
 image_width: 1200
 image_height: 630

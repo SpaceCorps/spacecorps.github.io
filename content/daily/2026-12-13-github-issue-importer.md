@@ -5,6 +5,7 @@ date: 2026-12-13
 slug: github-issue-importer-bulk-import-issues-yaml-json-rust-cli
 tag: CLI
 keywords: import GitHub issues from YAML, bulk create GitHub issues, gh-issue-import, idempotent issue import, GitHub issues CLI, dry run, Rust CLI, AI agent CLI, SpaceCorps
+preview: stack GitHub Issues
 image: 2026-12-13-github-issue-importer.webp
 image_width: 1200
 image_height: 630

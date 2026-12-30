@@ -5,6 +5,7 @@ date: 2026-12-11
 slug: oam-android-gemini-nano-tool-calling-kotlin
 tag: Open source
 keywords: Gemini Nano tool calling, ML Kit GenAI Prompt API, Android on-device AI, AICore, Kotlin agent library, NPC dialogue Android, structured output Gemini Nano, open-android-models, SpaceCorps
+preview: processor Android AI
 image: 2026-12-11-open-android-models.webp
 image_width: 1200
 image_height: 630

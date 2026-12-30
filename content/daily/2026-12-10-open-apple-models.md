@@ -5,6 +5,7 @@ date: 2026-12-10
 slug: oam-tool-calling-apple-foundation-models-swift-cli-server
 tag: Open source
 keywords: Apple Foundation Models tool calling, on-device AI agent, oam CLI, OpenAI-compatible server Apple, fm serve tool_calls, Swift agent loop, Apple Intelligence developer, open-apple-models, SpaceCorps
+preview: processor Apple Models
 image: 2026-12-10-open-apple-models.webp
 image_width: 1200
 image_height: 630

@@ -5,6 +5,7 @@ date: 2026-12-18
 slug: web-demo-generator-playwright-patchnote-demo-videos
 tag: Open source
 keywords: demo video generator, patchnote video, PR review demo video, Playwright video recording, record WebM from script, ffmpeg H.264 transcode, Claude generated UI demo, release notes video, SpaceCorps
+preview: stack Web demos
 image: 2026-12-18-web-demo-generator.webp
 image_width: 1200
 image_height: 630

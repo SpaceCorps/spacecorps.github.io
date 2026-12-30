@@ -5,6 +5,7 @@ date: 2026-12-12
 slug: open-agents-cli-promptware-memory-claude-codex-gemini
 tag: CLI
 keywords: open-agents, coding agent CLI, promptware, agent memory, Claude Code, Codex CLI, Gemini CLI, opencode, Rust CLI, SpaceCorps
+preview: terminal Open Agents
 image: 2026-12-12-open-agents.webp
 image_width: 1200
 image_height: 630

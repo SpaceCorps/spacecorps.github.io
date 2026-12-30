@@ -5,6 +5,7 @@ date: 2026-12-29
 slug: search-visibility-tracker-cli-rust-seo-audit
 tag: CLI
 keywords: search visibility tracker, SEO audit CLI, Rust SEO tool, local-first CRM, agent-assisted SEO, search result tracking, Open Search CRM, SpaceCorps
+preview: search Open Search CRM
 image: 2026-12-29-open-search-crm.webp
 image_width: 1200
 image_height: 630

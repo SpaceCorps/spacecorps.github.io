@@ -3,14 +3,14 @@ title: "obop: one business, one platform | SpaceCorps Blog"
 description: "obop is SpaceCorps' open-source business platform in the making: CRM, sales and invoicing on one data model, with REST, OpenAPI and MCP for people and AI agents."
 canonical: "https://spacecorps.tech/blog/obop.html"
 date: "2026-10-16"
-updated: "2026-12-14"
+updated: "2026-12-30"
 ---
 
 # obop: one business, one platform
 
 SpaceCorps · 16 October 2026 · Product
 
-obop is a business platform we are building to be open source: CRM, sales, invoicing, contacts and more on one data model, with the permissions and privacy to trust both people and AI agents. It is early code. The source is public under Apache-2.0 at [github.com/SpaceCorps/obop](https://github.com/SpaceCorps/obop), and the project site is [obop.dev](https://obop.dev). A hosted service is planned, not offered yet.
+obop is a business platform we are building to be open source: CRM, sales, invoicing, contacts and more on one data model, with the permissions and privacy to trust both people and AI agents. It is early code. Since [v0.2.5](https://github.com/SpaceCorps/obop/releases/tag/v0.2.5) the source is public under AGPL-3.0-only at [github.com/SpaceCorps/obop](https://github.com/SpaceCorps/obop), and the project site is [obop.dev](https://obop.dev). A hosted service is planned, not offered yet.
 
 [Video](https://spacecorps.tech/blog/media/obop-teaser.mp4)
 
@@ -46,9 +46,9 @@ Read more at [obop.dev](https://obop.dev) or browse the [source](https://github.
 ## More from the blog
 
 -   [obop: An Open-Source Business Platform in Rust](https://spacecorps.tech/blog/obop-open-source-business-platform-rust.html)
+-   [What we shipped in December 2026](https://spacecorps.tech/blog/spacecorps-monthly-december-2026.html)
 -   [Windows 11 build machine setup with PowerShell](https://spacecorps.tech/blog/windows-11-build-machine-setup-powershell.html)
 -   [Search visibility tracker: a Rust CLI for SEO checks](https://spacecorps.tech/blog/search-visibility-tracker-cli-rust-seo-audit.html)
--   [Open Runner runs your local changes on a Linux build server](https://spacecorps.tech/blog/open-runner-self-hosted-build-server.html)
 
 - [47,000× faster electron emission: spaceemit vs GETELEC](https://spacecorps.tech/blog/getelec-spaceemit.html)
 - [Space3d: a Rust 3D engine built for AI agents](https://spacecorps.tech/blog/space3d-engine.html)

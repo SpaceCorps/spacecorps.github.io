@@ -5,6 +5,7 @@ date: 2026-12-22
 slug: linkedin-cli-scrape-profiles-posts-rust
 tag: CLI
 keywords: LinkedIn CLI, LinkedIn profile scraper, scrape LinkedIn posts, LinkedIn command line, Apify LinkedIn, Rust CLI, AI agent LinkedIn, SpaceCorps
+preview: search LinkedIn
 image: 2026-12-22-linkedin-cli.webp
 image_width: 1200
 image_height: 630

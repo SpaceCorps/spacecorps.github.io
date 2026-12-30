@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <path id="pins" d="M62 43V23l-9-9m23 29V11m14 32V22m14 21V11m14 32V23l9-9"/>
+  </defs>
+  <g opacity=".7">
+    <use href="#pins"/><use href="#pins" transform="rotate(90 90 90)"/>
+    <use href="#pins" transform="rotate(180 90 90)"/><use href="#pins" transform="rotate(270 90 90)"/>
+  </g>
+  <rect x="43" y="43" width="94" height="94" rx="9" fill="#060a13" fill-opacity=".5"/>
+  <rect x="56" y="56" width="68" height="68" rx="5"/>
+  <path d="M67 67h19v19H67zm27 0h19v19H94zM67 94h19v19H67zm27 0h19v19H94z" fill="#fff" fill-opacity=".23"/>
+</svg>

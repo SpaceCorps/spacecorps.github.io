@@ -75,6 +75,7 @@ def prepare(a):
     (D / "drafts" / f"{name}.md").write_text(
         "---\nstatus: draft\n"
         f"title: {meta['name']}\ndescription: \ndate: {a.date}\nslug: {t['id']}\ntag: {t['tag']}\nkeywords: \n"
+        f"preview: {'terminal' if t['tag'] == 'CLI' else 'stack'} {meta['name']}\n"
         f"image: {name}.webp\nimage_width: 1200\nimage_height: 630\nalt: {alt_card[:200]}\nrepo: {t['repo']}\n---\n\n"
         f"<!-- DRAFT: write the post (see daily/README.md). Angle: {t['angle']}. Facts only from the repository's README/docs. -->\n")
     st["used"][t["id"]] = a.date

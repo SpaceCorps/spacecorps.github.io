@@ -5,6 +5,7 @@ date: 2026-12-13
 slug: brainwares-markdown-memory-vault-outdated-code-rust-cli
 tag: CLI
 keywords: agent memory for coding agents, markdown memory vault, Obsidian wiki-links, OUTDATED memory, file hash tracking, promptware, brainwares, bw CLI, Rust CLI, SpaceCorps
+preview: stack Brainwares
 image: 2026-12-13-brainwares.webp
 image_width: 1200
 image_height: 630

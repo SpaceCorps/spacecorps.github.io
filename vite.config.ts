@@ -17,7 +17,13 @@ export default defineConfig({
         developers: resolve(__dirname, "developers.html"),
         notfound: resolve(__dirname, "404.html"),
         blog: resolve(__dirname, "blog/index.html"),
-        // every generated post page (the daily posts add one a day)
+        monthly: resolve(__dirname, "blog/monthly/index.html"),
+        ...Object.fromEntries(
+          readdirSync(resolve(__dirname, "blog/topic")).map((topic) => [
+            "topic_" + topic,
+            resolve(__dirname, "blog/topic", topic, "index.html"),
+          ]),
+        ),
         // blog index pages 2, 3, ...
         ...Object.fromEntries(
           (existsSync(resolve(__dirname, "blog/page")) ? readdirSync(resolve(__dirname, "blog/page")) : []).map((n) => ["blog_page_" + n, resolve(__dirname, "blog/page", n, "index.html")]),

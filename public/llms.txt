@@ -16,7 +16,7 @@
 
 - [SpaceCorps 2027](https://play.spacecorps.tech/): free-to-play space MMO. Desktop clients for macOS, Windows and Linux, an Android build, and a browser build at https://web.spacecorps.xyz/. Latest release and downloads: https://play.spacecorps.tech/release.json. Agent docs for the game: https://play.spacecorps.tech/llms.txt
 - [Space3d](https://space3d.dev/): cross-platform game engine in Rust (native, web, mobile), Apache-2.0. Agent docs: https://space3d.dev/llms.txt. Source: https://github.com/SpaceCorps/Space3d
-- [obop](https://obop.dev/): open-source business OS in Rust and Vite+ (accounting, invoicing, sales, CRM, stock as modules on one data model), Apache-2.0, early code. Source: https://github.com/SpaceCorps/obop
+- [obop](https://obop.dev/): open-source business OS in Rust and Vite+ (accounting, invoicing, sales, CRM, stock as modules on one data model), AGPL-3.0-only since v0.2.5, early code. Source: https://github.com/SpaceCorps/obop
 - [Space3d-Molecular](https://github.com/SpaceCorps/Space3d-Molecular): molecular dynamics (spacemd) and thermal-field electron emission (spaceemit). Hosted spaceemit REST API, described by https://spacecorps.tech/openapi.json (server https://spaceemit-api.sliplane.app).
 - [Swindle](https://github.com/SpaceCorps/swindle-releases): trading game for Mac with on-device AI NPCs (release 0.1.0).
 
@@ -43,6 +43,8 @@
 - [Pricing](https://spacecorps.tech/pricing.md): everything is free except optional SpaceCorps 2027 Premium (USD 14.99 for 30 days or USD 9.99/month); custom software is quoted per project.
 
 ## Blog
+
+- [SpaceCorps Monthly](https://spacecorps.tech/blog/monthly/index.md) covers releases across the company. [Monthly RSS](https://spacecorps.tech/blog/monthly/feed.xml)
 
 - [SpaceCorps 2027 is out: a free space MMO built on our own engine](https://spacecorps.tech/blog/spacecorps-2027.md)
 - [Space3d: a Rust 3D engine built for AI agents](https://spacecorps.tech/blog/space3d-engine.md)

@@ -5,6 +5,7 @@ date: 2026-12-19
 slug: react-charts-area-bar-sankey-gauge-spacecorps-components
 tag: Design system
 keywords: React chart components, ECharts React, Sankey chart React, gauge chart React, Storybook visual regression, design system charts, @spacecorps/components, TypeScript charts
+preview: plot React charts
 image: 2026-12-19-storybook-charts.webp
 image_width: 1200
 image_height: 630

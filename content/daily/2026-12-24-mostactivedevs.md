@@ -5,6 +5,7 @@ date: 2026-12-24
 slug: most-active-github-developers-by-country-real-commits
 tag: Open source
 keywords: most active GitHub developers, GitHub ranking by country, committers.top alternative, GitHub leaderboard, real commits, features shipped, Rust, open source
+preview: plot GitHub stats
 image: 2026-12-24-mostactivedevs.webp
 image_width: 1200
 image_height: 630

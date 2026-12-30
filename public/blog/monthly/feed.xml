@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>SpaceCorps Monthly</title>
+    <link>https://spacecorps.tech/blog/monthly/</link>
+    <description>Monthly release reports from SpaceCorps Technology. See what changed in our games, Space3d, obop and developer tools, with screenshots and release notes.</description>
+    <language>en</language>
+    <atom:link href="https://spacecorps.tech/blog/monthly/feed.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 30 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>What we shipped in December 2026</title>
+      <link>https://spacecorps.tech/blog/spacecorps-monthly-december-2026.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/spacecorps-monthly-december-2026.html</guid>
+      <pubDate>Wed, 30 Dec 2026 08:00:00 GMT</pubDate>
+      <category>SpaceCorps Monthly</category>
+      <description>Space3d gets a shared runtime for Rust and C#, SpaceCorps 2027 opens a PvP arena, and obop adds equipment tracking. Plus two new tools for our team.</description>
+    </item>
+  </channel>
+</rss>

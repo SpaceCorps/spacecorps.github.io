@@ -5,6 +5,7 @@ date: 2026-12-06
 slug: cloudflare-cli-dns-zones-cache-purge-rust
 tag: CLI
 keywords: Cloudflare CLI, Cloudflare DNS from terminal, Cloudflare API CLI, BIND zone file import, Cloudflare purge cache command, Cloudflare proxy toggle, Rust CLI, SpaceCorps
+preview: terminal Cloudflare
 image: 2026-12-06-cloudflare-cli.webp
 image_width: 1200
 image_height: 630

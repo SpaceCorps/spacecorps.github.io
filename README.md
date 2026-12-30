@@ -38,6 +38,16 @@ Search engines: the Markdown twins, `llms.txt`, the RSS feed, `openapi.json` and
 
 There is deliberately no MCP server card, sandbox or API-key service: none of those exist (the old advertised MCP endpoint returned 404). Add them only when the service is real. When a page's content changes, bump its `updated` date in `scripts/gen.mjs` (posts: add `<!--updated:YYYY-MM-DD-->`).
 
+## Publish SpaceCorps Monthly
+
+Write one file in `content/monthly/YYYY-MM.md` for the month covered. Copy the December 2026 issue as a starting point. Set `status: draft` until ready. Only `status: published` goes live. Give it a unique slug, the actual publication date, `tag: SpaceCorps Monthly`, a description up to 170 characters and a local cover filename in `public/blog/media` with width, height and alt text. Keep unpublished material out of this public repository.
+
+Lead with the most interesting change and what readers can do with it. Verify dates and versions against public release notes. Link the relevant releases, demos and guides, include real screenshots and state any preview limitations. Use `updated: YYYY-MM-DD` for later edits.
+
+Run `pnpm run build` and `node --test scripts/blog.test.mjs`. Check the homepage, blog, monthly archive and issue, then commit the source, media and generated pages together. The newest issue leads until the next month is published. Three previous issues appear underneath it. `/blog/monthly/` lists all issues and `/blog/monthly/feed.xml` carries only those issues. The main RSS feed still includes every post.
+
+Daily guides stay paginated and have one topic archive each. For a screenshot use `preview: /img/example.webp`. For text-heavy covers use a short label such as `preview: terminal Gmail` with artwork named `terminal`, `stack`, `plot`, `processor` or `search`. Omit `preview` to reuse the post image. The full cover remains the social image.
+
 ## Develop, build, run
 
 ```bash

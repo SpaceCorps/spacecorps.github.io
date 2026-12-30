@@ -5,6 +5,7 @@ date: 2026-12-07
 slug: open-certify-open-badges-linkedin-certificates-rust
 tag: Open source
 keywords: open-certify, add certification to LinkedIn, Open Badges 3.0, verifiable credentials, self-hosted certificate issuer, VC-JWT Ed25519, Rust, SpaceCorps
+preview: stack Open Certify
 image: 2026-12-07-open-certify.webp
 image_width: 1200
 image_height: 630

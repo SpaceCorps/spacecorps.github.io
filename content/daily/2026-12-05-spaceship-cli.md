@@ -5,6 +5,7 @@ date: 2026-12-05
 slug: spaceship-cli-domains-dns-hosting-rust
 tag: CLI
 keywords: Spaceship CLI, Spaceship API, domain registrar CLI, manage DNS from terminal, Hyperlift, SellerHub, domain availability check, Rust CLI, SpaceCorps
+preview: terminal Spaceship
 image: 2026-12-05-spaceship-cli.webp
 image_width: 1200
 image_height: 630

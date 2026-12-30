@@ -5,6 +5,7 @@ date: 2026-12-25
 slug: rust-sqlite-players-online-chart-status-service
 tag: Rust
 keywords: players online chart, Rust status service, SQLite time series, server status page, game server monitoring, downsampling, Sliplane deploy, read API
+preview: plot Players online
 image: 2026-12-25-player-status.webp
 image_width: 1200
 image_height: 630

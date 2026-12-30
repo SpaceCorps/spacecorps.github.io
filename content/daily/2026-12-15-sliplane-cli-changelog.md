@@ -5,6 +5,7 @@ date: 2026-12-15
 slug: sliplane-cli-changelog-v1-0-to-v1-4-autoscaling-ssh
 tag: Release notes
 keywords: Sliplane CLI changelog, Sliplane CLI releases, Sliplane autoscaling CLI, Sliplane API 0.13.0, Sliplane SSH tunnel, Sliplane Postgres query, Rust CLI, SpaceCorps
+preview: stack Sliplane
 image: 2026-12-15-sliplane-cli-changelog.webp
 image_width: 1200
 image_height: 630
