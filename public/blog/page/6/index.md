@@ -1,38 +1,41 @@
 ---
 title: "SpaceCorps Blog, page 6 of 6"
-description: "Page 6 of 6 of the SpaceCorps blog: posts from 16 Oct 2026 to 16 Oct 2026 on our games, engine and Rust tools."
+description: "Page 6 of 6 of the SpaceCorps blog. Articles from 16 Oct 2026 to 16 Oct 2026 on our games, engine and Rust tools."
 canonical: "https://spacecorps.tech/blog/page/6/"
-updated: "2026-12-29"
+updated: "2026-12-30"
 ---
 
-# Notes from the build, page 6.
+# SpaceCorps Blog, page 6
 
-Games, engines and the Rust that holds them together.
+[Monthly archive](https://spacecorps.tech/blog/monthly/) [RSS](https://spacecorps.tech/blog/feed.xml)
 
--   Game16 Oct 2026
-    
-    ## [SpaceCorps 2027 is out: a free space MMO built on our own engine](https://spacecorps.tech/blog/spacecorps-2027.html)
-    
-    Three companies, 16 sectors, clans, crafting and 30-day seasons. Free on macOS, Windows and Linux.
-    
--   Engine16 Oct 2026
-    
-    ## [Space3d: a Rust 3D engine built for AI agents](https://spacecorps.tech/blog/space3d-engine.html)
-    
-    A million instances at ~1,780 fps, async that never blocks a frame, and a headless harness agents can drive.
-    
--   Product16 Oct 2026
-    
-    ## [obop: one business, one platform](https://spacecorps.tech/blog/obop.html)
-    
-    An open-source business platform built for people and AI agents.
-    
--   Case study16 Oct 2026
-    
-    ## [47,000× faster electron emission: spaceemit vs GETELEC](https://spacecorps.tech/blog/getelec-spaceemit.html)
-    
-    Custom Rust physics software for a client: 17 µs per point instead of 650 ms, with matching results.
-    
+## Articles and guides
+
+[All articles](https://spacecorps.tech/blog/#articles) [Games & engines](https://spacecorps.tech/blog/topic/games/) [Business software](https://spacecorps.tech/blog/topic/business/) [CLI tools](https://spacecorps.tech/blog/topic/cli/) [Open source](https://spacecorps.tech/blog/topic/open-source/) [Engineering](https://spacecorps.tech/blog/topic/engineering/)
+
+Game 16 Oct 2026
+
+### [SpaceCorps 2027 is out: a free space MMO built on our own engine](https://spacecorps.tech/blog/spacecorps-2027.html)
+
+Three companies, 16 sectors, clans, crafting and 30-day seasons. Free on macOS, Windows and Linux.
+
+Engine 16 Oct 2026
+
+### [Space3d: a Rust 3D engine built for AI agents](https://spacecorps.tech/blog/space3d-engine.html)
+
+A million instances at ~1,780 fps, async that never blocks a frame, and a headless harness agents can drive.
+
+Product 16 Oct 2026
+
+### [obop: one business, one platform](https://spacecorps.tech/blog/obop.html)
+
+An open-source business platform built for people and AI agents.
+
+Case study 16 Oct 2026
+
+### [47,000× faster electron emission: spaceemit vs GETELEC](https://spacecorps.tech/blog/getelec-spaceemit.html)
+
+Custom Rust physics software for a client: 17 µs per point instead of 650 ms, with matching results.
 
 [← Newer posts](https://spacecorps.tech/blog/page/5/)[1](https://spacecorps.tech/blog/)[2](https://spacecorps.tech/blog/page/2/)[3](https://spacecorps.tech/blog/page/3/)[4](https://spacecorps.tech/blog/page/4/)[5](https://spacecorps.tech/blog/page/5/)[6](https://spacecorps.tech/blog/page/6/)
 

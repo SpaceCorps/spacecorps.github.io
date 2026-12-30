@@ -1,9 +1,9 @@
 ---
 title: "obop: An Open-Source Business Platform in Rust | SpaceCorps Blog"
-description: "obop is a free, Apache-2.0 business platform in Rust. What exists today (invoicing, CRM, sales), what is only planned, and how to run it yourself."
+description: "obop is a free, open-source business platform in Rust. What exists today (invoicing, CRM, sales), what is only planned, and how to run it yourself."
 canonical: "https://spacecorps.tech/blog/obop-open-source-business-platform-rust.html"
 date: "2026-12-05"
-updated: "2026-12-05"
+updated: "2026-12-30"
 ---
 
 # obop: An Open-Source Business Platform in Rust
@@ -28,7 +28,7 @@ obop's own tagline is "one business, one platform". [Odoo](https://www.odoo.com)
 
 Three design commitments set the direction:
 
--   **Completely free software.** [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0), self-hostable, with no paid tier, no enterprise layer and no per-user fee. The only paid thing planned is a hosting service run by SpaceCorps, and it restricts nothing in the software. It is planned, not offered or charged yet.
+-   **Completely free software.** [AGPL-3.0-only since v0.2.5](https://github.com/SpaceCorps/obop/releases/tag/v0.2.5), self-hostable, with no paid tier, no enterprise layer and no per-user fee. The only paid thing planned is a hosting service run by SpaceCorps, and it restricts nothing in the software. It is planned, not offered or charged yet.
 -   **Agentic first, a CLI for everything.** Every capability is a typed command in the `obop` CLI, the REST API and MCP. The web interface is a client of the same commands.
 -   **One binary plus PostgreSQL.** A Rust backend and a React frontend on Vite+, with no Node on your server.
 
@@ -79,7 +79,7 @@ The project is self-funded and the team is the owner plus AI agents. The README 
 
 ### Is obop really free?
 
-Yes. The whole project is Apache-2.0, with no copyleft layer, no paid tier in the software and nothing enterprise-only. SpaceCorps plans a hosted service, which is not offered yet and restricts nothing in the software.
+Yes. Version 0.2.5 uses AGPL-3.0-only. Version 0.2.4 was Apache-2.0 and previous grants remain in effect. SpaceCorps plans a hosted service, which is not offered yet and restricts nothing in the software.
 
 ### Can I use obop for my business today?
 
@@ -102,9 +102,9 @@ Read the source and the documents at [github.com/SpaceCorps/obop](https://github
 ## More from the blog
 
 -   [obop: one business, one platform](https://spacecorps.tech/blog/obop.html)
+-   [What we shipped in December 2026](https://spacecorps.tech/blog/spacecorps-monthly-december-2026.html)
 -   [Windows 11 build machine setup with PowerShell](https://spacecorps.tech/blog/windows-11-build-machine-setup-powershell.html)
 -   [Search visibility tracker: a Rust CLI for SEO checks](https://spacecorps.tech/blog/search-visibility-tracker-cli-rust-seo-audit.html)
--   [Open Runner runs your local changes on a Linux build server](https://spacecorps.tech/blog/open-runner-self-hosted-build-server.html)
 
 - [Loopia CLI: Manage Domains and DNS Records in Rust](https://spacecorps.tech/blog/loopia-cli-dns-records-rust.html)
 - [Open-Source Bookkeeping for Swedish Companies (AB)](https://spacecorps.tech/blog/open-source-bookkeeping-sweden-self-hosted-rust.html)

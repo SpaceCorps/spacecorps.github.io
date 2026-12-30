@@ -5,6 +5,7 @@ date: 2026-12-08
 slug: stackoverflow-cli-search-scrape-questions-answers-rust
 tag: CLI
 keywords: Stack Overflow CLI, search Stack Overflow from terminal, scrape Stack Overflow, Stack Exchange API alternative, Apify scraper, Rust CLI, AI agent, SpaceCorps
+preview: search Stack Overflow
 image: 2026-12-08-stackoverflow-cli.webp
 image_width: 1200
 image_height: 630

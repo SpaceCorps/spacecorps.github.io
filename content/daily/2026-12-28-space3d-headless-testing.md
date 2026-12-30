@@ -5,6 +5,7 @@ date: 2026-12-28
 slug: headless-game-testing-rust-space3d
 tag: How-to
 keywords: headless game testing, Rust game testing, cargo test games, golden screenshot testing, deterministic game tests, Space3d, Rust game engine, SpaceCorps
+preview: /blog/media/space3d-headless.webp
 image: 2026-12-28-space3d-headless-testing.webp
 image_width: 1200
 image_height: 630

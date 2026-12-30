@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: node --test scripts/game-release.test.mjs
+      - run: node --test scripts/game-release.test.mjs scripts/blog.test.mjs
       - name: Build image
         run: docker build -t spacecorps-tech .
       - name: Smoke test
@@ -45,6 +45,10 @@ jobs:
           curl -fsS http://127.0.0.1:8080/blog/page/2/ | grep -q '<link rel="canonical" href="https://spacecorps.tech/blog/page/2/"'
           curl -fsS -H 'Accept: text/markdown' http://127.0.0.1:8080/blog/page/2/ | grep -q '^# '
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/blog/page/1/)" = "301"
+          curl -fsS http://127.0.0.1:8080/blog/monthly/ | grep -q '<h1>SpaceCorps Monthly</h1>'
+          curl -fsS -H 'Accept: text/markdown' http://127.0.0.1:8080/blog/monthly/ | grep -q '^# SpaceCorps Monthly'
+          curl -fsS -D - -o /dev/null http://127.0.0.1:8080/blog/monthly/feed.xml | grep -qi '^content-type: application/rss+xml'
+          curl -fsS http://127.0.0.1:8080/blog/topic/games/ | grep -q 'https://spacecorps.tech/blog/topic/games/'
           # no STATUS_UPSTREAM here: the status path answers 502 and the rest of the site is fine
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/api/status/series)" = "502"
           docker rm -f site

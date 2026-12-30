@@ -5,6 +5,7 @@ date: 2026-12-06
 slug: sliplane-cli-deploy-services-postgres-rust
 tag: CLI
 keywords: Sliplane CLI, Sliplane API, deploy Docker from terminal, Sliplane Postgres, Sliplane SSH tunnel, Sliplane S3 bucket, Rust CLI, SpaceCorps
+preview: terminal Sliplane
 image: 2026-12-06-sliplane-cli.webp
 image_width: 1200
 image_height: 630

@@ -3,10 +3,18 @@
   <channel>
     <title>SpaceCorps Blog</title>
     <link>https://spacecorps.tech/blog/</link>
-    <description>Notes from the build: the SpaceCorps 2027 game, the Space3d engine, obop and custom physics software.</description>
+    <description>Monthly releases from SpaceCorps Technology, plus practical guides to SpaceCorps 2027, the Space3d engine, obop and open-source Rust tools.</description>
     <language>en</language>
     <atom:link href="https://spacecorps.tech/blog/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Tue, 29 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>What we shipped in December 2026</title>
+      <link>https://spacecorps.tech/blog/spacecorps-monthly-december-2026.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/spacecorps-monthly-december-2026.html</guid>
+      <pubDate>Wed, 30 Dec 2026 08:00:00 GMT</pubDate>
+      <category>SpaceCorps Monthly</category>
+      <description>Space3d gets a shared runtime for Rust and C#, SpaceCorps 2027 opens a PvP arena, and obop adds equipment tracking. Plus two new tools for our team.</description>
+    </item>
     <item>
       <title>Windows 11 build machine setup with PowerShell</title>
       <link>https://spacecorps.tech/blog/windows-11-build-machine-setup-powershell.html</link>
@@ -453,7 +461,7 @@
       <guid isPermaLink="true">https://spacecorps.tech/blog/obop-open-source-business-platform-rust.html</guid>
       <pubDate>Sat, 05 Dec 2026 08:00:00 GMT</pubDate>
       <category>Product</category>
-      <description>obop is a free, Apache-2.0 business platform in Rust. What exists today (invoicing, CRM, sales), what is only planned, and how to run it yourself.</description>
+      <description>obop is a free, open-source business platform in Rust. What exists today (invoicing, CRM, sales), what is only planned, and how to run it yourself.</description>
     </item>
     <item>
       <title>Loopia CLI: Manage Domains and DNS Records in Rust</title>

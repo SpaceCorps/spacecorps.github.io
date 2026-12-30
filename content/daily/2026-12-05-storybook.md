@@ -5,6 +5,7 @@ date: 2026-12-05
 slug: spacecorps-design-system-react-component-library
 tag: Design system
 keywords: React component library, design system, Storybook, @spacecorps/components, shadcn/ui, Radix UI, Tailwind CSS 4, Vite+, SpaceCorps
+preview: stack Design system
 image: 2026-12-05-storybook.webp
 image_width: 1200
 image_height: 630

@@ -5,6 +5,7 @@ date: 2026-12-14
 slug: namecheap-cli-domain-availability-dns-records-api-sandbox-rust
 tag: CLI
 keywords: Namecheap CLI, Namecheap API, Namecheap DNS records command line, check domain availability, Namecheap API IP whitelist, Namecheap sandbox, custom nameservers, Rust CLI, SpaceCorps
+preview: terminal Namecheap
 image: 2026-12-14-namecheap-cli.webp
 image_width: 1200
 image_height: 630

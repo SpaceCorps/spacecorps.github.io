@@ -5,6 +5,7 @@ date: 2026-12-17
 slug: samsung-artmode-cli-rust-control-frame-tv-art-mode
 tag: CLI
 keywords: Samsung The Frame CLI, Art Mode command line, Samsung Frame upload photos, Samsung Frame slideshow, Samsung Frame matte, Rust CLI, home automation TV, AI agent CLI, SpaceCorps
+preview: terminal Art Mode
 image: 2026-12-17-samsung-artmode-cli.webp
 image_width: 1200
 image_height: 630

@@ -5,6 +5,7 @@ date: 2026-12-05
 slug: bugsink-cli-self-hosted-error-tracking-rust
 tag: CLI
 keywords: Bugsink CLI, Bugsink API, self-hosted error tracking, triage errors from terminal, stack trace CLI, AI agent error triage, Rust CLI, SpaceCorps
+preview: plot Bugsink
 image: 2026-12-05-bugsink-cli.webp
 image_width: 1200
 image_height: 630

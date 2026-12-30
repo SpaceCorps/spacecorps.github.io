@@ -5,6 +5,7 @@ date: 2026-12-29
 slug: windows-11-build-machine-setup-powershell
 tag: How-to
 keywords: Windows 11 build machine, PowerShell setup script, disable automatic updates, always-on mini PC, remove bloatware, self-hosted build server, Ubuntu Server, SpaceCorps
+preview: terminal Windows 11
 image: 2026-12-29-windows-node-setup.webp
 image_width: 1200
 image_height: 630

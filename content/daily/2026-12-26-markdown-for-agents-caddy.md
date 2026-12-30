@@ -5,6 +5,7 @@ date: 2026-12-26
 slug: serve-markdown-to-ai-agents-caddy
 tag: Web
 keywords: markdown for AI agents, Caddy content negotiation, Accept text/markdown, llms.txt, Caddyfile matcher, static site for LLMs, Vary header, agent friendly website
+preview: terminal Caddy
 image: 2026-12-26-markdown-for-agents-caddy.webp
 image_width: 1200
 image_height: 630

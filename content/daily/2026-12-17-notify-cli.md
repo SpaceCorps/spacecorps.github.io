@@ -5,6 +5,7 @@ date: 2026-12-17
 slug: notify-cli-rust-slack-webhook-gmail-desktop-alerts
 tag: CLI
 keywords: notify CLI, Slack webhook from terminal, send Gmail from command line, desktop notification CLI, notify when command finishes, Rust CLI, message box CLI, AI agent notifications, SpaceCorps
+preview: terminal Notify
 image: 2026-12-17-notify-cli.webp
 image_width: 1200
 image_height: 630

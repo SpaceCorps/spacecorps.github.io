@@ -5,6 +5,7 @@ date: 2026-12-25
 slug: game-promo-videos-reel-editor-rss-feeds
 tag: Game tools
 keywords: game promo video, indie game marketing, vertical video editor, record gameplay without GPU, LD_PRELOAD clock, RSS auto posting, Zapier RSS, GitHub Actions schedule
+preview: /img/combat-800.webp
 image: 2026-12-25-promo-media.webp
 image_width: 1200
 image_height: 630

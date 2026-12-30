@@ -5,6 +5,7 @@ date: 2026-12-22
 slug: producthunt-cli-search-scrape-launches-topics-rust
 tag: CLI
 keywords: Product Hunt CLI, scrape Product Hunt, Product Hunt scraper, search launches from terminal, Apify Product Hunt, Rust CLI, AI agent market research, SpaceCorps
+preview: search Product Hunt
 image: 2026-12-22-producthunt-cli.webp
 image_width: 1200
 image_height: 630

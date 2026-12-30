@@ -5,6 +5,7 @@ date: 2026-12-05
 slug: open-source-bookkeeping-sweden-self-hosted-rust
 tag: Open source
 keywords: open source bookkeeping Sweden, Swedish accounting software, self-hosted bookkeeping, SIE 4 export, aktiebolag bokföring, moms AGI, Rust accounting, SpaceCorps
+preview: plot Open Accounting
 image: 2026-12-05-open-accounting-sweden.webp
 image_width: 1200
 image_height: 630

@@ -5,6 +5,7 @@ date: 2026-12-10
 slug: on-device-npc-dialogue-apple-foundation-models-swift
 tag: Game
 keywords: on-device NPC dialogue, Apple Foundation Models game AI, Swift NPC library, AI NPC grounded dialogue, DecisionEngine game AI, Apple Intelligence games, guardrail fallback NPC, open-apple-models, SpaceCorps
+preview: processor NPC dialogue
 image: 2026-12-10-open-apple-models-npc.webp
 image_width: 1200
 image_height: 630

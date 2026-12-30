@@ -5,6 +5,7 @@ date: 2026-12-05
 slug: transfer-claude-code-sessions-between-accounts
 tag: CLI
 keywords: Claude desktop sessions, Claude Code sessions missing, transfer Claude sessions, switch Claude account, Claude Code tab, claude-sessions CLI, Rust CLI, SpaceCorps
+preview: stack Claude Sessions
 image: 2026-12-05-claude-sessions-cli.webp
 image_width: 1200
 image_height: 630

@@ -5,6 +5,7 @@ date: 2026-12-24
 slug: spacecorps-2027-mods-hud-scripting-python-cli
 tag: Game
 keywords: SpaceCorps 2027 mods, space MMO modding, custom HUD, game UI scripting, scmods.py, UI mods, sound presets, space MMO
+preview: /img/station-800.webp
 image: 2026-12-24-spacecorps-mods.webp
 image_width: 1200
 image_height: 630

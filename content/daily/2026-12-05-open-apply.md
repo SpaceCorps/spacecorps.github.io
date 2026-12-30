@@ -5,6 +5,7 @@ date: 2026-12-05
 slug: ai-agent-job-search-cli-open-apply
 tag: CLI
 keywords: AI job search, job application tracker CLI, open-apply, Claude Code skill, job search automation, application tracking, Rust CLI, SpaceCorps
+preview: search Open Apply
 image: 2026-12-05-open-apply.webp
 image_width: 1200
 image_height: 630

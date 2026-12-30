@@ -5,6 +5,7 @@ date: 2026-12-15
 slug: web-research-cli-exa-search-firecrawl-scrape-ai-agents
 tag: How-to
 keywords: web research CLI, exa CLI, firecrawl CLI, Exa search API, Firecrawl scrape, AI agent web research, Rust CLI, SpaceCorps
+preview: search Web research
 image: 2026-12-15-web-research-firecrawl-exa.webp
 image_width: 1200
 image_height: 630

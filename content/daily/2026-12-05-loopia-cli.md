@@ -5,6 +5,7 @@ date: 2026-12-05
 slug: loopia-cli-dns-records-rust
 tag: CLI
 keywords: Loopia CLI, Loopia API, Loopia DNS records, manage DNS from terminal, Loopia XML-RPC, domain management CLI, Rust CLI, SpaceCorps
+preview: terminal Loopia
 image: 2026-12-05-loopia-cli.webp
 image_width: 1200
 image_height: 630

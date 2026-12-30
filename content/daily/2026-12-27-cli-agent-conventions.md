@@ -5,6 +5,7 @@ date: 2026-12-27
 slug: cli-tools-for-ai-agents-exit-codes-json-errors
 tag: How-to
 keywords: CLI tools for AI agents, exit codes, JSON output, error envelope, agent-readme, Rust CLI, OS keystore, LLM tool calling
+preview: terminal CLI design
 image: 2026-12-27-cli-agent-conventions.webp
 image_width: 1200
 image_height: 630

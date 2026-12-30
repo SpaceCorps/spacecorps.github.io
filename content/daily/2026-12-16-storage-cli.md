@@ -5,6 +5,7 @@ date: 2026-12-16
 slug: storage-cli-azure-blob-sas-link-share-folder-rust
 tag: CLI
 keywords: Storage CLI, Azure Blob Storage CLI, SAS URL, share folder link, upload to Azure from terminal, time-limited link, Rust CLI, AI agent file sharing, SpaceCorps
+preview: stack Azure Storage
 image: 2026-12-16-storage-cli.webp
 image_width: 1200
 image_height: 630

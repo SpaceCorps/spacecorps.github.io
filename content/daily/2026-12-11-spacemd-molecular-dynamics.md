@@ -6,6 +6,7 @@ updated: 2026-12-14
 slug: spacemd-molecular-dynamics-rust-nanotip-molviewer
 tag: Open source
 keywords: molecular dynamics Rust, spacemd, spacetip nanotip simulation, molviewer, EAM copper simulation, LAMMPS alternative, Nosé-Hoover thermostat, field emission heating, Space3d-Molecular, SpaceCorps
+preview: /img/molecular-640.webp
 image: 2026-12-11-spacemd-molecular-dynamics.webp
 image_width: 1200
 image_height: 630

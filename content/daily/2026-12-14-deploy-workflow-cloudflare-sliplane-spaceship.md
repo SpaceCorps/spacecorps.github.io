@@ -5,6 +5,7 @@ date: 2026-12-14
 slug: deploy-workflow-cloudflare-sliplane-spaceship
 tag: How-to
 keywords: deploy from the terminal, Sliplane CLI, Spaceship CLI, Cloudflare CLI, domain registration command line, DNS and SSL workflow, AI agent deployment, Rust CLI, SpaceCorps
+preview: terminal Deploy
 image: 2026-12-14-deploy-workflow-cloudflare-sliplane-spaceship.webp
 image_width: 1200
 image_height: 630

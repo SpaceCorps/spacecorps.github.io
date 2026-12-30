@@ -5,6 +5,7 @@ date: 2026-12-16
 slug: youtube-cli-search-scrape-youtube-subtitles-rust
 tag: CLI
 keywords: YouTube CLI, scrape YouTube, YouTube subtitles download, YouTube scraper Apify, search YouTube from terminal, Rust CLI, download SRT subtitles, AI agent YouTube, SpaceCorps
+preview: search YouTube
 image: 2026-12-16-youtube-cli.webp
 image_width: 1200
 image_height: 630

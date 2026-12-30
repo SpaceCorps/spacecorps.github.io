@@ -5,6 +5,7 @@ date: 2026-12-05
 slug: open-glass-apple-glass-ui-react-rust-webgl2
 tag: Open source
 keywords: open-glass, Apple glass UI web, liquid glass CSS, React glass components, Rust WebAssembly, WebGL2 refraction, backdrop-filter, SpaceCorps
+preview: stack Open Glass
 image: 2026-12-05-open-glass.webp
 image_width: 1200
 image_height: 630
