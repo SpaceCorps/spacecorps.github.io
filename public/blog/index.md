@@ -21,6 +21,18 @@ Seven new public repositories, 12 SpaceCorps 2027 updates and a shared Rust and 
 
 [All articles](https://spacecorps.tech/blog/#articles) [Games & engines](https://spacecorps.tech/blog/topic/games/) [Business software](https://spacecorps.tech/blog/topic/business/) [CLI tools](https://spacecorps.tech/blog/topic/cli/) [Open source](https://spacecorps.tech/blog/topic/open-source/) [Engineering](https://spacecorps.tech/blog/topic/engineering/)
 
+Engine 30 Dec 2026
+
+### [GPU particle system in Rust: Space3d and wgpu](https://spacecorps.tech/blog/gpu-particle-system-rust-wgpu-space3d.html)
+
+Add explosions, lasers and engine trails to a Rust game with the Space3d particle system: wgpu compute, RON effect files and a CPU fallback for WebGL2.
+
+How-to 30 Dec 2026
+
+### [Self-hosted PDF signing with a one-time link](https://spacecorps.tech/blog/self-hosted-pdf-signing-link-obop.html)
+
+Get a PDF signed through a one-time link on your own obop instance: the steps, the evidence kept, the limits of a simple e-signature and what is untested.
+
 How-to 29 Dec 2026
 
 ### [Windows 11 build machine setup with PowerShell](https://spacecorps.tech/blog/windows-11-build-machine-setup-powershell.html)
@@ -80,18 +92,6 @@ Web 26 Dec 2026
 ### [Serve Markdown to AI Agents with Caddy](https://spacecorps.tech/blog/serve-markdown-to-ai-agents-caddy.html)
 
 How play.spacecorps.tech serves Markdown to AI agents from a static Caddy site: Accept header, ?mode=agent, .md addresses, a Markdown 404 and tests in CI.
-
-Game tools 25 Dec 2026
-
-### [Game Promo Videos in Code: Reels, Clocks, RSS](https://spacecorps.tech/blog/game-promo-videos-reel-editor-rss-feeds.html)
-
-How SpaceCorps 2027 promo videos are made with code: a JSON reel editor, a slowed clock for filming without a GPU, and RSS feeds that drive posting.
-
-Rust 25 Dec 2026
-
-### [Rust and SQLite Players Online Chart Service](https://spacecorps.tech/blog/rust-sqlite-players-online-chart-status-service.html)
-
-A small Rust service and one SQLite file record players online every minute for SpaceCorps 2027. Storage tiers, the read API and how to run it.
 
 [1](https://spacecorps.tech/blog/)[2](https://spacecorps.tech/blog/page/2/)[3](https://spacecorps.tech/blog/page/3/)[4](https://spacecorps.tech/blog/page/4/)[5](https://spacecorps.tech/blog/page/5/)[6](https://spacecorps.tech/blog/page/6/)[Older posts →](https://spacecorps.tech/blog/page/2/)
 

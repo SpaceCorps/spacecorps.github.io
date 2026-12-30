@@ -15,6 +15,12 @@ How we build and test software, from remote Linux workers to accessible React co
 
 [All articles](https://spacecorps.tech/blog/#articles) [Games & engines](https://spacecorps.tech/blog/topic/games/) [Business software](https://spacecorps.tech/blog/topic/business/) [CLI tools](https://spacecorps.tech/blog/topic/cli/) [Open source](https://spacecorps.tech/blog/topic/open-source/) [Engineering](https://spacecorps.tech/blog/topic/engineering/)
 
+How-to 30 Dec 2026
+
+### [Self-hosted PDF signing with a one-time link](https://spacecorps.tech/blog/self-hosted-pdf-signing-link-obop.html)
+
+Get a PDF signed through a one-time link on your own obop instance: the steps, the evidence kept, the limits of a simple e-signature and what is untested.
+
 How-to 29 Dec 2026
 
 ### [Windows 11 build machine setup with PowerShell](https://spacecorps.tech/blog/windows-11-build-machine-setup-powershell.html)

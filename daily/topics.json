@@ -933,6 +933,20 @@
    "tag": "How-to",
    "angle": "Turning a fresh Windows 11 Pro PC into an always-on build machine: what the scripts change, the update trade-off and the Ubuntu route",
    "card": "PowerShell scripts that turn a fresh Windows 11 Pro PC into an always-on build machine. They turn off automatic updates."
+  },
+  {
+   "id": "space3d-particles",
+   "repo": "Space3d",
+   "tag": "Engine",
+   "angle": "GPU particle effects in a Rust game with space3d-particles: built-ins, RON effects, CPU fallback, budgets.",
+   "card": "GPU particle effects for Rust games: built-in explosions, beams and trails, RON effect files and a CPU fallback for WebGL2."
+  },
+  {
+   "id": "obop-pdf-signing",
+   "repo": "obop",
+   "tag": "How-to",
+   "angle": "Self-hosted PDF signing through a one-time link with obop Sign, and what a simple electronic signature does not prove.",
+   "card": "Self-hosted PDF signing through a one-time link. Experimental: a simple electronic signature that does not prove who signed."
   }
  ]
 }

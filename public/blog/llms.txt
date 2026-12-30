@@ -12,6 +12,8 @@
 ## Posts
 
 - [What we shipped in December 2026](https://spacecorps.tech/blog/spacecorps-monthly-december-2026.md): Seven new public repositories, 12 SpaceCorps 2027 updates and a shared Rust and C# runtime. See what shipped across Space3d, obop and our developer tools. (2026-12-30)
+- [GPU particle system in Rust: Space3d and wgpu](https://spacecorps.tech/blog/gpu-particle-system-rust-wgpu-space3d.md): Add explosions, lasers and engine trails to a Rust game with the Space3d particle system: wgpu compute, RON effect files and a CPU fallback for WebGL2. (2026-12-30)
+- [Self-hosted PDF signing with a one-time link](https://spacecorps.tech/blog/self-hosted-pdf-signing-link-obop.md): Get a PDF signed through a one-time link on your own obop instance: the steps, the evidence kept, the limits of a simple e-signature and what is untested. (2026-12-30)
 - [Windows 11 build machine setup with PowerShell](https://spacecorps.tech/blog/windows-11-build-machine-setup-powershell.md): Set up a Windows 11 Pro PC as an always-on build machine: remove bundled apps, stop sleep and automatic updates with PowerShell, then verify. (2026-12-29)
 - [Search visibility tracker: a Rust CLI for SEO checks](https://spacecorps.tech/blog/search-visibility-tracker-cli-rust-seo-audit.md): A local-first search visibility tracker in Rust: a dated 100-query sample audit, 20 SEO tasks, agent briefs for rechecks and a private JSON CRM. (2026-12-29)
 - [Open Runner runs your local changes on a Linux build server](https://spacecorps.tech/blog/open-runner-self-hosted-build-server.md): Run uncommitted changes on your own Linux server with the Open Runner CLI. Send a folder over SSH, run a Docker job and bring the result back. (2026-12-29)

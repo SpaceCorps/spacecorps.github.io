@@ -1,6 +1,6 @@
 ---
 title: "SpaceCorps Blog, page 4 of 6"
-description: "Page 4 of 6 of the SpaceCorps blog. Articles from 7 Dec 2026 to 12 Dec 2026 on our games, engine and Rust tools."
+description: "Page 4 of 6 of the SpaceCorps blog. Articles from 8 Dec 2026 to 13 Dec 2026 on our games, engine and Rust tools."
 canonical: "https://spacecorps.tech/blog/page/4/"
 updated: "2026-12-30"
 ---
@@ -12,6 +12,18 @@ updated: "2026-12-30"
 ## Articles and guides
 
 [All articles](https://spacecorps.tech/blog/#articles) [Games & engines](https://spacecorps.tech/blog/topic/games/) [Business software](https://spacecorps.tech/blog/topic/business/) [CLI tools](https://spacecorps.tech/blog/topic/cli/) [Open source](https://spacecorps.tech/blog/topic/open-source/) [Engineering](https://spacecorps.tech/blog/topic/engineering/)
+
+CLI 13 Dec 2026
+
+### [gh-issue-import: Bulk-Import GitHub Issues Safely](https://spacecorps.tech/blog/github-issue-importer-bulk-import-issues-yaml-json-rust-cli.html)
+
+gh-issue-import bulk-imports GitHub issues from YAML or JSON with validation, dry runs and an import log so re-running never duplicates. Rust CLI, MIT, v1.0.0.
+
+CLI 13 Dec 2026
+
+### [brainwares: Agent Memory That Flags Stale Code](https://spacecorps.tech/blog/brainwares-markdown-memory-vault-outdated-code-rust-cli.html)
+
+brainwares (bw) keeps wiki-linked markdown memory for coding agents and marks a note OUTDATED when the code it references changes. Rust CLI, MIT, early.
 
 CLI 12 Dec 2026
 
@@ -72,18 +84,6 @@ CLI 8 Dec 2026
 ### [Reddit CLI: Search and Scrape Reddit from Rust](https://spacecorps.tech/blog/reddit-cli-search-scrape-reddit-from-terminal.html)
 
 A native Rust CLI that searches Reddit posts, comments, communities and users and scrapes threads through Apify, with JSON output and exit codes for AI agents.
-
-Open source 7 Dec 2026
-
-### [open-certify: Verifiable Certificates for LinkedIn](https://spacecorps.tech/blog/open-certify-open-badges-linkedin-certificates-rust.html)
-
-A self-hosted Rust service that issues signed Open Badges 3.0 certificates with a public verification page and a one-click Add to LinkedIn button.
-
-Certification 7 Dec 2026
-
-### [obop Certified Package Developer: How to Earn It](https://spacecorps.tech/blog/obop-certified-package-developer.html)
-
-What the obop Certified Package Developer certificate proves, the five things your obop package must do to earn it, and how anyone can verify it.
 
 [← Newer posts](https://spacecorps.tech/blog/page/3/)[1](https://spacecorps.tech/blog/)[2](https://spacecorps.tech/blog/page/2/)[3](https://spacecorps.tech/blog/page/3/)[4](https://spacecorps.tech/blog/page/4/)[5](https://spacecorps.tech/blog/page/5/)[6](https://spacecorps.tech/blog/page/6/)[Older posts →](https://spacecorps.tech/blog/page/5/)
 
