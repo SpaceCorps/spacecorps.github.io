@@ -98,4 +98,4 @@ Read the [repository](https://github.com/SpaceCorps/windows-node-setup), run the
 -   [CLI tools for AI agents: exit codes and JSON errors](https://spacecorps.tech/blog/cli-tools-for-ai-agents-exit-codes-json-errors.html)
 
 - [Search visibility tracker: a Rust CLI for SEO checks](https://spacecorps.tech/blog/search-visibility-tracker-cli-rust-seo-audit.html)
-- [What we shipped in December 2026](https://spacecorps.tech/blog/spacecorps-monthly-december-2026.html)
+- [Self-hosted PDF signing with a one-time link](https://spacecorps.tech/blog/self-hosted-pdf-signing-link-obop.html)

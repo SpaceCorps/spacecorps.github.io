@@ -1,6 +1,6 @@
 ---
 title: "SpaceCorps Blog, page 3 of 6"
-description: "Page 3 of 6 of the SpaceCorps blog. Articles from 13 Dec 2026 to 18 Dec 2026 on our games, engine and Rust tools."
+description: "Page 3 of 6 of the SpaceCorps blog. Articles from 14 Dec 2026 to 19 Dec 2026 on our games, engine and Rust tools."
 canonical: "https://spacecorps.tech/blog/page/3/"
 updated: "2026-12-30"
 ---
@@ -12,6 +12,18 @@ updated: "2026-12-30"
 ## Articles and guides
 
 [All articles](https://spacecorps.tech/blog/#articles) [Games & engines](https://spacecorps.tech/blog/topic/games/) [Business software](https://spacecorps.tech/blog/topic/business/) [CLI tools](https://spacecorps.tech/blog/topic/cli/) [Open source](https://spacecorps.tech/blog/topic/open-source/) [Engineering](https://spacecorps.tech/blog/topic/engineering/)
+
+Design system 19 Dec 2026
+
+### [Accessible React Forms: Field, Password, Time Input](https://spacecorps.tech/blog/react-accessible-forms-field-password-time-input-spacecorps.html)
+
+How @spacecorps/components wires accessible React forms: Field passes aria attributes to inputs, plus a password toggle, 24-hour TimeInput and one spacing rule.
+
+Design system 19 Dec 2026
+
+### [React Chart Components: SpaceCorps Design System](https://spacecorps.tech/blog/react-charts-area-bar-sankey-gauge-spacecorps-components.html)
+
+Ten React chart components in @spacecorps/components/charts: area, bar, chord, funnel, gauge, line, pie, radar, Sankey and scatter, tested as visual snapshots.
 
 Open source 18 Dec 2026
 
@@ -72,18 +84,6 @@ How-to 14 Dec 2026
 ### [Deploy from the Terminal: Spaceship, Cloudflare, Sliplane](https://spacecorps.tech/blog/deploy-workflow-cloudflare-sliplane-spaceship.html)
 
 Ship a service from the terminal: register a domain with the Spaceship CLI, set up DNS with Cloudflare-Cli, deploy with the Sliplane CLI. Agent-friendly.
-
-CLI 13 Dec 2026
-
-### [gh-issue-import: Bulk-Import GitHub Issues Safely](https://spacecorps.tech/blog/github-issue-importer-bulk-import-issues-yaml-json-rust-cli.html)
-
-gh-issue-import bulk-imports GitHub issues from YAML or JSON with validation, dry runs and an import log so re-running never duplicates. Rust CLI, MIT, v1.0.0.
-
-CLI 13 Dec 2026
-
-### [brainwares: Agent Memory That Flags Stale Code](https://spacecorps.tech/blog/brainwares-markdown-memory-vault-outdated-code-rust-cli.html)
-
-brainwares (bw) keeps wiki-linked markdown memory for coding agents and marks a note OUTDATED when the code it references changes. Rust CLI, MIT, early.
 
 [← Newer posts](https://spacecorps.tech/blog/page/2/)[1](https://spacecorps.tech/blog/)[2](https://spacecorps.tech/blog/page/2/)[3](https://spacecorps.tech/blog/page/3/)[4](https://spacecorps.tech/blog/page/4/)[5](https://spacecorps.tech/blog/page/5/)[6](https://spacecorps.tech/blog/page/6/)[Older posts →](https://spacecorps.tech/blog/page/4/)
 

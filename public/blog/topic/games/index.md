@@ -15,6 +15,12 @@ SpaceCorps 2027, Space3d and Swindle. Explore game development, engine examples 
 
 [All articles](https://spacecorps.tech/blog/#articles) [Games & engines](https://spacecorps.tech/blog/topic/games/) [Business software](https://spacecorps.tech/blog/topic/business/) [CLI tools](https://spacecorps.tech/blog/topic/cli/) [Open source](https://spacecorps.tech/blog/topic/open-source/) [Engineering](https://spacecorps.tech/blog/topic/engineering/)
 
+Engine 30 Dec 2026
+
+### [GPU particle system in Rust: Space3d and wgpu](https://spacecorps.tech/blog/gpu-particle-system-rust-wgpu-space3d.html)
+
+Add explosions, lasers and engine trails to a Rust game with the Space3d particle system: wgpu compute, RON effect files and a CPU fallback for WebGL2.
+
 How-to 28 Dec 2026
 
 ### [Headless game testing in Rust with Space3d](https://spacecorps.tech/blog/headless-game-testing-rust-space3d.html)

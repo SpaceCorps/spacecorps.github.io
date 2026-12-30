@@ -16,6 +16,22 @@
       <description>Seven new public repositories, 12 SpaceCorps 2027 updates and a shared Rust and C# runtime. See what shipped across Space3d, obop and our developer tools.</description>
     </item>
     <item>
+      <title>GPU particle system in Rust: Space3d and wgpu</title>
+      <link>https://spacecorps.tech/blog/gpu-particle-system-rust-wgpu-space3d.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/gpu-particle-system-rust-wgpu-space3d.html</guid>
+      <pubDate>Wed, 30 Dec 2026 08:00:00 GMT</pubDate>
+      <category>Engine</category>
+      <description>Add explosions, lasers and engine trails to a Rust game with the Space3d particle system: wgpu compute, RON effect files and a CPU fallback for WebGL2.</description>
+    </item>
+    <item>
+      <title>Self-hosted PDF signing with a one-time link</title>
+      <link>https://spacecorps.tech/blog/self-hosted-pdf-signing-link-obop.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/self-hosted-pdf-signing-link-obop.html</guid>
+      <pubDate>Wed, 30 Dec 2026 08:00:00 GMT</pubDate>
+      <category>How-to</category>
+      <description>Get a PDF signed through a one-time link on your own obop instance: the steps, the evidence kept, the limits of a simple e-signature and what is untested.</description>
+    </item>
+    <item>
       <title>Windows 11 build machine setup with PowerShell</title>
       <link>https://spacecorps.tech/blog/windows-11-build-machine-setup-powershell.html</link>
       <guid isPermaLink="true">https://spacecorps.tech/blog/windows-11-build-machine-setup-powershell.html</guid>
