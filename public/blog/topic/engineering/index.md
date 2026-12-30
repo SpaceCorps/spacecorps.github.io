@@ -43,7 +43,7 @@ Rust 26 Dec 2026
 
 ### [Rust Task Manager for Windows, macOS and Linux](https://spacecorps.tech/blog/rust-task-manager-windows-macos-linux.html)
 
-RustTaskManager is a native, open-source task manager with a desktop app, the rtm command line and an hour of history. No releases yet: build it from source.
+RustTaskManager is a native, open-source task manager with a desktop app, the rtm command line and an hour of history. Download it for Windows, Linux or macOS.
 
 Web 26 Dec 2026
 

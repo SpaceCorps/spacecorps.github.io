@@ -25,7 +25,8 @@ test("monthly issues are featured independently of daily articles", () => {
   assert.ok(monthly.length);
   assert.equal(links("/blog/")[0], monthly[0]);
   assert.ok(page("/").includes('href="' + monthly[0] + '"'));
-  assert.ok(page("/").indexOf(monthly[0]) < page("/").indexOf('id="latest"'));
+  assert.ok(page("/").indexOf(monthly[0]) < page("/").indexOf("<h1"));
+  assert.ok(page("/").indexOf('class="sec monthly-home"') < page("/").indexOf('id="latest"'));
   assert.deepEqual(links(archive), monthly);
   sameMembers(feed("/blog/"), stories);
   for (const story of stories) {

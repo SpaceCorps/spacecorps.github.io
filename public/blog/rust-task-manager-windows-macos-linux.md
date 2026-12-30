@@ -1,9 +1,9 @@
 ---
 title: "Rust Task Manager for Windows, macOS and Linux | SpaceCorps Blog"
-description: "RustTaskManager is a native, open-source task manager with a desktop app, the rtm command line and an hour of history. No releases yet: build it from source."
+description: "RustTaskManager is a native, open-source task manager with a desktop app, the rtm command line and an hour of history. Download it for Windows, Linux or macOS."
 canonical: "https://spacecorps.tech/blog/rust-task-manager-windows-macos-linux.html"
 date: "2026-12-26"
-updated: "2026-12-26"
+updated: "2026-12-30"
 ---
 
 # Rust Task Manager for Windows, macOS and Linux
@@ -16,7 +16,7 @@ SpaceCorps · 26 December 2026 · Rust
 
 RustTaskManager is a Rust task manager for Windows, macOS and Linux, with one desktop app and one command line tool called `rtm`. It shows what the computer is doing now, and what was running at any moment in the last hour. The [README](https://github.com/SpaceCorps/RustTaskManager/blob/main/README.md) also says what it leaves out: no web view and no telemetry.
 
-The project is very new. It has no published release yet, so today you build it from source. It is under the [MIT licence](https://github.com/SpaceCorps/RustTaskManager/blob/main/LICENSE).
+The first release is [v0.1.0](https://github.com/SpaceCorps/RustTaskManager/releases/tag/v0.1.0). It is under the [MIT licence](https://github.com/SpaceCorps/RustTaskManager/blob/main/LICENSE).
 
 ## What can this task manager show?
 
@@ -71,7 +71,7 @@ The desktop app is built on [egui](https://github.com/emilk/egui). The code is s
 
 ## Are there installers?
 
-Not yet. [docs/releasing.md](https://github.com/SpaceCorps/RustTaskManager/blob/main/docs/releasing.md) describes what a release is meant to contain: a setup file for Windows, DMG and PKG for macOS, DEB and tar.gz for Linux, and manifests for [winget](https://github.com/microsoft/winget-pkgs) and a Homebrew tap. None of those commands work before a release is published. The same document says the Windows setup is not code-signed and the release workflow does not yet sign or [notarize](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution) the macOS build, so expect a warning from the system.
+Yes. [Version 0.1.0](https://github.com/SpaceCorps/RustTaskManager/releases/tag/v0.1.0) includes setup files for Windows, a DMG for macOS and DEB and tar.gz packages for Linux. The Windows setup files are unsigned.
 
 The video below is not about this project. It is the author of the original Windows Task Manager explaining that program, which is useful background on what a task manager has to get right.
 
