@@ -73,7 +73,7 @@ Game 16 Oct 2026
 
 ### [SpaceCorps 2027 is out: a free space MMO built on our own engine](https://spacecorps.tech/blog/spacecorps-2027.html)
 
-Three companies, 16 sectors, clans, crafting and 30-day seasons. Free on macOS, Windows and Linux.
+Three companies, 18 maps, clans, crafting and 30-day seasons. Free on macOS, Windows and Linux.
 
 Engine 16 Oct 2026
 
