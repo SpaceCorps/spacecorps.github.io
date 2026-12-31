@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rust dedicated game server with Space3d | SpaceCorps Blog</title>
+    <meta name="description" content="Run an authoritative Rust dedicated game server with Space3d: quickstart commands, player service and rooms, Docker, measured numbers and the limits of v1." />
+    <meta name="robots" content="max-image-preview:large" />
+    <link rel="canonical" href="https://spacecorps.tech/blog/rust-dedicated-game-server-space3d.html" />
+    <meta name="theme-color" content="#04070a" />
+    <meta property="og:site_name" content="SpaceCorps" />
+    <meta property="og:title" content="Rust dedicated game server with Space3d | SpaceCorps Blog" />
+    <meta property="og:description" content="Run an authoritative Rust dedicated game server with Space3d: quickstart commands, player service and rooms, Docker, measured numbers and the limits of v1." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://spacecorps.tech/blog/rust-dedicated-game-server-space3d.html" />
+    <meta property="og:image" content="https://spacecorps.tech/blog/media/2026-12-31-space3d-dedicated-server.webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A card for Space3d: Authoritative dedicated game servers in Rust: clients send input, rooms tick at 60 Hz, one binary runs all-in-one or split." />
+    <meta name="twitter:image:alt" content="A card for Space3d: Authoritative dedicated game servers in Rust: clients send input, rooms tick at 60 Hz, one binary runs all-in-one or split." />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="article:published_time" content="2026-12-31" />
+    <meta property="article:author" content="SpaceCorps" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Rust dedicated game server with Space3d | SpaceCorps Blog" />
+    <meta name="twitter:description" content="Run an authoritative Rust dedicated game server with Space3d: quickstart commands, player service and rooms, Docker, measured numbers and the limits of v1." />
+    <meta name="twitter:image" content="https://spacecorps.tech/blog/media/2026-12-31-space3d-dedicated-server.webp" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="text/markdown" href="/blog/rust-dedicated-game-server-space3d.md" />
+    <link rel="alternate" type="application/rss+xml" title="SpaceCorps Blog" href="/blog/feed.xml" />
+    <link rel="alternate" type="application/rss+xml" title="SpaceCorps Monthly" href="/blog/monthly/feed.xml" />
+    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>try{var t=localStorage.getItem("sc-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}</script>
+    <script type="module" src="/src/main.js"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://spacecorps.tech/#org","name":"SpaceCorps Technology AB","alternateName":"SpaceCorps","legalName":"SpaceCorps Technology AB","url":"https://spacecorps.tech/","logo":{"@type":"ImageObject","url":"https://spacecorps.tech/apple-touch-icon.png","width":180,"height":180},"image":"https://spacecorps.tech/og-image.png?v=0517","description":"Swedish software company building the SpaceCorps 2027 space MMO, the Space3d game engine in Rust, the obop open-source business platform and open-source Rust command-line tools.","email":"hello@spacecorpstechnology.com","address":{"@type":"PostalAddress","streetAddress":"Mandelgatan 6","postalCode":"194 37","addressLocality":"Upplands Väsby","addressCountry":"SE"},"vatID":"SE559608617201","identifier":{"@type":"PropertyValue","propertyID":"Swedish organisation number","value":"559608-6172"},"contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"hello@spacecorpstechnology.com","url":"https://spacecorps.tech/contact.html","availableLanguage":["English","Swedish"]},{"@type":"ContactPoint","contactType":"security","email":"security@spacecorpstechnology.com","url":"https://spacecorps.tech/.well-known/security.txt"}],"knowsAbout":["Space MMO games","Game engines","Rust programming","Command-line tools","Business software","Electron emission simulation"],"sameAs":["https://github.com/SpaceCorps","https://discord.gg/VjW67tkrTb","https://play.spacecorps.tech/","https://space3d.dev/","https://obop.dev/"]},{"@type":"BlogPosting","@id":"https://spacecorps.tech/blog/rust-dedicated-game-server-space3d.html#post","url":"https://spacecorps.tech/blog/rust-dedicated-game-server-space3d.html","headline":"Rust dedicated game server with Space3d","description":"Run an authoritative Rust dedicated game server with Space3d: quickstart commands, player service and rooms, Docker, measured numbers and the limits of v1.","datePublished":"2026-12-31","dateModified":"2026-12-31","inLanguage":"en","keywords":"Rust dedicated game server, authoritative server, client-side prediction, multiplayer game server Rust, matchmaking, WebSocket game server, Docker game server, Space3d","image":"https://spacecorps.tech/blog/media/2026-12-31-space3d-dedicated-server.webp","author":{"@id":"https://spacecorps.tech/#org"},"publisher":{"@id":"https://spacecorps.tech/#org"},"mainEntityOfPage":"https://spacecorps.tech/blog/rust-dedicated-game-server-space3d.html","isPartOf":{"@id":"https://spacecorps.tech/blog/#blog"},"articleSection":"Engine"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://spacecorps.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://spacecorps.tech/blog/"},{"@type":"ListItem","position":3,"name":"Games & engines","item":"https://spacecorps.tech/blog/topic/games/"},{"@type":"ListItem","position":4,"name":"Rust dedicated game server with Space3d","item":"https://spacecorps.tech/blog/rust-dedicated-game-server-space3d.html"}]}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav"><div class="wrap">
+      <a class="brand" href="/" aria-label="SpaceCorps home"><svg viewBox="18 18 204 204" aria-hidden="true"><defs><mask id="sc-mark" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240"><rect width="240" height="240" fill="#fff"/><path transform="translate(134 106) rotate(45) scale(1.3)" d="M0,-31.75 A48 48 0 0 1 12,0 L12,4 L24,16 L24,28 L12,22 L-12,22 L-24,28 L-24,16 L-12,4 L-12,0 A48 48 0 0 1 0,-31.75 Z M-7,27 L7,27 L0,42 Z" fill="#000"/><circle transform="translate(134 106) rotate(45) scale(1.3)" cx="0" cy="-8" r="6.5" fill="#fff"/><circle cx="81.7" cy="158.3" r="5" fill="#000"/><circle cx="80" cy="96" r="10" fill="#000"/></mask></defs><circle cx="124" cy="116" r="82" fill="currentColor" mask="url(#sc-mark)"/><circle cx="62.0" cy="178.0" r="5" fill="currentColor"/><circle cx="49.3" cy="190.7" r="5" fill="currentColor"/></svg><span>Space<b>Corps</b></span></a>
+      <nav class="nav-links" aria-label="Main"><a href="/#products">Products</a><a href="/#open-source">Open source</a><a href="/#design-system">Design system</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+      <a class="btn sm cta-sm" href="https://play.spacecorps.tech/">Play free</a>
+      <button class="icon-btn theme-btn" type="button" aria-label="Toggle dark mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <details class="menu"><summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="panel" aria-label="Main (mobile)"><a href="/#products">Products</a><a href="/#open-source">Open source</a><a href="/#design-system">Design system</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://play.spacecorps.tech/">Play SpaceCorps 2027</a></nav></details>
+    </div></header>
+    <main id="main">
+      <article class="post"><div class="back"><a href="/blog/">Blog</a> / <a href="/blog/topic/games/">Games &amp; engines</a></div><h1>Rust dedicated game server with Space3d</h1><p class="meta">SpaceCorps · <time datetime="2026-12-31">31 December 2026</time> · Engine</p>
+<figure class="figure"><img src="media/2026-12-31-space3d-dedicated-server.webp" width="1200" height="630" alt="A card for Space3d: Authoritative dedicated game servers in Rust: clients send input, rooms tick at 60 Hz, one binary runs all-in-one or split." fetchpriority="high" /><figcaption>A card for Space3d: Authoritative dedicated game servers in Rust: clients send input, rooms tick at 60 Hz, one binary runs all-in-one or split.</figcaption></figure>
+<p>A Rust dedicated game server has one main job: it owns the game state, so a modified client cannot simply announce a new position. <a href="https://github.com/SpaceCorps/Space3d">Space3d</a>, SpaceCorps&#39; open-source engine, ships that as a server where native, mobile and browser clients only send input and never send state. The <a href="https://github.com/SpaceCorps/Space3d/blob/main/src/docs/server.md">server guide</a> is the source for everything below, and it can be ahead of the latest tagged release.</p>
+<h2>What runs where?</h2>
+<p>There are two roles. The player service owns accounts, sessions, player data, leaderboards, matchmaking, lobbies and checkpoints, and clients reach it over HTTPS JSON. The game server owns rooms, which are isolated simulations ticking at a fixed rate, and clients reach it over a <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API">WebSocket</a>. One setting, <code>role</code>, chooses <code>all-in-one</code>, <code>player-service</code> or <code>game-server</code>.</p>
+<p><img src="media/rust-dedicated-game-server-space3d-2.webp" alt="Diagram: clients call one player service over HTTPS and play on one of several game servers over WebSocket, while each game server dials the player service"></p>
+<p>For a small game or development, run everything as one process on one port. To scale, run one player service and several game servers. A game server dials the player service, so it needs no inbound internal port. The reasoning behind this split is in the <a href="https://github.com/SpaceCorps/Space3d/blob/main/src/docs/design/game-server.md">design document</a>.</p>
+<h2>How do you try it locally?</h2>
+<p>Clone the repository and start the <a href="https://github.com/SpaceCorps/Space3d/tree/main/src/examples/multiplayer_arena">arena example</a>:</p>
+<pre><code class="language-sh">cargo run -p multiplayer_arena --bin server
+cargo run -p multiplayer_arena --bin client -- --ps http://127.0.0.1:7777 --name alice
+cargo run -p multiplayer_arena --bin client -- --ps http://127.0.0.1:7777 --name bob
+</code></pre>
+<p>Run each in its own terminal and move with WASD or the arrow keys. With no arguments the server uses a development config: loopback only, dev auth on and a public signing key. Production mode refuses that key. For a smaller starting point, <code>space3d new party --template multiplayer</code> creates a client and authoritative server with JSON messages, described in the <a href="https://github.com/SpaceCorps/Space3d/blob/main/src/docs/networking.md">networking guide</a>.</p>
+<h2>How does a player get into a room?</h2>
+<p><img src="media/rust-dedicated-game-server-space3d-3.webp" alt="Diagram of the join sequence: guest sign-in, quick play, an assignment with a join ticket, a Hello over WebSocket, then a Welcome with a resume token"></p>
+<p>The client signs in as a guest, asks for quick play and receives an assignment with a server address, room and join ticket. The ticket lasts 60 seconds, is single-use and is verified offline by the game server. If the connection drops, the client can resume the same slot within 20 seconds.</p>
+<p>Your game and its clients share one protocol plugin that registers replicated components, inputs and the predicted simulation. Movement is predicted on the client and reconciled with server snapshots. Gabriel Gambetta&#39;s <a href="https://www.gabrielgambetta.com/client-server-game-architecture.html">series on client-server game architecture</a> explains the technique in general terms. So does the talk below on Overwatch&#39;s netcode, which is not about Space3d.</p>
+<figure class="figure">
+<iframe src="https://www.youtube-nocookie.com/embed/W3aieHjyNvw" title="Overwatch Gameplay Architecture and Netcode, by GDC Festival of Gaming" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<figcaption>A GDC talk on netcode. General background, not about Space3d.</figcaption>
+</figure><h2>How do you deploy it?</h2>
+<p>The repository has a <a href="https://github.com/SpaceCorps/Space3d/tree/main/src/crates/space3d-server/deploy">Dockerfile and deployment files</a>. The image is distroless, runs as a non-root user and is about 71 MB. Build the arena server from the repository root:</p>
+<pre><code class="language-sh">docker build -f src/crates/space3d-server/deploy/Dockerfile \
+  --build-arg BIN=server --build-arg CARGO_ARGS=&quot;-p multiplayer_arena --no-default-features&quot; \
+  -t multiplayer-arena-server .
+</code></pre>
+<p>Production mode will not start without real secrets for signing keys, and the admin port should stay private. Terminate TLS at your load balancer, since a browser on an https page needs <code>wss://</code>. Give a game server a long stop timeout so matches can drain; the default limit is 15 minutes.</p>
+<p>Kubernetes manifests are included, using a <a href="https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/">StatefulSet</a> for game servers. They pass schema validation, but the guide says they have not been run on a cluster. Probes, ingress and drain behaviour there are unverified.</p>
+<h2>What did the project measure?</h2>
+<p>In one recorded load test, a 16-core Apple M4 Max ran the server and 200 bots on loopback, spread over 10 rooms of moving cubes. Mean server tick was 0.084 ms with p99 at or under 0.5 ms and no skipped ticks, and each client received about 7.8 KB/s. These are moving cubes on one machine, not your game over the internet. The guide says to size real games by measuring them.</p>
+<p>There is also a <a href="https://github.com/SpaceCorps/Space3d/blob/main/src/crates/space3d-server/tests/it/acceptance.rs">lossy network test</a> with 100 ms round trip and 5 percent loss. The player&#39;s own predicted position matched on 94.2 percent of ticks, and every tick was exact once the server had the inputs.</p>
+<h2>What are the limits?</h2>
+<p>Version one has a single player service instance on <a href="https://sqlite.org/wal.html">SQLite in WAL mode</a>. A Postgres store and a highly available matchmaker are deferred. WebSocket over TCP is the only transport, so packet loss shows as stalls; QUIC and WebTransport are deferred too. If the player service goes down, rooms keep playing and results queue on the game servers, but logins and matchmaking pause.</p>
+<h2>Questions people ask</h2>
+<h3>Can browser players join the same server?</h3>
+<p>Yes. The same protocol serves native and browser clients, and the client crate compiles to WebAssembly. The server itself is native only.</p>
+<h3>Can I test netcode without real players?</h3>
+<p>The arena client has a <code>--headless --bot</code> mode, and there is a load test tool. The approach builds on <a href="/blog/headless-game-testing-rust-space3d.html">headless game testing in Space3d</a>.</p>
+<h3>Which version should I pin?</h3>
+<p><a href="https://github.com/SpaceCorps/Space3d/releases/tag/v0.4.0">Space3d 0.4.0</a> is the latest release at the time of writing. Pin a tag or commit, and check that the feature you read about is in it.</p>
+<h2>Try it</h2>
+<p>Start with the <a href="https://github.com/SpaceCorps/Space3d">Space3d repository</a> and the <a href="https://space3d.dev/docs/server/">server guide on space3d.dev</a>. New to the engine? Read the <a href="/blog/space3d-engine.html">engine overview</a> or see its <a href="/blog/gpu-particle-system-rust-wgpu-space3d.html">GPU particle system</a>. Follow the <a href="https://space3d.dev/blog/">Space3d blog</a> and the news for the game it was built for at <a href="https://play.spacecorps.tech/blog/">play.spacecorps.tech</a>.</p>
+
+      <aside class="related"><h2>Read next on our other sites</h2><ul><li><a href="https://space3d.dev/blog/procedural-jungle-shooter-rust-engine-overgrowth/">A procedural jungle shooter in Rust: the Space3d OVERGROWTH demo</a></li><li><a href="https://space3d.dev/blog/">Space3d engine blog</a></li><li><a href="https://space3d.dev/">Space3d, the Rust game engine</a></li></ul></aside>
+      <aside class="related"><h2>More from the blog</h2><ul><li><a href="/blog/gpu-particle-system-rust-wgpu-space3d.html">GPU particle system in Rust: Space3d and wgpu</a></li><li><a href="/blog/space3d-engine.html">Space3d: a Rust 3D engine built for AI agents</a></li><li><a href="/blog/spacecorps-monthly-december-2026.html">What we shipped in December 2026</a></li><li><a href="/blog/self-hosted-pdf-signing-link-obop.html">Self-hosted PDF signing with a one-time link</a></li></ul></aside>
+      <nav class="post-nav" aria-label="Newer and older posts"><a href="/blog/build-server-for-coding-agents-setup.html" rel="prev"><small>Older</small>Build server for coding agents: a spare PC setup</a></nav>
+      </article>
+    </main>
+    <footer class="site"><div class="wrap">
+      <nav class="foot-sites" aria-label="SpaceCorps sites"><div><p class="fh">The game</p><ul><li><a href="https://play.spacecorps.tech/">SpaceCorps 2027: free space MMO</a></li><li><a href="https://play.spacecorps.tech/blog/">SpaceCorps 2027 game blog</a></li><li><a href="https://play.spacecorps.tech/wiki.html">SpaceCorps 2027 wiki</a></li></ul></div><div><p class="fh">The engine</p><ul><li><a href="https://space3d.dev/">Space3d: Rust game engine</a></li><li><a href="https://space3d.dev/blog/">Space3d engine blog</a></li></ul></div><div><p class="fh">The business platform</p><ul><li><a href="https://obop.dev/">obop: AI-first business platform</a></li><li><a href="https://obop.dev/blog/">obop blog</a></li><li><a href="https://obop.dev/docs/">obop documentation</a></li></ul></div></nav>
+      <div class="foot">
+        <div class="about"><a class="brand" href="/" aria-label="SpaceCorps home"><svg viewBox="18 18 204 204" aria-hidden="true"><defs><mask id="sc-mark" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240"><rect width="240" height="240" fill="#fff"/><path transform="translate(134 106) rotate(45) scale(1.3)" d="M0,-31.75 A48 48 0 0 1 12,0 L12,4 L24,16 L24,28 L12,22 L-12,22 L-24,28 L-24,16 L-12,4 L-12,0 A48 48 0 0 1 0,-31.75 Z M-7,27 L7,27 L0,42 Z" fill="#000"/><circle transform="translate(134 106) rotate(45) scale(1.3)" cx="0" cy="-8" r="6.5" fill="#fff"/><circle cx="81.7" cy="158.3" r="5" fill="#000"/><circle cx="80" cy="96" r="10" fill="#000"/></mask></defs><circle cx="124" cy="116" r="82" fill="currentColor" mask="url(#sc-mark)"/><circle cx="62.0" cy="178.0" r="5" fill="currentColor"/><circle cx="49.3" cy="190.7" r="5" fill="currentColor"/></svg><span>Space<b>Corps</b></span></a><p>SpaceCorps Technology AB. A small Swedish studio building games, a game engine, business software and developer tools in Rust.</p></div>
+        <div><p class="fh">Build</p><ul><li><a href="/#open-source">Rust CLI tools</a></li><li><a href="https://storybook.spacecorps.tech">Design system</a></li><li><a href="/developers.html">Developers and API</a></li><li><a href="https://github.com/SpaceCorps">GitHub</a></li><li><a href="/blog/">SpaceCorps company blog</a></li><li><a href="https://github.com/SpaceCorps/swindle-releases/releases">Swindle releases</a></li></ul></div>
+        <div><p class="fh">Company</p><ul><li><a href="/blog/monthly/">SpaceCorps Monthly</a></li><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul></div>
+        <div><p class="fh">Reach us</p><ul><li><a href="mailto:hello@spacecorpstechnology.com">hello@spacecorpstechnology.com</a></li><li><a href="mailto:security@spacecorpstechnology.com">security@spacecorpstechnology.com</a></li><li><a href="https://discord.gg/VjW67tkrTb">Discord</a></li></ul></div>
+      </div>
+      <div class="legal"><span>&copy; 2026 SpaceCorps Technology AB, Sweden</span><span>No cookies. No trackers. No third-party requests.</span></div>
+    </div></footer>
+  </body>
+</html>

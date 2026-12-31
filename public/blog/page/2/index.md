@@ -1,8 +1,8 @@
 ---
 title: "SpaceCorps Blog, page 2 of 6"
-description: "Page 2 of 6 of the SpaceCorps blog. Articles from 20 Dec 2026 to 25 Dec 2026 on our games, engine and Rust tools."
+description: "Page 2 of 6 of the SpaceCorps blog. Articles from 21 Dec 2026 to 26 Dec 2026 on our games, engine and Rust tools."
 canonical: "https://spacecorps.tech/blog/page/2/"
-updated: "2026-12-30"
+updated: "2026-12-31"
 ---
 
 # SpaceCorps Blog, page 2
@@ -12,6 +12,18 @@ updated: "2026-12-30"
 ## Articles and guides
 
 [All articles](https://spacecorps.tech/blog/#articles) [Games & engines](https://spacecorps.tech/blog/topic/games/) [Business software](https://spacecorps.tech/blog/topic/business/) [CLI tools](https://spacecorps.tech/blog/topic/cli/) [Open source](https://spacecorps.tech/blog/topic/open-source/) [Engineering](https://spacecorps.tech/blog/topic/engineering/)
+
+Rust 26 Dec 2026
+
+### [Rust Task Manager for Windows, macOS and Linux](https://spacecorps.tech/blog/rust-task-manager-windows-macos-linux.html)
+
+RustTaskManager is a native, open-source task manager with a desktop app, the rtm command line and an hour of history. Download it for Windows, Linux or macOS.
+
+Web 26 Dec 2026
+
+### [Serve Markdown to AI Agents with Caddy](https://spacecorps.tech/blog/serve-markdown-to-ai-agents-caddy.html)
+
+How play.spacecorps.tech serves Markdown to AI agents from a static Caddy site: Accept header, ?mode=agent, .md addresses, a Markdown 404 and tests in CI.
 
 Game tools 25 Dec 2026
 
@@ -72,18 +84,6 @@ CLI 21 Dec 2026
 ### [HeyReach CLI: LinkedIn Outreach from the Terminal](https://spacecorps.tech/blog/heyreach-cli-linkedin-outreach-campaigns-leads-rust.html)
 
 A native Rust CLI for the HeyReach LinkedIn outreach API: campaigns, lead lists, senders, conversations, stats and webhooks, with JSON output for AI agents.
-
-CLI 20 Dec 2026
-
-### [Tic CLI: Swedish Company Lookup from the Terminal](https://spacecorps.tech/blog/tic-cli-swedish-company-lookup-beneficial-owners-rust-ai-agents.html)
-
-Tic CLI is a Rust command-line tool for Swedish company, beneficial owner, debtor, vehicle and bankruptcy lookups via the TIC API, with JSON output for AI agents.
-
-Open source 20 Dec 2026
-
-### [Gilect: React WebGL Glass UI, Mirror Pattern](https://spacecorps.tech/blog/gilect-react-webgl-glass-ui-mirror-pattern-three-fiber.html)
-
-Gilect is an archived React library for Apple-style glass with WebGL. How its Mirror Pattern, GilectRoot and GlassPane work, and what to use instead today.
 
 [← Newer posts](https://spacecorps.tech/blog/)[1](https://spacecorps.tech/blog/)[2](https://spacecorps.tech/blog/page/2/)[3](https://spacecorps.tech/blog/page/3/)[4](https://spacecorps.tech/blog/page/4/)[5](https://spacecorps.tech/blog/page/5/)[6](https://spacecorps.tech/blog/page/6/)[Older posts →](https://spacecorps.tech/blog/page/3/)
 

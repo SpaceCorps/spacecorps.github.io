@@ -2,7 +2,7 @@
 title: "SpaceCorps Blog, page 6 of 6"
 description: "Page 6 of 6 of the SpaceCorps blog. Articles from 16 Oct 2026 to 5 Dec 2026 on our games, engine and Rust tools."
 canonical: "https://spacecorps.tech/blog/page/6/"
-updated: "2026-12-30"
+updated: "2026-12-31"
 ---
 
 # SpaceCorps Blog, page 6
@@ -12,6 +12,18 @@ updated: "2026-12-30"
 ## Articles and guides
 
 [All articles](https://spacecorps.tech/blog/#articles) [Games & engines](https://spacecorps.tech/blog/topic/games/) [Business software](https://spacecorps.tech/blog/topic/business/) [CLI tools](https://spacecorps.tech/blog/topic/cli/) [Open source](https://spacecorps.tech/blog/topic/open-source/) [Engineering](https://spacecorps.tech/blog/topic/engineering/)
+
+CLI 5 Dec 2026
+
+### [Loopia CLI: Manage Domains and DNS Records in Rust](https://spacecorps.tech/blog/loopia-cli-dns-records-rust.html)
+
+A native Rust command line for the Loopia XML-RPC API: list domains, add subdomains, edit DNS records and read invoices, with JSON output for scripts and agents.
+
+CLI 5 Dec 2026
+
+### [Gmail CLI: Search, Threads and Drafts for AI Agents](https://spacecorps.tech/blog/gmail-cli-rust-search-drafts-ai-agents.html)
+
+A native Rust command line for the Gmail API: search mail, read threads, fetch attachments and write drafts that are never sent. Made for developers and AI agents.
 
 CLI 5 Dec 2026
 

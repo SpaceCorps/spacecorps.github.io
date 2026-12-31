@@ -947,6 +947,20 @@
    "tag": "How-to",
    "angle": "Self-hosted PDF signing through a one-time link with obop Sign, and what a simple electronic signature does not prove.",
    "card": "Self-hosted PDF signing through a one-time link. Experimental: a simple electronic signature that does not prove who signed."
+  },
+  {
+   "id": "agent-runner-setup",
+   "repo": "agent-runner-setup",
+   "tag": "How-to",
+   "angle": "Turning a spare x86_64 PC into a build machine for coding agents and GitHub Actions, and what has not been tested.",
+   "card": "Set up a spare PC as a build machine for coding agents and GitHub Actions. One box recorded; no second machine set up from the guide yet."
+  },
+  {
+   "id": "space3d-dedicated-server",
+   "repo": "Space3d",
+   "tag": "Engine",
+   "angle": "The Space3d dedicated authoritative game server: roles, local quickstart, Docker, measured numbers and limits.",
+   "card": "Authoritative dedicated game servers in Rust: clients send input, rooms tick at 60 Hz, one binary runs all-in-one or split."
   }
  ]
 }
