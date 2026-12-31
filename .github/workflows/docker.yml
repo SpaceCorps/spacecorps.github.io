@@ -23,6 +23,10 @@ jobs:
           test "$(curl -fsS http://127.0.0.1:8080/healthz)" = "ok"
           curl -fsS http://127.0.0.1:8080/ | grep -q "SpaceCorps"
           curl -fsS http://127.0.0.1:8080/llms.txt | grep -q "SpaceCorps"
+          curl -fsS http://127.0.0.1:8080/space-browser/ | grep -q 'https://spacecorps.tech/space-browser/'
+          curl -fsS http://127.0.0.1:8080/space-browser/ | grep -q 'space-browser-v0.1.0-windows-x64-setup.exe'
+          curl -fsS -H 'Accept: text/markdown' http://127.0.0.1:8080/space-browser/ | grep -q '^# Space Browser'
+          curl -fsS http://127.0.0.1:8080/sitemap.xml | grep -q 'https://spacecorps.tech/space-browser/'
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/nope)" = "404"
           # Markdown for agents: content negotiation, ?mode=agent, .md twins, a Markdown 404; HTML stays the default
           curl -fsS -D - -o /dev/null -H 'Accept: text/markdown' http://127.0.0.1:8080/ | grep -qi '^content-type: text/markdown'
