@@ -299,7 +299,7 @@ const home = `
             <div class="trailer">
               <video controls muted playsinline preload="none" width="1280" height="720" aria-label="SpaceCorps 2027 trailer"
                 poster="/img/2026-12-14-trailer.webp" src="https://play.spacecorps.tech/media/spacecorps-2027-trailer-20261214.mp4"></video>
-              <a class="trailer-cta" href="https://www.youtube.com/watch?v=Mbr-jYsxyNI" target="_blank" rel="noopener noreferrer">
+              <a class="trailer-cta" href="https://www.youtube.com/watch?v=zd6QK1ZJAlk" target="_blank" rel="noopener noreferrer">
                 <svg aria-hidden="true" width="24" height="18" viewBox="0 0 30 22"><rect y="1" width="30" height="20" rx="6" fill="#f03"/><path d="M12 6.5 20 11l-8 4.5Z" fill="#fff"/></svg>
                 <span>Watch on YouTube ↗</span>
                 <time datetime="PT1M42S">1:42</time>
