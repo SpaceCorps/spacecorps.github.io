@@ -1,6 +1,6 @@
 ---
 title: "SpaceCorps 2027 is out: a free space MMO | SpaceCorps Blog"
-description: "SpaceCorps 2027 is a free-to-play space MMO for macOS, Windows and Linux, built on the Space3d engine: three companies, 18 maps, clans, crafting and 30-day seasons."
+description: "SpaceCorps 2027 is a free-to-play space MMO for macOS, Windows and Linux, built on the Space3d engine: three companies, 16 sectors, clans, crafting and 30-day seasons."
 canonical: "https://spacecorps.tech/blog/spacecorps-2027.html"
 date: "2026-10-16"
 updated: "2026-12-21"
@@ -10,11 +10,11 @@ updated: "2026-12-21"
 
 SpaceCorps · 16 October 2026 · Game
 
-Fly for one of three companies, hunt aliens, fight rival pilots across 18 maps, build up your ships and your base, and try to get through the wipe that ends every 30-day season. It is free, it runs on macOS, Windows and Linux, and the servers are live now.
+Fly for one of three companies, hunt aliens, fight rival pilots across 16 sectors, build up your ships and your base, and try to get through the wipe that ends every 30-day season. It is free, it runs on macOS, Windows and Linux, and the servers are live now.
 
-[SpaceCorps 2027 Trailer | Free Space MMO (Early Alpha)](https://www.youtube-nocookie.com/embed/Mbr-jYsxyNI)
+[SpaceCorps 2027 Trailer | Free Space MMO](https://www.youtube-nocookie.com/embed/zd6QK1ZJAlk)
 
-*The official trailer on [YouTube](https://www.youtube.com/watch?v=Mbr-jYsxyNI).*
+*The official trailer on [YouTube](https://www.youtube.com/watch?v=zd6QK1ZJAlk).*
 
 ## What you do
 
