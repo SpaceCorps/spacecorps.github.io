@@ -1,37 +1,37 @@
 ---
 title: "About | SpaceCorps"
-description: "SpaceCorps Technology AB: a small Swedish company building games, the Space3d engine, business software and open-source Rust tools."
+description: "Meet the Swedish team behind obop, open-source developer tools, the Space3d engine and games."
 canonical: "https://spacecorps.tech/about.html"
-updated: "2026-12-14"
+updated: "2026-12-31"
 ---
 
-# A small studio with its own engine.
+# About SpaceCorps
 
-SpaceCorps Technology AB is a small Swedish software company. We build games, a game engine, business software and developer tools, mostly in Rust.
-
-Game
-
-### [SpaceCorps 2027](https://play.spacecorps.tech/)
-
-A free-to-play space MMO for macOS, Windows, Linux, Android and the browser.
-
-Engine
-
-### [Space3d](https://space3d.dev/)
-
-The Rust game engine the game runs on, also used for molecular simulation.
+SpaceCorps Technology AB is a Swedish software company. Our main product is obop, an open-source business platform. We also make developer tools, games and software for researchers.
 
 Business software
 
 ### [obop](https://obop.dev/)
 
-An open-source business platform in early development.
+Manage leads, quotes and invoices in one workspace.
 
-Open source
+Developer tools
 
-### [24 Rust CLI tools](https://spacecorps.tech/#open-source)
+### [Open source](https://spacecorps.tech/#open-source)
 
-Plus several libraries, all on GitHub.
+Explore apps, command-line tools, libraries and our design system.
+
+Engine
+
+### [Space3d](https://space3d.dev/)
+
+Our Rust engine for games and molecular simulation.
+
+Games
+
+### [Our games](https://spacecorps.tech/#games)
+
+SpaceCorps 2027, Swindle and Zombies by Sunday.
 
 ## How we work
 
@@ -43,14 +43,14 @@ We also build software for researchers. See the [spaceemit case study](https://s
 
 ## Elsewhere
 
+-   [obop: AI-first business platform](https://obop.dev/)
+-   [obop blog](https://obop.dev/blog/)
+-   [obop documentation](https://obop.dev/docs/)
 -   [SpaceCorps 2027: free space MMO](https://play.spacecorps.tech/)
 -   [SpaceCorps 2027 game blog](https://play.spacecorps.tech/blog/)
 -   [SpaceCorps 2027 wiki](https://play.spacecorps.tech/wiki.html)
 -   [Space3d: Rust game engine](https://space3d.dev/)
 -   [Space3d engine blog](https://space3d.dev/blog/)
--   [obop: AI-first business platform](https://obop.dev/)
--   [obop blog](https://obop.dev/blog/)
--   [obop documentation](https://obop.dev/docs/)
 -   [SpaceCorps 2027 in the browser](https://web.spacecorps.xyz/)
 -   [SpaceCorps design system (Storybook)](https://storybook.spacecorps.tech)
 -   [SpaceCorps on GitHub](https://github.com/SpaceCorps)

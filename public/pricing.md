@@ -6,7 +6,7 @@ canonical: "https://spacecorps.tech/pricing.md"
 
 # Pricing
 
-Everything SpaceCorps publishes is free to use. The one paid option is Premium in SpaceCorps 2027, which is optional. No product needs an API key.
+Self-hosting obop is free. For the tools in the [project directory](https://spacecorps.tech/#open-source), check each repository’s licence. Some integrations require a third-party account or API key.
 
 | Product | Price | Terms |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ Everything SpaceCorps publishes is free to use. The one paid option is Premium i
 | SpaceCorps 2027 Premium (optional) | USD 14.99 for 30 days, or USD 9.99 per month (cancel any time) | Sold through Stripe, taxes included where they apply. Premium days are also awarded for free at the end of each season you play. Details and terms: https://play.spacecorps.tech/premium/ |
 | Space3d (game engine) | Free | Open source, Apache-2.0: https://github.com/SpaceCorps/Space3d |
 | obop (business platform) | Free | Open source, AGPL-3.0-only since v0.2.5, early code. A hosted service is planned, not offered yet: https://obop.dev/ |
-| 24 Rust CLIs and libraries | Free | Open source, MIT: https://github.com/SpaceCorps |
+| Service CLIs | Free | Open source, MIT: https://github.com/SpaceCorps |
 | spaceemit API (hosted) | Free | Rate-limited, no API key or sign-up: https://spacecorps.tech/developers.html#spaceemit-api |
 | Swindle (Mac game) | Free | Release 0.1.0: https://github.com/SpaceCorps/swindle-releases/releases |
 | Custom software (physics, simulation, Rust services) | Quoted per project | Write to hello@spacecorpstechnology.com |

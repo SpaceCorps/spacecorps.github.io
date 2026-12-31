@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://spacecorps.tech/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://spacecorps.tech/about.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://spacecorps.tech/about.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://spacecorps.tech/contact.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://spacecorps.tech/privacy.html</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://spacecorps.tech/developers.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://spacecorps.tech/developers.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://spacecorps.tech/blog/</loc><lastmod>2026-12-31</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/space3d-dubai-december.webp</image:loc></image:image></url>
   <url><loc>https://spacecorps.tech/blog/page/2/</loc><lastmod>2026-12-31</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-26-rust-task-manager.webp</image:loc></image:image></url>
   <url><loc>https://spacecorps.tech/blog/page/3/</loc><lastmod>2026-12-31</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-20-tic-cli.webp</image:loc></image:image></url>

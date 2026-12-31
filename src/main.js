@@ -50,7 +50,26 @@ if (menu) {
   addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
 }
 
-/* ---- CLI directory: search + category filter (the full list is in the HTML without JS) ---- */
+const demo = document.querySelector("#obop-demo");
+if (demo) {
+  const steps = [...demo.querySelectorAll(".demo-step")];
+  const buttons = [...demo.querySelectorAll(".demo-steps button")];
+  const next = demo.querySelector("[data-next]");
+  let stage = 0;
+  function show(index) {
+    stage = index;
+    buttons.forEach((button, i) => {
+      button.setAttribute("aria-pressed", String(i === stage));
+      steps[i].hidden = i !== stage;
+    });
+    next.textContent = ["View quote →", "View invoice →", "Start over ↺"][stage];
+  }
+  buttons.forEach((button, i) => button.addEventListener("click", () => show(i)));
+  next.addEventListener("click", () => show((stage + 1) % steps.length));
+  demo.classList.add("ready");
+}
+
+/* ---- Project directory: search + category filter (the full list is in the HTML without JS) ---- */
 const dir = document.getElementById("dir");
 if (dir) {
   const items = [...dir.children];
@@ -58,18 +77,21 @@ if (dir) {
   const count = document.getElementById("count");
   const empty = document.getElementById("empty");
   const btns = [...document.querySelectorAll(".filters button")];
+  const onlyOpen = document.getElementById("only-open");
   let cat = "all";
   const apply = () => {
     const term = q.value.trim().toLowerCase();
     let n = 0;
     for (const li of items) {
-      const ok = (cat === "all" || li.dataset.cat === cat) && (!term || li.dataset.s.includes(term));
+      const ok = (!onlyOpen.checked || li.dataset.open === "true") && (cat === "all" || li.dataset.cat === cat) && (!term || li.dataset.s.includes(term));
       li.hidden = !ok;
       if (ok) n++;
     }
-    count.textContent = n === items.length ? `${n} command-line tools` : `${n} of ${items.length} command-line tools`;
+    count.textContent = n === items.length ? `${n} projects` : `${n} of ${items.length} projects`;
     empty.hidden = n !== 0;
   };
+  onlyOpen.addEventListener("change", apply);
+  apply();
   q.addEventListener("input", apply);
   for (const b of btns) b.addEventListener("click", () => {
     cat = b.dataset.cat;

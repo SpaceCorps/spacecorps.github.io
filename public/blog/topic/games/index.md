@@ -83,6 +83,16 @@ A million instances at ~1,780 fps, async that never blocks a frame, and a headle
 
 ## Blogs and docs of our products
 
+Business platform
+
+### obop
+
+Manage leads, quotes and invoices together. AI agents can prepare drafts for your approval.
+
+-   [obop: AI-first business platform](https://obop.dev/)
+-   [obop blog](https://obop.dev/blog/)
+-   [obop documentation](https://obop.dev/docs/)
+
 Game
 
 ### SpaceCorps 2027
@@ -101,13 +111,3 @@ Our open-source Rust game engine, with runnable examples and headless rendering.
 
 -   [Space3d: Rust game engine](https://space3d.dev/)
 -   [Space3d engine blog](https://space3d.dev/blog/)
-
-Business platform
-
-### obop
-
-An AI-first, open-source business platform: agents propose, people approve. Early code.
-
--   [obop: AI-first business platform](https://obop.dev/)
--   [obop blog](https://obop.dev/blog/)
--   [obop documentation](https://obop.dev/docs/)
