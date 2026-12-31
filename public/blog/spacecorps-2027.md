@@ -1,6 +1,6 @@
 ---
 title: "SpaceCorps 2027 is out: a free space MMO | SpaceCorps Blog"
-description: "SpaceCorps 2027 is a free-to-play space MMO for macOS, Windows and Linux, built on the Space3d engine: three companies, 16 sectors, clans, crafting and 30-day seasons."
+description: "SpaceCorps 2027 is a free-to-play space MMO for macOS, Windows and Linux, built on the Space3d engine: three companies, 18 maps, clans, crafting and 30-day seasons."
 canonical: "https://spacecorps.tech/blog/spacecorps-2027.html"
 date: "2026-10-16"
 updated: "2026-12-21"
@@ -10,7 +10,7 @@ updated: "2026-12-21"
 
 SpaceCorps · 16 October 2026 · Game
 
-Fly for one of three companies, hunt aliens, fight rival pilots across 16 sectors, build up your ships and your base, and try to get through the wipe that ends every 30-day season. It is free, it runs on macOS, Windows and Linux, and the servers are live now.
+Fly for one of three companies, hunt aliens, fight rival pilots across 18 maps, build up your ships and your base, and try to get through the wipe that ends every 30-day season. It is free, it runs on macOS, Windows and Linux, and the servers are live now.
 
 [SpaceCorps 2027 Trailer | Free Space MMO (Early Alpha)](https://www.youtube-nocookie.com/embed/Mbr-jYsxyNI)
 
@@ -24,13 +24,13 @@ Fly for one of three companies, hunt aliens, fight rival pilots across 16 sector
 -   **Team up:** clans with ranks, a shared bank, alliances and wars; company squads patrol the home sectors.
 -   **Seasons:** 30 days each, opening with three days of peace. At the wipe your active ship and everything fitted on it carry over.
 
-![A Wraith fighting a Bulwark in sector T-3](https://spacecorps.tech/blog/media/sc-combat.jpg?v=0517)
+![A Wraith fighting a Bulwark in sector T-3](https://spacecorps.tech/blog/media/sc-combat.jpg?v=0525)
 
-![The Wraith approaches the landing pads of Mission Control in sector M-1.](https://spacecorps.tech/blog/media/sc-station.jpg?v=0517)
+![The Wraith approaches the landing pads of Mission Control in sector M-1.](https://spacecorps.tech/blog/media/sc-station.jpg?v=0525)
 
-![The hangar with a fitted Wraith](https://spacecorps.tech/blog/media/sc-hangar.jpg?v=0517)
+![The hangar with a fitted Wraith](https://spacecorps.tech/blog/media/sc-hangar.jpg?v=0525)
 
-![The galaxy map](https://spacecorps.tech/blog/media/sc-galaxy.jpg?v=0517)
+![The galaxy map](https://spacecorps.tech/blog/media/sc-galaxy.jpg?v=0525)
 
 ## Built on Space3d
 

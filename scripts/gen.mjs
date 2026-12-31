@@ -113,7 +113,7 @@ const out = (file, html) => { mkdirSync(file.includes("/") ? file.slice(0, file.
 
 /* ---------------- Home ---------------- */
 const picture = (name, w, alt, sizes, extra = "") =>
-  `<img src="/img/${name}-${w[0]}.webp?v=0517" srcset="${w.map((x) => `/img/${name}-${x}.webp?v=0517 ${x}w`).join(", ")}" sizes="${sizes}" alt="${alt}" ${extra} />`;
+  `<img src="/img/${name}-${w[0]}.webp?v=0525" srcset="${w.map((x) => `/img/${name}-${x}.webp?v=0525 ${x}w`).join(", ")}" sizes="${sizes}" alt="${alt}" ${extra} />`;
 
 const projects = JSON.parse(readFileSync("data/projects.json", "utf8"));
 const tools = [...projects, ...clis.map((c) => ({ ...c, license: stats.cli[c.repo]?.license ?? "Check repository", release: stats.cli[c.repo]?.release }))];
@@ -189,7 +189,7 @@ const readPosts = (dir, monthly = false) => readdirSync(dir).filter((f) => f.end
 const issues = readPosts("content/monthly", true);
 const articles = [
   ...readPosts("content/daily"),
-  { slug: "spacecorps-2027", image: "spacecorps-2027-poster.jpg?v=0517", tag: "Game", d: "Three companies, 16 sectors, clans, crafting and 30-day seasons. Free on macOS, Windows and Linux.", t: "SpaceCorps 2027 is out: a free space MMO built on our own engine" },
+  { slug: "spacecorps-2027", image: "spacecorps-2027-poster.jpg?v=0525", tag: "Game", d: "Three companies, 18 maps, clans, crafting and 30-day seasons. Free on macOS, Windows and Linux.", t: "SpaceCorps 2027 is out: a free space MMO built on our own engine" },
   { slug: "space3d-engine", tag: "Engine", d: "A million instances at ~1,780 fps, async that never blocks a frame, and a headless harness agents can drive.", t: "Space3d: a Rust 3D engine built for AI agents" },
   { slug: "obop", tag: "Product", d: "An open-source business platform built for people and AI agents.", t: "obop: one business, one platform" },
   { slug: "getelec-spaceemit", tag: "Case study", d: "Custom Rust physics software for a client: 17 µs per point instead of 650 ms, with matching results.", t: "47,000× faster electron emission: spaceemit vs GETELEC" },
@@ -481,7 +481,7 @@ const jsonld = ld(
   { "@type": "WebPage", "@id": `${SITE}/#webpage`, url: `${SITE}/`, name: "SpaceCorps | obop, developer tools and games", mainEntity: { "@id": `${OBOP}/#source` }, isPartOf: { "@id": `${SITE}/#website` }, about: { "@id": ORG_ID } },
   {
     "@type": "VideoGame", "@id": "https://play.spacecorps.tech/#game", name: "SpaceCorps 2027", url: "https://play.spacecorps.tech/",
-    description: "Free-to-play space MMO: three companies, 16 sectors, clans, crafting and 30-day seasons.",
+    description: "Free-to-play space MMO: three companies, 18 maps, clans, crafting and 30-day seasons.",
     genre: ["MMO", "Space"], gamePlatform: ["macOS", "Windows", "Linux", "Android", "Web browser"], playMode: "MultiPlayer",
     applicationCategory: "GameApplication", operatingSystem: "macOS, Windows, Linux, Android",
     softwareVersion: stats.game.latest, publisher: { "@id": ORG_ID }, author: { "@id": ORG_ID },
