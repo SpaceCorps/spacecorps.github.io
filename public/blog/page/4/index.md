@@ -2,7 +2,7 @@
 title: "SpaceCorps Blog, page 4 of 6"
 description: "Page 4 of 6 of the SpaceCorps blog. Articles from 9 Dec 2026 to 14 Dec 2026 on our games, engine and Rust tools."
 canonical: "https://spacecorps.tech/blog/page/4/"
-updated: "2026-12-31"
+updated: "2027-01-01"
 ---
 
 # SpaceCorps Blog, page 4

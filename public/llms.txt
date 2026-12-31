@@ -18,6 +18,7 @@
 - [obop](https://obop.dev/) is our flagship product. Self-hosted CRM, sales and invoicing under AGPL-3.0-only. [Source](https://github.com/SpaceCorps/obop).
 - [SpaceCorps 2027](https://play.spacecorps.tech/): free-to-play space MMO. Desktop clients for macOS, Windows and Linux, an Android build, and a browser build at https://web.spacecorps.xyz/. Latest release and downloads: https://play.spacecorps.tech/release.json. Agent docs for the game: https://play.spacecorps.tech/llms.txt
 - [Space Browser](https://spacecorps.tech/space-browser/) is a Rust-native desktop browser project; v0.1.0 is a Windows x64 developer preview for trusted local fixtures, not a secure general-purpose browser. [Public source and releases](https://github.com/SpaceCorps/space-browser/releases).
+- [RustTaskManager](https://spacecorps.tech/rust-task-manager/): native Windows, macOS and Linux task manager and CLI, with official downloads, recorded history and public source.
 - [Space3d](https://space3d.dev/): cross-platform game engine in Rust (native, web, mobile), Apache-2.0. Agent docs: https://space3d.dev/llms.txt. Source: https://github.com/SpaceCorps/Space3d
 - [Zombies by Sunday](https://zombiesbysunday.com/) is a survival game in development.
 - [Space3d-Molecular](https://github.com/SpaceCorps/Space3d-Molecular): molecular dynamics (spacemd) and thermal-field electron emission (spaceemit). Hosted spaceemit REST API, described by https://spacecorps.tech/openapi.json (server https://spaceemit-api.sliplane.app).

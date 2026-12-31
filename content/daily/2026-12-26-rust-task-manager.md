@@ -2,7 +2,7 @@
 title: Rust Task Manager for Windows, macOS and Linux
 description: RustTaskManager is a native, open-source task manager with a desktop app, the rtm command line and an hour of history. Download it for Windows, Linux or macOS.
 date: 2026-12-26
-updated: 2026-12-30
+updated: 2027-01-01
 slug: rust-task-manager-windows-macos-linux
 tag: Rust
 keywords: Rust task manager, cross-platform task manager, open source process monitor, Linux task manager, macOS process viewer, rtm command line, find process using port, egui desktop app
@@ -14,6 +14,8 @@ alt: A card for RustTaskManager: A native task manager for Windows, macOS and Li
 ---
 
 RustTaskManager is a Rust task manager for Windows, macOS and Linux, with one desktop app and one command line tool called `rtm`. It shows what the computer is doing now, and what was running at any moment in the last hour. The [README](https://github.com/SpaceCorps/RustTaskManager/blob/main/README.md) also says what it leaves out: no web view and no telemetry.
+
+Visit the [RustTaskManager product page](https://spacecorps.tech/rust-task-manager/) for platform-specific downloads, checksums and the latest official release.
 
 The first release is [v0.1.0](https://github.com/SpaceCorps/RustTaskManager/releases/tag/v0.1.0). It is under the [MIT licence](https://github.com/SpaceCorps/RustTaskManager/blob/main/LICENSE).
 

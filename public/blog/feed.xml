@@ -6,7 +6,7 @@
     <description>Monthly releases from SpaceCorps Technology, plus practical guides to SpaceCorps 2027, the Space3d engine, obop and open-source Rust tools.</description>
     <language>en</language>
     <atom:link href="https://spacecorps.tech/blog/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Thu, 31 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 08:00:00 GMT</lastBuildDate>
     <item>
       <title>Rust dedicated game server with Space3d</title>
       <link>https://spacecorps.tech/blog/rust-dedicated-game-server-space3d.html</link>
