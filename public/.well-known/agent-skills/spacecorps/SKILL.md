@@ -5,7 +5,7 @@ description: Find and use SpaceCorps resources. Use when a task needs thermal-fi
 
 # SpaceCorps
 
-SpaceCorps Technology AB (Sweden) publishes a space MMO, a Rust game engine, an open-source business platform, 24 Rust CLIs and one public HTTP API. Company site: https://spacecorps.tech. Index for agents: https://spacecorps.tech/llms.txt.
+SpaceCorps Technology AB (Sweden) builds obop, an open-source business platform, along with developer tools, games, the Space3d engine and simulation software. Company site: https://spacecorps.tech. Index for agents: https://spacecorps.tech/llms.txt.
 
 ## Electron emission: the spaceemit API
 
@@ -25,13 +25,13 @@ Errors are `application/problem+json`. `GET /v1/info` returns defaults, units, m
 
 ## Command-line tools
 
-24 MIT-licensed Rust CLIs at `https://github.com/SpaceCorps/<Name>-Cli` (also `namecheap-cli`, `Github-Issue-Importer`, `open-apply`): Sliplane, Cloudflare, Spaceship, Loopia, Namecheap, Storage, Exa, Firecrawl, Tic, Gmail, Notify, Bugsink, HeyReach, Reddit, Twitter/X, LinkedIn, YouTube, TikTok, Product Hunt, Stack Overflow, Samsung Art Mode, GitHub Issue Importer, Claude Sessions, open-apply. Output is YAML by default; pass `--json` for JSON. Install steps are in each repository's README. Credentials are kept in the OS keystore.
+MIT-licensed Rust CLIs at `https://github.com/SpaceCorps/<Name>-Cli` (also `namecheap-cli`, `open-apply`): Sliplane, Cloudflare, Spaceship, Loopia, Namecheap, Storage, Exa, Firecrawl, Tic, Gmail, Notify, Bugsink, HeyReach, Reddit, Twitter/X, LinkedIn, YouTube, TikTok, Product Hunt, Stack Overflow, Samsung Art Mode, Claude Sessions, open-apply. Output is YAML by default; pass `--json` for JSON. Install steps are in each repository's README. Credentials are kept in the OS keystore.
 
 ## Products
 
 - SpaceCorps 2027, free-to-play space MMO: https://play.spacecorps.tech/ (release feed https://play.spacecorps.tech/release.json, agent docs https://play.spacecorps.tech/llms.txt).
 - Space3d, Rust game engine (Apache-2.0): https://space3d.dev/ (agent docs https://space3d.dev/llms.txt).
-- obop, open-source business OS, early code (Apache-2.0): https://obop.dev/.
+- obop, our flagship business platform (AGPL-3.0-only): https://obop.dev/.
 
 ## Limits
 

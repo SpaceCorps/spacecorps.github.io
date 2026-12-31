@@ -1,8 +1,8 @@
 # spacecorps.tech: the SpaceCorps company website
 
-[![SpaceCorps: space games, engines and tools, built in Rust](public/og-image.png)](https://spacecorps.tech)
+[![SpaceCorps: business software, developer tools and games](public/og-image.png)](https://spacecorps.tech)
 
-The source of <https://spacecorps.tech>, the company site of SpaceCorps Technology AB: space games, a Rust game engine and open-source developer tools. Static HTML built with Vite+ (`vp`) and pnpm, served by Caddy in a Docker container (Sliplane).
+The source of <https://spacecorps.tech>, the company site of SpaceCorps Technology AB: obop, developer tools, games and the Space3d engine. Static HTML built with Vite+ (`vp`) and pnpm, served by Caddy in a Docker container (Sliplane).
 
 [Website](https://spacecorps.tech) · [Blog](https://spacecorps.tech/blog/) · [SpaceCorps 2027](https://play.spacecorps.tech/) · [Space3d](https://space3d.dev) · [obop](https://obop.dev)
 
@@ -11,8 +11,8 @@ The source of <https://spacecorps.tech>, the company site of SpaceCorps Technolo
 | Path | What |
 | --- | --- |
 | `index.html`, `about.html`, `contact.html`, `privacy.html`, `developers.html`, `404.html`, `blog/*.html`, `blog/page/*/index.html` | The pages. **Generated** by `scripts/gen.mjs` (shell, home sections, inner pages) from `data/` and `content/blog/`; edit those, run `pnpm run gen`, commit both. Vite+ builds them as entry points. |
-| `src/` | `main.js` (theme switch, CLI search, starfield, click wave) and `styles/` (`site.css`, vendored `tokens.css`). Bundled, minified and hashed by Vite+. |
-| `data/` | The homepage checks `https://play.spacecorps.tech/game-release.json` on load. The daily workflow runs `node scripts/sync-game.mjs` to refresh the static fallback. `clis.json` (the 24 CLI directory entries) and `stats.json` (real GitHub numbers; refresh with `pnpm run stats`, needs the `gh` CLI). |
+| `src/` | `main.js` (theme switch, obop walkthrough, project search, starfield, click wave) and `styles/` (`site.css`, vendored `tokens.css`). Bundled, minified and hashed by Vite+. |
+| `data/` | The homepage checks `https://play.spacecorps.tech/game-release.json` on load. The daily workflow runs `node scripts/sync-game.mjs` to refresh the static fallback. `clis.json` (service CLIs), `projects.json` (other public tools, with explicit licence labels) and `stats.json` (real GitHub numbers; refresh with `pnpm run stats`, needs the `gh` CLI). |
 | `public/` | Copied to the site root as is: `img/` (game art as webp), `blog/media`, icons, og-image, and the **agent-facing files** below. `public/fonts/` is generated at build (Geist, from `@fontsource-variable`) and git-ignored. |
 | `status/` | The recorder and read API behind the players-online chart on <https://play.spacecorps.tech/status/>: a Rust service with one SQLite file, its own `Dockerfile`. The chart page itself lives in the `SpaceCorps/play` repository; `/status.html` here is a 301 to it. See [status/README.md](status/README.md). |
 | `deploy/Caddyfile` | Caddy config: `/healthz`, `/api/status/*` proxied to the status service (`STATUS_UPSTREAM`; the play site reads it cross-origin), `/status.html` 301 to the play site, text/markdown content types, caching, 404 page. |

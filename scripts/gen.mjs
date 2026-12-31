@@ -11,7 +11,7 @@ import { gfm } from "turndown-plugin-gfm";
 const stats = JSON.parse(readFileSync("data/stats.json", "utf8"));
 const clis = JSON.parse(readFileSync("data/clis.json", "utf8"));
 const SITE = "https://spacecorps.tech";
-const SITE_IMAGE = "/og-image.png?v=0517";
+const SITE_IMAGE = "/og-image.png?v=20261231";
 const GH = "https://github.com/SpaceCorps";
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const version = `<span data-game-version>${stats.game.latest}</span>`;
@@ -27,16 +27,16 @@ const GAME = "https://play.spacecorps.tech";
 const ENGINE = "https://space3d.dev";
 const OBOP = "https://obop.dev";
 const SITES = [
+  { tag: "Business platform", head: "The business platform", name: "obop", text: "Manage leads, quotes and invoices together. AI agents can prepare drafts for your approval.", links: [[`${OBOP}/`, "obop: AI-first business platform"], [`${OBOP}/blog/`, "obop blog"], [`${OBOP}/docs/`, "obop documentation"]] },
   { tag: "Game", head: "The game", name: "SpaceCorps 2027", text: "A free-to-play space MMO: download it, read how features work and look up ships and aliens.", links: [[`${GAME}/`, "SpaceCorps 2027: free space MMO"], [`${GAME}/blog/`, "SpaceCorps 2027 game blog"], [`${GAME}/wiki.html`, "SpaceCorps 2027 wiki"]] },
   { tag: "Engine", head: "The engine", name: "Space3d", text: "Our open-source Rust game engine, with runnable examples and headless rendering.", links: [[`${ENGINE}/`, "Space3d: Rust game engine"], [`${ENGINE}/blog/`, "Space3d engine blog"]] },
-  { tag: "Business platform", head: "The business platform", name: "obop", text: "An AI-first, open-source business platform: agents propose, people approve. Early code.", links: [[`${OBOP}/`, "obop: AI-first business platform"], [`${OBOP}/blog/`, "obop blog"], [`${OBOP}/docs/`, "obop documentation"]] },
 ];
 const siteLinks = (s) => s.links.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("");
 
 const NAV = [
   ["Products", "/#products"],
   ["Open source", "/#open-source"],
-  ["Design system", "/#design-system"],
+  ["Games", "/#games"],
   ["Blog", "/blog/"],
   ["About", "/about.html"],
   ["Contact", "/contact.html"],
@@ -87,9 +87,9 @@ function shell({ title, desc, path, body, cur, og = SITE_IMAGE, ogSize = [1200, 
     <header class="nav"><div class="wrap">
       <a class="brand" href="/" aria-label="SpaceCorps home">${MARK}<span>Space<b>Corps</b></span></a>
       <nav class="nav-links" aria-label="Main">${links()}</nav>
-      <a class="btn sm cta-sm" href="https://play.spacecorps.tech/">Play free</a>
+      <a class="btn sm cta-sm" href="${OBOP}/">Explore obop</a>
       <button class="icon-btn theme-btn" type="button" aria-label="Toggle dark mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-      <details class="menu"><summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="panel" aria-label="Main (mobile)">${links()}<a href="https://play.spacecorps.tech/">Play SpaceCorps 2027</a></nav></details>
+      <details class="menu"><summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="panel" aria-label="Main (mobile)">${links()}<a href="${OBOP}/">Explore obop</a></nav></details>
     </div></header>
     <main id="main">
 ${body}
@@ -97,8 +97,8 @@ ${body}
     <footer class="site"><div class="wrap">
       <nav class="foot-sites" aria-label="SpaceCorps sites">${SITES.map((s) => `<div><p class="fh">${s.head}</p><ul>${siteLinks(s)}</ul></div>`).join("")}</nav>
       <div class="foot">
-        <div class="about"><a class="brand" href="/" aria-label="SpaceCorps home">${MARK}<span>Space<b>Corps</b></span></a><p>SpaceCorps Technology AB. A small Swedish studio building games, a game engine, business software and developer tools in Rust.</p></div>
-        <div><p class="fh">Build</p><ul><li><a href="/#open-source">Rust CLI tools</a></li><li><a href="https://storybook.spacecorps.tech">Design system</a></li><li><a href="/developers.html">Developers and API</a></li><li><a href="${GH}">GitHub</a></li><li><a href="/blog/">SpaceCorps company blog</a></li><li><a href="${GH}/swindle-releases/releases">Swindle releases</a></li></ul></div>
+        <div class="about"><a class="brand" href="/" aria-label="SpaceCorps home">${MARK}<span>Space<b>Corps</b></span></a><p>SpaceCorps Technology AB. A Swedish software company building obop, open-source tools, the Space3d engine and games.</p></div>
+        <div><p class="fh">Build</p><ul><li><a href="/#open-source">Tools and apps</a></li><li><a href="https://storybook.spacecorps.tech">Design system</a></li><li><a href="/developers.html">Developers and API</a></li><li><a href="${GH}">GitHub</a></li><li><a href="/blog/">SpaceCorps company blog</a></li><li><a href="${GH}/swindle-releases/releases">Swindle releases</a></li></ul></div>
         <div><p class="fh">Company</p><ul><li><a href="/blog/monthly/">SpaceCorps Monthly</a></li><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul></div>
         <div><p class="fh">Reach us</p><ul><li><a href="mailto:hello@spacecorpstechnology.com">hello@spacecorpstechnology.com</a></li><li><a href="mailto:security@spacecorpstechnology.com">security@spacecorpstechnology.com</a></li><li><a href="https://discord.gg/VjW67tkrTb">Discord</a></li></ul></div>
       </div>
@@ -115,13 +115,26 @@ const out = (file, html) => { mkdirSync(file.includes("/") ? file.slice(0, file.
 const picture = (name, w, alt, sizes, extra = "") =>
   `<img src="/img/${name}-${w[0]}.webp?v=0517" srcset="${w.map((x) => `/img/${name}-${x}.webp?v=0517 ${x}w`).join(", ")}" sizes="${sizes}" alt="${alt}" ${extra} />`;
 
-const catOrder = [...new Set(clis.map((c) => c.cat))];
-const cliItems = clis.map((c) => {
-  const s = stats.cli[c.repo] ?? {};
-  const meta = `<span>${s.license ?? "MIT"}</span><span>Rust</span>${s.release ? `<span class="rel">${s.release}</span>` : ""}`;
-  return `<li data-cat="${esc(c.cat)}" data-s="${esc((c.name + " " + c.desc + " " + c.cat + " " + c.repo).toLowerCase())}"><a href="${GH}/${c.repo}"><span class="nm">${esc(c.name)}</span><span class="ds">${esc(c.desc)}</span><span class="mt">${meta}</span></a></li>`;
+const projects = JSON.parse(readFileSync("data/projects.json", "utf8"));
+const tools = [...projects, ...clis.map((c) => ({ ...c, license: stats.cli[c.repo]?.license ?? "Check repository", release: stats.cli[c.repo]?.release }))];
+const openLicenses = new Set(["MIT", "MIT (README)", "Apache-2.0", "AGPL-3.0-only"]);
+const openCount = tools.filter((t) => openLicenses.has(t.license)).length;
+const catOrder = [...new Set(tools.map((c) => c.cat))];
+const toolItems = tools.map((t) => {
+  const searchable = [t.name, t.repo, t.cat, t.desc, t.license, t.example].join(" ").toLowerCase();
+  const links = [
+    ...(t.url ? [[t.url, t.action]] : []),
+    ...(t.guide ? [[`/blog/${t.guide}.html`, "Guide"]] : []),
+    [`${GH}/${t.repo}`, "GitHub"],
+  ];
+  return `<li data-cat="${esc(t.cat)}" data-open="${openLicenses.has(t.license)}" data-s="${esc(searchable)}">
+            <h3>${esc(t.name)}</h3>
+            <p class="ds">${esc(t.desc)}</p>
+${t.example ? `            <pre class="term"><span class="p">$</span> ${esc(t.example)}</pre>\n` : ""}            <div class="mt">${esc(t.license)}${t.release ? " · " + esc(t.release) : ""}</div>
+            <div class="tool-links">${links.map(([href, label]) => `<a href="${esc(href)}" aria-label="${esc(label)} · ${esc(t.name)}">${esc(label)}</a>`).join("")}</div>
+          </li>`;
 }).join("\n          ");
-const filterBtns = [["all", "All 24"], ...catOrder.map((c) => [c, `${c} ${clis.filter((x) => x.cat === c).length}`])]
+const filterBtns = [["all", `All ${tools.length}`], ...catOrder.map((c) => [c, `${c} ${tools.filter((x) => x.cat === c).length}`])]
   .map(([v, t], i) => `<button type="button" data-cat="${esc(v)}" aria-pressed="${i === 0}">${esc(t)}</button>`).join("");
 
 const SECTION = (n, id, label, h, sub) => `<div class="sec-head"><p class="eyebrow"><span class="dot"></span>${n} / ${label}</p><h2 id="${id}-h">${h}</h2>${sub ? `<p class="sub">${sub}</p>` : ""}</div>`;
@@ -236,26 +249,53 @@ const home = `
       <section class="hero space" aria-labelledby="hero-h">
         <div class="hero-panel">
           <div class="hero-bg"></div><div class="hero-grid"></div><canvas id="stars" aria-hidden="true"></canvas>
-          <div class="hero-ship" aria-hidden="true"><img src="/img/hero-ship-1190.webp?v=0517" srcset="/img/hero-ship-640.webp?v=0517 640w, /img/hero-ship-1190.webp?v=0517 1190w" sizes="(max-width:900px) 100vw, 62vw" width="1190" height="800" alt="" fetchpriority="high" decoding="async" /></div>
           <div class="hero-copy">
             <p class="eyebrow"><span class="dot"></span>SpaceCorps Technology AB &middot; Sweden</p>
-            <h1 id="hero-h">Space games, engines and tools. <span class="grad">Built in Rust.</span></h1>
-            <p class="lead">We make a free space MMO, the engine it runs on, an open-source business platform and a fleet of command-line tools. A small team, plus AI agents, shipping in the open.</p>
-            <div class="cta"><a class="btn" href="https://play.spacecorps.tech/">Play SpaceCorps 2027 ${arrow}</a><a class="btn o" href="#products">Explore the products</a></div>
+            <h1 id="hero-h">Business software, <span class="grad">developer tools</span> and games.</h1>
+            <p class="lead">Our flagship product is <strong>obop</strong>, an open-source platform for CRM, sales and invoicing. We also build tools for developers, the Space3d engine and games of our own.</p>
+            <div class="cta"><a class="btn" href="${OBOP}/">Explore obop ${arrow}</a><a class="btn o" href="#open-source">Browse ${tools.length} projects</a></div>
           </div>
-          <dl class="telemetry">
-            <div><dt>Latest build</dt><dd>${version}<small>${releaseDate}</small></dd></div>
-            <div><dt>Game releases</dt><dd>${releases}<small>in ${weeks} weeks</small></dd></div>
-            <div><dt>Platforms</dt><dd>macOS &middot; Win &middot; Linux<small>Android, web</small></dd></div>
-            <div><dt>Engine</dt><dd>Space3d<small>Rust &middot; Apache-2.0</small></dd></div>
-          </dl>
+          <div id="obop-demo" class="demo" role="group" aria-label="Sample sale in obop">
+            <div class="demo-top"><img src="/img/obop.svg" height="32" width="32" alt="" /><strong>obop</strong><span>Interactive demo</span></div>
+            <div class="demo-steps" role="group" aria-label="Stage of sale">
+              ${["Lead", "Quote", "Invoice"].map((stage, i) => `<button type="button" aria-pressed="${i === 0}"><span>${i+1}</span> ${stage}</button>`).join("")}
+            </div>
+            <div class="demo-client"><span>SL</span><div><strong>Sjö Logistics</strong><small>Warehouse pilot</small></div><b>€17,250</b></div>
+            <div aria-live="polite">
+              <div class="demo-step"><strong>Qualified lead</strong><p>The customer needs 25 sensor kits. Use the details from the lead to prepare a quote.</p></div>
+              <div class="demo-step" hidden><strong>Quote accepted</strong><p>25 sensor kits at €690 each. The customer accepted the quote. The order is ready to invoice.</p></div>
+              <div class="demo-step" hidden><strong>Draft invoice</strong><p>obop copied the order details to the invoice. Review the customer and total before you post it.</p></div>
+            </div>
+            <div class="demo-footer"><small>Sample data</small><button type="button" data-next>View quote →</button></div>
+          </div>
         </div>
       </section>
 
       <section class="sec" id="products" aria-labelledby="products-h"><div class="wrap">
-        ${SECTION("01", "products", "Products", "Games, engines and tools we build.", "Each card says plainly where the product stands.")}
+        ${SECTION("01", "products", "Products", "For businesses and developers")}
         <div class="bento">
-          <article class="card hud span-7 flagship">
+          <article class="card hud span-6" id="obop">
+            <div class="card-body">
+              <div class="card-top"><span class="tag live">Flagship</span><span class="meta">AGPL-3.0-only</span></div>
+              <h3><a href="${OBOP}/">obop</a></h3>
+              <p>Keep customer conversations, quotes and invoices on one record. AI agents can draft the paperwork for your approval. Run obop on your own server with no per-user fee.</p>
+              <div class="chips"><span class="chip">CRM</span><span class="chip">Sales</span><span class="chip">Invoicing</span><span class="chip">Products</span><span class="chip">Contacts</span></div>
+              <div class="links"><a class="primary" href="${OBOP}/">Explore obop</a><a href="${OBOP}/blog/">Blog</a><a href="${OBOP}/docs/">Docs</a><a href="${GH}/obop">Source</a></div>
+            </div>
+          </article>
+          <article class="card hud span-6" id="open-runner">
+            <div class="card-body">
+              <div class="card-top"><span class="tag">Developer tools</span><span class="meta">Rust &middot; MIT</span></div>
+              <h3><a href="/blog/open-runner-self-hosted-build-server.html">Open Runner</a></h3>
+              <p>Run a build on your own Linux server before you commit. Send a folder over SSH, queue tests in Docker and bring back the logs and files. One dashboard shows the jobs across all your workers.</p>
+              <pre class="term"><span class="p">$</span> open-runner --host builder@box check</pre>
+              <div class="links"><a class="primary" href="${GH}/open-runner">Source on GitHub</a><a href="/blog/open-runner-self-hosted-build-server.html">Run your first job</a><a href="/blog/open-runner-linux-worker-pool.html">Set up a worker pool</a></div>
+            </div>
+          </article>
+        </div>
+        <h2 id="games">Games, engine and simulation</h2>
+        <div class="bento">
+          <article class="card hud span-7">
             <div class="trailer">
               <video controls muted playsinline preload="none" width="1280" height="720" aria-label="SpaceCorps 2027 trailer"
                 poster="/img/2026-12-14-trailer.webp" src="https://play.spacecorps.tech/media/spacecorps-2027-trailer-20261214.mp4"></video>
@@ -268,7 +308,7 @@ const home = `
             <div class="card-body">
               <div class="card-top"><span class="tag live"><span class="dot"></span>Live</span><span class="tag">Game</span><span class="meta">${version} &middot; ${releaseDate}</span></div>
               <h3><a href="https://play.spacecorps.tech/">SpaceCorps 2027</a></h3>
-              <p>A free-to-play space MMO: fly for a corporation, hunt aliens with your clan and climb the season ranking. Desktop clients for macOS, Windows and Linux, an Android build and a browser build, all on our own engine.</p>
+              <p>In this free space MMO, fly for a corporation, hunt aliens with your clan and climb the season ranking. Play on macOS, Windows, Linux, Android or in your browser.</p>
               <div class="links"><a class="primary" href="https://play.spacecorps.tech/">Download</a><a href="https://web.spacecorps.xyz/">Play in browser</a><a href="${GAME}/blog/">SpaceCorps game blog</a><a href="${GAME}/wiki.html">SpaceCorps wiki</a><a href="https://play.spacecorps.tech/patchnotes.html">Patch notes</a><a href="/blog/spacecorps-2027.html">Read the launch post</a></div>
             </div>
           </article>
@@ -287,12 +327,19 @@ const home = `
           </article>
           <article class="card hud span-4">
             <div class="card-body">
-              <div class="card-top"><span class="tag">Business software</span><span class="tag">Pre-1.0</span></div>
-              <h3><a href="https://obop.dev/">obop</a></h3>
-              <p>One business, one platform: an AI-first, open-source business platform in Rust and Vite+, with sales, CRM, invoicing and stock as modules on one data model. Agents propose, humans approve. Early code, not a finished product.</p>
-              <div class="chips" role="list" aria-label="obop modules"><span class="chip on" role="listitem">CRM</span><span class="chip on" role="listitem">Sales</span><span class="chip on" role="listitem">Invoicing</span><span class="chip on" role="listitem">Contacts</span><span class="chip on" role="listitem">Products</span><span class="chip off" role="listitem">Accounting</span><span class="chip off" role="listitem">Inventory</span><span class="chip off" role="listitem">+ marketplace</span></div>
-              <p class="meta">Solid: available. Dashed: marketplace modules.</p>
-              <div class="links"><a href="${OBOP}/">obop business platform</a><a href="${OBOP}/blog/">obop blog</a><a href="${OBOP}/docs/">obop docs</a><a href="${GH}/obop">Source</a></div>
+              <div class="card-top"><span class="tag">Game</span><span class="meta">In development</span></div>
+              <h3><a href="https://zombiesbysunday.com/">Zombies by Sunday</a></h3>
+              <p>On Monday, the town of Lomvik is going about its day. By Sunday, you’ll need a shelter. Spend the week exploring, gathering supplies and deciding who to trust.</p>
+              <div class="links"><a href="https://zombiesbysunday.com/">See the gameplay trailer</a></div>
+            </div>
+          </article>
+          <article class="card hud span-4">
+            <div class="card-body">
+              <div class="card-top"><span class="tag">Game</span><span class="tag">macOS</span></div>
+              <h3><a href="${GH}/swindle-releases/releases">Swindle</a></h3>
+              <p>Bargain with traders in a bazaar and hit your quota in 100 days. Each character uses an AI model running on your Mac.</p>
+              <div class="chips"><span class="chip">On-device AI</span><span class="chip">Release 0.1.0</span><span class="chip off">iPhone &amp; iPad planned</span></div>
+              <div class="links"><a href="${GH}/swindle-releases/releases">Releases</a><a href="${GH}/open-apple-models">open-apple-models</a></div>
             </div>
           </article>
           <article class="card hud span-4">
@@ -305,64 +352,33 @@ const home = `
               <div class="links"><a href="/blog/getelec-spaceemit.html">Case study</a><a href="/developers.html#spaceemit-api">API docs</a></div>
             </div>
           </article>
-          <article class="card hud span-4">
-            <div class="card-body">
-              <div class="card-top"><span class="tag">Game</span><span class="tag">macOS</span></div>
-              <h3><a href="${GH}/swindle-releases/releases">Swindle</a></h3>
-              <p>A trading game with on-device AI NPCs: 100 days to hit the quota in a bazaar of LLM-driven characters. Runs on a Mac; iPhone and iPad are planned.</p>
-              <div class="chips"><span class="chip">On-device AI</span><span class="chip">Release 0.1.0</span><span class="chip off">iPhone &amp; iPad planned</span></div>
-              <div class="links"><a href="${GH}/swindle-releases/releases">Releases</a><a href="${GH}/open-apple-models">open-apple-models</a></div>
-            </div>
-          </article>
-          <article class="card hud span-12" id="open-runner">
-            <div class="card-body">
-              <div class="card-top"><span class="tag">Developer tools</span><span class="meta">Rust &middot; MIT</span></div>
-              <h3><a href="/blog/open-runner-self-hosted-build-server.html">Open Runner</a></h3>
-              <p>Run a build on your own Linux server before you commit. Send a folder over SSH, queue tests in Docker and bring back the logs and files. One dashboard shows the jobs across all your workers.</p>
-              <pre class="term"><span class="p">$</span> open-runner run --image rust:1 -- cargo test</pre>
-              <div class="links"><a class="primary" href="${GH}/open-runner">Source on GitHub</a><a href="/blog/open-runner-self-hosted-build-server.html">Run your first job</a><a href="/blog/open-runner-linux-worker-pool.html">Set up a worker pool</a></div>
-            </div>
-          </article>
         </div>
-      </div></section>
-
-      <section class="sec" aria-labelledby="proof-h"><div class="wrap">
-        ${SECTION("02", "proof", "Track record", "We ship, and the history is public.", "Counts come straight from the GitHub API, not estimates.")}
-        <div class="proof">
-          <div><div class="n">${stats.org.publicRepos}</div><div class="l">active public repositories under github.com/SpaceCorps</div></div>
-          <div><div class="n">${stats.org.rustRepos}</div><div class="l">of them written in Rust</div></div>
-          <div><div class="n">${stats.org.openLicensed}</div><div class="l">under the MIT or Apache-2.0 licence</div></div>
-          <div><div class="n">${releases}</div><div class="l">game releases in ${weeks} weeks, latest ${version}</div></div>
-        </div>
-        <p class="proof-note">Game releases come from the <a href="${GAME}/game-release.json">game release feed</a>. GitHub figures as of ${fmtDate(stats.generatedAt)} exclude forks and archived repositories.</p>
       </div></section>
 
       <section class="sec" id="open-source" aria-labelledby="oss-h"><div class="wrap">
-        ${SECTION("03", "oss", "Open source", "24 command-line tools, all Rust, all MIT.", "Built for people and for agents: readable output by default, JSON with <code>--json</code>. Credentials live in your OS keystore and no tool sends telemetry. Each links to its repository with install notes and releases.")}
+        ${SECTION("02", "oss", "Open source", `${openCount} open-source projects`, `Browse the full collection, including ${tools.length - openCount} other public tools. Try a demo, read a guide or run an example in your terminal after setup.`)}
         <div class="dir-tools">
-          <div class="search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><label class="vh" for="q">Search the command-line tools</label><input id="q" type="search" placeholder="Search tools: dns, scrape, mail&hellip;" autocomplete="off" spellcheck="false" /><kbd aria-hidden="true">/</kbd></div>
+          <div class="search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><label class="vh" for="q">Search tools and apps</label><input id="q" type="search" placeholder="Search by name, task or command" autocomplete="off" spellcheck="false" /><kbd aria-hidden="true">/</kbd></div>
+          <label class="only-open"><input type="checkbox" id="only-open" /> Open source only</label>
           <div class="filters" role="group" aria-label="Filter by category">${filterBtns}</div>
         </div>
-        <p class="count" id="count" role="status" aria-live="polite">24 command-line tools</p>
+        <p class="count" id="count" role="status" aria-live="polite">${tools.length} projects</p>
         <ul class="dir" id="dir">
-          ${cliItems}
+          ${toolItems}
         </ul>
         <p class="empty" id="empty" hidden>No tool matches that search. Try a different word, or <a href="${GH}">browse every repository on GitHub</a>.</p>
-        <div class="also">
-          <h3>Libraries and apps</h3>
-          <ul>
-            <li><a href="${GH}/DiskLens">DiskLens</a>, a desktop disk-space explorer</li>
-            <li><a href="${GH}/open-runner">Open Runner</a>, a self-hosted build and test runner for Linux workers</li>
-            <li><a href="${GH}/open-apple-models">open-apple-models</a>, on-device game AI for Apple</li>
-            <li><a href="${GH}/open-android-models">open-android-models</a>, the same for Android</li>
-            <li><a href="${GH}/open-accounting-sweden">open-accounting-sweden</a>, agentic bookkeeping</li>
-            <li><a href="${GH}/open-browser">open-browser</a>, agentic browser automation</li>
-            <li><a href="${GH}/open-agents">open-agents</a>, a CLI-first agent runner</li>
-            <li><a href="${GH}/open-glass">open-glass</a>, Apple Glass UI for the web</li>
-            <li><a href="${GH}/open-certify">open-certify</a>, signed certificates with Add to LinkedIn</li>
-            <li><a href="${GH}">All repositories on GitHub</a></li>
-          </ul>
+        <p class="proof-note">Open Agents and Open Browser use the Functional Source License. Open Search CRM has no declared licence. <a href="${GH}">All SpaceCorps repositories ${arrow}</a></p>
+      </div></section>
+
+      <section class="sec" aria-labelledby="proof-h"><div class="wrap">
+        ${SECTION("03", "proof", "Track record", "SpaceCorps on GitHub")}
+        <div class="proof">
+          <div><div class="n">${stats.org.publicRepos}</div><div class="l">active public repositories under github.com/SpaceCorps</div></div>
+          <div><div class="n">${stats.org.rustRepos}</div><div class="l">of them written in Rust</div></div>
+          <div><div class="n">${stats.org.openLicensed}</div><div class="l">identified by GitHub as MIT or Apache-2.0</div></div>
+          <div><div class="n">${releases}</div><div class="l">game releases in ${weeks} weeks, latest ${version}</div></div>
         </div>
+        <p class="proof-note">Game releases come from the <a href="${GAME}/game-release.json">game release feed</a>. GitHub figures as of ${fmtDate(stats.generatedAt)} exclude forks and archived repositories.</p>
       </div></section>
 
       <section class="sec" id="design-system" aria-labelledby="ds-h"><div class="wrap">
@@ -386,7 +402,7 @@ const home = `
         ${SECTION("05", "how", "How we build", "Small team. Strong defaults.")}
         <div class="principles">
           <div><div class="k">01</div><h3>Rust first</h3><p>Services, the engine and the tools are Rust. The web is TypeScript on Vite+.</p></div>
-          <div><div class="k">02</div><h3>Agent-friendly</h3><p>Every CLI speaks plain text for people and <code>--json</code> for agents. Engines come with headless test loops.</p></div>
+          <div><div class="k">02</div><h3>Agent-friendly</h3><p>Our service CLIs support <code>--json</code> for agents. Space3d can run tests without a display.</p></div>
           <div><div class="k">03</div><h3>Everything in a container</h3><p>If it runs, it ships as a Docker image. This site is one: Caddy serving static files.</p></div>
           <div><div class="k">04</div><h3>Open by default</h3><p>Source, releases and decisions are public. No cookies or trackers on our sites.</p></div>
         </div>
@@ -425,7 +441,7 @@ const ORG = {
   name: "SpaceCorps Technology AB", alternateName: "SpaceCorps", legalName: "SpaceCorps Technology AB",
   url: `${SITE}/`, logo: { "@type": "ImageObject", url: `${SITE}/apple-touch-icon.png`, width: 180, height: 180 },
   image: `${SITE}${SITE_IMAGE}`,
-  description: "Swedish software company building the SpaceCorps 2027 space MMO, the Space3d game engine in Rust, the obop open-source business platform and open-source Rust command-line tools.",
+  description: "Swedish software company behind obop, an open-source business platform, developer tools, the Space3d engine and games.",
   email: "hello@spacecorpstechnology.com",
   address: { "@type": "PostalAddress", streetAddress: "Mandelgatan 6", postalCode: "194 37", addressLocality: "Upplands Väsby", addressCountry: "SE" },
   vatID: "SE559608617201",
@@ -434,7 +450,7 @@ const ORG = {
     { "@type": "ContactPoint", contactType: "customer support", email: "hello@spacecorpstechnology.com", url: `${SITE}/contact.html`, availableLanguage: ["English", "Swedish"] },
     { "@type": "ContactPoint", contactType: "security", email: "security@spacecorpstechnology.com", url: `${SITE}/.well-known/security.txt` },
   ],
-  knowsAbout: ["Space MMO games", "Game engines", "Rust programming", "Command-line tools", "Business software", "Electron emission simulation"],
+  knowsAbout: ["Business software", "Developer tools", "Rust programming", "Game engines", "Games", "Electron emission simulation"],
   sameAs: [GH, "https://discord.gg/VjW67tkrTb", "https://play.spacecorps.tech/", "https://space3d.dev/", "https://obop.dev/"],
 };
 const WEBSITE = { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: "SpaceCorps", inLanguage: "en", publisher: { "@id": ORG_ID } };
@@ -462,7 +478,7 @@ const blogPosting = (p, full = false) => ({
 
 const jsonld = ld(
   ORG, WEBSITE,
-  { "@type": "WebPage", "@id": `${SITE}/#webpage`, url: `${SITE}/`, name: "SpaceCorps | Games, engines and software in Rust", isPartOf: { "@id": `${SITE}/#website` }, about: { "@id": ORG_ID } },
+  { "@type": "WebPage", "@id": `${SITE}/#webpage`, url: `${SITE}/`, name: "SpaceCorps | obop, developer tools and games", mainEntity: { "@id": `${OBOP}/#source` }, isPartOf: { "@id": `${SITE}/#website` }, about: { "@id": ORG_ID } },
   {
     "@type": "VideoGame", "@id": "https://play.spacecorps.tech/#game", name: "SpaceCorps 2027", url: "https://play.spacecorps.tech/",
     description: "Free-to-play space MMO: three companies, 16 sectors, clans, crafting and 30-day seasons.",
@@ -476,8 +492,8 @@ const jsonld = ld(
     programmingLanguage: "Rust", license: "https://www.apache.org/licenses/LICENSE-2.0", description: "Cross-platform game engine in Rust (native, web, mobile).", author: { "@id": ORG_ID },
   },
   {
-    "@type": "SoftwareSourceCode", name: "obop", url: "https://obop.dev/", codeRepository: `${GH}/obop`,
-    programmingLanguage: "Rust", license: "https://github.com/SpaceCorps/obop/blob/v0.2.5/LICENSE", description: "Open-source business OS: accounting, invoicing, sales, CRM and stock on one data model.", author: { "@id": ORG_ID },
+    "@type": "SoftwareSourceCode", "@id": `${OBOP}/#source`, name: "obop", url: "https://obop.dev/", codeRepository: `${GH}/obop`,
+    programmingLanguage: "Rust", license: "https://github.com/SpaceCorps/obop/blob/v0.2.5/LICENSE", description: "Open-source business software for CRM, sales and invoicing.", author: { "@id": ORG_ID },
   },
   {
     "@type": "ItemList", name: "SpaceCorps Blog", url: `${SITE}/blog/`, numberOfItems: posts.length,
@@ -486,9 +502,9 @@ const jsonld = ld(
 );
 
 out("index.html", shell({
-  title: "SpaceCorps | Games, engines and software in Rust",
-  desc: "SpaceCorps Technology AB builds the SpaceCorps 2027 space MMO, the Space3d engine, the obop open-source business platform and 24 open-source Rust command-line tools.",
-  path: "/", body: home, jsonld,
+  title: "SpaceCorps | obop, developer tools and games",
+  desc: "Discover obop, our open-source platform for CRM, sales and invoicing. Explore SpaceCorps developer tools, the Space3d engine, simulations and games.",
+  path: "/", body: home, jsonld, ogAlt: "SpaceCorps business software, developer tools and games, with a sample sale in obop.",
 }));
 // The home page's Markdown twin is public/index.md, written by hand.
 
@@ -501,16 +517,16 @@ const head = (h, lead) => `      <div class="wrap"><header class="page-head"><p 
 const miniCard = (tag, name, text, href) => `<article class="card hud"><div class="card-body"><span class="tag">${tag}</span><h3><a href="${href}">${name}</a></h3><p>${text}</p></div></article>`;
 
 page("about.html", {
-  md: "/about.md", updated: "2026-12-14",
+  md: "/about.md", updated: "2026-12-31",
   jsonld: ld(ORG, { "@type": "AboutPage", url: `${SITE}/about.html`, name: "About SpaceCorps", about: { "@id": ORG_ID }, isPartOf: { "@id": `${SITE}/#website` } }, crumbs(["About", "/about.html"])),
   title: "About | SpaceCorps", cur: "/about.html", path: "/about.html",
-  desc: "SpaceCorps Technology AB: a small Swedish company building games, the Space3d engine, business software and open-source Rust tools.",
-  body: `${head("A small studio with its own engine.", "SpaceCorps Technology AB is a small Swedish software company. We build games, a game engine, business software and developer tools, mostly in Rust.")}
+  desc: "Meet the Swedish team behind obop, open-source developer tools, the Space3d engine and games.",
+  body: `${head("About SpaceCorps", "SpaceCorps Technology AB is a Swedish software company. Our main product is obop, an open-source business platform. We also make developer tools, games and software for researchers.")}
       <div class="two">
-        ${miniCard("Game", "SpaceCorps 2027", "A free-to-play space MMO for macOS, Windows, Linux, Android and the browser.", "https://play.spacecorps.tech/")}
-        ${miniCard("Engine", "Space3d", "The Rust game engine the game runs on, also used for molecular simulation.", "https://space3d.dev/")}
-        ${miniCard("Business software", "obop", "An open-source business platform in early development.", "https://obop.dev/")}
-        ${miniCard("Open source", "24 Rust CLI tools", "Plus several libraries, all on GitHub.", "/#open-source")}
+        ${miniCard("Business software", "obop", "Manage leads, quotes and invoices in one workspace.", "https://obop.dev/")}
+        ${miniCard("Developer tools", "Open source", "Explore apps, command-line tools, libraries and our design system.", "/#open-source")}
+        ${miniCard("Engine", "Space3d", "Our Rust engine for games and molecular simulation.", "https://space3d.dev/")}
+        ${miniCard("Games", "Our games", "SpaceCorps 2027, Swindle and Zombies by Sunday.", "/#games")}
       </div>
       <div class="prose">
         <h2>How we work</h2>
@@ -583,8 +599,8 @@ const exampleReq = `curl -sS ${apiBase}/v1/emission \\
   -H 'Content-Type: application/json' \\
   -d '{"field": 5, "workFunction": 4.5, "radius": 50, "temperature": 300}'`;
 page("developers.html", {
-  title: "Developers: spaceemit API, Rust CLIs and docs | SpaceCorps", cur: "/developers.html", path: "/developers.html", md: "/developers.md", updated: "2026-12-29",
-  desc: "For developers: the spaceemit electron emission REST API (no key needed), 24 open-source Rust CLIs, the Space3d engine docs and machine-readable files for agents.",
+  title: "Developers: spaceemit API, Rust CLIs and docs | SpaceCorps", cur: "/developers.html", path: "/developers.html", md: "/developers.md", updated: "2026-12-31",
+  desc: "For developers: the spaceemit electron emission REST API (no key needed), open-source Rust CLIs, the Space3d engine docs and machine-readable files for agents.",
   jsonld: ld(
     ORG,
     { "@type": "WebAPI", "@id": `${SITE}/developers.html#spaceemit-api`, name: api.info.title, description: "Thermal-field electron emission from metal and semiconductor surfaces: current density, Nottingham heat, energy spectra, barrier, transmission and I–V fitting.", url: `${SITE}/developers.html#spaceemit-api`, documentation: `${SITE}/openapi.json`, provider: { "@id": ORG_ID }, offers: { "@type": "Offer", price: "0", priceCurrency: "EUR", description: "Hosted instance: free, rate-limited, no API key." } },
@@ -786,7 +802,7 @@ for (const pg of pages) {
 
 /* ---------------- Sitemap, feed, blog llms.txt ---------------- */
 // The home page changes with the newest post and the daily strip, not only when its own text does.
-const HOME_UPDATED = "2026-12-30";
+const HOME_UPDATED = "2026-12-31";
 const homeUpdated = [HOME_UPDATED, newestPost, ...dailyItems.map((d) => d.date)].filter(Boolean).sort().at(-1);
 const indexed = [{ path: "/", updated: homeUpdated }, ...pages.filter((pg) => !pg.noindex)];
 out("public/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>

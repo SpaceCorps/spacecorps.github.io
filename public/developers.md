@@ -1,8 +1,8 @@
 ---
 title: "Developers: spaceemit API, Rust CLIs and docs | SpaceCorps"
-description: "For developers: the spaceemit electron emission REST API (no key needed), 24 open-source Rust CLIs, the Space3d engine docs and machine-readable files for agents."
+description: "For developers: the spaceemit electron emission REST API (no key needed), open-source Rust CLIs, the Space3d engine docs and machine-readable files for agents."
 canonical: "https://spacecorps.tech/developers.html"
-updated: "2026-12-29"
+updated: "2026-12-31"
 ---
 
 # Developers: APIs, CLIs and docs.
@@ -51,7 +51,7 @@ Run local changes on a Linux build server over SSH. The [MIT-licensed Rust CLI](
 
 ## Rust command-line tools
 
-24 MIT-licensed CLIs for services such as Sliplane, Cloudflare, Gmail and LinkedIn. Each prints YAML by default and JSON with `--json`, so agents can call them directly. Browse them on the [home page](https://spacecorps.tech/#open-source) or at [github.com/SpaceCorps](https://github.com/SpaceCorps); each repository's README has install steps.
+23 MIT-licensed CLIs for services such as Sliplane, Cloudflare, Gmail and LinkedIn. Each prints YAML by default and JSON with `--json`, so agents can call them directly. Browse them on the [home page](https://spacecorps.tech/#open-source) or at [github.com/SpaceCorps](https://github.com/SpaceCorps); each repository's README has install steps.
 
 ## Space3d engine
 

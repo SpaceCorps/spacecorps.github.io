@@ -1,23 +1,24 @@
 ---
-title: "SpaceCorps | Games, engines and software in Rust"
-description: "SpaceCorps Technology AB builds the SpaceCorps 2027 space MMO, the Space3d engine, the obop open-source business platform and 24 open-source Rust command-line tools."
+title: "SpaceCorps | obop, developer tools and games"
+description: "Discover obop, our open-source platform for CRM, sales and invoicing. Explore SpaceCorps developer tools, the Space3d engine, simulations and games."
 canonical: "https://spacecorps.tech/"
 ---
 
 # SpaceCorps
 
-SpaceCorps Technology AB builds a space MMO, the Space3d engine it runs on, an open-source business platform and a fleet of command-line tools. Most of it is open source.
+SpaceCorps Technology AB is a Swedish software company. Our flagship product is [obop](https://obop.dev/), an open-source business platform for CRM, sales and invoicing. We also build developer tools, games, the Space3d engine and simulation software.
 
 ## Products
 
 | Product | What it is | Status | Links |
 | --- | --- | --- | --- |
+| obop | Manage leads, quotes and invoices with optional AI assistance | Self-hosted, AGPL-3.0-only | [Demo](https://spacecorps.tech/#obop-demo), [website](https://obop.dev/), [source](https://github.com/SpaceCorps/obop) |
 | SpaceCorps 2027 | Free-to-play space MMO for macOS, Windows, Linux, Android and the browser | [Latest release](https://play.spacecorps.tech/release.json) | [Download](https://play.spacecorps.tech/), [browser](https://web.spacecorps.xyz/) |
 | Space3d | Cross-platform game engine in Rust (native, web, mobile), Apache-2.0 | Public repository | [space3d.dev](https://space3d.dev/), [source](https://github.com/SpaceCorps/Space3d) |
-| obop | Open-source business OS in Rust and Vite+, AGPL-3.0-only since v0.2.5 | Early code | [obop.dev](https://obop.dev/), [source](https://github.com/SpaceCorps/obop) |
 | Space3d-Molecular | Molecular dynamics (spacemd) and electron emission (spaceemit) | Docs repository, hosted API | [docs](https://github.com/SpaceCorps/Space3d-Molecular), [case study](https://spacecorps.tech/blog/getelec-spaceemit.html) |
 | Open Runner | Self-hosted Docker build and test queue for Linux workers | MIT | [Source](https://github.com/SpaceCorps/open-runner), [first job](https://spacecorps.tech/blog/open-runner-self-hosted-build-server.html), [worker pools](https://spacecorps.tech/blog/open-runner-linux-worker-pool.html) |
 | Swindle | Trading game for Mac with on-device AI NPCs | Release 0.1.0 | [releases](https://github.com/SpaceCorps/swindle-releases/releases) |
+| Zombies by Sunday | Survive an outbreak in a Nordic town | In development | [Gameplay](https://zombiesbysunday.com/) |
 
 ## Our other sites
 
@@ -27,7 +28,7 @@ SpaceCorps Technology AB builds a space MMO, the Space3d engine it runs on, an o
 
 ## Open source
 
-24 MIT-licensed Rust command-line tools (Sliplane, Cloudflare, Spaceship, Loopia, Namecheap, Storage, Exa, Firecrawl, Tic, Gmail, Notify, Bugsink, HeyReach, Reddit, Twitter/X, LinkedIn, YouTube, TikTok, Product Hunt, Stack Overflow, Samsung Art Mode, GitHub Issue Importer, Claude Sessions, open-apply), plus DiskLens, open-apple-models, open-android-models, open-accounting-sweden, open-browser, open-agents, open-glass and [open-certify](https://github.com/SpaceCorps/open-certify) (signed certificates with an Add to LinkedIn button). Everything is on [github.com/SpaceCorps](https://github.com/SpaceCorps).
+Browse the [project directory](https://spacecorps.tech/#open-source) for command examples, demos, walkthroughs and repository links. Filter by category or open-source licence. Open Agents and Open Browser use FSL-1.1-ALv2. Open Search CRM has no declared licence.
 
 ## Design system
 
@@ -35,7 +36,7 @@ SpaceCorps Technology AB builds a space MMO, the Space3d engine it runs on, an o
 
 ## Developers
 
-The spaceemit electron emission REST API needs no key: spec at [openapi.json](https://spacecorps.tech/openapi.json), quickstart on the [developers page](https://spacecorps.tech/developers.md). Everything is free except optional Premium in the game; see [pricing.md](https://spacecorps.tech/pricing.md).
+The spaceemit electron emission REST API needs no key: spec at [openapi.json](https://spacecorps.tech/openapi.json), quickstart on the [developers page](https://spacecorps.tech/developers.md). For product terms, see [pricing.md](https://spacecorps.tech/pricing.md).
 
 ## More
 
