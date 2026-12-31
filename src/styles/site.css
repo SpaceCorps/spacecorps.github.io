@@ -447,3 +447,26 @@ footer.site{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);pad
 .foot-sites a{color:var(--foreground);font-weight:550;text-decoration:none}
 .foot-sites a:hover{text-decoration:underline}
 @media(max-width:720px){.sites-strip>div,.foot-sites,.post-nav{grid-template-columns:1fr}.post-nav a[rel="next"]{grid-column:1;text-align:left}}
+
+/* Space Browser: product-specific composition from the same company tokens. */
+.browser-product-card{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.88fr);align-items:center}
+.browser-product-card-shot{padding:18px 18px 18px 0;display:block;min-width:0}
+.browser-product-card-shot img{width:100%;border-radius:8px;border:1px solid var(--line);box-shadow:0 12px 30px rgb(0 0 0 / .1)}
+.browser-hero{display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);gap:clamp(28px,5vw,70px);align-items:center;padding-top:clamp(42px,8vw,100px);padding-bottom:clamp(30px,5vw,64px)}
+.browser-hero-copy{min-width:0}.browser-hero .back{display:block;width:fit-content;font-size:.85rem;color:var(--muted-foreground);text-decoration:none;margin-bottom:18px}
+.browser-hero h1{font-size:clamp(3rem,6.1vw,5.9rem);line-height:.98;letter-spacing:-.06em;font-weight:650;margin:10px 0 18px;text-wrap:balance}
+.browser-headline{font-size:clamp(1.25rem,2.4vw,1.9rem);line-height:1.2;font-weight:550;letter-spacing:-.03em;margin:0 0 18px;text-wrap:balance}
+.browser-hero .lead{max-width:39ch;color:var(--muted-foreground);font-size:1.05rem;margin-bottom:24px}
+.browser-actions{display:flex;flex-wrap:wrap;gap:10px}.browser-actions .btn{min-height:48px}
+.browser-release{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;margin-top:18px;color:var(--muted-foreground);font-size:.77rem}
+.browser-release a,.browser-download-links a{display:inline-flex;align-items:center;gap:5px;text-decoration:none}.browser-release a:hover,.browser-download-links a:hover{text-decoration:underline}
+.browser-release svg{width:12px;height:12px}.browser-shot{margin:0;padding:12px;background:var(--muted);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 70px -32px rgb(0 0 0 / .35);min-width:0}
+.browser-shot img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}.browser-shot figcaption{font-size:.75rem;color:var(--muted-foreground);margin:10px 4px 0;text-align:center}
+.browser-notice-inner{display:flex;gap:16px;align-items:flex-start;border:1px solid var(--line-strong);border-radius:14px;padding:22px;background:var(--muted)}
+.browser-notice-inner .tag{flex-shrink:0}.browser-notice h2{font-size:1.08rem;line-height:1.35;margin:0 0 6px}.browser-notice p{margin:0;color:var(--muted-foreground);font-size:.95rem;max-width:92ch}
+.browser-section{padding-top:clamp(48px,7vw,86px)}.browser-section .sec-head{margin-bottom:24px}.browser-section .sec-head h2,.browser-download-card h2{font-size:clamp(1.8rem,4vw,3rem);line-height:1.12;letter-spacing:-.04em;margin:8px 0 12px;text-wrap:balance}
+.browser-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.browser-feature-grid h3{margin:14px 0 4px}.browser-feature-grid .card-body{padding:22px}
+.browser-roadmap{border-top:1px solid var(--line)}.browser-roadmap article{display:grid;grid-template-columns:48px 1fr;gap:18px;border-bottom:1px solid var(--line);padding:22px 0}.browser-roadmap article>span{color:var(--accent-text);font-size:.85rem;padding-top:4px}.browser-roadmap h3{margin:0 0 5px;font-size:1.2rem}.browser-roadmap p{margin:0;max-width:76ch;color:var(--muted-foreground)}
+.browser-download-card{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:36px;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:clamp(22px,5vw,48px);margin-bottom:clamp(48px,7vw,86px)}.browser-download-card p:not(.eyebrow){color:var(--muted-foreground);max-width:65ch}.browser-download-links{display:grid;align-content:center;gap:12px;min-width:0;word-break:normal;overflow-wrap:anywhere}.browser-download-links a{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px;font-size:.91rem}.browser-download-links svg{flex-shrink:0}
+@media(max-width:900px){.browser-hero{grid-template-columns:1fr;gap:28px}.browser-hero .lead{max-width:62ch}.browser-feature-grid{grid-template-columns:1fr}.browser-download-card{grid-template-columns:1fr;gap:24px}.browser-product-card{grid-template-columns:1fr}.browser-product-card-shot{padding:0 18px 18px}}
+@media(max-width:480px){.browser-actions{display:grid;grid-template-columns:1fr}.browser-actions .btn{width:100%}.browser-hero h1{font-size:clamp(2.7rem,12vw,4rem)}.browser-shot{padding:7px;border-radius:13px}.browser-notice-inner{flex-direction:column;gap:9px;padding:16px}.browser-roadmap article{grid-template-columns:28px 1fr;gap:10px}}
