@@ -2,35 +2,35 @@
   "items": [
     {
       "site": "Game",
-      "title": "SpaceCorps Seeker: the passive alien scout",
-      "link": "https://play.spacecorps.tech/blog/2026-12-26-seeker/",
-      "description": "The SpaceCorps Seeker is a passive alien scout. How it fights, when it gives up, what alien tiers and abilities change, and how its swarm works.",
-      "date": "2026-12-26",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-26-seeker-og.jpg"
+      "title": "SpaceCorps Giant Excavator: mine a pulsar in PvP",
+      "link": "https://play.spacecorps.tech/blog/2026-12-31-giant-excavator/",
+      "description": "The SpaceCorps Giant Excavator mines a pulsar for Thulium and rare ores. How to fuel it with Dark Matter, what it lays, when it overheats and who attacks.",
+      "date": "2026-12-31",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-31-giant-excavator-og.jpg"
     },
     {
       "site": "Game",
-      "title": "SpaceCorps safe zones: where you cannot be hit",
-      "link": "https://play.spacecorps.tech/blog/2026-12-26-safe-zones/",
-      "description": "SpaceCorps safe zones explained: which stations and jump gates protect you, how long after a fight it starts, and what you can and cannot do inside.",
-      "date": "2026-12-26",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-26-safe-zones-og.jpg"
+      "title": "SpaceCorps cargo boxes: how alien loot works",
+      "link": "https://play.spacecorps.tech/blog/2026-12-31-cargo-boxes/",
+      "description": "SpaceCorps cargo boxes explained: what aliens drop, how to collect a crate, who may take it, how long it stays and how groups split the loot.",
+      "date": "2026-12-31",
+      "image": "https://play.spacecorps.tech/img/blog/2026-12-31-cargo-boxes-og.jpg"
     },
     {
       "site": "Engine",
-      "title": "Clear coat and parallax mapping in Rust with Space3d",
-      "link": "https://space3d.dev/blog/clear-coat-parallax-mapping-in-space3d/",
-      "description": "Add clear coat paint and parallax mapping to Rust materials in Space3d, with real frames from the surface_study example and the code that drew them.",
-      "date": "2026-12-30",
-      "image": "https://space3d.dev/img/blog/2026-12-30-clear-coat-parallax-mapping.webp"
+      "title": "FPS weapon viewmodel in Rust: recoil and aiming",
+      "link": "https://space3d.dev/blog/fps-weapon-viewmodel-in-space3d/",
+      "description": "FPS weapon viewmodel in Rust: camera parenting, sights, sway, recoil, spread and tracers, read from the Space3d jungle shooter example.",
+      "date": "2026-12-31",
+      "image": "https://space3d.dev/img/blog/2026-12-31-fps-weapon-viewmodel.webp"
     },
     {
       "site": "Engine",
-      "title": "Lightmap baking in Rust: one-bounce light with Space3d",
-      "link": "https://space3d.dev/blog/lightmap-baking-in-space3d/",
-      "description": "How lightmap baking works in Space3d: a Rust baker that computes one diffuse bounce from a coloured wall onto a floor, shown with real engine frames.",
-      "date": "2026-12-30",
-      "image": "https://space3d.dev/img/blog/2026-12-30-lightmap-baking.webp"
+      "title": "Game HUD in Rust with egui: crosshair, compass",
+      "link": "https://space3d.dev/blog/game-hud-egui-in-space3d/",
+      "description": "Game HUD in Rust with egui: a spread crosshair, compass, health, ammo and damage direction, read from the Space3d jungle shooter example.",
+      "date": "2026-12-31",
+      "image": "https://space3d.dev/img/blog/2026-12-31-game-hud-egui.webp"
     }
   ]
 }
