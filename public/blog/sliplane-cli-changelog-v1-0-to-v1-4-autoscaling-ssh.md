@@ -99,10 +99,10 @@ Browse the [repository](https://github.com/SpaceCorps/Sliplane-Cli), read the [r
 
 ## More from the blog
 
+-   [Rust dedicated game server with Space3d](https://spacecorps.tech/blog/rust-dedicated-game-server-space3d.html)
+-   [Build server for coding agents: a spare PC setup](https://spacecorps.tech/blog/build-server-for-coding-agents-setup.html)
 -   [What we shipped in December 2026](https://spacecorps.tech/blog/spacecorps-monthly-december-2026.html)
 -   [GPU particle system in Rust: Space3d and wgpu](https://spacecorps.tech/blog/gpu-particle-system-rust-wgpu-space3d.html)
--   [Self-hosted PDF signing with a one-time link](https://spacecorps.tech/blog/self-hosted-pdf-signing-link-obop.html)
--   [Windows 11 build machine setup with PowerShell](https://spacecorps.tech/blog/windows-11-build-machine-setup-powershell.html)
 
 - [namecheap-cli: Namecheap Domains and DNS in Rust](https://spacecorps.tech/blog/namecheap-cli-domain-availability-dns-records-api-sandbox-rust.html)
 - [Web Research from the Shell with exa and firecrawl](https://spacecorps.tech/blog/web-research-cli-exa-search-firecrawl-scrape-ai-agents.html)

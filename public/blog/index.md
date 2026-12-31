@@ -2,7 +2,7 @@
 title: "SpaceCorps Blog | Monthly updates and technical guides"
 description: "Monthly releases from SpaceCorps Technology, plus practical guides to SpaceCorps 2027, the Space3d engine, obop and open-source Rust tools."
 canonical: "https://spacecorps.tech/blog/"
-updated: "2026-12-30"
+updated: "2026-12-31"
 ---
 
 # SpaceCorps Blog
@@ -20,6 +20,18 @@ Seven new public repositories, 12 SpaceCorps 2027 updates and a shared Rust and 
 ## Articles and guides
 
 [All articles](https://spacecorps.tech/blog/#articles) [Games & engines](https://spacecorps.tech/blog/topic/games/) [Business software](https://spacecorps.tech/blog/topic/business/) [CLI tools](https://spacecorps.tech/blog/topic/cli/) [Open source](https://spacecorps.tech/blog/topic/open-source/) [Engineering](https://spacecorps.tech/blog/topic/engineering/)
+
+Engine 31 Dec 2026
+
+### [Rust dedicated game server with Space3d](https://spacecorps.tech/blog/rust-dedicated-game-server-space3d.html)
+
+Run an authoritative Rust dedicated game server with Space3d: quickstart commands, player service and rooms, Docker, measured numbers and the limits of v1.
+
+How-to 31 Dec 2026
+
+### [Build server for coding agents: a spare PC setup](https://spacecorps.tech/blog/build-server-for-coding-agents-setup.html)
+
+Turn a spare x86\_64 PC into a build server for coding agents and GitHub Actions with Ubuntu, SSH, Docker and Open Runner, plus what is still untested.
 
 Engine 30 Dec 2026
 
@@ -80,18 +92,6 @@ How-to 27 Dec 2026
 ### [CLI tools for AI agents: exit codes and JSON errors](https://spacecorps.tech/blog/cli-tools-for-ai-agents-exit-codes-json-errors.html)
 
 How SpaceCorps CLI tools are built for AI agents: shared exit codes 0 to 7, error envelopes, JSON output, explicit accounts and a built-in manual.
-
-Rust 26 Dec 2026
-
-### [Rust Task Manager for Windows, macOS and Linux](https://spacecorps.tech/blog/rust-task-manager-windows-macos-linux.html)
-
-RustTaskManager is a native, open-source task manager with a desktop app, the rtm command line and an hour of history. Download it for Windows, Linux or macOS.
-
-Web 26 Dec 2026
-
-### [Serve Markdown to AI Agents with Caddy](https://spacecorps.tech/blog/serve-markdown-to-ai-agents-caddy.html)
-
-How play.spacecorps.tech serves Markdown to AI agents from a static Caddy site: Accept header, ?mode=agent, .md addresses, a Markdown 404 and tests in CI.
 
 [1](https://spacecorps.tech/blog/)[2](https://spacecorps.tech/blog/page/2/)[3](https://spacecorps.tech/blog/page/3/)[4](https://spacecorps.tech/blog/page/4/)[5](https://spacecorps.tech/blog/page/5/)[6](https://spacecorps.tech/blog/page/6/)[Older posts →](https://spacecorps.tech/blog/page/2/)
 

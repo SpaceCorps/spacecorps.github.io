@@ -2,7 +2,7 @@
 title: "Games & engines | SpaceCorps Blog"
 description: "SpaceCorps 2027, Space3d and Swindle. Explore game development, engine examples and the tools behind our games."
 canonical: "https://spacecorps.tech/blog/topic/games/"
-updated: "2026-12-30"
+updated: "2026-12-31"
 ---
 
 # Games & engines
@@ -14,6 +14,12 @@ SpaceCorps 2027, Space3d and Swindle. Explore game development, engine examples 
 ## Articles and guides
 
 [All articles](https://spacecorps.tech/blog/#articles) [Games & engines](https://spacecorps.tech/blog/topic/games/) [Business software](https://spacecorps.tech/blog/topic/business/) [CLI tools](https://spacecorps.tech/blog/topic/cli/) [Open source](https://spacecorps.tech/blog/topic/open-source/) [Engineering](https://spacecorps.tech/blog/topic/engineering/)
+
+Engine 31 Dec 2026
+
+### [Rust dedicated game server with Space3d](https://spacecorps.tech/blog/rust-dedicated-game-server-space3d.html)
+
+Run an authoritative Rust dedicated game server with Space3d: quickstart commands, player service and rooms, Docker, measured numbers and the limits of v1.
 
 Engine 30 Dec 2026
 

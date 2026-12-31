@@ -1,8 +1,8 @@
 ---
 title: "SpaceCorps Blog, page 4 of 6"
-description: "Page 4 of 6 of the SpaceCorps blog. Articles from 8 Dec 2026 to 13 Dec 2026 on our games, engine and Rust tools."
+description: "Page 4 of 6 of the SpaceCorps blog. Articles from 9 Dec 2026 to 14 Dec 2026 on our games, engine and Rust tools."
 canonical: "https://spacecorps.tech/blog/page/4/"
-updated: "2026-12-30"
+updated: "2026-12-31"
 ---
 
 # SpaceCorps Blog, page 4
@@ -12,6 +12,18 @@ updated: "2026-12-30"
 ## Articles and guides
 
 [All articles](https://spacecorps.tech/blog/#articles) [Games & engines](https://spacecorps.tech/blog/topic/games/) [Business software](https://spacecorps.tech/blog/topic/business/) [CLI tools](https://spacecorps.tech/blog/topic/cli/) [Open source](https://spacecorps.tech/blog/topic/open-source/) [Engineering](https://spacecorps.tech/blog/topic/engineering/)
+
+CLI 14 Dec 2026
+
+### [namecheap-cli: Namecheap Domains and DNS in Rust](https://spacecorps.tech/blog/namecheap-cli-domain-availability-dns-records-api-sandbox-rust.html)
+
+namecheap-cli checks Namecheap domain availability and manages DNS host records and nameservers from a Rust CLI, with JSON output and a sandbox mode.
+
+How-to 14 Dec 2026
+
+### [Deploy from the Terminal: Spaceship, Cloudflare, Sliplane](https://spacecorps.tech/blog/deploy-workflow-cloudflare-sliplane-spaceship.html)
+
+Ship a service from the terminal: register a domain with the Spaceship CLI, set up DNS with Cloudflare-Cli, deploy with the Sliplane CLI. Agent-friendly.
 
 CLI 13 Dec 2026
 
@@ -72,18 +84,6 @@ Game 9 Dec 2026
 ### [Swindle: A Mac Trading Game with On-Device AI Vendors](https://spacecorps.tech/blog/swindle-on-device-ai-trading-game-mac.html)
 
 Swindle is a top-down pixel-art trading game for Mac with vendors played by Apple on-device Foundation Models. What 0.1.0 needs, how to install it and what is missing.
-
-CLI 8 Dec 2026
-
-### [Stack Overflow CLI: Search and Scrape in Rust](https://spacecorps.tech/blog/stackoverflow-cli-search-scrape-questions-answers-rust.html)
-
-A native Rust CLI that searches Stack Overflow questions by tag, scrapes tag pages and question URLs with answers via Apify, and prints YAML or JSON for agents.
-
-CLI 8 Dec 2026
-
-### [Reddit CLI: Search and Scrape Reddit from Rust](https://spacecorps.tech/blog/reddit-cli-search-scrape-reddit-from-terminal.html)
-
-A native Rust CLI that searches Reddit posts, comments, communities and users and scrapes threads through Apify, with JSON output and exit codes for AI agents.
 
 [← Newer posts](https://spacecorps.tech/blog/page/3/)[1](https://spacecorps.tech/blog/)[2](https://spacecorps.tech/blog/page/2/)[3](https://spacecorps.tech/blog/page/3/)[4](https://spacecorps.tech/blog/page/4/)[5](https://spacecorps.tech/blog/page/5/)[6](https://spacecorps.tech/blog/page/6/)[Older posts →](https://spacecorps.tech/blog/page/5/)
 

@@ -1,22 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://spacecorps.tech/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://spacecorps.tech/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://spacecorps.tech/about.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://spacecorps.tech/contact.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://spacecorps.tech/privacy.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://spacecorps.tech/developers.html</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://spacecorps.tech/blog/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/space3d-dubai-december.webp</image:loc></image:image></url>
-  <url><loc>https://spacecorps.tech/blog/page/2/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-25-promo-media.webp</image:loc></image:image></url>
-  <url><loc>https://spacecorps.tech/blog/page/3/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-19-storybook-forms.webp</image:loc></image:image></url>
-  <url><loc>https://spacecorps.tech/blog/page/4/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-13-github-issue-importer.webp</image:loc></image:image></url>
-  <url><loc>https://spacecorps.tech/blog/page/5/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-07-open-certify.webp</image:loc></image:image></url>
-  <url><loc>https://spacecorps.tech/blog/page/6/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-05-claude-sessions-cli.webp</image:loc></image:image></url>
+  <url><loc>https://spacecorps.tech/blog/</loc><lastmod>2026-12-31</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/space3d-dubai-december.webp</image:loc></image:image></url>
+  <url><loc>https://spacecorps.tech/blog/page/2/</loc><lastmod>2026-12-31</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-26-rust-task-manager.webp</image:loc></image:image></url>
+  <url><loc>https://spacecorps.tech/blog/page/3/</loc><lastmod>2026-12-31</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-20-tic-cli.webp</image:loc></image:image></url>
+  <url><loc>https://spacecorps.tech/blog/page/4/</loc><lastmod>2026-12-31</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-14-namecheap-cli.webp</image:loc></image:image></url>
+  <url><loc>https://spacecorps.tech/blog/page/5/</loc><lastmod>2026-12-31</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-08-stackoverflow-cli.webp</image:loc></image:image></url>
+  <url><loc>https://spacecorps.tech/blog/page/6/</loc><lastmod>2026-12-31</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-05-loopia-cli.webp</image:loc></image:image></url>
   <url><loc>https://spacecorps.tech/blog/monthly/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/space3d-dubai-december.webp</image:loc></image:image></url>
-  <url><loc>https://spacecorps.tech/blog/topic/games/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-30-space3d-particles.webp</image:loc></image:image></url>
+  <url><loc>https://spacecorps.tech/blog/topic/games/</loc><lastmod>2026-12-31</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-31-space3d-dedicated-server.webp</image:loc></image:image></url>
   <url><loc>https://spacecorps.tech/blog/topic/business/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-28-open-accounting-time-invoicing.webp</image:loc></image:image></url>
   <url><loc>https://spacecorps.tech/blog/topic/cli/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-29-open-search-crm.webp</image:loc></image:image></url>
   <url><loc>https://spacecorps.tech/blog/topic/open-source/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-24-mostactivedevs.webp</image:loc></image:image></url>
-  <url><loc>https://spacecorps.tech/blog/topic/engineering/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-30-obop-pdf-signing.webp</image:loc></image:image></url>
+  <url><loc>https://spacecorps.tech/blog/topic/engineering/</loc><lastmod>2026-12-31</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-31-agent-runner-setup.webp</image:loc></image:image></url>
+  <url><loc>https://spacecorps.tech/blog/rust-dedicated-game-server-space3d.html</loc><lastmod>2026-12-31</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-31-space3d-dedicated-server.webp</image:loc></image:image></url>
+  <url><loc>https://spacecorps.tech/blog/build-server-for-coding-agents-setup.html</loc><lastmod>2026-12-31</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-31-agent-runner-setup.webp</image:loc></image:image></url>
   <url><loc>https://spacecorps.tech/blog/spacecorps-monthly-december-2026.html</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/space3d-dubai-december.webp</image:loc></image:image></url>
   <url><loc>https://spacecorps.tech/blog/gpu-particle-system-rust-wgpu-space3d.html</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-30-space3d-particles.webp</image:loc></image:image></url>
   <url><loc>https://spacecorps.tech/blog/self-hosted-pdf-signing-link-obop.html</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-30-obop-pdf-signing.webp</image:loc></image:image></url>

@@ -6,7 +6,23 @@
     <description>Monthly releases from SpaceCorps Technology, plus practical guides to SpaceCorps 2027, the Space3d engine, obop and open-source Rust tools.</description>
     <language>en</language>
     <atom:link href="https://spacecorps.tech/blog/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Wed, 30 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Rust dedicated game server with Space3d</title>
+      <link>https://spacecorps.tech/blog/rust-dedicated-game-server-space3d.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/rust-dedicated-game-server-space3d.html</guid>
+      <pubDate>Thu, 31 Dec 2026 08:00:00 GMT</pubDate>
+      <category>Engine</category>
+      <description>Run an authoritative Rust dedicated game server with Space3d: quickstart commands, player service and rooms, Docker, measured numbers and the limits of v1.</description>
+    </item>
+    <item>
+      <title>Build server for coding agents: a spare PC setup</title>
+      <link>https://spacecorps.tech/blog/build-server-for-coding-agents-setup.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/build-server-for-coding-agents-setup.html</guid>
+      <pubDate>Thu, 31 Dec 2026 08:00:00 GMT</pubDate>
+      <category>How-to</category>
+      <description>Turn a spare x86_64 PC into a build server for coding agents and GitHub Actions with Ubuntu, SSH, Docker and Open Runner, plus what is still untested.</description>
+    </item>
     <item>
       <title>What we shipped in December 2026</title>
       <link>https://spacecorps.tech/blog/spacecorps-monthly-december-2026.html</link>

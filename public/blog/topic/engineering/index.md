@@ -2,7 +2,7 @@
 title: "Engineering | SpaceCorps Blog"
 description: "How we build and test software, from remote Linux workers to accessible React components and computational physics."
 canonical: "https://spacecorps.tech/blog/topic/engineering/"
-updated: "2026-12-30"
+updated: "2026-12-31"
 ---
 
 # Engineering
@@ -14,6 +14,12 @@ How we build and test software, from remote Linux workers to accessible React co
 ## Articles and guides
 
 [All articles](https://spacecorps.tech/blog/#articles) [Games & engines](https://spacecorps.tech/blog/topic/games/) [Business software](https://spacecorps.tech/blog/topic/business/) [CLI tools](https://spacecorps.tech/blog/topic/cli/) [Open source](https://spacecorps.tech/blog/topic/open-source/) [Engineering](https://spacecorps.tech/blog/topic/engineering/)
+
+How-to 31 Dec 2026
+
+### [Build server for coding agents: a spare PC setup](https://spacecorps.tech/blog/build-server-for-coding-agents-setup.html)
+
+Turn a spare x86\_64 PC into a build server for coding agents and GitHub Actions with Ubuntu, SSH, Docker and Open Runner, plus what is still untested.
 
 How-to 30 Dec 2026
 
