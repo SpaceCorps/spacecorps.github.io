@@ -1,6 +1,8 @@
 node_modules/
 dist/
-public/fonts/
+public/fonts/*
+!public/fonts/albert-sans.woff2
+!public/fonts/albert-sans-OFL.txt
 .DS_Store
 *.log
 *.db
