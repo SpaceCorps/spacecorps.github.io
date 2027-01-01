@@ -2,7 +2,7 @@
 title: "Engineering | SpaceCorps Blog"
 description: "How we build and test software, from remote Linux workers to accessible React components and computational physics."
 canonical: "https://spacecorps.tech/blog/topic/engineering/"
-updated: "2026-12-31"
+updated: "2027-01-01"
 ---
 
 # Engineering

@@ -68,3 +68,37 @@ test("Space Browser product is discoverable, honest, downloadable and indexed", 
   assert.ok(existsSync(root + "/public/img/space-browser-v010.webp"));
   assert.ok(existsSync(root + "/public/img/space-browser-v010.png"));
 });
+
+test("RustTaskManager is discoverable, indexed and links only to verified platform assets", () => {
+  const page = readFileSync(root + "/rust-task-manager/index.html", "utf8");
+  const sitemap = readFileSync(root + "/public/sitemap.xml", "utf8");
+  const markdown = readFileSync(root + "/public/rust-task-manager/index.md", "utf8");
+  const llms = readFileSync(root + "/public/llms.txt", "utf8");
+  const official = "https://github.com/SpaceCorps/rust-task-manager";
+  const assets = [
+    "RustTaskManager-windows-x64-setup.exe", "RustTaskManager-windows-arm64-setup.exe",
+    "RustTaskManager-macos.dmg", "RustTaskManager-macos.pkg",
+    "RustTaskManager-linux-amd64.deb", "RustTaskManager-linux-arm64.deb",
+    "RustTaskManager-linux-amd64.tar.gz", "RustTaskManager-linux-arm64.tar.gz", "SHA256SUMS",
+  ];
+  assert.ok(home.includes('href="/rust-task-manager/">RustTaskManager</a>'));
+  assert.ok(directory.includes('href="/rust-task-manager/"'));
+  assert.ok(directory.includes('href="' + official + '"'));
+  assert.ok(page.includes('<link rel="canonical" href="https://spacecorps.tech/rust-task-manager/"'));
+  assert.ok(page.includes('<h1 id="rtm-h">RustTaskManager</h1>'));
+  assert.ok(page.includes('href="' + official + '/releases/latest"'));
+  for (const asset of assets) {
+    const url = official + "/releases/download/v0.1.0/" + asset;
+    assert.ok(page.includes('href="' + url + '"'), url);
+    assert.ok(markdown.includes(url), url);
+  }
+  assert.ok(page.includes("Windows installer is unsigned"));
+  assert.ok(page.includes("while the app was running"));
+  assert.ok(page.includes("v0.1.0 repository documentation"));
+  assert.ok(sitemap.includes("<loc>https://spacecorps.tech/rust-task-manager/</loc>"));
+  assert.ok(llms.includes("https://spacecorps.tech/rust-task-manager/"));
+  for (const name of ["processes", "performance"]) {
+    assert.ok(existsSync(root + "/public/img/rust-task-manager-" + name + ".webp"));
+    assert.ok(existsSync(root + "/public/img/rust-task-manager-" + name + ".png"));
+  }
+});

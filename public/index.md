@@ -17,6 +17,7 @@ SpaceCorps Technology AB is a Swedish software company. Our flagship product is 
 | Space3d | Cross-platform game engine in Rust (native, web, mobile), Apache-2.0 | Public repository | [space3d.dev](https://space3d.dev/), [source](https://github.com/SpaceCorps/Space3d) |
 | Space3d-Molecular | Molecular dynamics (spacemd) and electron emission (spaceemit) | Docs repository, hosted API | [docs](https://github.com/SpaceCorps/Space3d-Molecular), [case study](https://spacecorps.tech/blog/getelec-spaceemit.html) |
 | Space Browser | Rust-native desktop browser project | v0.1.0 experimental Windows x64 local-fixture preview | [Product and downloads](https://spacecorps.tech/space-browser/), [source](https://github.com/SpaceCorps/space-browser) |
+- [RustTaskManager](https://spacecorps.tech/rust-task-manager/): native Windows, macOS and Linux task manager and CLI, with official downloads, recorded history and public source.
 | Open Runner | Self-hosted Docker build and test queue for Linux workers | MIT | [Source](https://github.com/SpaceCorps/open-runner), [first job](https://spacecorps.tech/blog/open-runner-self-hosted-build-server.html), [worker pools](https://spacecorps.tech/blog/open-runner-linux-worker-pool.html) |
 | Swindle | Trading game for Mac with on-device AI NPCs | Release 0.1.0 | [releases](https://github.com/SpaceCorps/swindle-releases/releases) |
 | Zombies by Sunday | Survive an outbreak in a Nordic town | In development | [Gameplay](https://zombiesbysunday.com/) |

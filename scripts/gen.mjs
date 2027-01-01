@@ -18,6 +18,17 @@ const BROWSER_RELEASE = `${BROWSER}/releases/tag/v0.1.0`;
 const BROWSER_DOWNLOAD = `${BROWSER}/releases/download/v0.1.0`;
 const BROWSER_SETUP = `${BROWSER_DOWNLOAD}/space-browser-v0.1.0-windows-x64-setup.exe`;
 const BROWSER_PORTABLE = `${BROWSER_DOWNLOAD}/space-browser-v0.1.0-windows-x64.zip`;
+const RTM = `${GH}/rust-task-manager`;
+const RTM_VERSION = "0.1.0";
+const RTM_RELEASE = `${RTM}/releases/tag/v${RTM_VERSION}`;
+const RTM_DOWNLOAD = `${RTM}/releases/download/v${RTM_VERSION}`;
+const RTM_LATEST = `${RTM}/releases/latest`;
+const rtmAsset = (name) => `${RTM_DOWNLOAD}/${name}`;
+const RTM_PLATFORMS = [
+  { title: "Windows", detail: "Intel, AMD and Arm64 computers", assets: [["x64 installer (.exe)", "RustTaskManager-windows-x64-setup.exe"], ["Arm64 installer (.exe)", "RustTaskManager-windows-arm64-setup.exe"]] },
+  { title: "macOS", detail: "Universal packages for Apple silicon and Intel", assets: [["Disk image (.dmg)", "RustTaskManager-macos.dmg"], ["Installer (.pkg)", "RustTaskManager-macos.pkg"]] },
+  { title: "Linux", detail: "x64 (AMD64) or Arm64 packages", assets: [["x64 Debian package (.deb)", "RustTaskManager-linux-amd64.deb"], ["Arm64 Debian package (.deb)", "RustTaskManager-linux-arm64.deb"], ["x64 archive (.tar.gz)", "RustTaskManager-linux-amd64.tar.gz"], ["Arm64 archive (.tar.gz)", "RustTaskManager-linux-arm64.tar.gz"]] },
+];
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const version = `<span data-game-version>${stats.game.latest}</span>`;
 const releaseDate = `<span data-game-date>${fmtDate(stats.game.latestDate)}</span>`;
@@ -307,6 +318,16 @@ const home = `
             </div>
             <a class="browser-product-card-shot" href="/space-browser/" aria-label="Explore Space Browser"><img src="/img/space-browser-v010.webp" width="1180" height="760" alt="Actual Space Browser v0.1.0 desktop preview displaying its local fixture" loading="lazy" decoding="async" /></a>
           </article>
+          <article class="card hud span-12 browser-product-card" id="rust-task-manager">
+            <div class="card-body">
+              <div class="card-top"><span class="tag live">Open source</span><span class="meta">Rust &middot; MIT &middot; Cross-platform</span></div>
+              <h3><a href="/rust-task-manager/">RustTaskManager</a></h3>
+              <p>Find what is using your CPU, memory, disks and ports. Review up to an hour of recorded activity, then inspect or manage processes directly in a native desktop app or a terminal.</p>
+              <div class="chips"><span class="chip">Windows</span><span class="chip">macOS</span><span class="chip">Linux</span><span class="chip">CLI</span></div>
+              <div class="links"><a class="primary" href="/rust-task-manager/">Explore and download</a><a href="${RTM}">Source on GitHub</a></div>
+            </div>
+            <a class="browser-product-card-shot" href="/rust-task-manager/" aria-label="Explore RustTaskManager"><img src="/img/rust-task-manager-processes.webp" width="1120" height="740" alt="Official RustTaskManager Processes view, with searchable process tree and CPU, memory and disk columns." loading="lazy" decoding="async" /></a>
+          </article>
         </div>
         <h2 id="games">Games, engine and simulation</h2>
         <div class="bento">
@@ -565,7 +586,43 @@ page("space-browser/index.html", {
       <section class="browser-section wrap" id="download" aria-labelledby="download-h"><div class="browser-download-card"><div><p class="eyebrow"><span class="dot"></span>03 / Download</p><h2 id="download-h">Try the developer preview.</h2><p>Released 31 December 2026. Windows x64 only. The installer and portable executable are Authenticode-signed by SpaceCorps Technology AB. Install normally or extract the ZIP to run without installation. Verify the release against the published SHA-256 checksums and signed provenance.</p><div class="browser-actions"><a class="btn" href="${BROWSER_SETUP}">Windows installer</a><a class="btn o" href="${BROWSER_PORTABLE}">Portable ZIP</a></div></div><div class="browser-download-links"><a href="${BROWSER_RELEASE}">v0.1.0 release notes ${arrow}</a><a href="${BROWSER_DOWNLOAD}/SHA256SUMS">SHA-256 checksums ${arrow}</a><a href="${BROWSER_DOWNLOAD}/RELEASE-PROVENANCE.json.sigstore.json">Signed release provenance ${arrow}</a><a href="${BROWSER}/releases">All GitHub releases ${arrow}</a><a href="${BROWSER}">Browse public source ${arrow}</a></div></div></section>`,
 });
 
-page("about.html", {
+page("rust-task-manager/index.html", {
+  md: "/rust-task-manager/index.md", path: "/rust-task-manager/", updated: "2027-01-01",
+  title: "RustTaskManager | Open-source task manager for Windows, macOS and Linux",
+  desc: "Download RustTaskManager, a native Rust desktop task manager and CLI for Windows, macOS and Linux. Inspect processes, system performance, open ports and the last hour of activity.",
+  og: "/img/rust-task-manager-performance.png", ogSize: [1120, 740], ogAlt: "Official RustTaskManager performance screenshot with per-CPU utilization graphs and resource counters.",
+  bodyClass: "rtm-product", jsonld: ld(ORG, {
+    "@type": "SoftwareApplication", "@id": `${SITE}/rust-task-manager/#software`, name: "RustTaskManager", url: `${SITE}/rust-task-manager/`, applicationCategory: "UtilitiesApplication", operatingSystem: "Windows, macOS, Linux", softwareVersion: RTM_VERSION, downloadUrl: RTM_RELEASE, releaseNotes: RTM_RELEASE, screenshot: `${SITE}/img/rust-task-manager-performance.png`, description: "Open-source native desktop task manager and terminal utility for inspecting local processes and system performance.", publisher: { "@id": ORG_ID }, offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+  }, crumbs(["RustTaskManager", "/rust-task-manager/"])),
+  body: `      <section class="browser-hero wrap" aria-labelledby="rtm-h">
+        <div class="browser-hero-copy">
+          <a class="back" href="/#products">&larr; SpaceCorps products</a>
+          <p class="eyebrow"><span class="dot"></span>Open source &middot; Native Rust</p>
+          <h1 id="rtm-h">RustTaskManager</h1>
+          <p class="browser-headline">Know what your computer is doing.</p>
+          <p class="lead">See live resource use, find the process occupying a port and investigate activity recorded while the app was open. A native desktop task manager and terminal utility for Windows, macOS and Linux.</p>
+          <div class="browser-actions"><a class="btn" href="#download">Download for your OS <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m-4-4 4 4 4-4M3 14v3h14v-3"/></svg></a><a class="btn o" href="${RTM}">Source on GitHub ${arrow}</a></div>
+          <div class="browser-release"><span class="mono">v${RTM_VERSION} &middot; MIT</span> <a href="${RTM_LATEST}">Latest release ${arrow}</a><a href="${RTM}/releases">Release history ${arrow}</a></div>
+        </div>
+        <figure class="browser-shot"><img src="/img/rust-task-manager-performance.webp" width="1120" height="740" alt="Official RustTaskManager Performance view showing four CPU utilization charts and memory, disk and network adapter counters." fetchpriority="high" decoding="async" /><figcaption>Actual product screenshot from the v0.1.0 repository documentation</figcaption></figure>
+      </section>
+      <section class="browser-section wrap" aria-labelledby="rtm-features"><div class="sec-head"><p class="eyebrow"><span class="dot"></span>01 / Inspect</p><h2 id="rtm-features">Find the process behind the activity.</h2><p class="sub">A single native app to explore resource usage, identify bottlenecks and handle everyday process diagnostics.</p></div>
+        <div class="browser-feature-grid">
+          <article class="card hud"><div class="card-body"><span class="tag">Processes</span><h3>Live process tree</h3><p>Search apps or individual processes, inspect CPU, memory and disk activity, and view commands. Manage or reprioritize processes where operating-system permissions allow.</p></div></article>
+          <article class="card hud"><div class="card-body"><span class="tag">Performance</span><h3>Resource graphs</h3><p>Inspect CPU utilization by logical processor, memory usage, disks and network adapters instead of judging a system by a single number.</p></div></article>
+          <article class="card hud"><div class="card-body"><span class="tag">History &amp; ports</span><h3>See what changed</h3><p>Investigate up to an hour of activity captured while the app was running, find which process owns a port and jump to its details.</p></div></article>
+        </div>
+      </section>
+      <section class="browser-section wrap rtm-detail-grid" aria-labelledby="rtm-native"><figure class="browser-shot"><img src="/img/rust-task-manager-processes.webp" width="1120" height="740" alt="Official Processes view with grouped shell processes and resource usage cells." loading="lazy" decoding="async" /><figcaption>Actual product screenshot from the v0.1.0 repository documentation</figcaption></figure><div><p class="eyebrow"><span class="dot"></span>02 / Native workflow</p><h2 id="rtm-native">At home in your terminal, too.</h2><p>Use the included <code>rtm</code> command for live tables, sorting, port lookup and structured JSON. The app samples in the background and uses CPU-specific code paths where supported. No WebView or telemetry is part of the task manager.</p><pre class="term"><span class="p">$</span> rtm list firefox -s memory
+<span class="p">$</span> rtm ports 3000
+<span class="p">$</span> rtm status --json</pre><p class="rtm-small">Some information about other users' processes needs additional operating-system permissions. GPU monitoring, startup programs and service management are not available in v0.1.0.</p></div></section>
+      <section class="browser-section wrap" id="download" aria-labelledby="rtm-download"><div class="sec-head"><p class="eyebrow"><span class="dot"></span>03 / Download</p><h2 id="rtm-download">Choose your operating system.</h2><p class="sub">Verified downloadable assets from the public v${RTM_VERSION} GitHub release. For newer builds or release notes, check the latest release.</p></div>
+        <div class="browser-feature-grid rtm-platforms">${RTM_PLATFORMS.map((p) => `<article class="card hud"><div class="card-body"><h3>${p.title}</h3><p>${p.detail}</p><div class="rtm-platform-links">${p.assets.map(([label, name]) => `<a class="btn o" href="${rtmAsset(name)}" aria-label="${p.title}: ${label}">${label}<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m-4-4 4 4 4-4M3 14v3h14v-3"/></svg></a>`).join(" ")}</div></div></article>`).join("")}</div>
+        <div class="rtm-release-note"><p><strong>Verify before installing.</strong> The v0.1.0 Windows installer is unsigned and may trigger an operating-system warning. Compare your download with the published SHA-256 checksums. Install only software from a source you trust.</p><div class="browser-actions"><a class="btn" href="${RTM_LATEST}">Latest GitHub release ${arrow}</a><a class="btn o" href="${rtmAsset("SHA256SUMS")}">SHA-256 checksums</a> <a class="btn o" href="${RTM_RELEASE}">v${RTM_VERSION} release notes</a></div></div>
+      </section>
+      <section class="browser-section wrap" aria-labelledby="rtm-source"><div class="browser-download-card"><div><p class="eyebrow"><span class="dot"></span>04 / Open source</p><h2 id="rtm-source">Built in Rust. Available to everyone.</h2><p>RustTaskManager is published under the MIT license. Inspect the source, report a reproducible issue or follow its development directly on GitHub.</p><div class="browser-actions"><a class="btn" href="${RTM}">Explore the repository ${arrow}</a></div></div><div class="browser-download-links"><a href="${RTM}/issues">Report an issue ${arrow}</a><a href="${RTM}/releases">Browse releases ${arrow}</a><a href="/blog/rust-task-manager-windows-macos-linux.html">Read the SpaceCorps article ${arrow}</a></div></div></section>`,
+});
+ page("about.html", {
   md: "/about.md", updated: "2026-12-31",
   jsonld: ld(ORG, { "@type": "AboutPage", url: `${SITE}/about.html`, name: "About SpaceCorps", about: { "@id": ORG_ID }, isPartOf: { "@id": `${SITE}/#website` } }, crumbs(["About", "/about.html"])),
   title: "About | SpaceCorps", cur: "/about.html", path: "/about.html",
@@ -851,7 +908,7 @@ for (const pg of pages) {
 
 /* ---------------- Sitemap, feed, blog llms.txt ---------------- */
 // The home page changes with the newest post and the daily strip, not only when its own text does.
-const HOME_UPDATED = "2026-12-31";
+const HOME_UPDATED = "2027-01-01";
 const homeUpdated = [HOME_UPDATED, newestPost, ...dailyItems.map((d) => d.date)].filter(Boolean).sort().at(-1);
 const indexed = [{ path: "/", updated: homeUpdated }, ...pages.filter((pg) => !pg.noindex)];
 out("public/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
