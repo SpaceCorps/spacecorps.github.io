@@ -331,6 +331,7 @@ const home = `
           </article>
         </div>
         <h2 id="games">Games, engine and simulation</h2>
+        <p>We build games in Sweden with our own open-source Rust engine, <a href="https://space3d.dev/">Space3d</a>. See it in action in our space MMO or watch the first footage of our zombie survival game.</p>
         <div class="bento">
           <article class="card hud span-7">
             <div class="trailer">
@@ -346,7 +347,7 @@ const home = `
               <div class="card-top"><span class="tag live"><span class="dot"></span>Live</span><span class="tag">Game</span><span class="meta">${version} &middot; ${releaseDate}</span></div>
               <h3><a href="https://play.spacecorps.tech/">SpaceCorps 2027</a></h3>
               <p>In this free space MMO, fly for a corporation, hunt aliens with your clan and climb the season ranking. Play on macOS, Windows, Linux, Android or in your browser.</p>
-              <div class="links"><a class="primary" href="https://play.spacecorps.tech/">Download</a><a href="https://web.spacecorps.xyz/">Play in browser</a><a href="${GAME}/blog/">SpaceCorps game blog</a><a href="${GAME}/wiki.html">SpaceCorps wiki</a><a href="https://play.spacecorps.tech/patchnotes.html">Patch notes</a><a href="/blog/spacecorps-2027.html">Read the launch post</a></div>
+              <div class="links"><a class="primary" href="https://play.spacecorps.tech/">Download</a><a href="https://web.spacecorps.xyz/">Play in browser</a><a href="${GAME}/blog/2026-12-14-how-to-play/">Beginner’s guide to the space MMO</a><a href="${GAME}/blog/">SpaceCorps game blog</a><a href="${GAME}/wiki.html">SpaceCorps wiki</a><a href="https://play.spacecorps.tech/patchnotes.html">Patch notes</a><a href="/blog/spacecorps-2027.html">Read the launch post</a></div>
             </div>
           </article>
           <article class="card hud span-5">
@@ -366,8 +367,8 @@ const home = `
             <div class="card-body">
               <div class="card-top"><span class="tag">Game</span><span class="meta">In development</span></div>
               <h3><a href="https://zombiesbysunday.com/">Zombies by Sunday</a></h3>
-              <p>On Monday, the town of Lomvik is going about its day. By Sunday, you’ll need a shelter. Spend the week exploring, gathering supplies and deciding who to trust.</p>
-              <div class="links"><a href="https://zombiesbysunday.com/">See the gameplay trailer</a></div>
+              <p>A zombie survival game set in Lomvik, a fictional Nordic town. Search buildings for supplies and build a shelter while the outbreak unfolds over a week.</p>
+              <div class="links"><a href="https://zombiesbysunday.com/#trailer">Watch the gameplay trailer</a><a href="https://zombiesbysunday.com/news/first-look/">First week in Lomvik</a></div>
             </div>
           </article>
           <article class="card hud span-4">
