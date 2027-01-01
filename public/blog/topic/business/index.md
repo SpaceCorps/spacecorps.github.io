@@ -2,7 +2,7 @@
 title: "Business software | SpaceCorps Blog"
 description: "Guides to obop, certification, time tracking and open-source accounting software for Sweden."
 canonical: "https://spacecorps.tech/blog/topic/business/"
-updated: "2026-12-30"
+updated: "2027-01-01"
 ---
 
 # Business software
