@@ -14,10 +14,11 @@ const SITE = "https://spacecorps.tech";
 const SITE_IMAGE = "/og-image.png?v=20261231";
 const GH = "https://github.com/SpaceCorps";
 const BROWSER = `${GH}/space-browser`;
-const BROWSER_RELEASE = `${BROWSER}/releases/tag/v0.1.0`;
-const BROWSER_DOWNLOAD = `${BROWSER}/releases/download/v0.1.0`;
-const BROWSER_SETUP = `${BROWSER_DOWNLOAD}/space-browser-v0.1.0-windows-x64-setup.exe`;
-const BROWSER_PORTABLE = `${BROWSER_DOWNLOAD}/space-browser-v0.1.0-windows-x64.zip`;
+const BROWSER_VERSION = "0.1.1";
+const BROWSER_RELEASE = `${BROWSER}/releases/tag/v${BROWSER_VERSION}`;
+const BROWSER_DOWNLOAD = `${BROWSER}/releases/download/v${BROWSER_VERSION}`;
+const BROWSER_SETUP = `${BROWSER_DOWNLOAD}/space-browser-v${BROWSER_VERSION}-windows-x64-setup.exe`;
+const BROWSER_PORTABLE = `${BROWSER_DOWNLOAD}/space-browser-v${BROWSER_VERSION}-windows-x64.zip`;
 const RTM = `${GH}/rust-task-manager`;
 const RTM_VERSION = "0.1.0";
 const RTM_RELEASE = `${RTM}/releases/tag/v${RTM_VERSION}`;
@@ -312,11 +313,11 @@ const home = `
             <div class="card-body">
               <div class="card-top"><span class="tag live">Developer preview</span><span class="meta">Rust &middot; Windows x64</span></div>
               <h3><a href="/space-browser/">Space Browser</a></h3>
-              <p>A Rust-native browser project designed for efficient browsing and explicit AI-agent control. Try the first compact native desktop preview, v0.1.0, with local test pages.</p>
+              <p>A Rust-native browser project designed for efficient browsing and explicit AI-agent control. Try v0.1.1, the signed Windows developer preview with bounded static public-page rendering and permission-based update offers.</p>
               <div class="chips"><span class="chip">Native desktop</span><span class="chip">Compact tabs</span><span class="chip">AI-first roadmap</span></div>
               <div class="links"><a class="primary" href="/space-browser/">Explore and download</a><a href="${BROWSER}">Source on GitHub</a></div>
             </div>
-            <a class="browser-product-card-shot" href="/space-browser/" aria-label="Explore Space Browser"><img src="/img/space-browser-v010.webp" width="1180" height="760" alt="Actual Space Browser v0.1.0 desktop preview displaying its local fixture" loading="lazy" decoding="async" /></a>
+            <a class="browser-product-card-shot" href="/space-browser/" aria-label="Explore Space Browser"><img src="/img/space-browser-v011.webp" width="1180" height="760" alt="Actual Space Browser v0.1.1 desktop preview displaying its local fixture" loading="lazy" decoding="async" /></a>
           </article>
           <article class="card hud span-12 browser-product-card" id="rust-task-manager">
             <div class="card-body">
@@ -555,10 +556,10 @@ const miniCard = (tag, name, text, href) => `<article class="card hud"><div clas
 page("space-browser/index.html", {
   md: "/space-browser/index.md", path: "/space-browser/", updated: "2027-01-01",
   title: "Space Browser | Rust-native desktop browser developer preview",
-  desc: "Download Space Browser v0.1.0 for Windows x64. Explore a compact Rust-native desktop browser preview and our roadmap for efficient, permission-scoped AI browsing.",
-  og: "/img/space-browser-v010.png", ogSize: [1180, 760], ogAlt: "Actual released Space Browser v0.1.0 desktop preview displaying a local test fixture.",
+  desc: "Download Space Browser v0.1.1 for Windows x64: a signed Rust-native developer preview with bounded static website rendering, approved update offers and an AI-first roadmap.",
+  og: "/img/space-browser-v011.png", ogSize: [1180, 760], ogAlt: "Actual released Space Browser v0.1.1 desktop preview displaying a local test fixture.",
   bodyClass: "browser-product", jsonld: ld(ORG, {
-    "@type": "SoftwareApplication", "@id": `${SITE}/space-browser/#software`, name: "Space Browser", url: `${SITE}/space-browser/`, applicationCategory: "BrowserApplication", operatingSystem: "Windows x64", softwareVersion: "0.1.0", downloadUrl: BROWSER_SETUP, releaseNotes: BROWSER_RELEASE, screenshot: `${SITE}/img/space-browser-v010.png`, description: "Experimental Rust-native desktop browser developer preview for trusted local test pages; not a general-purpose secure web browser.", publisher: { "@id": ORG_ID }, offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+    "@type": "SoftwareApplication", "@id": `${SITE}/space-browser/#software`, name: "Space Browser", url: `${SITE}/space-browser/`, applicationCategory: "BrowserApplication", operatingSystem: "Windows x64", softwareVersion: BROWSER_VERSION, downloadUrl: BROWSER_SETUP, releaseNotes: BROWSER_RELEASE, screenshot: `${SITE}/img/space-browser-v011.png`, description: "Experimental Rust-native desktop browser developer preview with bounded static public HTTP(S) pages and signed update offers; not a general-purpose secure web browser.", publisher: { "@id": ORG_ID }, offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
   }, crumbs(["Space Browser", "/space-browser/"])),
   body: `      <section class="browser-hero wrap" aria-labelledby="browser-h">
         <div class="browser-hero-copy">
@@ -566,24 +567,24 @@ page("space-browser/index.html", {
           <p class="eyebrow"><span class="dot"></span>Windows x64 &middot; Developer preview</p>
           <h1 id="browser-h">Space Browser</h1>
           <p class="browser-headline">A browser built in Rust, with AI in mind.</p>
-          <p class="lead">A native browser project focused on efficient rendering, compact controls and explicit, permission-scoped automation. The first release is a working desktop developer preview, not a feature-complete web browser.</p>
+          <p class="lead">A native browser project focused on efficient rendering, compact controls and explicit, permission-scoped automation. The second signed Windows developer preview adds static public-page navigation, bounded resource loading and verified future update offers. It is not a feature-complete web browser.</p>
           <div class="browser-actions"><a class="btn" href="${BROWSER_SETUP}">Download for Windows <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m-4-4 4 4 4-4M3 14v3h14v-3"/></svg></a><a class="btn o" href="${BROWSER_PORTABLE}">Portable ZIP</a></div>
-          <div class="browser-release"><span class="mono">v0.1.0 &middot; Windows x64</span><a href="${BROWSER}/releases">All releases ${arrow}</a><a href="${BROWSER}">GitHub ${arrow}</a></div>
+          <div class="browser-release"><span class="mono">v${BROWSER_VERSION} &middot; Windows x64</span><a href="${BROWSER}/releases">All releases ${arrow}</a><a href="${BROWSER}">GitHub ${arrow}</a></div>
         </div>
-        <figure class="browser-shot"><img src="/img/space-browser-v010.webp" width="1180" height="760" alt="Actual Space Browser v0.1.0 local preview: compact tab strip and address bar above a rendered sample page." fetchpriority="high" decoding="async" /><figcaption>Actual v0.1.0 preview &middot; 1180 &times; 760 &middot; local fixture</figcaption></figure>
+        <figure class="browser-shot"><img src="/img/space-browser-v011.webp" width="1180" height="760" alt="Actual Space Browser v0.1.1 local preview: compact tab strip and address bar above a rendered sample page." fetchpriority="high" decoding="async" /><figcaption>Actual v0.1.1 preview &middot; 1180 &times; 760 &middot; local fixture</figcaption></figure>
       </section>
-      <section class="browser-notice wrap" aria-labelledby="preview-note"><div class="browser-notice-inner"><span class="tag">Pre-alpha</span><div><h2 id="preview-note">For developers, not daily browsing.</h2><p>The downloadable v0.1.0 preview opens built-in local pages. It is not a secure general-purpose browser. Do not enter credentials or personal data; live web compatibility, Chrome extension parity and production-grade isolation are not available in this release.</p></div></div></section>
-      <section class="browser-section wrap" aria-labelledby="available-h"><div class="sec-head"><p class="eyebrow"><span class="dot"></span>01 / Available now</p><h2 id="available-h">A working native foundation.</h2><p class="sub">The first public release is intentionally small. Experience the actual desktop shell and rendering pipeline, then follow how the project develops.</p></div>
+      <section class="browser-notice wrap" aria-labelledby="preview-note"><div class="browser-notice-inner"><span class="tag">Pre-alpha</span><div><h2 id="preview-note">For developers, not daily browsing.</h2><p>The v0.1.1 developer preview can render trusted local fixtures and bounded static public HTTP(S) pages. It is not a secure general-purpose browser. Remote JavaScript, forms, cookies, logins, downloads, arbitrary cross-origin resources, general Chrome extension compatibility and an untrusted-site OS sandbox are not available. Do not use it for personal accounts, payments, passwords or hostile websites.</p></div></div></section>
+      <section class="browser-section wrap" aria-labelledby="available-h"><div class="sec-head"><p class="eyebrow"><span class="dot"></span>01 / What’s new</p><h2 id="available-h">A bigger step forward in v0.1.1.</h2><p class="sub">Keep the compact native tabs, history, address editing, scroll and zoom of the first preview, now with these additional foundations.</p></div>
         <div class="browser-feature-grid">
-          <article class="card hud"><div class="card-body"><span class="tag">01 / Desktop</span><h3>Native controls</h3><p>Real tabs, history navigation, address editing, scroll and zoom in a compact Windows desktop window.</p></div></article>
-          <article class="card hud"><div class="card-body"><span class="tag">02 / Engine</span><h3>Rust rendering foundation</h3><p>Trusted local fixtures pass through the native HTML parser, bounded CSS cascade and actual layout and pixel painting.</p></div></article>
-          <article class="card hud"><div class="card-body"><span class="tag">03 / Verification</span><h3>Reproducible preview</h3><p>Source, release artifacts and verification materials are public. Download the installer or run the portable package without installation.</p></div></article>
+          <article class="card hud"><div class="card-body"><span class="tag">01 / Updates</span><h3>Verified update offers</h3><p>Installed previews check official GitHub releases in the background. Press <code>Ctrl+Shift+U</code> to approve installation at a clean exit, postpone, skip or disable checks. Portable builds never install automatically.</p></div></article>
+          <article class="card hud"><div class="card-body"><span class="tag">02 / Engine</span><h3>Static page rendering</h3><p>Explicitly opened public HTML and text pages can render with native Rust parsing, layout and painting. Approved same-origin stylesheets and PNG/JPEG/WebP images use bounded loading and CSS cache reuse; unsupported content stays inert.</p></div></article>
+          <article class="card hud"><div class="card-body"><span class="tag">03 / Foundations</span><h3>AI and extension groundwork</h3><p>Bounded, approved local extension fixtures, isolated execution experiments and WebMCP/agent-control foundations are developing in the project. This is not yet a general Chrome extension engine or live arbitrary-page automation.</p></div></article>
         </div>
       </section>
-      <section class="browser-section wrap" aria-labelledby="roadmap-h"><div class="sec-head"><p class="eyebrow"><span class="dot"></span>02 / Roadmap</p><h2 id="roadmap-h">The browser we are building.</h2><p class="sub">These are engineering goals, not features of v0.1.0. Follow the repository for implementation progress.</p></div>
+      <section class="browser-section wrap" aria-labelledby="roadmap-h"><div class="sec-head"><p class="eyebrow"><span class="dot"></span>02 / Roadmap</p><h2 id="roadmap-h">The browser we are building.</h2><p class="sub">These are engineering goals, not features of v0.1.1. Follow the repository for implementation progress.</p></div>
         <div class="browser-roadmap"><article><span class="mono">01</span><div><h3>AI-first and permission-scoped</h3><p>Semantic page inspection, WebMCP and explicit agent authorization, with safe navigation boundaries and auditable actions.</p></div></article><article><span class="mono">02</span><div><h3>Efficient by design</h3><p>Profile real workloads, reduce memory duplication, reuse bounded caches and optimize measured hotspots for modern CPUs without unsupported speed claims.</p></div></article><article><span class="mono">03</span><div><h3>Web compatibility and isolation</h3><p>Work toward standards coverage, independent rendering and extension foundations. Untrusted content must remain isolated before general-purpose browsing is encouraged.</p></div></article></div>
       </section>
-      <section class="browser-section wrap" id="download" aria-labelledby="download-h"><div class="browser-download-card"><div><p class="eyebrow"><span class="dot"></span>03 / Download</p><h2 id="download-h">Try the developer preview.</h2><p>Released 31 December 2026. Windows x64 only. The installer and portable executable are Authenticode-signed by SpaceCorps Technology AB. Install normally or extract the ZIP to run without installation. Verify the release against the published SHA-256 checksums and signed provenance.</p><div class="browser-actions"><a class="btn" href="${BROWSER_SETUP}">Windows installer</a><a class="btn o" href="${BROWSER_PORTABLE}">Portable ZIP</a></div></div><div class="browser-download-links"><a href="${BROWSER_RELEASE}">v0.1.0 release notes ${arrow}</a><a href="${BROWSER_DOWNLOAD}/SHA256SUMS">SHA-256 checksums ${arrow}</a><a href="${BROWSER_DOWNLOAD}/RELEASE-PROVENANCE.json.sigstore.json">Signed release provenance ${arrow}</a><a href="${BROWSER}/releases">All GitHub releases ${arrow}</a><a href="${BROWSER}">Browse public source ${arrow}</a></div></div></section>`,
+      <section class="browser-section wrap" id="download" aria-labelledby="download-h"><div class="browser-download-card"><div><p class="eyebrow"><span class="dot"></span>03 / Download</p><h2 id="download-h">Try the developer preview.</h2><p>Released 1 January 2027. Windows 10 version 2004 or later and Windows 11, x64 only. Both installer and portable executable are Authenticode-signed by SpaceCorps Technology AB. Verify the published SHA-256 checksums and signed provenance. If you have v0.1.0 installed, run the signed v0.1.1 Setup.exe once to upgrade in place; v0.1.0 has no updater. Future eligible previews can be offered by v0.1.1 after validating official checksums, signed product/version metadata, trusted publisher and timestamp. Never bypass signature failures.</p><div class="browser-actions"><a class="btn" href="${BROWSER_SETUP}">Windows installer</a><a class="btn o" href="${BROWSER_PORTABLE}">Portable ZIP</a></div></div><div class="browser-download-links"><a href="${BROWSER_RELEASE}">v0.1.1 release notes ${arrow}</a><a href="${BROWSER_DOWNLOAD}/SHA256SUMS">SHA-256 checksums ${arrow}</a><a href="${BROWSER_DOWNLOAD}/SHA256SUMS.sigstore.json">Signed checksum bundle ${arrow}</a><a href="${BROWSER_DOWNLOAD}/RELEASE-PROVENANCE.json">Release provenance ${arrow}</a><a href="${BROWSER_DOWNLOAD}/RELEASE-PROVENANCE.json.sigstore.json">Signed provenance bundle ${arrow}</a><a href="${BROWSER}/releases">All GitHub releases ${arrow}</a><a href="${BROWSER}">Browse public source ${arrow}</a></div></div></section>`,
 });
 
 page("rust-task-manager/index.html", {

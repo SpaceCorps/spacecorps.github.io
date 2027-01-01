@@ -56,17 +56,21 @@ test("Space Browser product is discoverable, honest, downloadable and indexed", 
   const markdown = readFileSync(root + "/public/space-browser/index.md", "utf8");
   assert.match(home, /href="\/space-browser\/">Space Browser<\/a>/);
   assert.match(page, /<link rel="canonical" href="https:\/\/spacecorps\.tech\/space-browser\/"/);
-  for (const asset of ["space-browser-v0.1.0-windows-x64-setup.exe", "space-browser-v0.1.0-windows-x64.zip", "SHA256SUMS", "RELEASE-PROVENANCE.json.sigstore.json"]) {
-    const url = "https://github.com/SpaceCorps/space-browser/releases/download/v0.1.0/" + asset;
+  for (const asset of ["space-browser-v0.1.1-windows-x64-setup.exe", "space-browser-v0.1.1-windows-x64.zip", "SHA256SUMS", "SHA256SUMS.sigstore.json", "RELEASE-PROVENANCE.json", "RELEASE-PROVENANCE.json.sigstore.json"]) {
+    const url = "https://github.com/SpaceCorps/space-browser/releases/download/v0.1.1/" + asset;
     assert.ok(page.includes(url), url);
     assert.ok(markdown.includes(url), url);
   }
   assert.match(page, /<h1 id="browser-h">Space Browser<\/h1>/);
   assert.match(page, /not a secure general-purpose browser/);
-  assert.match(page, /not features of v0.1.0/);
+  assert.match(page, /not features of v0.1.1/);
+  assert.match(page, /v0.1.0 has no updater/);
+  assert.match(page, /Ctrl\+Shift\+U/);
+  assert.match(page, /Portable builds never install automatically/);
+  assert.match(page, /Remote JavaScript, forms, cookies, logins, downloads/);
   assert.match(sitemap, /<loc>https:\/\/spacecorps\.tech\/space-browser\/<\/loc>/);
-  assert.ok(existsSync(root + "/public/img/space-browser-v010.webp"));
-  assert.ok(existsSync(root + "/public/img/space-browser-v010.png"));
+  assert.ok(existsSync(root + "/public/img/space-browser-v011.webp"));
+  assert.ok(existsSync(root + "/public/img/space-browser-v011.png"));
 });
 
 test("RustTaskManager is discoverable, indexed and links only to verified platform assets", () => {
