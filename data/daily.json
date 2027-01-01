@@ -2,35 +2,35 @@
   "items": [
     {
       "site": "Game",
-      "title": "SpaceCorps Giant Excavator: mine a pulsar in PvP",
-      "link": "https://play.spacecorps.tech/blog/2026-12-31-giant-excavator/",
-      "description": "The SpaceCorps Giant Excavator mines a pulsar for Thulium and rare ores. How to fuel it with Dark Matter, what it lays, when it overheats and who attacks.",
-      "date": "2026-12-31",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-31-giant-excavator-og.jpg"
+      "title": "SpaceCorps Hangar in flight: swap ships and gear",
+      "link": "https://play.spacecorps.tech/blog/2027-01-01-hangar-in-flight/",
+      "description": "The SpaceCorps Hangar window changes your fit, configuration or ship without leaving space. When it opens, what you can swap and why it locks.",
+      "date": "2027-01-01",
+      "image": "https://play.spacecorps.tech/img/blog/2027-01-01-hangar-in-flight-og.jpg"
     },
     {
       "site": "Game",
-      "title": "SpaceCorps cargo boxes: how alien loot works",
-      "link": "https://play.spacecorps.tech/blog/2026-12-31-cargo-boxes/",
-      "description": "SpaceCorps cargo boxes explained: what aliens drop, how to collect a crate, who may take it, how long it stays and how groups split the loot.",
-      "date": "2026-12-31",
-      "image": "https://play.spacecorps.tech/img/blog/2026-12-31-cargo-boxes-og.jpg"
+      "title": "SpaceCorps Dormant Swamp: the turrets of DS-4",
+      "link": "https://play.spacecorps.tech/blog/2027-01-01-dormant-swamp/",
+      "description": "The SpaceCorps Dormant Swamp is a turret-guarded alien outpost in DS-4. Learn the gun ranges, how a cloak gets you in, and what destroying the guns takes.",
+      "date": "2027-01-01",
+      "image": "https://play.spacecorps.tech/img/blog/2027-01-01-dormant-swamp-og.jpg"
     },
     {
       "site": "Engine",
-      "title": "FPS weapon viewmodel in Rust: recoil and aiming",
-      "link": "https://space3d.dev/blog/fps-weapon-viewmodel-in-space3d/",
-      "description": "FPS weapon viewmodel in Rust: camera parenting, sights, sway, recoil, spread and tracers, read from the Space3d jungle shooter example.",
-      "date": "2026-12-31",
-      "image": "https://space3d.dev/img/blog/2026-12-31-fps-weapon-viewmodel.webp"
+      "title": "Automated playtesting in Rust: an FPS bot",
+      "link": "https://space3d.dev/blog/automated-playtesting-in-space3d/",
+      "description": "Automated playtesting in Rust: a small FPS bot fights a wave, takes screenshots on a timer and backs a headless test in the Space3d jungle shooter.",
+      "date": "2027-01-01",
+      "image": "https://space3d.dev/img/blog/2027-01-01-automated-playtesting.webp"
     },
     {
       "site": "Engine",
-      "title": "Game HUD in Rust with egui: crosshair, compass",
-      "link": "https://space3d.dev/blog/game-hud-egui-in-space3d/",
-      "description": "Game HUD in Rust with egui: a spread crosshair, compass, health, ammo and damage direction, read from the Space3d jungle shooter example.",
-      "date": "2026-12-31",
-      "image": "https://space3d.dev/img/blog/2026-12-31-game-hud-egui.webp"
+      "title": "Procedural ruins in Rust: temple and towers",
+      "link": "https://space3d.dev/blog/procedural-ruins-in-space3d/",
+      "description": "Procedural ruins in Rust: a stepped temple, five broken towers, a plaza and their colliders, all built from code in the Space3d jungle shooter.",
+      "date": "2027-01-01",
+      "image": "https://space3d.dev/img/blog/2027-01-01-procedural-ruins.webp"
     }
   ]
 }
