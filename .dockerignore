@@ -3,5 +3,5 @@ dist
 .git
 .github
 .claude
-public/fonts
+public/fonts/geist*-latin.woff2
 *.log
