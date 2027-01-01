@@ -639,8 +639,14 @@ page("rust-task-manager/index.html", {
       <div class="prose">
         <h2>How we work</h2>
         <p>A small team plus AI agents. Rust for services and performance-critical code, TypeScript on Vite+ for the web, everything shipped as containers. Every product site uses the same <a href="https://storybook.spacecorps.tech">design system</a>.</p>
+        <h2>Engineering projects you can try</h2>
+        <ul>
+          <li>Put a spare Linux machine to work as a <a href="/blog/open-runner-self-hosted-build-server.html">self-hosted Docker build server with Open Runner</a>.</li>
+          <li>Investigate a CPU spike with <a href="/rust-task-manager/">RustTaskManager’s process history</a> on Windows, macOS or Linux.</li>
+          <li>See how we <a href="/blog/headless-game-testing-rust-space3d.html">test Rust games without a display</a> using Space3d.</li>
+        </ul>
         <h2>Custom physics software</h2>
-        <p>We also build software for researchers. See the <a href="/blog/getelec-spaceemit.html">spaceemit case study</a>: electron-emission modelling 47,000&times; faster than the reference tool.</p>
+        <p>Our <a href="https://github.com/SpaceCorps/Space3d-Molecular">molecular simulation documentation</a> covers molecular dynamics and electron emission. See the <a href="/blog/getelec-spaceemit.html">spaceemit case study</a>: electron-emission modelling 47,000&times; faster than the reference tool.</p>
         <h2>Elsewhere</h2>
         <ul>${SITES.flatMap((s) => s.links).map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}<li><a href="https://web.spacecorps.xyz/">SpaceCorps 2027 in the browser</a></li><li><a href="https://storybook.spacecorps.tech">SpaceCorps design system (Storybook)</a></li><li><a href="${GH}">SpaceCorps on GitHub</a></li></ul>
       </div></div>`,

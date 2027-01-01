@@ -20,7 +20,7 @@
 - [Space Browser](https://spacecorps.tech/space-browser/) is a Rust-native desktop browser project; v0.1.1 is a Windows x64 developer preview with bounded static public-page rendering and user-approved update offers for installed previews, not a secure general-purpose browser. [Public source and releases](https://github.com/SpaceCorps/space-browser/releases).
 - [RustTaskManager](https://spacecorps.tech/rust-task-manager/): native Windows, macOS and Linux task manager and CLI, with official downloads, recorded history and public source.
 - [Space3d](https://space3d.dev/): cross-platform game engine in Rust (native, web, mobile), Apache-2.0. Agent docs: https://space3d.dev/llms.txt. Source: https://github.com/SpaceCorps/Space3d
-- [Zombies by Sunday](https://zombiesbysunday.com/) is a survival game in development.
+- [Zombies by Sunday](https://zombiesbysunday.com/) is a zombie survival game in development. See the [gameplay trailer](https://zombiesbysunday.com/#trailer) and [the first week in Lomvik](https://zombiesbysunday.com/news/first-look/).
 - [Space3d-Molecular](https://github.com/SpaceCorps/Space3d-Molecular): molecular dynamics (spacemd) and thermal-field electron emission (spaceemit). Hosted spaceemit REST API, described by https://spacecorps.tech/openapi.json (server https://spaceemit-api.sliplane.app).
 - [Swindle](https://github.com/SpaceCorps/swindle-releases): trading game for Mac with on-device AI NPCs (release 0.1.0).
 

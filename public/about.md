@@ -37,9 +37,15 @@ SpaceCorps 2027, Swindle and Zombies by Sunday.
 
 A small team plus AI agents. Rust for services and performance-critical code, TypeScript on Vite+ for the web, everything shipped as containers. Every product site uses the same [design system](https://storybook.spacecorps.tech).
 
+## Engineering projects you can try
+
+-   Put a spare Linux machine to work as a [self-hosted Docker build server with Open Runner](https://spacecorps.tech/blog/open-runner-self-hosted-build-server.html).
+-   Investigate a CPU spike with [RustTaskManager’s process history](https://spacecorps.tech/rust-task-manager/) on Windows, macOS or Linux.
+-   See how we [test Rust games without a display](https://spacecorps.tech/blog/headless-game-testing-rust-space3d.html) using Space3d.
+
 ## Custom physics software
 
-We also build software for researchers. See the [spaceemit case study](https://spacecorps.tech/blog/getelec-spaceemit.html): electron-emission modelling 47,000× faster than the reference tool.
+Our [molecular simulation documentation](https://github.com/SpaceCorps/Space3d-Molecular) covers molecular dynamics and electron emission. See the [spaceemit case study](https://spacecorps.tech/blog/getelec-spaceemit.html): electron-emission modelling 47,000× faster than the reference tool.
 
 ## Elsewhere
 

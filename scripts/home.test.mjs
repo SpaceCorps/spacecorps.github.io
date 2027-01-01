@@ -115,3 +115,17 @@ test("RustTaskManager is discoverable, indexed and links only to verified platfo
     assert.ok(existsSync(root + "/public/img/rust-task-manager-" + name + ".png"));
   }
 });
+
+test("the company links to both games and keeps one Markdown product table", () => {
+  const markdown = readFileSync(root + "/public/index.md", "utf8");
+  const products = markdown.split("## Products")[1].split("## Our other sites")[0].trim();
+  for (const row of products.split("\n")) assert.equal(row.split("|").length, 6, row);
+  for (const url of [
+    "https://play.spacecorps.tech/blog/2026-12-14-how-to-play/",
+    "https://zombiesbysunday.com/#trailer",
+    "https://zombiesbysunday.com/news/first-look/",
+  ]) {
+    assert.ok(home.includes('href="' + url + '"'), url);
+    assert.ok(products.includes("(" + url + ")"), url);
+  }
+});
