@@ -63,7 +63,7 @@ Verified downloadable assets from the public v0.1.1 GitHub release. For newer bu
 
 Intel, AMD and Arm64 computers
 
-[x64 installer (.exe)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.1/RustTaskManager-windows-x64-setup.exe) [Arm64 installer (.exe)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.1/RustTaskManager-windows-arm64-setup.exe)
+[x64 installer (.exe)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.1/RustTaskManager-windows-x64-setup-signed.exe) [Arm64 installer (.exe)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.1/RustTaskManager-windows-arm64-setup-signed.exe)
 
 ### macOS
 
@@ -77,11 +77,11 @@ x64 (AMD64) or Arm64 packages
 
 [x64 Debian package (.deb)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.1/RustTaskManager-linux-amd64.deb) [Arm64 Debian package (.deb)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.1/RustTaskManager-linux-arm64.deb) [x64 archive (.tar.gz)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.1/RustTaskManager-linux-amd64.tar.gz) [Arm64 archive (.tar.gz)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.1/RustTaskManager-linux-arm64.tar.gz)
 
-**Verify before installing.** The v0.1.1 Windows installer is unsigned and may trigger an operating-system warning. Compare your download with the published SHA-256 checksums. Install only software from a source you trust.
+**Verify before installing.** Check that Windows shows SpaceCorps Technology AB as the verified publisher. The signed catalog covers the SHA-256 checksums for all eight downloads.
 
-**Windows updates.** If you are using v0.1.0, close Rust Task Manager and manually run the matching v0.1.1 installer after verifying its checksum. Starting with v0.1.1, the app checks GitHub daily for new releases. Use Settings → About to check now or disable daily checks. Verify and install new unsigned installers yourself; the daily check is not an automatic installation.
+**Windows updates.** If you are using v0.1.0, close Rust Task Manager and manually run the matching v0.1.1 installer after verifying its checksum. Starting with v0.1.1, the app checks GitHub daily for new releases. Use Settings → About to check now or disable daily checks. The daily check is not an automatic installation. Close the app before running a new installer.
 
-[Latest GitHub release](https://github.com/SpaceCorps/rust-task-manager/releases/latest) [SHA-256 checksums](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.1/SHA256SUMS) [v0.1.1 release notes](https://github.com/SpaceCorps/rust-task-manager/releases/tag/v0.1.1)
+[Latest GitHub release](https://github.com/SpaceCorps/rust-task-manager/releases/latest) [SHA-256 checksums](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.1/SHA256SUMS-website) [Signed catalog (.cat)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.1/SHA256SUMS-website.cat) [v0.1.1 release notes](https://github.com/SpaceCorps/rust-task-manager/releases/tag/v0.1.1)
 
 ## Built in Rust. Available to everyone.
 
