@@ -451,7 +451,7 @@ footer.site{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);pad
 /* Space Browser: product-specific composition from the same company tokens. */
 .browser-product-card{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.88fr);align-items:center}
 .browser-product-card-shot{padding:18px 18px 18px 0;display:block;min-width:0}
-.browser-product-card-shot img{width:100%;border-radius:8px;border:1px solid var(--line);box-shadow:0 12px 30px rgb(0 0 0 / .1)}
+.browser-product-card-shot img{width:100%;max-width:480px;height:auto;aspect-ratio:16/10;object-fit:contain;object-position:center;background:var(--muted);margin-inline:auto;border-radius:8px;border:1px solid var(--line);box-shadow:0 12px 30px rgb(0 0 0 / .1)}
 .browser-hero{display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);gap:clamp(28px,5vw,70px);align-items:center;padding-top:clamp(42px,8vw,100px);padding-bottom:clamp(30px,5vw,64px)}
 .browser-hero-copy{min-width:0}.browser-hero .back{display:block;width:fit-content;font-size:.85rem;color:var(--muted-foreground);text-decoration:none;margin-bottom:18px}
 .browser-hero h1{font-size:clamp(3rem,6.1vw,5.9rem);line-height:.98;letter-spacing:-.06em;font-weight:650;margin:10px 0 18px;text-wrap:balance}
