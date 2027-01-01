@@ -8,6 +8,22 @@
     <atom:link href="https://spacecorps.tech/blog/feed.xml" rel="self" type="application/rss+xml" />
     <lastBuildDate>Fri, 01 Jan 2027 08:00:00 GMT</lastBuildDate>
     <item>
+      <title>Space Browser: a web browser written in Rust</title>
+      <link>https://spacecorps.tech/blog/space-browser-rust-web-browser-developer-preview.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/space-browser-rust-web-browser-developer-preview.html</guid>
+      <pubDate>Fri, 01 Jan 2027 08:00:00 GMT</pubDate>
+      <category>Product</category>
+      <description>Space Browser is an experimental Rust web browser for Windows with its own HTML, CSS and layout engine. What works in 0.1.1, what does not, and how to try it.</description>
+    </item>
+    <item>
+      <title>Osmos Simulator: a cat game built on Space3d</title>
+      <link>https://spacecorps.tech/blog/osmos-simulator-cat-game-space3d.html</link>
+      <guid isPermaLink="true">https://spacecorps.tech/blog/osmos-simulator-cat-game-space3d.html</guid>
+      <pubDate>Fri, 01 Jan 2027 08:00:00 GMT</pubDate>
+      <category>Game</category>
+      <description>Osmos Simulator is a cat game in development on the Space3d engine: fifteen homes, up to four cats, and installers for macOS, Windows and Linux still to come.</description>
+    </item>
+    <item>
       <title>Rust dedicated game server with Space3d</title>
       <link>https://spacecorps.tech/blog/rust-dedicated-game-server-space3d.html</link>
       <guid isPermaLink="true">https://spacecorps.tech/blog/rust-dedicated-game-server-space3d.html</guid>

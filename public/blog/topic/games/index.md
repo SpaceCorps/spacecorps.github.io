@@ -2,7 +2,7 @@
 title: "Games & engines | SpaceCorps Blog"
 description: "SpaceCorps 2027, Space3d and Swindle. Explore game development, engine examples and the tools behind our games."
 canonical: "https://spacecorps.tech/blog/topic/games/"
-updated: "2026-12-31"
+updated: "2027-01-01"
 ---
 
 # Games & engines
@@ -14,6 +14,12 @@ SpaceCorps 2027, Space3d and Swindle. Explore game development, engine examples 
 ## Articles and guides
 
 [All articles](https://spacecorps.tech/blog/#articles) [Games & engines](https://spacecorps.tech/blog/topic/games/) [Business software](https://spacecorps.tech/blog/topic/business/) [CLI tools](https://spacecorps.tech/blog/topic/cli/) [Open source](https://spacecorps.tech/blog/topic/open-source/) [Engineering](https://spacecorps.tech/blog/topic/engineering/)
+
+Game 1 Jan 2027
+
+### [Osmos Simulator: a cat game built on Space3d](https://spacecorps.tech/blog/osmos-simulator-cat-game-space3d.html)
+
+Osmos Simulator is a cat game in development on the Space3d engine: fifteen homes, up to four cats, and installers for macOS, Windows and Linux still to come.
 
 Engine 31 Dec 2026
 

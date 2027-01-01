@@ -961,6 +961,20 @@
    "tag": "Engine",
    "angle": "The Space3d dedicated authoritative game server: roles, local quickstart, Docker, measured numbers and limits.",
    "card": "Authoritative dedicated game servers in Rust: clients send input, rooms tick at 60 Hz, one binary runs all-in-one or split."
+  },
+  {
+   "id": "space-browser",
+   "repo": "space-browser",
+   "tag": "Product",
+   "angle": "Space Browser: what the Rust developer preview can and cannot do, and how to try and verify it",
+   "card": "A native Rust browser project with its own HTML, CSS and layout engine. Experimental developer preview for Windows, not for daily browsing."
+  },
+  {
+   "id": "osmos-simulator",
+   "repo": "osmos-simulator-releases",
+   "tag": "Game",
+   "angle": "Osmos Simulator: the cat game on Space3d, what is in the public repository and how its installers are built",
+   "card": "You are a cat and you want their dinner. Fifteen homes, up to four cats, built on Space3d. In development; no installers released yet."
   }
  ]
 }

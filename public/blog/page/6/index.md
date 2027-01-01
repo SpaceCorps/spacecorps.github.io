@@ -13,6 +13,18 @@ updated: "2027-01-01"
 
 [All articles](https://spacecorps.tech/blog/#articles) [Games & engines](https://spacecorps.tech/blog/topic/games/) [Business software](https://spacecorps.tech/blog/topic/business/) [CLI tools](https://spacecorps.tech/blog/topic/cli/) [Open source](https://spacecorps.tech/blog/topic/open-source/) [Engineering](https://spacecorps.tech/blog/topic/engineering/)
 
+Open source 5 Dec 2026
+
+### [Open-Source Bookkeeping for Swedish Companies (AB)](https://spacecorps.tech/blog/open-source-bookkeeping-sweden-self-hosted-rust.html)
+
+open-accounting-sweden is a pre-alpha, MIT-licensed, self-hosted bookkeeping system in Rust for Swedish small companies: what works, what is unbuilt.
+
+Product 5 Dec 2026
+
+### [obop: An Open-Source Business Platform in Rust](https://spacecorps.tech/blog/obop-open-source-business-platform-rust.html)
+
+obop is a free, open-source business platform in Rust. What exists today (invoicing, CRM, sales), what is only planned, and how to run it yourself.
+
 CLI 5 Dec 2026
 
 ### [Loopia CLI: Manage Domains and DNS Records in Rust](https://spacecorps.tech/blog/loopia-cli-dns-records-rust.html)
