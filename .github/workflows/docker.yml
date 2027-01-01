@@ -28,7 +28,7 @@ jobs:
           curl -fsS -H 'Accept: text/markdown' http://127.0.0.1:8080/space-browser/ | grep -q '^# Space Browser'
           curl -fsS http://127.0.0.1:8080/sitemap.xml | grep -q 'https://spacecorps.tech/space-browser/'
           curl -fsS http://127.0.0.1:8080/rust-task-manager/ | grep -q 'https://spacecorps.tech/rust-task-manager/'
-          curl -fsS http://127.0.0.1:8080/rust-task-manager/ | grep -q 'RustTaskManager-windows-x64-setup.exe'
+          curl -fsS http://127.0.0.1:8080/rust-task-manager/ | grep -q 'RustTaskManager-windows-x64-setup-signed.exe'
           curl -fsS http://127.0.0.1:8080/rust-task-manager/ | grep -q 'RustTaskManager-macos.dmg'
           curl -fsS http://127.0.0.1:8080/rust-task-manager/ | grep -q 'RustTaskManager-linux-arm64.deb'
           curl -fsS -H 'Accept: text/markdown' http://127.0.0.1:8080/rust-task-manager/ | grep -q '^# RustTaskManager'

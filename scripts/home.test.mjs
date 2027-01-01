@@ -80,10 +80,10 @@ test("RustTaskManager is discoverable, indexed and links only to verified platfo
   const llms = readFileSync(root + "/public/llms.txt", "utf8");
   const official = "https://github.com/SpaceCorps/rust-task-manager";
   const assets = [
-    "RustTaskManager-windows-x64-setup.exe", "RustTaskManager-windows-arm64-setup.exe",
+    "RustTaskManager-windows-x64-setup-signed.exe", "RustTaskManager-windows-arm64-setup-signed.exe",
     "RustTaskManager-macos.dmg", "RustTaskManager-macos.pkg",
     "RustTaskManager-linux-amd64.deb", "RustTaskManager-linux-arm64.deb",
-    "RustTaskManager-linux-amd64.tar.gz", "RustTaskManager-linux-arm64.tar.gz", "SHA256SUMS",
+    "RustTaskManager-linux-amd64.tar.gz", "RustTaskManager-linux-arm64.tar.gz", "SHA256SUMS-website", "SHA256SUMS-website.cat",
   ];
   assert.ok(home.includes('href="/rust-task-manager/">RustTaskManager</a>'));
   assert.ok(directory.includes('href="/rust-task-manager/"'));
@@ -96,7 +96,10 @@ test("RustTaskManager is discoverable, indexed and links only to verified platfo
     assert.ok(page.includes('href="' + url + '"'), url);
     assert.ok(markdown.includes(url), url);
   }
-  assert.ok(page.includes("v0.1.1 Windows installer is unsigned"));
+  for (const text of [page, markdown]) {
+    assert.ok(text.includes("SpaceCorps Technology AB as the verified publisher"));
+    assert.doesNotMatch(text, /unsigned|RustTaskManager-windows-(?:x64|arm64)-setup\.exe/i);
+  }
   assert.ok(page.includes("Settings &rarr; About"));
   assert.ok(page.includes("checks GitHub daily for new releases"));
   assert.ok(page.includes("not an automatic installation"));
