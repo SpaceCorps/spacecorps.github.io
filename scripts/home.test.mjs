@@ -92,11 +92,17 @@ test("RustTaskManager is discoverable, indexed and links only to verified platfo
   assert.ok(page.includes('<h1 id="rtm-h">RustTaskManager</h1>'));
   assert.ok(page.includes('href="' + official + '/releases/latest"'));
   for (const asset of assets) {
-    const url = official + "/releases/download/v0.1.0/" + asset;
+    const url = official + "/releases/download/v0.1.1/" + asset;
     assert.ok(page.includes('href="' + url + '"'), url);
     assert.ok(markdown.includes(url), url);
   }
-  assert.ok(page.includes("Windows installer is unsigned"));
+  assert.ok(page.includes("v0.1.1 Windows installer is unsigned"));
+  assert.ok(page.includes("Settings &rarr; About"));
+  assert.ok(page.includes("checks GitHub daily for new releases"));
+  assert.ok(page.includes("not an automatic installation"));
+  assert.ok(page.includes('"softwareVersion":"0.1.1"'));
+  assert.ok(!page.includes(official + "/releases/download/v0.1.0/"));
+  assert.ok(!markdown.includes(official + "/releases/download/v0.1.0/"));
   assert.ok(page.includes("while the app was running"));
   assert.ok(page.includes("v0.1.0 repository documentation"));
   assert.ok(sitemap.includes("<loc>https://spacecorps.tech/rust-task-manager/</loc>"));
