@@ -540,7 +540,7 @@ const jsonld = ld(
 
 out("index.html", shell({
   title: "SpaceCorps | obop, developer tools and games",
-  desc: "Discover obop, our open-source platform for CRM, sales and invoicing. Explore SpaceCorps developer tools, the Space3d engine, simulations and games.",
+  desc: "SpaceCorps Technology AB is a Swedish software company building obop, an open-source CRM and invoicing platform, developer tools and games.",
   path: "/", body: home, jsonld, ogAlt: "SpaceCorps business software, developer tools and games, with a sample sale in obop.",
 }));
 // The home page's Markdown twin is public/index.md, written by hand.
@@ -624,13 +624,13 @@ page("rust-task-manager/index.html", {
       <section class="browser-section wrap" aria-labelledby="rtm-source"><div class="browser-download-card"><div><p class="eyebrow"><span class="dot"></span>04 / Open source</p><h2 id="rtm-source">Built in Rust. Available to everyone.</h2><p>RustTaskManager is published under the MIT license. Inspect the source, report a reproducible issue or follow its development directly on GitHub.</p><div class="browser-actions"><a class="btn" href="${RTM}">Explore the repository ${arrow}</a></div></div><div class="browser-download-links"><a href="${RTM}/issues">Report an issue ${arrow}</a><a href="${RTM}/releases">Browse releases ${arrow}</a><a href="/blog/rust-task-manager-windows-macos-linux.html">Read the SpaceCorps article ${arrow}</a></div></div></section>`,
 });
  page("about.html", {
-  md: "/about.md", updated: "2026-12-31",
+  md: "/about.md", updated: "2027-01-01",
   jsonld: ld(ORG, { "@type": "AboutPage", url: `${SITE}/about.html`, name: "About SpaceCorps", about: { "@id": ORG_ID }, isPartOf: { "@id": `${SITE}/#website` } }, crumbs(["About", "/about.html"])),
-  title: "About | SpaceCorps", cur: "/about.html", path: "/about.html",
-  desc: "Meet the Swedish team behind obop, open-source developer tools, the Space3d engine and games.",
-  body: `${head("About SpaceCorps", "SpaceCorps Technology AB is a Swedish software company. Our main product is obop, an open-source business platform. We also make developer tools, games and software for researchers.")}
+  title: "SpaceCorps Technology AB | Swedish software company", cur: "/about.html", path: "/about.html",
+  desc: "Meet the Swedish team behind obop, a self-hosted business platform, and see how we use Rust to build developer tools, games and simulations.",
+  body: `${head("About SpaceCorps", "SpaceCorps Technology AB is a Swedish software company. Our main product is obop, an open-source business platform you can run on your own servers. We also build developer tools, games and simulation software for researchers.")}
       <div class="two">
-        ${miniCard("Business software", "obop", "Manage leads, quotes and invoices in one workspace.", "https://obop.dev/")}
+        ${miniCard("Business software", "obop", "Track leads in the CRM, send a quote and turn an accepted quote into an invoice.", "https://obop.dev/")}
         ${miniCard("Developer tools", "Open source", "Explore apps, command-line tools, libraries and our design system.", "/#open-source")}
         ${miniCard("Engine", "Space3d", "Our Rust engine for games and molecular simulation.", "https://space3d.dev/")}
         ${miniCard("Games", "Our games", "SpaceCorps 2027, Swindle and Zombies by Sunday.", "/#games")}

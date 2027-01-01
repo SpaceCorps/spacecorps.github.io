@@ -1,6 +1,6 @@
 ---
 title: "SpaceCorps | obop, developer tools and games"
-description: "Discover obop, our open-source platform for CRM, sales and invoicing. Explore SpaceCorps developer tools, the Space3d engine, simulations and games."
+description: "SpaceCorps Technology AB is a Swedish software company building obop, an open-source CRM and invoicing platform, developer tools and games."
 canonical: "https://spacecorps.tech/"
 ---
 
