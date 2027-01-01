@@ -331,6 +331,7 @@ const home = `
           </article>
         </div>
         <h2 id="games">Games, engine and simulation</h2>
+        <p>We build games in Sweden with our own open-source Rust engine, <a href="https://space3d.dev/">Space3d</a>. See it in action in our space MMO or watch the first footage of our zombie survival game.</p>
         <div class="bento">
           <article class="card hud span-7">
             <div class="trailer">
@@ -346,7 +347,7 @@ const home = `
               <div class="card-top"><span class="tag live"><span class="dot"></span>Live</span><span class="tag">Game</span><span class="meta">${version} &middot; ${releaseDate}</span></div>
               <h3><a href="https://play.spacecorps.tech/">SpaceCorps 2027</a></h3>
               <p>In this free space MMO, fly for a corporation, hunt aliens with your clan and climb the season ranking. Play on macOS, Windows, Linux, Android or in your browser.</p>
-              <div class="links"><a class="primary" href="https://play.spacecorps.tech/">Download</a><a href="https://web.spacecorps.xyz/">Play in browser</a><a href="${GAME}/blog/">SpaceCorps game blog</a><a href="${GAME}/wiki.html">SpaceCorps wiki</a><a href="https://play.spacecorps.tech/patchnotes.html">Patch notes</a><a href="/blog/spacecorps-2027.html">Read the launch post</a></div>
+              <div class="links"><a class="primary" href="https://play.spacecorps.tech/">Download</a><a href="https://web.spacecorps.xyz/">Play in browser</a><a href="${GAME}/blog/2026-12-14-how-to-play/">Beginner’s guide to the space MMO</a><a href="${GAME}/blog/">SpaceCorps game blog</a><a href="${GAME}/wiki.html">SpaceCorps wiki</a><a href="https://play.spacecorps.tech/patchnotes.html">Patch notes</a><a href="/blog/spacecorps-2027.html">Read the launch post</a></div>
             </div>
           </article>
           <article class="card hud span-5">
@@ -366,8 +367,8 @@ const home = `
             <div class="card-body">
               <div class="card-top"><span class="tag">Game</span><span class="meta">In development</span></div>
               <h3><a href="https://zombiesbysunday.com/">Zombies by Sunday</a></h3>
-              <p>On Monday, the town of Lomvik is going about its day. By Sunday, you’ll need a shelter. Spend the week exploring, gathering supplies and deciding who to trust.</p>
-              <div class="links"><a href="https://zombiesbysunday.com/">See the gameplay trailer</a></div>
+              <p>A zombie survival game set in Lomvik, a fictional Nordic town. Search buildings for supplies and build a shelter while the outbreak unfolds over a week.</p>
+              <div class="links"><a href="https://zombiesbysunday.com/#trailer">Watch the gameplay trailer</a><a href="https://zombiesbysunday.com/news/first-look/">First week in Lomvik</a></div>
             </div>
           </article>
           <article class="card hud span-4">
@@ -540,7 +541,7 @@ const jsonld = ld(
 
 out("index.html", shell({
   title: "SpaceCorps | obop, developer tools and games",
-  desc: "Discover obop, our open-source platform for CRM, sales and invoicing. Explore SpaceCorps developer tools, the Space3d engine, simulations and games.",
+  desc: "SpaceCorps Technology AB is a Swedish software company building obop, an open-source CRM and invoicing platform, developer tools and games.",
   path: "/", body: home, jsonld, ogAlt: "SpaceCorps business software, developer tools and games, with a sample sale in obop.",
 }));
 // The home page's Markdown twin is public/index.md, written by hand.
@@ -624,13 +625,13 @@ page("rust-task-manager/index.html", {
       <section class="browser-section wrap" aria-labelledby="rtm-source"><div class="browser-download-card"><div><p class="eyebrow"><span class="dot"></span>04 / Open source</p><h2 id="rtm-source">Built in Rust. Available to everyone.</h2><p>RustTaskManager is published under the MIT license. Inspect the source, report a reproducible issue or follow its development directly on GitHub.</p><div class="browser-actions"><a class="btn" href="${RTM}">Explore the repository ${arrow}</a></div></div><div class="browser-download-links"><a href="${RTM}/issues">Report an issue ${arrow}</a><a href="${RTM}/releases">Browse releases ${arrow}</a><a href="/blog/rust-task-manager-windows-macos-linux.html">Read the SpaceCorps article ${arrow}</a></div></div></section>`,
 });
  page("about.html", {
-  md: "/about.md", updated: "2026-12-31",
+  md: "/about.md", updated: "2027-01-01",
   jsonld: ld(ORG, { "@type": "AboutPage", url: `${SITE}/about.html`, name: "About SpaceCorps", about: { "@id": ORG_ID }, isPartOf: { "@id": `${SITE}/#website` } }, crumbs(["About", "/about.html"])),
-  title: "About | SpaceCorps", cur: "/about.html", path: "/about.html",
-  desc: "Meet the Swedish team behind obop, open-source developer tools, the Space3d engine and games.",
-  body: `${head("About SpaceCorps", "SpaceCorps Technology AB is a Swedish software company. Our main product is obop, an open-source business platform. We also make developer tools, games and software for researchers.")}
+  title: "SpaceCorps Technology AB | Swedish software company", cur: "/about.html", path: "/about.html",
+  desc: "Meet the Swedish team behind obop, a self-hosted business platform, and see how we use Rust to build developer tools, games and simulations.",
+  body: `${head("About SpaceCorps", "SpaceCorps Technology AB is a Swedish software company. Our main product is obop, an open-source business platform you can run on your own servers. We also build developer tools, games and simulation software for researchers.")}
       <div class="two">
-        ${miniCard("Business software", "obop", "Manage leads, quotes and invoices in one workspace.", "https://obop.dev/")}
+        ${miniCard("Business software", "obop", "Track leads in the CRM, send a quote and turn an accepted quote into an invoice.", "https://obop.dev/")}
         ${miniCard("Developer tools", "Open source", "Explore apps, command-line tools, libraries and our design system.", "/#open-source")}
         ${miniCard("Engine", "Space3d", "Our Rust engine for games and molecular simulation.", "https://space3d.dev/")}
         ${miniCard("Games", "Our games", "SpaceCorps 2027, Swindle and Zombies by Sunday.", "/#games")}
@@ -638,8 +639,14 @@ page("rust-task-manager/index.html", {
       <div class="prose">
         <h2>How we work</h2>
         <p>A small team plus AI agents. Rust for services and performance-critical code, TypeScript on Vite+ for the web, everything shipped as containers. Every product site uses the same <a href="https://storybook.spacecorps.tech">design system</a>.</p>
+        <h2>Engineering projects you can try</h2>
+        <ul>
+          <li>Put a spare Linux machine to work as a <a href="/blog/open-runner-self-hosted-build-server.html">self-hosted Docker build server with Open Runner</a>.</li>
+          <li>Investigate a CPU spike with <a href="/rust-task-manager/">RustTaskManager’s process history</a> on Windows, macOS or Linux.</li>
+          <li>See how we <a href="/blog/headless-game-testing-rust-space3d.html">test Rust games without a display</a> using Space3d.</li>
+        </ul>
         <h2>Custom physics software</h2>
-        <p>We also build software for researchers. See the <a href="/blog/getelec-spaceemit.html">spaceemit case study</a>: electron-emission modelling 47,000&times; faster than the reference tool.</p>
+        <p>Our <a href="https://github.com/SpaceCorps/Space3d-Molecular">molecular simulation documentation</a> covers molecular dynamics and electron emission. See the <a href="/blog/getelec-spaceemit.html">spaceemit case study</a>: electron-emission modelling 47,000&times; faster than the reference tool.</p>
         <h2>Elsewhere</h2>
         <ul>${SITES.flatMap((s) => s.links).map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}<li><a href="https://web.spacecorps.xyz/">SpaceCorps 2027 in the browser</a></li><li><a href="https://storybook.spacecorps.tech">SpaceCorps design system (Storybook)</a></li><li><a href="${GH}">SpaceCorps on GitHub</a></li></ul>
       </div></div>`,

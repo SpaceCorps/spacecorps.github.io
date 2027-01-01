@@ -1,6 +1,6 @@
 ---
 title: "SpaceCorps | obop, developer tools and games"
-description: "Discover obop, our open-source platform for CRM, sales and invoicing. Explore SpaceCorps developer tools, the Space3d engine, simulations and games."
+description: "SpaceCorps Technology AB is a Swedish software company building obop, an open-source CRM and invoicing platform, developer tools and games."
 canonical: "https://spacecorps.tech/"
 ---
 
@@ -13,14 +13,14 @@ SpaceCorps Technology AB is a Swedish software company. Our flagship product is 
 | Product | What it is | Status | Links |
 | --- | --- | --- | --- |
 | obop | Manage leads, quotes and invoices with optional AI assistance | Self-hosted, AGPL-3.0-only | [Demo](https://spacecorps.tech/#obop-demo), [website](https://obop.dev/), [source](https://github.com/SpaceCorps/obop) |
-| SpaceCorps 2027 | Free-to-play space MMO for macOS, Windows, Linux, Android and the browser | [Latest release](https://play.spacecorps.tech/release.json) | [Download](https://play.spacecorps.tech/), [browser](https://web.spacecorps.xyz/) |
+| SpaceCorps 2027 | Free-to-play space MMO for macOS, Windows, Linux, Android and the browser | [Latest release](https://play.spacecorps.tech/release.json) | [Beginner’s guide](https://play.spacecorps.tech/blog/2026-12-14-how-to-play/), [download](https://play.spacecorps.tech/), [browser](https://web.spacecorps.xyz/) |
 | Space3d | Cross-platform game engine in Rust (native, web, mobile), Apache-2.0 | Public repository | [space3d.dev](https://space3d.dev/), [source](https://github.com/SpaceCorps/Space3d) |
 | Space3d-Molecular | Molecular dynamics (spacemd) and electron emission (spaceemit) | Docs repository, hosted API | [docs](https://github.com/SpaceCorps/Space3d-Molecular), [case study](https://spacecorps.tech/blog/getelec-spaceemit.html) |
 | Space Browser | Rust-native desktop browser project | v0.1.1 experimental Windows x64 static-page preview with verified update offers | [Product and downloads](https://spacecorps.tech/space-browser/), [source](https://github.com/SpaceCorps/space-browser) |
-- [RustTaskManager](https://spacecorps.tech/rust-task-manager/): native Windows, macOS and Linux task manager and CLI, with official downloads, recorded history and public source.
+| RustTaskManager | Native task manager and CLI with recorded process history | Windows, macOS and Linux | [Product, downloads and source](https://spacecorps.tech/rust-task-manager/) |
 | Open Runner | Self-hosted Docker build and test queue for Linux workers | MIT | [Source](https://github.com/SpaceCorps/open-runner), [first job](https://spacecorps.tech/blog/open-runner-self-hosted-build-server.html), [worker pools](https://spacecorps.tech/blog/open-runner-linux-worker-pool.html) |
 | Swindle | Trading game for Mac with on-device AI NPCs | Release 0.1.0 | [releases](https://github.com/SpaceCorps/swindle-releases/releases) |
-| Zombies by Sunday | Survive an outbreak in a Nordic town | In development | [Gameplay](https://zombiesbysunday.com/) |
+| Zombies by Sunday | Zombie survival game set in a Nordic town | In development | [Gameplay trailer](https://zombiesbysunday.com/#trailer), [first look at Lomvik](https://zombiesbysunday.com/news/first-look/) |
 
 ## Our other sites
 
