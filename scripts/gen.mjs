@@ -95,7 +95,7 @@ function shell({ title, desc, path, body, cur, og = SITE_IMAGE, ogSize = [1200, 
     <link rel="alternate" type="text/markdown" href="${md}" />
     <link rel="alternate" type="application/rss+xml" title="SpaceCorps Blog" href="/blog/feed.xml" />
     <link rel="alternate" type="application/rss+xml" title="SpaceCorps Monthly" href="/blog/monthly/feed.xml" />
-    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/albert-sans.woff2" as="font" type="font/woff2" crossorigin />
     <script>try{var t=localStorage.getItem("sc-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}</script>
     <script type="module" src="/src/main.js"></script>${jsonld}
   </head>
