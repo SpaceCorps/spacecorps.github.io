@@ -13,7 +13,7 @@ See live resource use, find the process occupying a port and investigate activit
 
 [Download for your OS](#download) [Source on GitHub](https://github.com/SpaceCorps/rust-task-manager)
 
-v0.1.0 · MIT [Latest release](https://github.com/SpaceCorps/rust-task-manager/releases/latest) [Release history](https://github.com/SpaceCorps/rust-task-manager/releases)
+v0.1.1 · MIT [Latest release](https://github.com/SpaceCorps/rust-task-manager/releases/latest) [Release history](https://github.com/SpaceCorps/rust-task-manager/releases)
 
 ![Official RustTaskManager Performance view showing four CPU utilization charts and memory, disk and network adapter counters.](https://spacecorps.tech/img/rust-task-manager-performance.webp)
 
@@ -53,33 +53,35 @@ $ rtm list firefox -s memory
 $ rtm ports 3000
 $ rtm status --json
 
-Some information about other users' processes needs additional operating-system permissions. GPU monitoring, startup programs and service management are not available in v0.1.0.
+Some information about other users' processes needs additional operating-system permissions. GPU monitoring, startup programs and service management are not available in v0.1.1.
 
 ## Choose your operating system.
 
-Verified downloadable assets from the public v0.1.0 GitHub release. For newer builds or release notes, check the latest release.
+Verified downloadable assets from the public v0.1.1 GitHub release. For newer builds or release notes, check the latest release.
 
 ### Windows
 
 Intel, AMD and Arm64 computers
 
-[x64 installer (.exe)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.0/RustTaskManager-windows-x64-setup.exe) [Arm64 installer (.exe)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.0/RustTaskManager-windows-arm64-setup.exe)
+[x64 installer (.exe)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.1/RustTaskManager-windows-x64-setup.exe) [Arm64 installer (.exe)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.1/RustTaskManager-windows-arm64-setup.exe)
 
 ### macOS
 
 Universal packages for Apple silicon and Intel
 
-[Disk image (.dmg)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.0/RustTaskManager-macos.dmg) [Installer (.pkg)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.0/RustTaskManager-macos.pkg)
+[Disk image (.dmg)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.1/RustTaskManager-macos.dmg) [Installer (.pkg)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.1/RustTaskManager-macos.pkg)
 
 ### Linux
 
 x64 (AMD64) or Arm64 packages
 
-[x64 Debian package (.deb)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.0/RustTaskManager-linux-amd64.deb) [Arm64 Debian package (.deb)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.0/RustTaskManager-linux-arm64.deb) [x64 archive (.tar.gz)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.0/RustTaskManager-linux-amd64.tar.gz) [Arm64 archive (.tar.gz)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.0/RustTaskManager-linux-arm64.tar.gz)
+[x64 Debian package (.deb)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.1/RustTaskManager-linux-amd64.deb) [Arm64 Debian package (.deb)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.1/RustTaskManager-linux-arm64.deb) [x64 archive (.tar.gz)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.1/RustTaskManager-linux-amd64.tar.gz) [Arm64 archive (.tar.gz)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.1/RustTaskManager-linux-arm64.tar.gz)
 
-**Verify before installing.** The v0.1.0 Windows installer is unsigned and may trigger an operating-system warning. Compare your download with the published SHA-256 checksums. Install only software from a source you trust.
+**Verify before installing.** The v0.1.1 Windows installer is unsigned and may trigger an operating-system warning. Compare your download with the published SHA-256 checksums. Install only software from a source you trust.
 
-[Latest GitHub release](https://github.com/SpaceCorps/rust-task-manager/releases/latest) [SHA-256 checksums](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.0/SHA256SUMS) [v0.1.0 release notes](https://github.com/SpaceCorps/rust-task-manager/releases/tag/v0.1.0)
+**Windows updates.** If you are using v0.1.0, close Rust Task Manager and manually run the matching v0.1.1 installer after verifying its checksum. Starting with v0.1.1, the app checks GitHub daily for new releases. Use Settings → About to check now or disable daily checks. Verify and install new unsigned installers yourself; the daily check is not an automatic installation.
+
+[Latest GitHub release](https://github.com/SpaceCorps/rust-task-manager/releases/latest) [SHA-256 checksums](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.1/SHA256SUMS) [v0.1.1 release notes](https://github.com/SpaceCorps/rust-task-manager/releases/tag/v0.1.1)
 
 ## Built in Rust. Available to everyone.
 
