@@ -472,7 +472,7 @@ footer.site{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);pad
 @media(max-width:480px){.browser-actions{display:grid;grid-template-columns:1fr}.browser-actions .btn{width:100%}.browser-hero h1{font-size:clamp(2.7rem,12vw,4rem)}.browser-shot{padding:7px;border-radius:13px}.browser-notice-inner{flex-direction:column;gap:9px;padding:16px}.browser-roadmap article{grid-template-columns:28px 1fr;gap:10px}}
 
 /* RustTaskManager shares the existing native product-page layout and brand tokens. */
-.rtm-product .browser-hero h1{font-size:clamp(2.4rem,4.7vw,4.5rem);overflow-wrap:anywhere;letter-spacing:-.05em}
+.rtm-product .browser-hero h1{font-size:clamp(2.4rem,3.8vw,3.45rem);overflow-wrap:anywhere;letter-spacing:-.05em}
 .rtm-detail-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(22px,5vw,56px)}
 .rtm-detail-grid h2{font-size:clamp(1.7rem,3.8vw,2.8rem);line-height:1.12;letter-spacing:-.035em;margin:8px 0 14px;text-wrap:balance}
 .rtm-detail-grid p:not(.eyebrow),.rtm-small{color:var(--muted-foreground)}.rtm-small{font-size:.87rem}
