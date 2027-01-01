@@ -23,6 +23,8 @@ jobs:
           test "$(curl -fsS http://127.0.0.1:8080/healthz)" = "ok"
           curl -fsS http://127.0.0.1:8080/ | grep -q "SpaceCorps"
           curl -fsS http://127.0.0.1:8080/llms.txt | grep -q "SpaceCorps"
+          curl -fsS http://127.0.0.1:8080/fonts/albert-sans.woff2 | cmp - public/fonts/albert-sans.woff2
+          curl -fsS http://127.0.0.1:8080/fonts/albert-sans-OFL.txt | cmp - public/fonts/albert-sans-OFL.txt
           curl -fsS http://127.0.0.1:8080/space-browser/ | grep -q 'https://spacecorps.tech/space-browser/'
           curl -fsS http://127.0.0.1:8080/space-browser/ | grep -q 'space-browser-v0.1.1-windows-x64-setup.exe'
           curl -fsS -H 'Accept: text/markdown' http://127.0.0.1:8080/space-browser/ | grep -q '^# Space Browser'
