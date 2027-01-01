@@ -2,7 +2,7 @@
 title: "SpaceCorps Blog | Monthly updates and technical guides"
 description: "Monthly releases from SpaceCorps Technology, plus practical guides to SpaceCorps 2027, the Space3d engine, obop and open-source Rust tools."
 canonical: "https://spacecorps.tech/blog/"
-updated: "2026-12-31"
+updated: "2027-01-01"
 ---
 
 # SpaceCorps Blog
@@ -20,6 +20,18 @@ Seven new public repositories, 12 SpaceCorps 2027 updates and a shared Rust and 
 ## Articles and guides
 
 [All articles](https://spacecorps.tech/blog/#articles) [Games & engines](https://spacecorps.tech/blog/topic/games/) [Business software](https://spacecorps.tech/blog/topic/business/) [CLI tools](https://spacecorps.tech/blog/topic/cli/) [Open source](https://spacecorps.tech/blog/topic/open-source/) [Engineering](https://spacecorps.tech/blog/topic/engineering/)
+
+Product 1 Jan 2027
+
+### [Space Browser: a web browser written in Rust](https://spacecorps.tech/blog/space-browser-rust-web-browser-developer-preview.html)
+
+Space Browser is an experimental Rust web browser for Windows with its own HTML, CSS and layout engine. What works in 0.1.1, what does not, and how to try it.
+
+Game 1 Jan 2027
+
+### [Osmos Simulator: a cat game built on Space3d](https://spacecorps.tech/blog/osmos-simulator-cat-game-space3d.html)
+
+Osmos Simulator is a cat game in development on the Space3d engine: fifteen homes, up to four cats, and installers for macOS, Windows and Linux still to come.
 
 Engine 31 Dec 2026
 
@@ -80,18 +92,6 @@ How-to 28 Dec 2026
 ### [Time tracking to invoice: a self-hosted CLI](https://spacecorps.tech/blog/time-tracking-to-invoice-self-hosted-cli.html)
 
 Log hours from a terminal and turn them into an invoice with open-accounting-sweden, a pre-alpha self-hosted Rust CLI for Swedish companies and its limits.
-
-Game tools 27 Dec 2026
-
-### [In-game news from a GitHub folder: SpaceCorps 2027](https://spacecorps.tech/blog/in-game-news-from-a-github-folder-game-announcements.html)
-
-In-game news without an admin panel: SpaceCorps 2027 reads Markdown-style posts from a GitHub folder. The file format, the limits and the failure reasons.
-
-How-to 27 Dec 2026
-
-### [CLI tools for AI agents: exit codes and JSON errors](https://spacecorps.tech/blog/cli-tools-for-ai-agents-exit-codes-json-errors.html)
-
-How SpaceCorps CLI tools are built for AI agents: shared exit codes 0 to 7, error envelopes, JSON output, explicit accounts and a built-in manual.
 
 [1](https://spacecorps.tech/blog/)[2](https://spacecorps.tech/blog/page/2/)[3](https://spacecorps.tech/blog/page/3/)[4](https://spacecorps.tech/blog/page/4/)[5](https://spacecorps.tech/blog/page/5/)[6](https://spacecorps.tech/blog/page/6/)[Older posts →](https://spacecorps.tech/blog/page/2/)
 

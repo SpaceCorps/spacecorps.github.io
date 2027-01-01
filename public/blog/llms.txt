@@ -11,6 +11,8 @@
 
 ## Posts
 
+- [Space Browser: a web browser written in Rust](https://spacecorps.tech/blog/space-browser-rust-web-browser-developer-preview.md): Space Browser is an experimental Rust web browser for Windows with its own HTML, CSS and layout engine. What works in 0.1.1, what does not, and how to try it. (2027-01-01)
+- [Osmos Simulator: a cat game built on Space3d](https://spacecorps.tech/blog/osmos-simulator-cat-game-space3d.md): Osmos Simulator is a cat game in development on the Space3d engine: fifteen homes, up to four cats, and installers for macOS, Windows and Linux still to come. (2027-01-01)
 - [Rust dedicated game server with Space3d](https://spacecorps.tech/blog/rust-dedicated-game-server-space3d.md): Run an authoritative Rust dedicated game server with Space3d: quickstart commands, player service and rooms, Docker, measured numbers and the limits of v1. (2026-12-31)
 - [Build server for coding agents: a spare PC setup](https://spacecorps.tech/blog/build-server-for-coding-agents-setup.md): Turn a spare x86_64 PC into a build server for coding agents and GitHub Actions with Ubuntu, SSH, Docker and Open Runner, plus what is still untested. (2026-12-31)
 - [What we shipped in December 2026](https://spacecorps.tech/blog/spacecorps-monthly-december-2026.md): Seven new public repositories, 12 SpaceCorps 2027 updates and a shared Rust and C# runtime. See what shipped across Space3d, obop and our developer tools. (2026-12-30)
