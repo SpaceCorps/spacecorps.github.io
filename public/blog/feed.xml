@@ -6,7 +6,7 @@
     <description>Monthly releases from SpaceCorps Technology, plus practical guides to SpaceCorps 2027, the Space3d engine, obop and open-source Rust tools.</description>
     <language>en</language>
     <atom:link href="https://spacecorps.tech/blog/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Fri, 01 Jan 2027 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 08:00:00 GMT</lastBuildDate>
     <item>
       <title>Space Browser: a web browser written in Rust</title>
       <link>https://spacecorps.tech/blog/space-browser-rust-web-browser-developer-preview.html</link>

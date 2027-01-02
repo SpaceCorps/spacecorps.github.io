@@ -330,6 +330,7 @@ footer.site{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);pad
 .post ul{padding-left:1.2em;margin:0 0 1.4em}.post li{margin:.55em 0}.post li::marker{color:var(--sc-green)}
 .post a{text-decoration-color:color-mix(in oklab,var(--link) 40%,transparent)}
 .post video,.post .figure img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:var(--space)}
+.post video.portrait{display:block;max-width:min(28rem,64vh);margin-inline:auto}
 .figure{margin:2em 0}
 .figure figcaption{color:var(--muted-foreground);font-size:.85rem;margin-top:10px}
 .callout{background:var(--muted);border:1px solid var(--line);border-left:3px solid var(--sc-green);border-radius:0 12px 12px 0;padding:16px 20px;margin:2em 0}

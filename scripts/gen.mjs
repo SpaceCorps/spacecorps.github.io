@@ -501,10 +501,12 @@ const crumbs = (...items) => ({
 const postUrl = (p) => `${SITE}/blog/${p.slug}.html`;
 
 // Self-hosted videos in a post get a VideoObject (seconds from ffprobe). Third-party YouTube embeds are not ours to describe.
-const VIDEO_SECONDS = { "spacecorps-2027.mp4": 37, "space3d-engine.mp4": 38, "obop-teaser.mp4": 25, "getelec-spaceemit.mp4": 34 };
+const VIDEO_SECONDS = { "spacecorps-2027.mp4": 37, "space3d-engine.mp4": 38, "obop-teaser.mp4": 25, "getelec-spaceemit.mp4": 34, "rust-task-manager-v013.mp4": 32 };
+// A video added to an older article has its own publication date.
+const VIDEO_UPLOADS = { "rust-task-manager-v013.mp4": "2027-01-02" };
 const videoObjects = (p, body) => [...body.matchAll(/<video[^>]*poster="media\/([^"]+)"[^>]*>\s*<source src="media\/([^"]+)"[^>]*>\s*<\/video>\s*(?:<figcaption>([\s\S]*?)<\/figcaption>)?/g)].map(([, poster, file, caption]) => ({
   "@type": "VideoObject", name: p.t, description: caption ? caption.replace(/<[^>]+>/g, "").trim() : p.d,
-  thumbnailUrl: `${SITE}/blog/media/${poster}`, contentUrl: `${SITE}/blog/media/${file}`, uploadDate: `${p.date}T08:00:00+00:00`,
+  thumbnailUrl: `${SITE}/blog/media/${poster}`, contentUrl: `${SITE}/blog/media/${file}`, uploadDate: VIDEO_UPLOADS[file] ?? `${p.date}T08:00:00+00:00`,
   ...(VIDEO_SECONDS[file] ? { duration: `PT${VIDEO_SECONDS[file]}S` } : {}), publisher: { "@id": ORG_ID },
 }));
 const blogPosting = (p, full = false) => ({

@@ -19,20 +19,24 @@ The loudest fan in the room goes quiet the moment you open Task Manager. The CPU
 
 It’s free, [open source on GitHub](https://github.com/SpaceCorps/rust-task-manager) and runs on Windows, macOS and Linux. It comes with a native desktop app and a command line tool called `rtm`.
 
-<figure class="figure">
-<iframe src="media/rtm-tour.html" title="Play the Rust Task Manager walkthrough" style="aspect-ratio: 4/3; min-height: 390px" loading="lazy"></iframe>
-<figcaption>Play the six-step tour or step through it at your own pace. The animation uses the Linux screenshots from the v0.1.3 documentation.</figcaption>
+<figure class="figure" id="video">
+<video class="portrait" controls playsinline preload="none" width="1080" height="1350" aria-label="What caused that CPU spike? Rust Task Manager on Linux" poster="media/rust-task-manager-v013.png">
+<source src="media/rust-task-manager-v013.mp4" type="video/mp4">
+</video>
+<figcaption>Watch Rust Task Manager v0.1.3 on Linux. In 32 seconds, we pause the CPU charts, trace a spike to two finished jobs and find out what’s listening on port 3000.</figcaption>
 </figure>
 
 ## The process you’d miss if you sorted by CPU
 
-Look at the CPU charts in the tour. Overall usage is 72%. One logical processor is at 100%. If you’re waiting for a job that does most of its work on a single thread, the second number might explain the wait better than the first.
+When we pause the charts in the video, overall CPU use is **58.7%**. The busiest CPU thread is at **100%**. A single-threaded job can hit that limit even when the computer has capacity to spare.
 
-Now look at the [Processes screenshot](media/rust-task-manager-windows-macos-linux-2.webp). Three shells together account for 37.5% of the CPU. Expand the group and you can see how the work splits between them. The group row already includes those three figures, so counting all four rows would double the total.
+Once the spike passes, we open **History** and click a point 13 seconds in the past. Two `gzip` jobs used 25% of the CPU each at that moment. Both have since exited, so you’d miss them in the live list.
+
+A separate example shows why it pays to look beyond CPU use. In the [Processes screenshot](media/rust-task-manager-windows-macos-linux-2.webp), three shells together account for 37.5% of the CPU. Expand the group and you can see how the work splits between them. The group row already includes those three figures, so counting all four rows would double the total.
 
 A few lines down, the two Python processes barely register at **0.5% CPU**. Read across the same row and the picture changes. They’re using **749 MiB of memory** and moving **40 MiB/s on disk**. If the machine feels slow while you’re copying files, that’s the row worth investigating first.
 
-Open **Performance** to check the individual disks. You can also switch between memory, network adapters and the [per-processor charts](media/rust-task-manager-windows-macos-linux-3.webp). That gives you a way to check a suspicion before you stop anyone’s work.
+Open **Performance** to check the individual disks. You can also switch between memory, network adapters and the [CPU thread charts](media/rust-task-manager-windows-macos-linux-3.webp). That gives you a way to check a suspicion before you stop anyone’s work.
 
 ## Freeze the list or pause the program?
 
