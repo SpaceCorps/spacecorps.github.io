@@ -2,7 +2,7 @@
 title: "SpaceCorps Blog | Monthly updates and technical guides"
 description: "Monthly releases from SpaceCorps Technology, plus practical guides to SpaceCorps 2027, the Space3d engine, obop and open-source Rust tools."
 canonical: "https://spacecorps.tech/blog/"
-updated: "2027-01-01"
+updated: "2027-01-02"
 ---
 
 # SpaceCorps Blog

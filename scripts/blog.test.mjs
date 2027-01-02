@@ -101,3 +101,25 @@ test("every blog URL has a unique title, metadata, assets and crawlable links", 
     }
   }
 });
+
+test("the Apple Models and Open Runner guides link the actual tagged releases and checksums", () => {
+  const apple = "/blog/oam-tool-calling-apple-foundation-models-swift-cli-server";
+  const appleAsset =
+    "https://github.com/SpaceCorps/open-apple-models/releases/download/v0.1.0/open-apple-models-0.1.0-macos-arm64.tar.gz";
+  for (const text of [page(apple + ".html"), read(asset(apple + ".md"))]) {
+    assert.ok(text.includes(appleAsset));
+    assert.ok(text.includes(appleAsset + ".sha256"));
+    assert.ok(text.includes("Apple silicon Mac on macOS 27 or later"));
+    assert.ok(text.includes("nothing has been measured on an iPhone, iPad or Vision Pro"));
+    assert.doesNotMatch(text, /no tagged releases/);
+  }
+  const runner = "/blog/open-runner-self-hosted-build-server";
+  for (const text of [page(runner + ".html"), read(asset(runner + ".md"))]) {
+    assert.ok(text.includes("https://github.com/SpaceCorps/open-runner/releases/tag/v0.3.0"));
+    assert.ok(text.includes("https://github.com/SpaceCorps/open-runner/releases/download/v0.3.0/SHA256SUMS"));
+  }
+  assert.ok(page("/").includes('href="https://github.com/SpaceCorps/open-runner/releases/latest">Download latest release'));
+  for (const route of [apple, runner]) {
+    assert.ok(sitemap.includes("<loc>" + origin + route + ".html</loc><lastmod>2027-01-02</lastmod>"));
+  }
+});
