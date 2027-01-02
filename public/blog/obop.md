@@ -3,18 +3,20 @@ title: "obop: one business, one platform | SpaceCorps Blog"
 description: "obop is SpaceCorps' open-source business platform in the making: CRM, sales and invoicing on one data model, with REST, OpenAPI and MCP for people and AI agents."
 canonical: "https://spacecorps.tech/blog/obop.html"
 date: "2026-10-16"
-updated: "2026-12-30"
+updated: "2027-01-01"
 ---
 
 # obop: one business, one platform
 
 SpaceCorps · 16 October 2026 · Product
 
-obop is a business platform we are building to be open source: CRM, sales, invoicing, contacts and more on one data model, with the permissions and privacy to trust both people and AI agents. It is early code. Since [v0.2.5](https://github.com/SpaceCorps/obop/releases/tag/v0.2.5) the source is public under AGPL-3.0-only at [github.com/SpaceCorps/obop](https://github.com/SpaceCorps/obop), and the project site is [obop.dev](https://obop.dev). A hosted service is planned, not offered yet.
+obop is our open-source business platform. CRM, sales, invoicing and contacts share one data model, with permissions for people and AI agents. It is early code. Since [v0.2.5](https://github.com/SpaceCorps/obop/releases/tag/v0.2.5) the source is public under AGPL-3.0-only at [github.com/SpaceCorps/obop](https://github.com/SpaceCorps/obop), and the project site is [obop.dev](https://obop.dev). You can try obop free for 14 days with sample data. Paid hosting is planned.
 
 [Video](https://spacecorps.tech/blog/media/obop-teaser.mp4)
 
-*25-second teaser. UI shots are the real backoffice running locally with demo data.*
+*Our original 25-second preview, recorded before the redesign with sample data.*
+
+**1 January 2027.** How would a bookshop fill an order for twelve copies of a novel by Friday? In [obop has a new look: what we changed in two days](https://obop.dev/blog/obop-new-look/), follow the order from the stockroom to the till and see how choosing an industry sets up your trial. The article includes a 35-second video comparing the old and new screens.
 
 ## What it is
 
