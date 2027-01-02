@@ -2,7 +2,7 @@
 title: "RustTaskManager | Open-source task manager for Windows, macOS and Linux"
 description: "Download RustTaskManager, a native Rust desktop task manager and CLI for Windows, macOS and Linux. Inspect processes, system performance, open ports and the last hour of activity."
 canonical: "https://spacecorps.tech/rust-task-manager/"
-updated: "2027-01-01"
+updated: "2027-01-02"
 ---
 
 # RustTaskManager
@@ -13,7 +13,7 @@ See live resource use, find the process occupying a port and investigate activit
 
 [Download for your OS](#download) [Source on GitHub](https://github.com/SpaceCorps/rust-task-manager)
 
-v0.1.1 · MIT [Latest release](https://github.com/SpaceCorps/rust-task-manager/releases/latest) [Release history](https://github.com/SpaceCorps/rust-task-manager/releases)
+v0.1.3 · MIT [Latest release](https://github.com/SpaceCorps/rust-task-manager/releases/latest) [Release history](https://github.com/SpaceCorps/rust-task-manager/releases)
 
 ![Official RustTaskManager Performance view showing four CPU utilization charts and memory, disk and network adapter counters.](https://spacecorps.tech/img/rust-task-manager-performance.webp)
 
@@ -53,35 +53,35 @@ $ rtm list firefox -s memory
 $ rtm ports 3000
 $ rtm status --json
 
-Some information about other users' processes needs additional operating-system permissions. GPU monitoring, startup programs and service management are not available in v0.1.1.
+Some information about other users' processes needs additional operating-system permissions. Linux GPU monitoring is available with driver-dependent details. GPU monitoring on Windows and macOS, startup programs and service management are not available in v0.1.3.
 
 ## Choose your operating system.
 
-Verified downloadable assets from the public v0.1.1 GitHub release. For newer builds or release notes, check the latest release.
+Verified downloadable assets from the public v0.1.3 GitHub release. For newer builds or release notes, check the latest release.
 
 ### Windows
 
 Intel, AMD and Arm64 computers
 
-[x64 installer (.exe)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.1/RustTaskManager-windows-x64-setup-signed.exe) [Arm64 installer (.exe)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.1/RustTaskManager-windows-arm64-setup-signed.exe)
+[x64 installer (.exe)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.3/RustTaskManager-windows-x64-setup.exe) [Arm64 installer (.exe)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.3/RustTaskManager-windows-arm64-setup.exe)
 
 ### macOS
 
 Universal packages for Apple silicon and Intel
 
-[Disk image (.dmg)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.1/RustTaskManager-macos.dmg) [Installer (.pkg)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.1/RustTaskManager-macos.pkg)
+[Disk image (.dmg)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.3/RustTaskManager-macos.dmg) [Installer (.pkg)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.3/RustTaskManager-macos.pkg)
 
 ### Linux
 
 x64 (AMD64) or Arm64 packages
 
-[x64 Debian package (.deb)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.1/RustTaskManager-linux-amd64.deb) [Arm64 Debian package (.deb)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.1/RustTaskManager-linux-arm64.deb) [x64 archive (.tar.gz)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.1/RustTaskManager-linux-amd64.tar.gz) [Arm64 archive (.tar.gz)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.1/RustTaskManager-linux-arm64.tar.gz)
+[x64 Debian package (.deb)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.3/RustTaskManager-linux-amd64.deb) [Arm64 Debian package (.deb)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.3/RustTaskManager-linux-arm64.deb) [x64 archive (.tar.gz)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.3/RustTaskManager-linux-amd64.tar.gz) [Arm64 archive (.tar.gz)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.3/RustTaskManager-linux-arm64.tar.gz)
 
-**Verify before installing.** Check that Windows shows SpaceCorps Technology AB as the verified publisher. The signed catalog covers the SHA-256 checksums for all eight downloads.
+**Verify before installing.** Compare your downloaded file against the release SHA-256 checksums. Check your operating system’s publisher and signature information before installing; a checksum alone does not establish publisher identity.
 
-**Windows updates.** If you are using v0.1.0, close Rust Task Manager and manually run the matching v0.1.1 installer after verifying its checksum. Starting with v0.1.1, the app checks GitHub daily for new releases. Use Settings → About to check now or disable daily checks. The daily check is not an automatic installation. Close the app before running a new installer.
+**Windows updates.** If you are using v0.1.1 or earlier, close Rust Task Manager and manually run the matching v0.1.3 installer after verifying its checksum. Windows website installations check GitHub daily for stable releases. Use Settings → About to check now or disable daily checks. The daily check is not an automatic installation. Close the app before running a new installer.
 
-[Latest GitHub release](https://github.com/SpaceCorps/rust-task-manager/releases/latest) [SHA-256 checksums](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.1/SHA256SUMS-website) [Signed catalog (.cat)](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.1/SHA256SUMS-website.cat) [v0.1.1 release notes](https://github.com/SpaceCorps/rust-task-manager/releases/tag/v0.1.1)
+[Latest GitHub release](https://github.com/SpaceCorps/rust-task-manager/releases/latest) [SHA-256 checksums](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.3/SHA256SUMS) [v0.1.3 release notes](https://github.com/SpaceCorps/rust-task-manager/releases/tag/v0.1.3)
 
 ## Built in Rust. Available to everyone.
 
