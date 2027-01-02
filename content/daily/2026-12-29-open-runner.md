@@ -2,6 +2,7 @@
 title: Open Runner runs your local changes on a Linux build server
 description: Run uncommitted changes on your own Linux server with the Open Runner CLI. Send a folder over SSH, run a Docker job and bring the result back.
 date: 2026-12-29
+updated: 2027-01-02
 slug: open-runner-self-hosted-build-server
 tag: Developer tools
 keywords: Open Runner, self-hosted build server, remote builds, Docker, SSH, Rust CLI, SpaceCorps
@@ -17,7 +18,7 @@ That is the point at which we use [Open Runner](https://github.com/SpaceCorps/op
 
 ## Try a round trip with one file
 
-Start with a dedicated Linux machine that has Docker and an SSH server. Verify its host key and check that your SSH account can run Docker. On your computer, [install the Rust CLI](https://github.com/SpaceCorps/open-runner#setting-up). Only the client needs Open Runner.
+Start with a dedicated Linux machine that has Docker and an SSH server. Verify its host key and check that your SSH account can run Docker. On your computer, [download Open Runner v0.3.0](https://github.com/SpaceCorps/open-runner/releases/tag/v0.3.0) for Windows x64, macOS Apple silicon or Linux x64/Arm64 and compare the file with the release [SHA-256 checksums](https://github.com/SpaceCorps/open-runner/releases/download/v0.3.0/SHA256SUMS). Follow the [client setup guide](https://github.com/SpaceCorps/open-runner#setting-up). Only the client needs Open Runner.
 
 Here is a small example for a shell on Linux or macOS. Substitute your SSH destination for `builder@box`.
 

@@ -2,7 +2,7 @@
 title: "Open source | SpaceCorps Blog"
 description: "Explore open-source projects from SpaceCorps, from on-device AI to desktop apps and browser automation."
 canonical: "https://spacecorps.tech/blog/topic/open-source/"
-updated: "2026-12-30"
+updated: "2027-01-02"
 ---
 
 # Open source
@@ -55,7 +55,7 @@ Open source 10 Dec 2026
 
 ### [oam: Real Tool Calls from Apple's On-Device Model](https://spacecorps.tech/blog/oam-tool-calling-apple-foundation-models-swift-cli-server.html)
 
-open-apple-models gives Apple's on-device Foundation Models real tool calls: a Swift package, the oam CLI and an OpenAI-compatible server. Pre-release, macOS 27.
+Real tool calls from Apple's on-device Foundation Models: a Swift package, oam CLI and OpenAI-compatible server. v0.1.0, Apple silicon macOS 27+.
 
 Open source 7 Dec 2026
 

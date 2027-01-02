@@ -1,7 +1,8 @@
 ---
 title: oam: Real Tool Calls from Apple's On-Device Model
-description: open-apple-models gives Apple's on-device Foundation Models real tool calls: a Swift package, the oam CLI and an OpenAI-compatible server. Pre-release, macOS 27.
+description: Real tool calls from Apple's on-device Foundation Models: a Swift package, oam CLI and OpenAI-compatible server. v0.1.0, Apple silicon macOS 27+.
 date: 2026-12-10
+updated: 2027-01-02
 slug: oam-tool-calling-apple-foundation-models-swift-cli-server
 tag: Open source
 keywords: Apple Foundation Models tool calling, on-device AI agent, oam CLI, OpenAI-compatible server Apple, fm serve tool_calls, Swift agent loop, Apple Intelligence developer, open-apple-models, SpaceCorps
@@ -9,10 +10,10 @@ preview: processor Apple Models
 image: 2026-12-10-open-apple-models.webp
 image_width: 1200
 image_height: 630
-alt: A card for open-apple-models: tool calling, agent loops and game AI for Apple's on-device Foundation Models, a Swift package, the oam CLI and an OpenAI-compatible server, pre-release
+alt: A card for open-apple-models: tool calling, agent loops and game AI for Apple's on-device Foundation Models, a Swift package, the oam CLI and an OpenAI-compatible server, from the original pre-release announcement
 ---
 
-open-apple-models is an open-source Swift package that adds working tool calling to Apple's on-device Foundation Models, the model behind Apple Intelligence. It ships as a Swift library, a command-line tool called `oam` and an OpenAI-compatible server that returns real `tool_calls`. Everything in this post comes from the [repository README](https://github.com/SpaceCorps/open-apple-models/blob/main/README.md) and its docs, and the project is marked pre-release.
+open-apple-models is an open-source Swift package that adds working tool calling to Apple's on-device Foundation Models, the model behind Apple Intelligence. It ships as a Swift library, a command-line tool called `oam` and an OpenAI-compatible server that returns real `tool_calls`. Everything in this post comes from the [repository README](https://github.com/SpaceCorps/open-apple-models/blob/main/README.md) and its docs. The first tagged [v0.1.0 release](https://github.com/SpaceCorps/open-apple-models/releases/tag/v0.1.0) is now available; the original research and measurement limits below still apply.
 
 ![A table comparing tool calling on fm serve, the FoundationModels Tool API and open-apple-models, drawn for this article](media/oam-tool-calling-apple-foundation-models-swift-cli-server-2.webp)
 
@@ -39,10 +40,10 @@ This diagram is drawn for this article from the README's diagram, not a screensh
 
 ## How do I try the oam CLI?
 
-You need a Mac on macOS 27 with Apple Intelligence turned on. The README's "Try it" section gives two commands:
+For the released CLI, use an Apple silicon Mac on macOS 27 or later. [Download the v0.1.0 archive](https://github.com/SpaceCorps/open-apple-models/releases/download/v0.1.0/open-apple-models-0.1.0-macos-arm64.tar.gz) and its [SHA-256 checksum](https://github.com/SpaceCorps/open-apple-models/releases/download/v0.1.0/open-apple-models-0.1.0-macos-arm64.tar.gz.sha256). Compare the archive with the checksum before running it. Live model responses need Apple Intelligence turned on and the model downloaded. You can also build from the tagged source with the macOS 27 SDK:
 
 ```sh
-git clone https://github.com/SpaceCorps/open-apple-models
+git clone --branch v0.1.0 https://github.com/SpaceCorps/open-apple-models
 cd open-apple-models
 swift run oam available        # {"available": true, "model": "system", "contextSize": 8192, ...}
 swift run oam demo tavern      # talk to Mira, an NPC innkeeper
@@ -67,11 +68,11 @@ The reply has `finish_reason` `tool_calls`. An OpenAI client works when you poin
 
 ## How do I use it from Swift or a game engine?
 
-In Swift you depend on `main`, because there are no tagged releases:
+For Swift, the tagged README specifies Swift tools 6.2 or newer and the version 27 SDKs. Pin the v0.1.0 package and link the `OpenAppleModels` product:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/SpaceCorps/open-apple-models", branch: "main"),
+    .package(url: "https://github.com/SpaceCorps/open-apple-models.git", exact: "0.1.0"),
 ],
 ```
 
@@ -79,7 +80,7 @@ An `Agent` takes tools and a `ToolPolicy`, with choices `.auto`, `.explicit`, `.
 
 ## What is early, missing or unmeasured?
 
-The status note is plain: pre-release, no tagged releases, library version `0.1.0`, protocol v1.0. All measurements come from macOS 27 on an Apple silicon Mac. iOS, iPadOS and visionOS are supported targets, and CI builds the Swift libraries for iOS, but nothing has been measured on an iPhone, iPad or Vision Pro. The context window is 8,192 tokens. The docs also record an upstream crash in `streamResponse` with tool calls, which `AgentConfiguration(streamsResponses: false)` avoids, and the Android sibling, [open-android-models](https://github.com/SpaceCorps/open-android-models), is earlier still. Where SpaceCorps ships on-device AI in a game, see [Swindle](/blog/swindle-on-device-ai-trading-game-mac.html), and for the same company's agent-friendly tools see the [Gmail CLI](/blog/gmail-cli-rust-search-drafts-ai-agents.html).
+The initial tagged release is v0.1.0 for the macOS arm64 CLI. The library version is `0.1.0`, protocol v1.0. All measurements come from macOS 27 on an Apple silicon Mac. iOS, iPadOS and visionOS are supported targets, and CI builds the Swift libraries for iOS, but nothing has been measured on an iPhone, iPad or Vision Pro. The context window is 8,192 tokens. The docs also record an upstream crash in `streamResponse` with tool calls, which `AgentConfiguration(streamsResponses: false)` avoids, and the Android sibling, [open-android-models](https://github.com/SpaceCorps/open-android-models), is earlier still. Where SpaceCorps ships on-device AI in a game, see [Swindle](/blog/swindle-on-device-ai-trading-game-mac.html), and for the same company's agent-friendly tools see the [Gmail CLI](/blog/gmail-cli-rust-search-drafts-ai-agents.html).
 
 ## Questions people ask
 
@@ -97,4 +98,4 @@ It is an addition. It targets the gaps the research found in `fm serve` and the 
 
 ## Try it
 
-Start with the [repository](https://github.com/SpaceCorps/open-apple-models) and the [documentation site](https://spacecorps.github.io/open-apple-models/), run `swift run oam demo tavern`, and read the [architecture notes](https://github.com/SpaceCorps/open-apple-models/blob/main/docs/ARCHITECTURE.md). More from the same company is on the [game blog](https://play.spacecorps.tech/blog/) and the [engine blog](https://space3d.dev/blog/), where [Space3d](/blog/space3d-engine.html) is the Rust engine the libraries are designed to work with.
+Start with the [repository](https://github.com/SpaceCorps/open-apple-models) and the [tagged release and checksum](https://github.com/SpaceCorps/open-apple-models/releases/tag/v0.1.0), run `swift run oam demo tavern`, and read the [architecture notes](https://github.com/SpaceCorps/open-apple-models/blob/main/docs/ARCHITECTURE.md). More from the same company is on the [game blog](https://play.spacecorps.tech/blog/) and the [engine blog](https://space3d.dev/blog/), where [Space3d](/blog/space3d-engine.html) is the Rust engine the libraries are designed to work with.

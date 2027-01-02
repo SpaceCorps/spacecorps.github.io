@@ -389,7 +389,7 @@
       <guid isPermaLink="true">https://spacecorps.tech/blog/oam-tool-calling-apple-foundation-models-swift-cli-server.html</guid>
       <pubDate>Thu, 10 Dec 2026 08:00:00 GMT</pubDate>
       <category>Open source</category>
-      <description>open-apple-models gives Apple's on-device Foundation Models real tool calls: a Swift package, the oam CLI and an OpenAI-compatible server. Pre-release, macOS 27.</description>
+      <description>Real tool calls from Apple's on-device Foundation Models: a Swift package, oam CLI and OpenAI-compatible server. v0.1.0, Apple silicon macOS 27+.</description>
     </item>
     <item>
       <title>On-Device NPC Dialogue with Apple Foundation Models</title>

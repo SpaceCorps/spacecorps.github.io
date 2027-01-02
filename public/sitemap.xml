@@ -7,7 +7,7 @@
   <url><loc>https://spacecorps.tech/contact.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://spacecorps.tech/privacy.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://spacecorps.tech/developers.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://spacecorps.tech/blog/</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/space3d-dubai-december.webp</image:loc></image:image></url>
+  <url><loc>https://spacecorps.tech/blog/</loc><lastmod>2027-01-02</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/space3d-dubai-december.webp</image:loc></image:image></url>
   <url><loc>https://spacecorps.tech/blog/page/2/</loc><lastmod>2027-01-02</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-27-game-news-github-folder.webp</image:loc></image:image></url>
   <url><loc>https://spacecorps.tech/blog/page/3/</loc><lastmod>2027-01-02</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-21-twitter-cli.webp</image:loc></image:image></url>
   <url><loc>https://spacecorps.tech/blog/page/4/</loc><lastmod>2027-01-02</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-15-web-research-firecrawl-exa.webp</image:loc></image:image></url>
@@ -17,7 +17,7 @@
   <url><loc>https://spacecorps.tech/blog/topic/games/</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2027-01-01-osmos-simulator.webp</image:loc></image:image></url>
   <url><loc>https://spacecorps.tech/blog/topic/business/</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-28-open-accounting-time-invoicing.webp</image:loc></image:image></url>
   <url><loc>https://spacecorps.tech/blog/topic/cli/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-29-open-search-crm.webp</image:loc></image:image></url>
-  <url><loc>https://spacecorps.tech/blog/topic/open-source/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-24-mostactivedevs.webp</image:loc></image:image></url>
+  <url><loc>https://spacecorps.tech/blog/topic/open-source/</loc><lastmod>2027-01-02</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-24-mostactivedevs.webp</image:loc></image:image></url>
   <url><loc>https://spacecorps.tech/blog/topic/engineering/</loc><lastmod>2027-01-02</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2027-01-01-space-browser.webp</image:loc></image:image></url>
   <url><loc>https://spacecorps.tech/blog/space-browser-rust-web-browser-developer-preview.html</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2027-01-01-space-browser.webp</image:loc></image:image></url>
   <url><loc>https://spacecorps.tech/blog/osmos-simulator-cat-game-space3d.html</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2027-01-01-osmos-simulator.webp</image:loc></image:image></url>
@@ -28,7 +28,7 @@
   <url><loc>https://spacecorps.tech/blog/self-hosted-pdf-signing-link-obop.html</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-30-obop-pdf-signing.webp</image:loc></image:image></url>
   <url><loc>https://spacecorps.tech/blog/windows-11-build-machine-setup-powershell.html</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-29-windows-node-setup.webp</image:loc></image:image></url>
   <url><loc>https://spacecorps.tech/blog/search-visibility-tracker-cli-rust-seo-audit.html</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-29-open-search-crm.webp</image:loc></image:image></url>
-  <url><loc>https://spacecorps.tech/blog/open-runner-self-hosted-build-server.html</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/open-runner-dashboard.png</image:loc></image:image></url>
+  <url><loc>https://spacecorps.tech/blog/open-runner-self-hosted-build-server.html</loc><lastmod>2027-01-02</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/open-runner-dashboard.png</image:loc></image:image></url>
   <url><loc>https://spacecorps.tech/blog/open-runner-linux-worker-pool.html</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/open-runner-pool.png</image:loc></image:image></url>
   <url><loc>https://spacecorps.tech/blog/headless-game-testing-rust-space3d.html</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-28-space3d-headless-testing.webp</image:loc></image:image></url>
   <url><loc>https://spacecorps.tech/blog/time-tracking-to-invoice-self-hosted-cli.html</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-28-open-accounting-time-invoicing.webp</image:loc></image:image></url>
@@ -66,7 +66,7 @@
   <url><loc>https://spacecorps.tech/blog/open-agents-cli-promptware-memory-claude-codex-gemini.html</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-12-open-agents.webp</image:loc></image:image></url>
   <url><loc>https://spacecorps.tech/blog/spacemd-molecular-dynamics-rust-nanotip-molviewer.html</loc><lastmod>2026-12-14</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-11-spacemd-molecular-dynamics.webp</image:loc></image:image></url>
   <url><loc>https://spacecorps.tech/blog/oam-android-gemini-nano-tool-calling-kotlin.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-11-open-android-models.webp</image:loc></image:image></url>
-  <url><loc>https://spacecorps.tech/blog/oam-tool-calling-apple-foundation-models-swift-cli-server.html</loc><lastmod>2026-12-10</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-10-open-apple-models.webp</image:loc></image:image></url>
+  <url><loc>https://spacecorps.tech/blog/oam-tool-calling-apple-foundation-models-swift-cli-server.html</loc><lastmod>2027-01-02</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-10-open-apple-models.webp</image:loc></image:image></url>
   <url><loc>https://spacecorps.tech/blog/on-device-npc-dialogue-apple-foundation-models-swift.html</loc><lastmod>2026-12-10</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-10-open-apple-models-npc.webp</image:loc></image:image></url>
   <url><loc>https://spacecorps.tech/blog/tiktok-cli-scrape-tiktok-profiles-hashtags-rust.html</loc><lastmod>2026-12-09</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-09-tiktok-cli.webp</image:loc></image:image></url>
   <url><loc>https://spacecorps.tech/blog/swindle-on-device-ai-trading-game-mac.html</loc><lastmod>2026-12-09</lastmod><image:image><image:loc>https://spacecorps.tech/blog/media/2026-12-09-swindle.webp</image:loc></image:image></url>
