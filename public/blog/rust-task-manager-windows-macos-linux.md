@@ -3,7 +3,7 @@ title: "Rust Task Manager for Windows, macOS and Linux | SpaceCorps Blog"
 description: "RustTaskManager is a native, open-source task manager with a desktop app, the rtm command line and an hour of history. Download it for Windows, Linux or macOS."
 canonical: "https://spacecorps.tech/blog/rust-task-manager-windows-macos-linux.html"
 date: "2026-12-26"
-updated: "2027-01-01"
+updated: "2027-01-02"
 ---
 
 # Rust Task Manager for Windows, macOS and Linux
@@ -14,90 +14,71 @@ SpaceCorps · 26 December 2026 · Rust
 
 *A card for RustTaskManager: A native task manager for Windows, macOS and Linux, with a desktop app, a command line and an hour of history.*
 
-RustTaskManager is a Rust task manager for Windows, macOS and Linux, with one desktop app and one command line tool called `rtm`. It shows what the computer is doing now, and what was running at any moment in the last hour. The [README](https://github.com/SpaceCorps/RustTaskManager/blob/main/README.md) also says what it leaves out: no web view and no telemetry.
+The loudest fan in the room goes quiet the moment you open Task Manager. The CPU graph has a peak on it. The process that caused it is gone.
 
-Visit the [RustTaskManager product page](https://spacecorps.tech/rust-task-manager/) for platform-specific downloads, checksums and the latest official release.
+**What was running when the machine slowed down?** We built [Rust Task Manager](https://spacecorps.tech/rust-task-manager/) so you could answer that question after the fact. Leave it open while you work and you can go back to that peak, click it and see which processes were busiest at the time.
 
-The first release is [v0.1.0](https://github.com/SpaceCorps/RustTaskManager/releases/tag/v0.1.0). It is under the [MIT licence](https://github.com/SpaceCorps/RustTaskManager/blob/main/LICENSE).
+It’s free, [open source on GitHub](https://github.com/SpaceCorps/rust-task-manager) and runs on Windows, macOS and Linux. It comes with a native desktop app and a command line tool called `rtm`.
 
-## What can this task manager show?
+[Play the Rust Task Manager walkthrough](https://spacecorps.tech/blog/media/rtm-tour.html)
 
-The [repository](https://github.com/SpaceCorps/RustTaskManager) lists these pages. Processes are grouped by app or shown as a tree, with icons, status, CPU, memory, disk use and command line, and the shade of a cell shows what is busy. Performance has a chart for the CPU, every logical processor, memory, each disk and each network adapter. Ports shows which process holds a port, and jumps to it. Users shows what each user runs, and Details is a flat list with PID, status, reads, writes and threads.
+*Play the six-step tour or step through it at your own pace. The animation uses the Linux screenshots from the v0.1.3 documentation.*
 
-![Screenshot from the repository: the Processes page, with processes grouped by name and CPU, memory and disk columns shaded by use](https://spacecorps.tech/blog/media/rust-task-manager-windows-macos-linux-2.webp)
+## The process you’d miss if you sorted by CPU
 
-The gaps are stated too. There is no GPU use, no network use per process, no startup programs, no services and no temperatures yet. If you need one of those, keep the tool your system ships with.
+Look at the CPU charts in the tour. Overall usage is 72%. One logical processor is at 100%. If you’re waiting for a job that does most of its work on a single thread, the second number might explain the wait better than the first.
 
-## How does the one hour history work?
+Now look at the [Processes screenshot](https://spacecorps.tech/blog/media/rust-task-manager-windows-macos-linux-2.webp). Three shells together account for 37.5% of the CPU. Expand the group and you can see how the work splits between them. The group row already includes those three figures, so counting all four rows would double the total.
 
-A task manager usually answers the question too late. The fan spins up, you open the window, and the busy process has already finished. Here you click a moment in the last hour and see the busiest and the largest processes at that moment.
+A few lines down, the two Python processes barely register at **0.5% CPU**. Read across the same row and the picture changes. They’re using **749 MiB of memory** and moving **40 MiB/s on disk**. If the machine feels slow while you’re copying files, that’s the row worth investigating first.
 
-The [history source](https://github.com/SpaceCorps/RustTaskManager/blob/main/crates/rtm-engine/src/history.rs) keeps 3,600 moments, which is one hour at the default speed of one sample per second. Each moment stores the eight busiest processes and the four largest. The history lives in memory, so it covers time during which the program was running, not the hour before you started it.
+Open **Performance** to check the individual disks. You can also switch between memory, network adapters and the [per-processor charts](https://spacecorps.tech/blog/media/rust-task-manager-windows-macos-linux-3.webp). That gives you a way to check a suspicion before you stop anyone’s work.
 
-![Screenshot from the repository: the Performance page with a CPU chart for each of four logical processors, and a list of memory, disks and a network adapter](https://spacecorps.tech/blog/media/rust-task-manager-windows-macos-linux-3.webp)
+## Freeze the list or pause the program?
 
-## Which commands does rtm have?
+When a list is sorted by CPU, the row you’re trying to read can jump just as you reach it. Open the three-dot menu and choose **Pause updates**. Take your hand off the mouse. Read the command line, check the memory column and compare the rows. The programs keep running. Choose **Paused. Continue** when you’re ready to follow them again.
 
-The command line has the same data as a live view, as tables and as JSON:
+**Suspend** does something different. It pauses execution of the selected process. Say you started a long batch job and need the CPU back for a few minutes. Suspend that job, then use **Resume** to let it carry on. A suspended process can still hold memory and files open, so use this on work you recognise and control.
 
-```console
-$ rtm                          # live view
-$ rtm list firefox -s memory   # search and sort
-$ rtm ports 3000               # who uses port 3000?
-$ rtm kill 4242 --tree         # end a process and all of its children
-$ rtm status --json
-$ rtm bench                    # how fast is all this on my computer?
+## Catch a job that has already finished
+
+Try this with a build or export that takes at least a few seconds. Start Rust Task Manager first, run the job and wait until it finishes. Then open **History** using the clock icon.
+
+Choose **2 minutes** for a short job. Click the peak in the CPU graph. The list below the chart now shows what was running at the selected moment. Click a quieter point to compare the names, then choose **Back to now**. For a longer investigation, switch to **10 minutes** or **1 hour**.
+
+There’s a deliberate limit here. At the default one-second interval, the [history buffer](https://github.com/SpaceCorps/rust-task-manager/blob/v0.1.3/crates/rtm-history/src/lib.rs) holds 3,600 samples in memory. Each sample keeps up to eight processes with the highest CPU use, then up to four memory-heavy processes from the rest. A short-lived job can fall between samples. The app can only show the time it was running and collecting readings.
+
+## How does it compare with Windows Task Manager?
+
+Windows Task Manager has a handy shortcut of its own. [Hold Ctrl to freeze the process list](https://www.bleepingcomputer.com/news/microsoft/windows-task-manager-refresh-can-be-paused-using-ctrl-key/) and release it to continue. It’s also where we’d go on Windows to [manage startup apps and services](https://support.microsoft.com/en-us/accessibility/windows/use-a-screen-reader-to-navigate-windows-support-tools).
+
+We use Rust Task Manager when we want to revisit a spike, trace a port back to a process or follow the same steps on a Mac and a Linux workstation. Some hardware details vary by system. In v0.1.3, the detailed GPU readings are for supported AMD hardware on Linux.
+
+A monitor you leave running has a cost of its own. On Windows, Rust Task Manager reads the process list with one system call. The interface lays out the visible rows and stops drawing when minimised. In the [project’s published benchmark](https://github.com/SpaceCorps/rust-task-manager/blob/v0.1.3/README.md#performance), sampling a four-core server with 87 processes took 176 microseconds. That measures one sampling pass. It doesn’t tell us how much CPU or RAM the two desktop apps use side by side.
+
+## Who’s listening on port 3000?
+
+A development server says the port is taken. In the desktop app, open **Ports**, find 3000 and jump to the process that owns it. If you already have a terminal open, one command answers the same question.
+
+```sh
+rtm ports 3000
 ```
 
-The argument parser is written with [clap](https://docs.rs/clap), and [main.rs](https://github.com/SpaceCorps/RustTaskManager/blob/main/crates/rtm-cli/src/main.rs) shows the rest: `list`, `status` and `ports` accept `--json`, `ports` has `--listening`, and `kill` asks processes to exit unless you add `--force`.
+You can also sort matching processes by memory, get a machine-readable status report or time the sampler on your own hardware.
 
-In the desktop app you can end, suspend, resume or reprioritize a process, an app or a whole branch of the tree. Processes the system needs are refused. The [platform crate](https://github.com/SpaceCorps/RustTaskManager/blob/main/crates/rtm-platform/src/lib.rs) protects the first processes, kernel processes, the task manager itself, and named ones such as `launchd` and `WindowServer` on macOS or `lsass.exe` on Windows.
-
-## Why is it fast?
-
-The README gives the design choices. On Windows one system call reads all processes. On Linux the [/proc files](https://man7.org/linux/man-pages/man5/proc.5.html) stay open between samples. Sampling has its own thread, the window draws only when there is new data or input, and only visible rows are laid out. Text search and chart scaling have AVX-512, AVX2, SSE2 and NEON versions, picked with [Rust's architecture features](https://doc.rust-lang.org/std/arch/index.html) when the program starts.
-
-The README also publishes `rtm bench` numbers from a 4-core cloud server with AVX-512: sampling a system with 87 processes took 176 µs, and searching 1,000 long command lines took 163 µs with scalar code and 11 µs with AVX-512. These come from one machine. Run `rtm bench` on yours.
-
-## How do you build it?
-
-You need a current stable [Rust](https://rustup.rs); the [workspace file](https://github.com/SpaceCorps/RustTaskManager/blob/main/Cargo.toml) names 1.95 as the minimum. Then:
-
-```console
-$ cargo run --release -p rtm-gui
-$ cargo run --release -p rtm-cli
-$ cargo test --workspace
+```sh
+rtm list firefox -s memory
+rtm status --json
+rtm bench
 ```
 
-The desktop app is built on [egui](https://github.com/emilk/egui). The code is split into small crates: one per operating system for reading and controlling processes, one that turns counters into rates and keeps history, and one for sorting and filtering without any UI toolkit.
+## Get Rust Task Manager
 
-## Are there installers?
+For Windows, macOS and Linux, [download v0.1.3 from GitHub](https://github.com/SpaceCorps/rust-task-manager/releases/tag/v0.1.3). The Windows installers are signed by SpaceCorps Technology AB. Choose x64 for Intel or AMD, or Arm64 for Windows on Arm. Linux builds come as Debian packages and compressed archives for both architectures.
 
-Yes. [Version 0.1.0](https://github.com/SpaceCorps/RustTaskManager/releases/tag/v0.1.0) includes setup files for Windows, a DMG for macOS and DEB and tar.gz packages for Linux. The Windows setup files are unsigned.
+For macOS, get the [universal disk image](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.3/RustTaskManager-macos.dmg) or [package installer](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.3/RustTaskManager-macos.pkg). Both work on Apple silicon and Intel Macs. The [release list](https://github.com/SpaceCorps/rust-task-manager/releases) has the latest files for every platform.
 
-The video below is not about this project. It is the author of the original Windows Task Manager explaining that program, which is useful background on what a task manager has to get right.
-
-[Inside Task Manager with Dave Plummer, the Original Author](https://www.youtube-nocookie.com/embed/Ve95Nh690l0)
-
-*Inside Task Manager with Dave Plummer, the Original Author, by Dave's Garage.*
-
-## Questions people ask
-
-### Does it need administrator or root rights?
-
-Not to start. Some fields of other users' processes stay empty without them: disk use and ports on Linux need root, CPU, memory and disk use on macOS need root, and user and command line on Windows need an administrator. The app never asks for more rights by itself.
-
-### Does it send data anywhere?
-
-The README states there is no telemetry.
-
-### Can it run on another operating system?
-
-Linux, macOS and Windows are supported. The README says a new system means implementing the `Backend` trait in a new crate and adding it to `rtm-platform`.
-
-## Try it
-
-Clone [RustTaskManager](https://github.com/SpaceCorps/RustTaskManager), run the desktop app and then `rtm ports` to see who is listening. For disk space rather than processes, see [DiskLens](https://spacecorps.tech/blog/disklens-rust-disk-usage-gauges-cli-gui.html). For another Rust command line tool from the company, read about [the rux toolchain manager](https://spacecorps.tech/blog/rux-rust-toolchain-manager-shared-build-store-cli.html), or about the [Space3d engine](https://spacecorps.tech/blog/space3d-engine.html). More from SpaceCorps: the [company site](https://spacecorps.tech), the [game blog](https://play.spacecorps.tech/blog/) and the [engine blog](https://space3d.dev/blog/).
+The next time you start a build, open Rust Task Manager first. Let the build finish. Then click the busiest second and see whether the process at the top is the one you expected.
 
 ## More from the blog
 
