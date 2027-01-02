@@ -80,10 +80,10 @@ test("RustTaskManager is discoverable, indexed and links only to verified platfo
   const llms = readFileSync(root + "/public/llms.txt", "utf8");
   const official = "https://github.com/SpaceCorps/rust-task-manager";
   const assets = [
-    "RustTaskManager-windows-x64-setup-signed.exe", "RustTaskManager-windows-arm64-setup-signed.exe",
+    "RustTaskManager-windows-x64-setup.exe", "RustTaskManager-windows-arm64-setup.exe",
     "RustTaskManager-macos.dmg", "RustTaskManager-macos.pkg",
     "RustTaskManager-linux-amd64.deb", "RustTaskManager-linux-arm64.deb",
-    "RustTaskManager-linux-amd64.tar.gz", "RustTaskManager-linux-arm64.tar.gz", "SHA256SUMS-website", "SHA256SUMS-website.cat",
+    "RustTaskManager-linux-amd64.tar.gz", "RustTaskManager-linux-arm64.tar.gz", "SHA256SUMS",
   ];
   assert.ok(home.includes('href="/rust-task-manager/">RustTaskManager</a>'));
   assert.ok(directory.includes('href="/rust-task-manager/"'));
@@ -92,18 +92,21 @@ test("RustTaskManager is discoverable, indexed and links only to verified platfo
   assert.ok(page.includes('<h1 id="rtm-h">RustTaskManager</h1>'));
   assert.ok(page.includes('href="' + official + '/releases/latest"'));
   for (const asset of assets) {
-    const url = official + "/releases/download/v0.1.1/" + asset;
+    const url = official + "/releases/download/v0.1.3/" + asset;
     assert.ok(page.includes('href="' + url + '"'), url);
     assert.ok(markdown.includes(url), url);
   }
   for (const text of [page, markdown]) {
-    assert.ok(text.includes("SpaceCorps Technology AB as the verified publisher"));
-    assert.doesNotMatch(text, /unsigned|RustTaskManager-windows-(?:x64|arm64)-setup\.exe/i);
+    assert.ok(text.includes("SHA-256 checksums"));
+    assert.ok(text.includes("checksum alone does not establish publisher identity"));
+    assert.ok(text.includes("Linux GPU monitoring is available with driver-dependent details"));
+    assert.doesNotMatch(text, /setup-signed\.exe|SHA256SUMS-website|Signed catalog/);
+    assert.ok(!text.includes(official + "/releases/download/v0.1.1/"));
   }
   assert.ok(page.includes("Settings &rarr; About"));
-  assert.ok(page.includes("checks GitHub daily for new releases"));
+  assert.ok(page.includes("check GitHub daily for stable releases"));
   assert.ok(page.includes("not an automatic installation"));
-  assert.ok(page.includes('"softwareVersion":"0.1.1"'));
+  assert.ok(page.includes('"softwareVersion":"0.1.3"'));
   assert.ok(!page.includes(official + "/releases/download/v0.1.0/"));
   assert.ok(!markdown.includes(official + "/releases/download/v0.1.0/"));
   assert.ok(page.includes("while the app was running"));
