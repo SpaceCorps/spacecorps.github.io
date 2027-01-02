@@ -123,3 +123,15 @@ test("the Apple Models and Open Runner guides link the actual tagged releases an
     assert.ok(sitemap.includes("<loc>" + origin + route + ".html</loc><lastmod>2027-01-02</lastmod>"));
   }
 });
+
+test("the Spaceship CLI guide offers the verified download before authentication", () => {
+  const route = "/blog/spaceship-cli-domains-dns-hosting-rust";
+  const download = "https://github.com/SpaceCorps/Spaceship-Cli/releases/tag/v1.0.0";
+  for (const text of [page(route + ".html"), read(asset(route + ".md"))]) {
+    assert.ok(text.includes(download));
+    assert.ok(text.includes("Windows x64, macOS Apple silicon or Intel, or Linux x64 and Arm64 (musl)"));
+    assert.ok(text.includes("not the domain registrar itself"));
+    assert.ok(text.includes("cargo install --git https://github.com/SpaceCorps/Spaceship-Cli --locked"));
+    assert.ok(text.indexOf(download) < text.indexOf("How do I authenticate?"));
+  }
+});

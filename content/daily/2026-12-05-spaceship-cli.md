@@ -2,6 +2,7 @@
 title: Spaceship CLI: Domains, DNS and Hosting from a Terminal
 description: A native Rust CLI for the Spaceship API: check and register domains, edit DNS records, manage SellerHub listings and Hyperlift apps, with JSON output.
 date: 2026-12-05
+updated: 2027-01-02
 slug: spaceship-cli-domains-dns-hosting-rust
 tag: CLI
 keywords: Spaceship CLI, Spaceship API, domain registrar CLI, manage DNS from terminal, Hyperlift, SellerHub, domain availability check, Rust CLI, SpaceCorps
@@ -12,7 +13,17 @@ image_height: 630
 alt: A card for Spaceship-Cli: a native Rust CLI and agent interface for the Spaceship domain registrar, DNS and hosting API, MIT licensed
 ---
 
-The Spaceship CLI is a native Rust command-line tool for the [Spaceship API](https://docs.spaceship.dev/): you check and register domains, edit DNS records, manage contacts, work with SellerHub listings and run Hyperlift applications from the terminal. It is built for developers and for AI agents, with YAML or JSON output, and it started as a .NET prototype by Niels Bosma that SpaceCorps ported to Rust. It is at version 1.0.0 and MIT licensed.
+The Spaceship CLI is a native Rust command-line tool for the [Spaceship API](https://docs.spaceship.dev/): you check and register domains, edit DNS records, manage contacts, work with SellerHub listings and run Hyperlift applications from the terminal. It is built for developers and for AI agents, with YAML or JSON output, and it started as a .NET prototype by Niels Bosma that SpaceCorps ported to Rust. It is at version 1.0.0 and MIT licensed. This is the SpaceCorps client for the provider's API, not the domain registrar itself.
+
+## Install Spaceship CLI
+
+[Download SpaceCorps' Spaceship CLI v1.0.0 release](https://github.com/SpaceCorps/Spaceship-Cli/releases/tag/v1.0.0) for Windows x64, macOS Apple silicon or Intel, or Linux x64 and Arm64 (musl). Select the archive for your platform and compare its SHA-256 with the digest shown beside that asset on the release page.
+
+If you already have Rust and Cargo, the [repository installation guide](https://github.com/SpaceCorps/Spaceship-Cli#installation) also documents building from source:
+
+```bash
+cargo install --git https://github.com/SpaceCorps/Spaceship-Cli --locked
+```
 
 ![The Spaceship CLI documentation site: a native Rust CLI for the Spaceship domain registrar, DNS and hosting API with the install command](media/spaceship-cli-domains-dns-hosting-rust-2.webp)
 
@@ -32,7 +43,7 @@ spaceship accounts add work --api-key "your-key" --api-secret "your-secret"
 spaceship domains list -a work
 ```
 
-You can also export `SPACESHIP_API_KEY` and `SPACESHIP_API_SECRET`, or pass `--api-key` and `--api-secret` on a single command. Each endpoint family needs its own API key scope, such as `domains:read`, `dnsrecords:write`, `sellerhub:read` or `hyperlift:execute`, and a missing scope comes back as HTTP 403 with the `auth_required` code. Install with `cargo install --git https://github.com/SpaceCorps/Spaceship-Cli --locked` or take a static binary for macOS, Linux or Windows from the [releases](https://github.com/SpaceCorps/Spaceship-Cli/releases) page. A third-party walkthrough of buying a domain at Spaceship in the video below shows the service side of the story.
+You can also export `SPACESHIP_API_KEY` and `SPACESHIP_API_SECRET`, or pass `--api-key` and `--api-secret` on a single command. Each endpoint family needs its own API key scope, such as `domains:read`, `dnsrecords:write`, `sellerhub:read` or `hyperlift:execute`, and a missing scope comes back as HTTP 403 with the `auth_required` code. A third-party walkthrough of buying a domain at Spaceship in the video below shows the service side of the story.
 
 <figure class="figure">
 <iframe src="https://www.youtube-nocookie.com/embed/r1QAbnMiwNQ" title="How to Buy a Domain on Spaceship in 2026, by TheFigCo" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

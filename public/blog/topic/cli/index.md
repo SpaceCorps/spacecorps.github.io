@@ -2,7 +2,7 @@
 title: "CLI tools | SpaceCorps Blog"
 description: "Rust command-line tools for hosting, research, publishing and automation, with practical examples for people and agents."
 canonical: "https://spacecorps.tech/blog/topic/cli/"
-updated: "2026-12-30"
+updated: "2027-01-02"
 ---
 
 # CLI tools
