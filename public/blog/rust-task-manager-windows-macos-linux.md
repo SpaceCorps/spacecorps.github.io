@@ -74,9 +74,9 @@ rtm bench
 
 ## Get Rust Task Manager
 
-For Windows and Linux, [download v0.1.3 from GitHub](https://github.com/SpaceCorps/rust-task-manager/releases/tag/v0.1.3). The Windows installers are signed by SpaceCorps Technology AB. Choose x64 for Intel or AMD, or Arm64 for Windows on Arm. Linux builds come as Debian packages and compressed archives for both architectures.
+For Windows, macOS and Linux, [download v0.1.3 from GitHub](https://github.com/SpaceCorps/rust-task-manager/releases/tag/v0.1.3). The Windows installers are signed by SpaceCorps Technology AB. Choose x64 for Intel or AMD, or Arm64 for Windows on Arm. Linux builds come as Debian packages and compressed archives for both architectures.
 
-For macOS, get the [v0.1.2 universal disk image or installer](https://github.com/SpaceCorps/rust-task-manager/releases/tag/v0.1.2). Both work on Apple silicon and Intel Macs. The [release list](https://github.com/SpaceCorps/rust-task-manager/releases) has the latest files for every platform.
+For macOS, get the [universal disk image](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.3/RustTaskManager-macos.dmg) or [package installer](https://github.com/SpaceCorps/rust-task-manager/releases/download/v0.1.3/RustTaskManager-macos.pkg). Both work on Apple silicon and Intel Macs. The [release list](https://github.com/SpaceCorps/rust-task-manager/releases) has the latest files for every platform.
 
 The next time you start a build, open Rust Task Manager first. Let the build finish. Then click the busiest second and see whether the process at the top is the one you expected.
 
