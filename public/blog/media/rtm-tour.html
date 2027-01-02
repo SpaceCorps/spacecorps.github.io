@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Rust Task Manager • A guided tour</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #10191e; color: #f3fbff; font: 16px/1.35 system-ui, sans-serif }
+    main { max-width: 1080px; margin: auto; min-height: 340px; height: 100dvh; display: grid; grid-template-rows: auto minmax(110px,1fr) auto auto }
+    header, footer { display: flex; align-items: center; gap: .55rem; padding: 10px clamp(10px,3vw,24px) }
+    header { color: #74ead6; justify-content: space-between; font: 600 12px/1.4 ui-monospace, monospace; letter-spacing: .07em; text-transform: uppercase }
+    svg { display: block; width: 100%; height: 100%; background: #191919 }
+    rect { stroke: #77f6db; stroke-width: 2; fill: #77f6db; fill-opacity: .07; vector-effect: non-scaling-stroke }
+    section { padding: 12px clamp(10px,3vw,24px) 0; min-height: 6.5em }
+    h2 { font-size: clamp(18px,3.8vw,25px); margin: 0 0 .25em; line-height: 1.15 }
+    p { margin: 0; max-width: 66ch; color: #d3e2e8; font-size: clamp(14px,2.5vw,17px) }
+    button { font: 600 14px/1 system-ui; padding: 0 14px; min-height: 42px; color: inherit; background: #21323b; border: 1px solid #405560; border-radius: 9px; cursor: pointer }
+    button:hover { border-color: #77f6db }
+    button:focus-visible { outline: 2px solid white; outline-offset: 2px }
+    button:disabled { opacity: .46; cursor: default }
+    #play { color: #092826; background: #77f6db; min-width: 78px; margin-right: auto }
+    @media(max-width:440px){ section { min-height: 7em } button { padding: 0 10px } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>Rust Task Manager <span id="counter">01 / 06</span></header>
+    <svg viewBox="0 0 1120 560" role="img" aria-labelledby="heading detail">
+      <image id="screen" href="/img/rust-task-manager-performance.webp" width="1120" height="740"/>
+      <rect x="293" y="119" width="804" height="330" rx="6"/>
+    </svg>
+    <section aria-live="polite" aria-atomic="true">
+      <h2 id="heading">Four processors, four stories</h2>
+      <p id="detail">Each chart follows one logical processor. Look at the bottom left. It stays busy while its neighbours dip.</p>
+    </section>
+    <footer>
+      <button id="play">Play</button>
+      <button id="back" disabled>Previous</button>
+      <button id="next">Next</button>
+    </footer>
+  </main>
+  <script>
+    const find = id => document.getElementById(id);
+    const heading = find("heading"), detail = find("detail"), screenImage = find("screen");
+    const play = find("play"), back = find("back"), next = find("next");
+    const svg = document.querySelector("svg"), box = document.querySelector("rect");
+    // All coordinates refer to the original 1120 × 740 documentation screenshots.
+    const steps = [
+      ["performance", [0,0,1120,560], [293,119,804,330], heading.textContent, detail.textContent],
+      ["performance", [242,345,545,258], [290,473,190,53], "72% overall, 100% on one processor",
+        "An average hides the busiest processor. Compare the two figures under the charts before ruling out a CPU bottleneck."],
+      ["processes", [0,0,910,405], [52,106,586,99], "Three shells share the work",
+        "The sh group accounts for 37.5% CPU. Expand it to see the three individual processes. The top row already includes them."],
+      ["processes", [475,122,440,217], [632,256,247,29], "Python is busy on disk",
+        "The Python group uses only 0.5% CPU here. Follow the row across and you’ll find 749 MiB of memory and 40.0 MiB/s of disk activity."],
+      ["processes", [737,0,383,182], [1063,4,46,41], "Freeze the readings",
+        "Open the three dots and choose Pause updates. The rows stay put while the programs keep running. Choose Paused. Continue to go live."],
+      ["processes", [0,0,398,220], [5,125,38,38], "Go back to the spike",
+        "Choose the clock icon for History. Click a peak to see which processes were busy at that moment, even if they’ve since exited."]
+    ];
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let index = 0, timer, frame;
+    function show(i) {
+      cancelAnimationFrame(frame);
+      const [image, view, focus, title, copy] = steps[i];
+      const same = image === steps[index][0];
+      index = i;
+      screenImage.setAttribute("href", "/img/rust-task-manager-" + image + ".webp");
+      heading.textContent = title;
+      detail.textContent = copy;
+      find("counter").textContent = String(i + 1).padStart(2, "0") + " / 06";
+      back.disabled = i === 0;
+      next.disabled = i === steps.length - 1;
+      ["x","y","width","height"].forEach((key, j) => box.setAttribute(key, focus[j]));
+      const start = svg.getAttribute("viewBox").split(" ").map(Number);
+      const begin = performance.now();
+      function zoom(now) {
+        const t = reduced.matches || !same ? 1 : Math.min(1, Math.max(0, now - begin) / 650);
+        const ease = t * t * (3 - 2 * t);
+        svg.setAttribute("viewBox", start.map((v,j) => v + (view[j] - v) * ease).join(" "));
+        if (t < 1) frame = requestAnimationFrame(zoom);
+      }
+      zoom(begin);
+    }
+    function stop() {
+      clearInterval(timer);
+      timer = null;
+      play.textContent = index === steps.length - 1 ? "Replay" : "Play";
+    }
+    play.onclick = () => {
+      if (timer) return stop();
+      if (index === steps.length - 1) show(0);
+      play.textContent = "Pause";
+      timer = setInterval(() => {
+        show(index + 1);
+        if (index === steps.length - 1) stop();
+      }, 5200);
+    };
+    back.onclick = () => { show(index - 1); stop(); };
+    next.onclick = () => { show(index + 1); stop(); };
+    document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
+  </script>
+</body>
+</html>
